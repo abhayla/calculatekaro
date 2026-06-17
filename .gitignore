@@ -1,0 +1,12 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+__pycache__/
+*.pyc
+.venv/
+test-results/
+test-evidence/
+.workflows/
+.pipeline/

@@ -1,0 +1,5 @@
+# Dogfood feedback config — see hub plans/idea-to-deploy-readiness.md
+allow_hub_sharing: true
+hub: abhayla/claude-best-practices
+# Routing: GENERIC craft/process learnings flow hub-ward; PRODUCT-SPECIFIC (finance/tax
+# domain rules for this calculator) stay local. See hub learnings-routing.md.
