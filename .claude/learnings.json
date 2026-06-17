@@ -14,6 +14,21 @@
       },
       "fix": "Hub follow-up: re-tier the goal-#3 pipeline rules as must-have OR add a 'pipeline-closure' provisioning group so they ship together.",
       "ts": "2026-06-17"
+    },
+    {
+      "hub_pattern_link": "prompt-auto-enhance-rule",
+      "signal": "healed",
+      "tags": [
+        "prompt-auto-enhance-rule",
+        "clarification-gate",
+        "one-question-per-turn"
+      ],
+      "type": "GENERIC",
+      "error": {
+        "message": "Batched 11 clarification questions at once; user corrected to one-per-turn with recommendation + prior-answer consistency."
+      },
+      "fix": "Refined clarification gate (v3.2.0) + lessons.md.",
+      "ts": "2026-06-17"
     }
   ]
 }
