@@ -23,6 +23,13 @@ toggle · opportunity-cost / investment-return rate on cash (loan-vs-cash crux, 
 EMI (reducing-balance), total interest, depreciation tax saved (company), interest tax saved
 (company loan), opportunity cost of cash deployed, and NET effective cost. Lowest net cost = winner.
 
-## Open (product/UI) — being gathered one question at a time
-- Results presentation format (table / cards / + charts) — IN PROGRESS
-- mobile/responsive, visual style, live-calc vs button, scale/hosting — pending
+## UI/UX decisions (gathered one question at a time)
+- Presentation: COMBINATION — comparison table (line-by-line, 4 cols, winner highlight) + per-scenario cards + charts (net-cost bar).
+- Device: responsive, desktop-optimized, fully mobile-usable (4 cols reflow to stacked cards on mobile).
+- Layout: left input panel; editable assumptions in a collapsible section below; results fill main area; stacks on mobile.
+- Recalc: live, debounced (~200ms) as inputs/assumptions change; numeric fields (precise entry).
+- Visual style: BOLD & COLORFUL, consumer-app feel (vibrant) — kept readable for dense data via clear hierarchy + tabular numerals (designer's job).
+
+## Open (product) — being gathered next
+- Scale / audience (public vs private, traffic), accounts/persistence — IN PROGRESS
+- Hosting/domain (Hostinger VPS) — at deploy time
