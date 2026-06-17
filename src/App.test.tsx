@@ -4,78 +4,84 @@ import { App } from "./App";
 
 afterEach(cleanup);
 
-/** The net-effective-cost row in the breakdown table, as visible cell text. */
-function netRowCells(): string[] {
-  const row = screen.getByText("Net effective cost").closest("tr")!;
-  return within(row)
-    .getAllByRole("cell")
-    .slice(1) // drop the label cell
-    .map((c) => c.textContent ?? "");
-}
+describe("App — v2 multi-actor TCO", () => {
+  it("renders without crashing and shows the v2 title", () => {
+    render(<App />);
+    expect(screen.getByText(/Car Buy Calculator/i)).toBeInTheDocument();
+    expect(screen.getByText("Full TCO breakdown")).toBeInTheDocument();
+  });
 
-describe("App — engine wiring", () => {
-  it("renders the BEST badge on the Company · loan scenario card", () => {
+  it("starts with the 6 default scenarios and counts them in the KPI + pill", () => {
+    render(<App />);
+    // Default-checked set: sal:cash, co:loan, co:lease, ctc:ctc, se:loan, hire:loan.
+    expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("6");
+    expect(screen.getByTestId("pill-count")).toHaveTextContent("6 scenarios");
+  });
+
+  it("ranks the employer/CTC car as the cheapest scenario", () => {
     const { container } = render(<App />);
 
-    // The winner card is Company · Loan; it carries the ★ BEST badge.
-    const badges = screen.getAllByText("★ BEST");
-    expect(badges.length).toBeGreaterThan(0);
+    // The cheapest row carries the CHEAPEST tag; its label is the winner.
+    const cheapestTag = screen.getByText("CHEAPEST");
+    const winnerRow = cheapestTag.closest(".rankrow") as HTMLElement;
+    expect(winnerRow).not.toBeNull();
+    expect(within(winnerRow).getByText(/Salaried · Employer-provided/i)).toBeInTheDocument();
 
-    // The .s-cl scenario card is the only Company·loan card; it holds the badge.
-    const winnerCard = container.querySelector("article.scard.s-cl") as HTMLElement;
+    // It is the first ranked row in the list.
+    const rows = container.querySelectorAll("#ranks .rankrow");
+    expect(within(rows[0] as HTMLElement).getByText("CHEAPEST")).toBeInTheDocument();
+
+    // The winning scenario card carries the ★ BEST badge.
+    const winnerCard = container.querySelector("article.scard.win") as HTMLElement;
     expect(winnerCard).not.toBeNull();
-    expect(within(winnerCard).getByText(/Company · Loan/i)).toBeInTheDocument();
     expect(within(winnerCard).getByText("★ BEST")).toBeInTheDocument();
-
-    // Sanity: the other three cards do NOT carry the best badge.
-    for (const cls of ["s-pc", "s-pl", "s-cc"]) {
-      const card = container.querySelector(`article.scard.${cls}`) as HTMLElement;
-      expect(within(card).queryByText("★ BEST")).toBeNull();
-    }
+    expect(
+      within(winnerCard).getByText("Salaried — employer / CTC car"),
+    ).toBeInTheDocument();
   });
 
-  it("renders the depreciation section with a 6-year companion table", () => {
-    const { container } = render(<App />);
+  it("changes the compared count when a scenario checkbox is toggled", () => {
+    render(<App />);
+    expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("6");
 
-    expect(screen.getByText("Car value over time (depreciation)")).toBeInTheDocument();
+    // Tick an unchecked scenario (Salaried — personal · Full cash is on; use its Loan instead).
+    const checkbox = screen.getByLabelText("Salaried — personal · Loan") as HTMLInputElement;
+    expect(checkbox.checked).toBe(false);
+    fireEvent.click(checkbox);
 
-    const deprTable = container.querySelector("table.depr-table") as HTMLElement;
-    expect(deprTable).not.toBeNull();
-    // header (Y1) through (Y6) → 6 data rows in tbody.
-    const bodyRows = deprTable.querySelectorAll("tbody tr");
-    expect(bodyRows).toHaveLength(6);
-    expect(within(deprTable).getByText("Y1")).toBeInTheDocument();
-    expect(within(deprTable).getByText("Y6")).toBeInTheDocument();
+    expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("7");
+    expect(screen.getByTestId("pill-count")).toHaveTextContent("7 scenarios");
+
+    // Un-tick a default scenario → count drops.
+    const onBox = screen.getByLabelText("Company (Pvt Ltd) · Lease") as HTMLInputElement;
+    expect(onBox.checked).toBe(true);
+    fireEvent.click(onBox);
+    expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("6");
   });
 
-  it("recomputes the depreciation table's car value when car price changes", async () => {
-    const { container } = render(<App />);
-    const firstClosing = () =>
-      (container.querySelector("table.depr-table tbody tr td.num") as HTMLElement)?.textContent ?? "";
+  it("shows the empty state when all scenarios are cleared", async () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /clear all/i }));
 
-    const before = firstClosing();
+    await waitFor(() => {
+      expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("0");
+    });
+    expect(screen.getByText("Tick scenarios on the left to compare.")).toBeInTheDocument();
+    expect(screen.getByText("Select scenarios to compare")).toBeInTheDocument();
+  });
+
+  it("recomputes the comparison when the car price changes", async () => {
+    render(<App />);
+    // The CTC winner is price-independent, but the costliest scenario (and thus
+    // the "save vs costliest" KPI) moves with price — assert on that.
+    const before = screen.getByTestId("kpi-save").textContent ?? "";
     expect(before.length).toBeGreaterThan(0);
 
     const priceInput = screen.getByLabelText("Car price") as HTMLInputElement;
-    fireEvent.change(priceInput, { target: { value: "3000000" } });
+    fireEvent.change(priceInput, { target: { value: "3500000" } });
 
-    await waitFor(() => expect(firstClosing()).not.toEqual(before), { timeout: 2000 });
-  });
-
-  it("recomputes a displayed net cost when the car price input changes", async () => {
-    render(<App />);
-
-    const before = netRowCells();
-    expect(before.some((t) => t.length > 0)).toBe(true);
-
-    const priceInput = screen.getByLabelText("Car price") as HTMLInputElement;
-    fireEvent.change(priceInput, { target: { value: "2500000" } });
-
-    // Debounced ~200ms — wait for the displayed figures to change.
     await waitFor(
-      () => {
-        expect(netRowCells().join("|")).not.toEqual(before.join("|"));
-      },
+      () => expect(screen.getByTestId("kpi-save").textContent).not.toEqual(before),
       { timeout: 2000 },
     );
   });

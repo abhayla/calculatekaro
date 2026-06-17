@@ -1,170 +1,253 @@
 /**
- * Car purchase finance engine — Loan vs Full-payment, Person vs Company (India).
+ * Car ownership Total-Cost-of-Ownership engine (India, FY2025-26).
  *
- * Model (v1, documented & overridable):
- *  - EMI: standard reducing-balance amortization.
- *  - Depreciation: 15% WDV over the ownership horizon (= loan tenure in years),
- *    half-year rule optional. Ownership benefit → both COMPANY scenarios.
- *  - Interest tax shield: company business-expense deduction → COMPANY + LOAN only.
- *  - Opportunity cost: compound foregone return at oppCostRate on the UPFRONT capital
- *    tied up (full price for cash, down-payment for loan) over the horizon. The loan's
- *    financing cost is captured by the interest line, so opp-cost differs only on the
- *    upfront capital. (A full time-value/NPV mode can be added later.)
- *  - Net effective cost = nominal outflow − depreciation tax saved − interest tax saved
- *    + opportunity cost.
+ * Computes the NET AFTER-TAX cost of owning AND running a car over a holding
+ * horizon, per ACTOR (legal/tax status) × MODE (loan / cash / lease / …). The
+ * differentiated value is the cross-actor asymmetry: the same car's real cost
+ * differs by lakhs depending on who buys it and how (GST input-credit
+ * eligibility, depreciation rate, interest/opex deductibility, perquisite).
+ *
+ * Formulas are ported verbatim from the G1-approved mockup
+ * (docs/calc-1-car/mockup-v2.html); see docs/calc-1-car/VALUE-AND-USE-CASES.md
+ * for the per-actor tax treatment and sources. Figures are planning estimates.
+ *
+ * Price basis: `price` is the ex-showroom price, which in India is
+ * GST-INCLUSIVE. Embedded GST = price · gst/(1+gst) — recovered as input credit
+ * only by hire/transport businesses and dealers; a dead cost for everyone else.
  */
 
-export interface CarInputs {
-  carPrice: number;
-  loanAmount: number;
-  annualRatePct: number;
-  tenureMonths: number;
+export type Mode = "loan" | "cash" | "lease" | "presumptive" | "ctc" | "stock";
+
+export interface ModeOption {
+  key: Mode;
+  label: string;
 }
 
-export interface Assumptions {
-  corpTaxRatePct: number;
-  depreciationRatePct: number;
-  oppCostRatePct: number;
-  halfYearDepreciation: boolean;
+export interface ActorConfig {
+  id: string;
+  name: string;
+  note: string;
+  /** Non-standard economics: employer-provided car, or dealer inventory. */
+  special?: "ctc" | "dealer";
+  /** Presumptive scheme (44AD/44AE): income deemed, no separate deductions. */
+  presumptive?: boolean;
+  /** Income-tax depreciation rate (WDV); 0 if the actor cannot depreciate. */
+  dep: number;
+  deductsDep: boolean;
+  deductsInt: boolean;
+  deductsOpex: boolean;
+  /** Business actor → depreciation/interest/opex apportioned by business-use %. */
+  biz: boolean;
+  /** Recovers embedded GST as input tax credit (hire/transport + dealer only). */
+  gstItc: boolean;
+  /** Flat tax-rate override (e.g. LLP/hire 30%); else the personal slab is used. */
+  rate?: number;
+  /** Use the corporate rate (company) rather than the personal slab. */
+  useCorp?: boolean;
+  modes: ModeOption[];
+}
+
+export interface Inputs {
+  price: number;
+  loan: number;
+  ratePct: number;
+  tenureMonths: number;
+  years: number;
+  slabPct: number;
+  bizPct: number;
+  fuelYr: number;
+  maintYr1: number;
+  insYr1: number;
+  miscYr: number;
+  gstPct: number;
+  roadTaxPct: number;
+  leasePct: number;
+  corpPct: number;
+  oppPct: number;
+  resaleDropPct: number;
+  perqMonthly: number;
 }
 
 export interface ScenarioResult {
-  downPayment: number;
-  emi: number;
-  totalInterest: number;
-  depreciationTaxSaved: number;
-  interestTaxSaved: number;
-  opportunityCost: number;
-  netEffectiveCost: number;
+  acq: number;
+  tcs: number;
+  interest: number;
+  opex: number;
+  rental: number;
+  depSaved: number;
+  intSaved: number;
+  opexSaved: number;
+  itc: number;
+  tcsCredit: number;
+  clawback: number;
+  opp: number;
+  resale: number;
+  net: number;
+  /** Effective interest rate after the income-tax set-off (rate·(1−taxRate)). */
+  effRatePct: number;
+  hasLoan: boolean;
+  note: string;
 }
 
-export interface ScenarioSet {
-  personCash: ScenarioResult;
-  personLoan: ScenarioResult;
-  companyCash: ScenarioResult;
-  companyLoan: ScenarioResult;
-}
+/** The 10 distinct India car-buyer actors and the acquisition modes each supports. */
+export const ACTORS: ActorConfig[] = [
+  { id: "sal", name: "Salaried — personal", note: "no tax benefit", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "ctc", name: "Salaried — employer / CTC car", note: "employer owns + runs it; you pay perquisite tax only", special: "ctc", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "ctc", label: "Employer-provided" }] },
+  { id: "se", name: "Self-employed / proprietor", note: "15% WDV; opex+interest deductible × biz-use", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }, { key: "presumptive", label: "Presumptive 44AD" }] },
+  { id: "llp", name: "Partnership / LLP", note: "flat 30%; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, rate: 0.3, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "co", name: "Company (Pvt Ltd)", note: "15% WDV · 25.17%", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, useCorp: true, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "huf", name: "HUF (business income)", note: "slab-rated; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "hire", name: "Hire / transport business", note: "30% depr + GST ITC on vehicle", dep: 0.3, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: true, rate: 0.3, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "driver", name: "Owner-driver (gig cab · 44AE)", note: "presumptive 44AE: deemed income, no separate deductions", presumptive: true, dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
+  { id: "trust", name: "Trust / NGO (exempt)", note: "Sec 11(6); exempt → no rate arbitrage", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
+  { id: "dealer", name: "Car dealer (inventory)", note: "stock; full GST ITC, no depreciation", special: "dealer", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: true, modes: [{ key: "stock", label: "As stock" }] },
+];
 
-/** Standard amortized monthly EMI. Zero loan → 0; zero rate → straight-line. */
+/** Standard amortized monthly EMI. Zero principal/months → 0; zero rate → straight-line. */
 export function emi(principal: number, annualRatePct: number, months: number): number {
   if (principal <= 0 || months <= 0) return 0;
   const r = annualRatePct / 12 / 100;
   if (r === 0) return principal / months;
-  const factor = Math.pow(1 + r, months);
-  return (principal * r * factor) / (factor - 1);
+  const f = Math.pow(1 + r, months);
+  return (principal * r * f) / (f - 1);
 }
 
-/** Total written-down-value depreciation over `years`, optional half-year-1 rule. */
-export function wdvDepreciationTotal(
-  price: number,
-  ratePct: number,
-  years: number,
-  halfYearFirst: boolean,
-): number {
+/** Total written-down-value depreciation over `years`, with the half-year rule in year 1. */
+export function wdvDepreciationTotal(base: number, ratePct: number, years: number): number {
   const rate = ratePct / 100;
-  let wdv = price;
+  let v = base;
   let total = 0;
   for (let y = 1; y <= years; y++) {
-    const yearRate = y === 1 && halfYearFirst ? rate / 2 : rate;
-    const dep = wdv * yearRate;
-    total += dep;
-    wdv -= dep;
+    const yearRate = y === 1 ? rate / 2 : rate;
+    const d = v * yearRate;
+    total += d;
+    v -= d;
   }
   return total;
 }
 
-export interface DepreciationYear {
-  year: number;
-  openingValue: number;
-  depreciation: number;
-  closingValue: number;
-  /** Company-only tax benefit from that year's depreciation (individual = 0). */
-  companyTaxSaved: number;
-  cumulativeCompanyTaxSaved: number;
+/** Running cost for a single year (1-based): maintenance escalates 25%/yr, insurance declines 10%/yr (5-yr floor). */
+export function opexYear(inp: Inputs, year: number): number {
+  const maint = inp.maintYr1 * Math.pow(1.25, year - 1);
+  const ins = inp.insYr1 * Math.pow(0.9, Math.min(year - 1, 5));
+  return inp.fuelYr + maint + ins + inp.miscYr;
 }
+
+/** Total running cost across the holding period. */
+export function opexTotal(inp: Inputs, years: number): number {
+  let t = 0;
+  for (let y = 1; y <= years; y++) t += opexYear(inp, y);
+  return t;
+}
+
+const ZERO = {
+  acq: 0, tcs: 0, interest: 0, opex: 0, rental: 0, depSaved: 0, intSaved: 0,
+  opexSaved: 0, itc: 0, tcsCredit: 0, clawback: 0, opp: 0, resale: 0,
+};
 
 /**
- * Year-by-year written-down-value schedule: the car's book value as it depreciates,
- * and the COMPANY's tax benefit each year (an individual using the car personally
- * monetizes none of this — the depreciation is pure value loss for them).
+ * Net after-tax cost of owning a car for `holdYears`, for one actor × mode.
+ * Lower is cheaper. See the module header for the price/GST basis.
  */
-export function depreciationSchedule(
-  price: number,
-  ratePct: number,
-  years: number,
-  halfYearFirst: boolean,
-  corpTaxRatePct: number,
-): DepreciationYear[] {
-  const rate = ratePct / 100;
-  const taxRate = corpTaxRatePct / 100;
-  const rows: DepreciationYear[] = [];
-  let opening = price;
-  let cumulative = 0;
-  for (let year = 1; year <= years; year++) {
-    const yearRate = year === 1 && halfYearFirst ? rate / 2 : rate;
-    const depreciation = opening * yearRate;
-    const closingValue = opening - depreciation;
-    const companyTaxSaved = depreciation * taxRate;
-    cumulative += companyTaxSaved;
-    rows.push({
-      year,
-      openingValue: opening,
-      depreciation,
-      closingValue,
-      companyTaxSaved,
-      cumulativeCompanyTaxSaved: cumulative,
-    });
-    opening = closingValue;
-  }
-  return rows;
-}
-
-function scenario(
-  inputs: CarInputs,
-  a: Assumptions,
-  isCompany: boolean,
-  hasLoan: boolean,
+export function computeScenario(
+  actor: ActorConfig,
+  mode: Mode,
+  inp: Inputs,
+  holdYears: number,
 ): ScenarioResult {
-  const years = Math.max(1, Math.ceil(inputs.tenureMonths / 12));
-  const loan = hasLoan ? inputs.loanAmount : 0;
-  const downPayment = inputs.carPrice - loan;
+  const h = Math.max(1, holdYears);
+  const taxRate = actor.useCorp ? inp.corpPct / 100 : (actor.rate ?? inp.slabPct / 100);
+  const buse = actor.biz ? inp.bizPct / 100 : 1;
+  const gstEmb = (inp.price * (inp.gstPct / 100)) / (1 + inp.gstPct / 100);
+  const roadTax = inp.price * (inp.roadTaxPct / 100);
+  const tcs = inp.price > 1_000_000 ? inp.price * 0.01 : 0; // Sec 206C(1F)
+  const resale = inp.price * Math.pow(1 - inp.resaleDropPct / 100, h);
+  const base: ScenarioResult = {
+    ...ZERO, net: 0, effRatePct: inp.ratePct, hasLoan: false, note: "",
+  };
 
-  const emiVal = hasLoan ? emi(loan, inputs.annualRatePct, inputs.tenureMonths) : 0;
-  const totalPaid = emiVal * inputs.tenureMonths;
-  const totalInterest = hasLoan ? Math.max(0, totalPaid - loan) : 0;
+  // Employer-provided / CTC car: the company buys + runs it; the employee is
+  // taxed only on a nominal perquisite. No purchase outflow for the employee.
+  if (actor.special === "ctc") {
+    const net = inp.perqMonthly * 12 * h * (inp.slabPct / 100);
+    return { ...base, net, note: "perquisite tax only — employer bears price + running costs" };
+  }
 
-  const nominalOutflow = downPayment + (hasLoan ? totalPaid : 0);
+  // Dealer: the car is stock-in-trade. Full GST input credit; no road tax
+  // (the eventual buyer registers it); no depreciation.
+  if (actor.special === "dealer") {
+    const itc = gstEmb;
+    const opp = inp.price * (Math.pow(1 + inp.oppPct / 100, h) - 1);
+    const net = inp.price - itc - resale + opp;
+    return { ...base, acq: inp.price, itc, opp, resale, net, note: "inventory — full GST ITC, resold" };
+  }
 
-  const depreciationTaxSaved = isCompany
-    ? wdvDepreciationTotal(inputs.carPrice, a.depreciationRatePct, years, a.halfYearDepreciation) *
-      (a.corpTaxRatePct / 100)
-    : 0;
+  // Lease: no purchase, no loan, no depreciation, no resale, no capital tied up.
+  // A business lessee deducts the full rental; a personal lessee deducts nothing.
+  if (mode === "lease") {
+    const rental = inp.price * (inp.leasePct / 100) * h;
+    const opex = opexTotal(inp, h);
+    const opexSaved = actor.deductsOpex ? (rental + opex) * buse * taxRate : 0;
+    const net = rental + opex - opexSaved;
+    return {
+      ...base, rental, opex, opexSaved, net,
+      note: actor.deductsOpex
+        ? "lease — rental fully deductible, no capital tied up"
+        : "lease — rental not deductible (personal)",
+    };
+  }
 
-  const interestTaxSaved =
-    isCompany && hasLoan ? totalInterest * (a.corpTaxRatePct / 100) : 0;
+  const presumptive = mode === "presumptive" || !!actor.presumptive;
+  const hasLoan = mode === "loan";
+  // Clamp: a car loan cannot exceed the price (else down-payment and the
+  // opportunity cost on deployed capital go negative — a phantom gain).
+  const loan = hasLoan ? Math.min(Math.max(0, inp.loan), inp.price) : 0;
+  const down = inp.price - loan;
+  // Floor tenure at 1 month (a cleared/zero tenure field must not divide by zero → NaN).
+  const tenure = Math.max(1, inp.tenureMonths);
+  const emiVal = hasLoan ? emi(loan, inp.ratePct, tenure) : 0;
+  const monthsHeld = Math.min(h * 12, tenure);
+  const paidHeld = emiVal * monthsHeld;
+  const principalPaid = hasLoan ? (loan * monthsHeld) / tenure : 0;
+  const interest = Math.max(0, paidHeld - principalPaid);
+  const acq = inp.price + roadTax; // ex-showroom (GST inside) + road tax
+  const opex = opexTotal(inp, h);
 
-  const oppFactor = Math.pow(1 + a.oppCostRatePct / 100, years) - 1;
-  const opportunityCost = downPayment * oppFactor;
+  const deductsDep = actor.deductsDep && !presumptive;
+  const deductsInt = actor.deductsInt && !presumptive;
+  const deductsOpex = actor.deductsOpex && !presumptive;
+  const itc = actor.gstItc ? gstEmb : 0;
+  // ITC recovered → depreciate the ex-GST base; else the GST-inclusive price is capitalised.
+  const depBase = (actor.gstItc ? inp.price - gstEmb : inp.price) * buse;
+  const totalDep = deductsDep ? wdvDepreciationTotal(depBase, actor.dep * 100, h) : 0;
+  const depSaved = totalDep * taxRate;
+  const intSaved = deductsInt ? interest * buse * taxRate : 0;
+  const opexSaved = deductsOpex ? (opex + roadTax) * buse * taxRate : 0;
+  // TCS is adjustable against income tax on the return, so it nets out for any
+  // taxpayer who files. Simplification: an income-tax-exempt Trust/NGO may not
+  // recover it — modeled as a wash here (flagged in the in-app disclaimer).
+  const tcsCredit = tcs;
+  const closingWDV = deductsDep ? depBase - totalDep : 0;
+  const clawback = deductsDep ? Math.max(0, resale - closingWDV) * taxRate : 0; // Sec 50
+  const capitalDeployed = (hasLoan ? down : inp.price) + roadTax + tcs;
+  const opp = capitalDeployed * (Math.pow(1 + inp.oppPct / 100, h) - 1);
 
-  const netEffectiveCost =
-    nominalOutflow - depreciationTaxSaved - interestTaxSaved + opportunityCost;
+  const net =
+    acq + tcs + interest + opex - depSaved - intSaved - opexSaved - itc - tcsCredit + clawback + opp - resale;
 
   return {
-    downPayment,
-    emi: emiVal,
-    totalInterest,
-    depreciationTaxSaved,
-    interestTaxSaved,
-    opportunityCost,
-    netEffectiveCost,
+    acq, tcs, interest, opex, rental: 0, depSaved, intSaved, opexSaved, itc,
+    tcsCredit, clawback, opp, resale, net,
+    effRatePct: deductsInt ? inp.ratePct * (1 - taxRate) : inp.ratePct,
+    hasLoan,
+    note: presumptive ? "presumptive — depreciation/interest deemed included" : "",
   };
 }
 
-export function computeScenarios(inputs: CarInputs, a: Assumptions): ScenarioSet {
-  return {
-    personCash: scenario(inputs, a, false, false),
-    personLoan: scenario(inputs, a, false, true),
-    companyCash: scenario(inputs, a, true, false),
-    companyLoan: scenario(inputs, a, true, true),
-  };
-}
+/** Default inputs matching the G1 mockup. */
+export const DEFAULT_INPUTS: Inputs = {
+  price: 2_000_000, loan: 1_500_000, ratePct: 9.5, tenureMonths: 72, years: 6,
+  slabPct: 30, bizPct: 100, fuelYr: 90_000, maintYr1: 10_000, insYr1: 40_000,
+  miscYr: 12_000, gstPct: 40, roadTaxPct: 10, leasePct: 28, corpPct: 25.17,
+  oppPct: 8, resaleDropPct: 15, perqMonthly: 2_400,
+};

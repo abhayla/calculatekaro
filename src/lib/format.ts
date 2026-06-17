@@ -13,16 +13,14 @@ export function inr(value: number): string {
 }
 
 /**
- * Lakh-scale display matching the mockup, e.g. 1717000 -> "₹17.17L".
- * `decimals` lets KPIs show one place (₹4.48L) while cards/donut show two.
+ * Short-scale INR matching the mockup's `inrShort`: ₹..Cr above a crore,
+ * ₹..L above a lakh, else grouped rupees. Negatives use a true minus sign (−).
  */
-export function inrLakh(value: number, decimals = 2): string {
-  const sign = value < 0 ? "-" : "";
-  const lakhs = Math.abs(value) / 100_000;
-  return `${sign}₹${lakhs.toFixed(decimals)}L`;
-}
-
-/** Lakh value WITHOUT the ₹/L wrappers — for chart axis labels like "21.65". */
-export function toLakhNumber(value: number, decimals = 2): string {
-  return (value / 100_000).toFixed(decimals);
+export function inrShort(value: number): string {
+  const n = Math.round(value);
+  const abs = Math.abs(n);
+  const sign = n < 0 ? "−" : "";
+  if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)}Cr`;
+  if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)}L`;
+  return `${sign}₹${abs.toLocaleString("en-IN")}`;
 }

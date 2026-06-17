@@ -1022,3 +1022,241 @@ table.bd.depr-table td.depr-year {
     font-size: 26px;
   }
 }
+
+/* ============================================================
+   v2 — multi-actor TCO report. Ported verbatim from the
+   G1-approved mockup docs/calc-1-car/mockup-v2.html <style>.
+   These layer on top of the Combo-B base above; where a
+   selector repeats (.scen, .scard.win, KPI accents) the v2
+   rule is intentionally the cascade winner.
+   ============================================================ */
+
+/* KPI accent bars used by the v2 tiles */
+.kpi.k-cmp::before { background: var(--violet); }
+.kpi.k-slab::before { background: var(--amber); }
+
+/* ranked-by-net-cost horizontal bars */
+.rankrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.rankrow .rlabel {
+  width: 220px;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.rankrow .rlabel .sw {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  flex: 0 0 auto;
+}
+.rbar-track {
+  flex: 1;
+  height: 26px;
+  background: #f5f3ff;
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+}
+.rbar {
+  height: 100%;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 9px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  min-width: 64px;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rbar.win {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+.wintag {
+  font-size: 9.5px;
+  font-weight: 900;
+  background: linear-gradient(135deg, var(--emerald), var(--teal));
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+/* scenario cards — auto-fill grid + win highlight (v2) */
+.scen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+.scard {
+  padding: 17px;
+}
+.scard.win {
+  border: 2px solid var(--winner);
+  background: linear-gradient(180deg, #fff, #f5fdf9);
+}
+.scard .stag {
+  background: #f1eefb;
+  color: var(--ink-soft);
+}
+.scard h4 {
+  margin: 12px 0 1px;
+  font-size: 12.5px;
+}
+.scard .big {
+  font-size: 25px;
+  margin-top: 11px;
+}
+.scard .delta {
+  margin-top: 6px;
+  font-size: 11.5px;
+}
+
+/* insight callout + disclaimer flag */
+.callout {
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  background: #f5fdf9;
+  border: 1px solid #bbf3da;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 4px;
+}
+.callout b {
+  color: #047857;
+}
+.flag {
+  font-size: 11px;
+  color: #92722a;
+  font-weight: 600;
+  background: #fef6e3;
+  border: 1px solid #f6e0a8;
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-top: 14px;
+}
+.empty {
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+.line-svg text {
+  font-family: var(--sans);
+}
+
+/* scenario selector tree */
+.sub-label {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin: 12px 4px 4px;
+}
+.selector {
+  margin-top: 6px;
+  border-top: 1px dashed var(--line);
+  padding-top: 16px;
+}
+.sel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.sel-top .mini {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--indigo);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+}
+.actor {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  margin-bottom: 9px;
+  overflow: hidden;
+}
+.actor-h {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  background: #faf9ff;
+}
+.actor-h .an {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.actor-h .anote {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  margin-left: auto;
+  text-align: right;
+}
+.fins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px 12px;
+}
+.chk {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  cursor: pointer;
+  border: 1.5px solid var(--line2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  background: #fff;
+  transition: 0.15s;
+  user-select: none;
+}
+.chk:hover {
+  border-color: var(--violet);
+}
+.chk input {
+  accent-color: var(--violet);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.chk.on {
+  border-color: var(--violet);
+  background: #f5f3ff;
+  color: var(--violet);
+}
+.chk .sw {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+/* v2 panel sizing + sticky scroll */
+.grid {
+  grid-template-columns: 360px 1fr;
+}
+.panel {
+  padding: 22px;
+  max-height: calc(100vh - 52px);
+  overflow-y: auto;
+}
