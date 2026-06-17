@@ -28,7 +28,7 @@ EMI (reducing-balance), total interest, depreciation tax saved (company), intere
 - Device: responsive, desktop-optimized, fully mobile-usable (4 cols reflow to stacked cards on mobile).
 - Layout: left input panel; editable assumptions in a collapsible section below; results fill main area; stacks on mobile.
 - Recalc: live, debounced (~200ms) as inputs/assumptions change; numeric fields (precise entry).
-- Visual style: BOLD & COLORFUL, consumer-app feel (vibrant) — kept readable for dense data via clear hierarchy + tabular numerals (designer's job).
+- Visual style: BOLD & COLORFUL, light/white theme. **G1 APPROVED 2026-06-17: Combo B (Light Dashboard)** — KPI tiles + 4 scenario cards on top; donut (winner composition) + grouped bars (net cost) + multi-color stacked bars (what drives each); breakdown table at bottom. Visual contract = docs/calc-1-car/options/comboB.html.
 
 ## Open (product) — being gathered next
 - Scale / audience (public vs private, traffic), accounts/persistence — IN PROGRESS
