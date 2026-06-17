@@ -60,6 +60,21 @@
       },
       "fix": "engineering-roles v1.1.0 \u2014 PM mandate now requires domain research BEFORE asking; decide domain matters as overridable assumptions; ask only product/preference forks.",
       "ts": "2026-06-17"
+    },
+    {
+      "hub_pattern_link": "engineering-roles",
+      "signal": "escalated",
+      "tags": [
+        "BA",
+        "analysis-completeness",
+        "asset-value-over-time"
+      ],
+      "type": "GENERIC",
+      "error": {
+        "message": "As BA I modeled point-in-time net cost but missed the year-by-year asset-value (depreciation) view and who-benefits framing the user needed; user had to ask for it."
+      },
+      "fix": "BA completeness: for a financial/asset tool, surface value-over-time + who-monetizes-it views, not only point-in-time totals. Decide the domain horizon (here 6-yr WDV) and build it.",
+      "ts": "2026-06-17"
     }
   ]
 }
