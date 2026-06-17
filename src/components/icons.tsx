@@ -58,6 +58,15 @@ export function CompanyIcon() {
   );
 }
 
+export function TrendDownIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 6l6 6 4-4 8 8" />
+      <path d="M21 16v-5h-5" />
+    </svg>
+  );
+}
+
 export function TableIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">

@@ -73,6 +73,52 @@ export function wdvDepreciationTotal(
   return total;
 }
 
+export interface DepreciationYear {
+  year: number;
+  openingValue: number;
+  depreciation: number;
+  closingValue: number;
+  /** Company-only tax benefit from that year's depreciation (individual = 0). */
+  companyTaxSaved: number;
+  cumulativeCompanyTaxSaved: number;
+}
+
+/**
+ * Year-by-year written-down-value schedule: the car's book value as it depreciates,
+ * and the COMPANY's tax benefit each year (an individual using the car personally
+ * monetizes none of this — the depreciation is pure value loss for them).
+ */
+export function depreciationSchedule(
+  price: number,
+  ratePct: number,
+  years: number,
+  halfYearFirst: boolean,
+  corpTaxRatePct: number,
+): DepreciationYear[] {
+  const rate = ratePct / 100;
+  const taxRate = corpTaxRatePct / 100;
+  const rows: DepreciationYear[] = [];
+  let opening = price;
+  let cumulative = 0;
+  for (let year = 1; year <= years; year++) {
+    const yearRate = year === 1 && halfYearFirst ? rate / 2 : rate;
+    const depreciation = opening * yearRate;
+    const closingValue = opening - depreciation;
+    const companyTaxSaved = depreciation * taxRate;
+    cumulative += companyTaxSaved;
+    rows.push({
+      year,
+      openingValue: opening,
+      depreciation,
+      closingValue,
+      companyTaxSaved,
+      cumulativeCompanyTaxSaved: cumulative,
+    });
+    opening = closingValue;
+  }
+  return rows;
+}
+
 function scenario(
   inputs: CarInputs,
   a: Assumptions,

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { emi, wdvDepreciationTotal, computeScenarios, type CarInputs, type Assumptions } from "./car-finance";
+import { emi, wdvDepreciationTotal, depreciationSchedule, computeScenarios, type CarInputs, type Assumptions } from "./car-finance";
 
 const inputs: CarInputs = {
   carPrice: 1_750_000,
@@ -41,6 +41,42 @@ describe("wdvDepreciationTotal", () => {
   });
   it("never depreciates more than the asset value", () => {
     expect(wdvDepreciationTotal(1_750_000, 15, 5, false)).toBeLessThan(1_750_000);
+  });
+});
+
+describe("depreciationSchedule (car value over time + who benefits)", () => {
+  const sched = depreciationSchedule(1_750_000, 15, 6, false, 25.17);
+
+  it("returns one row per year for the requested horizon", () => {
+    expect(sched).toHaveLength(6);
+    expect(sched[0].year).toBe(1);
+    expect(sched[5].year).toBe(6);
+  });
+
+  it("car book value declines every year and stays below price / above zero", () => {
+    expect(sched[0].closingValue).toBeLessThan(1_750_000);
+    expect(sched[5].closingValue).toBeLessThan(sched[0].closingValue);
+    expect(sched[5].closingValue).toBeGreaterThan(0);
+  });
+
+  it("each closing value equals previous opening minus that year's depreciation", () => {
+    for (let i = 0; i < sched.length; i++) {
+      expect(sched[i].closingValue).toBeCloseTo(sched[i].openingValue - sched[i].depreciation, 0);
+      if (i > 0) expect(sched[i].openingValue).toBeCloseTo(sched[i - 1].closingValue, 0);
+    }
+  });
+
+  it("company tax benefit each year = depreciation × corp tax rate (individual gets none)", () => {
+    for (const y of sched) {
+      expect(y.companyTaxSaved).toBeCloseTo(y.depreciation * 0.2517, 0);
+    }
+    // cumulative company benefit is positive and grows
+    expect(sched[5].cumulativeCompanyTaxSaved).toBeGreaterThan(sched[0].cumulativeCompanyTaxSaved);
+  });
+
+  it("sum of yearly depreciation equals wdvDepreciationTotal for the same horizon", () => {
+    const sum = sched.reduce((a, y) => a + y.depreciation, 0);
+    expect(sum).toBeCloseTo(wdvDepreciationTotal(1_750_000, 15, 6, false), 0);
   });
 });
 

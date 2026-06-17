@@ -48,7 +48,7 @@ export function DonutChart({ donut, winnerLabel }: DonutChartProps) {
           ))}
           {donut.taxShield > 0 && (
             <div className="li" style={{ borderTop: "1px dashed var(--line)", paddingTop: "9px" }}>
-              <span className="sw" style={{ background: "#10b981" }}></span>
+              <span className="sw" style={{ background: "#54c79f" }}></span>
               <span className="ln">Less: tax shields</span>
               <b className="num neg">−{inrLakh(donut.taxShield, 2)}</b>
             </div>

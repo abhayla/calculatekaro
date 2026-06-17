@@ -2,9 +2,9 @@ import type { StackedBarChart as StackedBarData } from "../lib/chart-geometry";
 import { inrLakh } from "../lib/format";
 
 const SEG_FILL: Record<string, { fill: string; opacity?: number }> = {
-  downPrincipal: { fill: "#6366f1" },
-  interest: { fill: "#ec4899" },
-  opportunity: { fill: "#38bdf8" },
+  downPrincipal: { fill: "#9d9bef" },
+  interest: { fill: "#ef9bc8" },
+  opportunity: { fill: "#8fd4f5" },
 };
 
 const LABEL_COLOR: Record<string, string> = {
@@ -43,7 +43,7 @@ export function StackedBarChart({ chart }: { chart: StackedBarData }) {
         <defs>
           <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" fill="#ffffff" />
-            <rect width="3" height="6" fill="#10b981" />
+            <rect width="3" height="6" fill="#54c79f" />
           </pattern>
         </defs>
 
@@ -94,7 +94,7 @@ export function StackedBarChart({ chart }: { chart: StackedBarData }) {
                     width={bar.width}
                     height={bar.taxNotch.height}
                     fill="url(#hatch)"
-                    stroke="#10b981"
+                    stroke="#54c79f"
                     strokeWidth="1.2"
                   />
                   <line
@@ -102,7 +102,7 @@ export function StackedBarChart({ chart }: { chart: StackedBarData }) {
                     y1={bar.netLineY}
                     x2={bar.x + bar.width + 6}
                     y2={bar.netLineY}
-                    stroke="#10b981"
+                    stroke="#54c79f"
                     strokeWidth="2"
                     strokeDasharray="4 3"
                   />
@@ -115,7 +115,7 @@ export function StackedBarChart({ chart }: { chart: StackedBarData }) {
                   width={bar.width + 4}
                   height={chart.plotBottom - chart.plotTop}
                   fill="none"
-                  stroke="#10b981"
+                  stroke="#54c79f"
                   strokeWidth="1.5"
                   opacity="0.55"
                   rx="3"

@@ -3,7 +3,7 @@
  * No geometry is hardcoded — donut arcs, bar heights and stack segments are all
  * computed here so the three inline-SVG charts stay data-driven.
  */
-import type { ScenarioSet } from "./car-finance";
+import type { DepreciationYear, ScenarioSet } from "./car-finance";
 
 export type ScenarioKey = "personCash" | "personLoan" | "companyCash" | "companyLoan";
 
@@ -24,10 +24,10 @@ export interface ScenarioMeta {
 }
 
 export const SCENARIO_META: Record<ScenarioKey, ScenarioMeta> = {
-  personCash: { key: "personCash", group: "PERSON", financing: "cash", label: "Person · Cash", cssClass: "s-pc", color: "#fb7185" },
-  personLoan: { key: "personLoan", group: "PERSON", financing: "loan", label: "Person · Loan", cssClass: "s-pl", color: "#f59e0b" },
-  companyCash: { key: "companyCash", group: "COMPANY", financing: "cash", label: "Company · Cash", cssClass: "s-cc", color: "#38bdf8" },
-  companyLoan: { key: "companyLoan", group: "COMPANY", financing: "loan", label: "Company · Loan", cssClass: "s-cl", color: "#10b981" },
+  personCash: { key: "personCash", group: "PERSON", financing: "cash", label: "Person · Cash", cssClass: "s-pc", color: "#fda4b0" },
+  personLoan: { key: "personLoan", group: "PERSON", financing: "loan", label: "Person · Loan", cssClass: "s-pl", color: "#f6c267" },
+  companyCash: { key: "companyCash", group: "COMPANY", financing: "cash", label: "Company · Cash", cssClass: "s-cc", color: "#8fd4f5" },
+  companyLoan: { key: "companyLoan", group: "COMPANY", financing: "loan", label: "Company · Loan", cssClass: "s-cl", color: "#54c79f" },
 };
 
 /** Index of the winning (lowest net effective cost) scenario. */
@@ -55,10 +55,10 @@ export interface DonutData {
 }
 
 const DONUT_COLORS = {
-  downPayment: "#38bdf8",
-  principal: "#6366f1",
-  interest: "#fb7185",
-  opportunity: "#f59e0b",
+  downPayment: "#8fd4f5",
+  principal: "#9d9bef",
+  interest: "#fda4b0",
+  opportunity: "#f6c267",
 };
 
 /**
@@ -268,6 +268,98 @@ export function deriveStacks(set: ScenarioSet, principals: Record<ScenarioKey, n
   });
 
   return { axisMaxLakh, gridLines, bars, plotTop, plotBottom };
+}
+
+export interface DepreciationPoint {
+  row: DepreciationYear;
+  x: number;
+  /** Y of the closing book value on the left (value) axis. */
+  valueY: number;
+  /** Y of the cumulative company benefit on the right (benefit) axis. */
+  cumulativeY: number;
+  /** Bar geometry for that year's company tax saved (right axis). */
+  bar: { x: number; y: number; width: number; height: number };
+}
+
+export interface DepreciationChartData {
+  points: DepreciationPoint[];
+  valueAreaPath: string;
+  valueLinePath: string;
+  cumulativeLinePath: string;
+  valueGridLines: { y: number; label: string }[];
+  benefitMaxLabel: string;
+  plotTop: number;
+  plotBottom: number;
+  plotLeft: number;
+  plotRight: number;
+}
+
+/**
+ * Geometry for the "Car value over time" chart from the engine's depreciation
+ * schedule. Two independent axes: the LEFT axis scales the car's closing book
+ * value (the declining asset), the RIGHT axis scales the COMPANY's cumulative
+ * depreciation tax benefit (rising). Both are derived from the same rows so the
+ * chart recomputes live with the inputs. An individual monetizes none of the
+ * benefit series — it is shown purely to contrast with the company.
+ */
+export function deriveDepreciationChart(rows: DepreciationYear[]): DepreciationChartData {
+  const plotTop = 26;
+  const plotBottom = 210;
+  const plotLeft = 60;
+  const plotRight = 700;
+  const plotH = plotBottom - plotTop;
+  const plotW = plotRight - plotLeft;
+
+  const n = rows.length;
+  const valueMax = niceAxisMaxLakh(rows[0]?.openingValue ?? 0) * 100_000;
+  const benefitMaxRaw = rows[n - 1]?.cumulativeCompanyTaxSaved ?? 0;
+  const benefitMax = benefitMaxRaw > 0 ? benefitMaxRaw : 1;
+
+  const xOf = (i: number) => (n <= 1 ? plotLeft + plotW / 2 : plotLeft + (i / (n - 1)) * plotW);
+  const valueYOf = (v: number) => round2(plotBottom - (v / valueMax) * plotH);
+  const benefitYOf = (v: number) => round2(plotBottom - (v / benefitMax) * plotH);
+
+  const barWidth = Math.min(34, (plotW / Math.max(1, n)) * 0.4);
+
+  const points: DepreciationPoint[] = rows.map((row, i) => {
+    const x = round2(xOf(i));
+    const cumY = benefitYOf(row.cumulativeCompanyTaxSaved);
+    const barH = round2((row.companyTaxSaved / benefitMax) * plotH);
+    return {
+      row,
+      x,
+      valueY: valueYOf(row.closingValue),
+      cumulativeY: cumY,
+      bar: { x: round2(x - barWidth / 2), y: round2(plotBottom - barH), width: round2(barWidth), height: barH },
+    };
+  });
+
+  const valueLinePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x} ${p.valueY}`).join(" ");
+  const valueAreaPath =
+    points.length > 0
+      ? `${valueLinePath} L${points[points.length - 1].x} ${plotBottom} L${points[0].x} ${plotBottom} Z`
+      : "";
+  const cumulativeLinePath = points.map((p, i) => `${i === 0 ? "M" : "L"}${p.x} ${p.cumulativeY}`).join(" ");
+
+  const steps = 4;
+  const valueMaxLakh = valueMax / 100_000;
+  const valueGridLines = Array.from({ length: steps + 1 }, (_, i) => {
+    const frac = 1 - i / steps;
+    return { y: round2(plotTop + (i / steps) * plotH), label: `₹${round0(valueMaxLakh * frac)}L` };
+  });
+
+  return {
+    points,
+    valueAreaPath,
+    valueLinePath,
+    cumulativeLinePath,
+    valueGridLines,
+    benefitMaxLabel: `₹${round0(benefitMax / 100_000)}L`,
+    plotTop,
+    plotBottom,
+    plotLeft,
+    plotRight,
+  };
 }
 
 /** Next multiple of 6 lakh above the value (gives 24L for the default data). */

@@ -21,6 +21,7 @@ import { DonutChart } from "./components/DonutChart";
 import { GroupedBarChart } from "./components/GroupedBarChart";
 import { StackedBarChart } from "./components/StackedBarChart";
 import { BreakdownTable } from "./components/BreakdownTable";
+import { DepreciationChart } from "./components/DepreciationChart";
 
 const DEFAULT_INPUTS: CarInputs = {
   carPrice: 1_750_000,
@@ -109,6 +110,18 @@ export function App() {
             corpTaxRatePct={debAssumptions.corpTaxRatePct}
             depreciationRatePct={debAssumptions.depreciationRatePct}
             oppCostRatePct={debAssumptions.oppCostRatePct}
+          />
+
+          <div className="sec-title">
+            <h3>Car value over time</h3>
+            <small>Depreciation curve · company tax benefit by year</small>
+            <span className="line"></span>
+          </div>
+          <DepreciationChart
+            carPrice={debInputs.carPrice}
+            depreciationRatePct={debAssumptions.depreciationRatePct}
+            halfYearDepreciation={debAssumptions.halfYearDepreciation}
+            corpTaxRatePct={debAssumptions.corpTaxRatePct}
           />
 
           <p className="caption">
