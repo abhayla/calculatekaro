@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — Build Provenance (Behind the Scenes)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --panel: #ffffff;
+    --ink: #1c2433;
+    --muted: #5d6b82;
+    --line: #e3e9f2;
+    --brand: #2f5bea;
+    --brand-soft: #eaf0ff;
+    --green: #1f9d57;
+    --green-soft: #e6f6ee;
+    --amber: #b9791a;
+    --amber-soft: #fdf2dd;
+    --red: #cc3b3b;
+    --red-soft: #fcebeb;
+    --shadow: 0 1px 2px rgba(20,30,55,.05), 0 8px 24px rgba(20,30,55,.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.55;
+    font-size: 15px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 22px 80px; }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #2f5bea 0%, #5a44d6 100%);
+    color: #fff;
+    border-radius: 18px;
+    padding: 34px 32px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  header.hero::after {
+    content: "";
+    position: absolute;
+    right: -60px; top: -60px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
+    border-radius: 50%;
+  }
+  .hero .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-size: 11px;
+    font-weight: 700;
+    opacity: .82;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .hero h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: -.02em; }
+  .hero .sub { font-size: 16px; opacity: .92; margin: 0 0 14px; max-width: 720px; }
+  .hero .note {
+    font-size: 12.5px;
+    background: rgba(255,255,255,.14);
+    border: 1px solid rgba(255,255,255,.22);
+    padding: 8px 12px;
+    border-radius: 10px;
+    display: inline-block;
+    max-width: 760px;
+  }
+
+  /* Section */
+  section { margin-top: 38px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  .sec-num {
+    width: 30px; height: 30px; flex: none;
+    background: var(--brand-soft); color: var(--brand);
+    border-radius: 9px; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; letter-spacing: -.01em; }
+  .sec-head .sub { color: var(--muted); font-size: 13px; margin-left: auto; }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+  }
+
+  /* KPI tiles */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .kpi .ico { font-size: 18px; margin-bottom: 8px; }
+  .kpi .big { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+  .kpi .lbl { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .kpi .meta { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+  /* Chips */
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-size: 11.5px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .chip.green { background: var(--green-soft); color: var(--green); }
+  .chip.amber { background: var(--amber-soft); color: var(--amber); }
+  .chip.red { background: var(--red-soft); color: var(--red); }
+  .chip.blue { background: var(--brand-soft); color: var(--brand); }
+  .chip .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+
+  /* Timeline */
+  .timeline { position: relative; margin: 0; padding: 0 0 0 8px; list-style: none; }
+  .timeline::before {
+    content: ""; position: absolute; left: 17px; top: 8px; bottom: 8px;
+    width: 2px; background: var(--line);
+  }
+  .tl-item { position: relative; padding: 0 0 22px 52px; }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-node {
+    position: absolute; left: 6px; top: 0;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--brand); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800;
+    box-shadow: 0 0 0 4px var(--bg);
+  }
+  .tl-item.warn .tl-node { background: var(--amber); }
+  .tl-item.block .tl-node { background: var(--red); }
+  .tl-title { font-weight: 700; font-size: 15px; margin-bottom: 3px; }
+  .tl-body { color: var(--muted); font-size: 13.5px; }
+  .tl-caught {
+    margin-top: 8px; font-size: 12.5px;
+    background: var(--amber-soft); border-left: 3px solid var(--amber);
+    color: #6b4d12; padding: 7px 11px; border-radius: 0 8px 8px 0;
+  }
+  .tl-caught.bk { background: var(--red-soft); border-left-color: var(--red); color: #7a1f1f; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    text-align: left; padding: 10px 12px;
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em;
+    color: var(--muted); border-bottom: 2px solid var(--line); font-weight: 700;
+  }
+  tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: #fafbfe; }
+  td .role { font-weight: 700; }
+  td code, .mono {
+    font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-size: 12px; background: #f0f3f9; padding: 1px 6px; border-radius: 5px;
+  }
+  .count-pill {
+    display: inline-block; min-width: 26px; text-align: center;
+    background: var(--brand-soft); color: var(--brand);
+    font-weight: 800; border-radius: 7px; padding: 2px 8px; font-size: 13px;
+  }
+
+  /* Two-col done/open */
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .col-card { border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+  .col-card .head { padding: 13px 18px; font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+  .col-card.done .head { background: var(--green-soft); color: var(--green); }
+  .col-card.open .head { background: var(--amber-soft); color: var(--amber); }
+  .col-card ul { margin: 0; padding: 14px 18px 18px 18px; list-style: none; }
+  .col-card li { position: relative; padding: 6px 0 6px 24px; font-size: 13.5px; border-bottom: 1px solid var(--line); }
+  .col-card li:last-child { border-bottom: none; }
+  .col-card.done li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 800; }
+  .col-card.open li::before { content: "○"; position: absolute; left: 0; color: var(--amber); font-weight: 800; }
+
+  /* Audit checklist */
+  .audit-item {
+    display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line);
+  }
+  .audit-item:last-child { border-bottom: none; }
+  .audit-icon { flex: none; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .audit-icon.green { background: var(--green-soft); color: var(--green); }
+  .audit-icon.amber { background: var(--amber-soft); color: var(--amber); }
+  .audit-icon.red { background: var(--red-soft); color: var(--red); }
+  .audit-body { flex: 1; }
+  .audit-title { font-weight: 700; font-size: 14px; margin-bottom: 3px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .audit-desc { color: var(--muted); font-size: 13px; }
+  .audit-status { font-size: 12.5px; margin-top: 5px; }
+  .audit-status b { color: var(--ink); }
+
+  /* Gates */
+  .gates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .gate { border: 1px solid var(--line); border-radius: 12px; padding: 16px; box-shadow: var(--shadow); }
+  .gate .g-id { font-size: 12px; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+  .gate .g-name { font-weight: 700; margin: 5px 0 10px; font-size: 14.5px; }
+  .gate.pass { border-top: 3px solid var(--green); }
+  .gate.fold { border-top: 3px solid var(--brand); }
+  .gate.pend { border-top: 3px solid var(--red); }
+  .decisions { margin: 0; padding-left: 0; list-style: none; }
+  .decisions li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .decisions li:last-child { border-bottom: none; }
+  .decisions b { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    margin-top: 44px; text-align: center; color: var(--muted); font-size: 12.5px;
+    border-top: 1px solid var(--line); padding-top: 22px;
+  }
+  footer .gen { font-weight: 600; color: var(--ink); }
+
+  @media (max-width: 820px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .gates { grid-template-columns: 1fr; }
+    .twocol { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 24px; }
+    .sec-head .sub { display: none; }
+    .table-scroll { overflow-x: auto; }
+    .table-scroll table { min-width: 540px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="hero">
+    <div class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>
+      Build Provenance Report &middot; Owner-facing
+    </div>
+    <h1>Calculator — Build Provenance (Behind the Scenes)</h1>
+    <p class="sub">What was done, how, with which processes/patterns, in what sequence.</p>
+    <div class="note">
+      v1 — authored at session end from git history + project docs + learnings; sequence reconstructed from the build session.
+      Project: <b>Calculator #1</b> — car loan-vs-cash, person vs company.
+    </div>
+  </header>
+
+  <!-- 1. SUMMARY -->
+  <section id="summary">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <h2>Summary</h2>
+      <span class="sub">Outcome at a glance</span>
+    </div>
+
+    <div class="card" style="margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+      <span class="chip green"><span class="dot"></span>Engine + live app built &amp; verified</span>
+      <span class="chip amber"><span class="dot"></span>Production deploy PENDING — blocked on VPS creds</span>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="ico">🧪</div>
+        <div class="big">24</div>
+        <div class="lbl">Tests passing</div>
+        <div class="meta">18 engine + chart-geometry + 2 component. Build: <b style="color:var(--green)">green</b>.</div>
+      </div>
+      <div class="kpi">
+        <div class="ico">🔁</div>
+        <div class="big">~10</div>
+        <div class="lbl">Hub PRs this session</div>
+        <div class="meta">rules / hook / docs improvements. Calculator commits: <b>~14</b>.</div>
+      </div>
+      <div class="kpi">
+        <div class="ico">🎨</div>
+        <div class="big">6 + 2</div>
+        <div class="lbl">Design options explored</div>
+        <div class="meta">6 design directions + 2 combinations distilled.</div>
+      </div>
+      <div class="kpi">
+        <div class="ico">🤖</div>
+        <div class="big">~12</div>
+        <div class="lbl">Agents dispatched</div>
+        <div class="meta">research, design, build &amp; UI-update workers.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. TIMELINE -->
+  <section id="timeline">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <h2>Timeline / Sequence</h2>
+      <span class="sub">Ordered build steps</span>
+    </div>
+    <div class="card">
+      <ul class="timeline">
+        <li class="tl-item warn">
+          <span class="tl-node">1</span>
+          <div class="tl-title">Setup &amp; provisioning</div>
+          <div class="tl-body">Created sibling repo <span class="mono">calculator</span>, provisioned hub patterns (466 files) via the synthesize-project engine, wired dogfood preconditions, committed baseline.</div>
+          <div class="tl-caught"><b>Caught:</b> provisioning tier-gated out pipeline-critical rules (engineering-roles, human-approval-gates) → copied manually.</div>
+        </li>
+        <li class="tl-item warn">
+          <span class="tl-node">2</span>
+          <div class="tl-title">Requirements / BA</div>
+          <div class="tl-body">Initially asked a question on an unverified premise → corrected. Ran domain web-research (India car tax: 3 actors, 15% WDV depreciation, GST ITC blocked, etc.) → wrote design records (<span class="mono">CONTEXT.md</span>, <span class="mono">VALUE-AND-USE-CASES.md</span>).</div>
+          <div class="tl-caught"><b>Caught:</b> question rested on an unverified premise → corrected to research-driven before proceeding.</div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-node">3</span>
+          <div class="tl-title">Clarifying questions — one at a time, each with a recommendation</div>
+          <div class="tl-body">
+            <b>Q1</b> loan-rate model (corrected to research-driven, one shared rate) ·
+            <b>Q2</b> results layout (table + cards + charts) ·
+            <b>Q3</b> device (responsive, desktop-optimized) ·
+            <b>Q4</b> page layout (left panel + collapsible assumptions) ·
+            <b>Q5</b> recalc (live, debounced) ·
+            <b>Q6</b> style (bold &amp; colorful → later softened) ·
+            <b>Q7</b> scale (public, anonymous, stateless).
+          </div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-node">4</span>
+          <div class="tl-title">Design &amp; G1 gate <span class="chip green" style="margin-left:6px"><span class="dot"></span>G1 PASSED</span></div>
+          <div class="tl-body">Dispatched 6 design agents — V1 Aurora Light, V2 Glass Gradient, V3 Neon Noir, V4 Color Blocks, V5 Editorial, V6 Fintech Pro → user picked elements → 2 combinations (Combo A, Combo B) → user <b>APPROVED Combo B</b>.</div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-node">5</span>
+          <div class="tl-title">Build</div>
+          <div class="tl-body">Finance engine TDD (11 tests, sane-bounds checks) → Vite + React + TS + Tailwind app (build agent) reproducing Combo B, wired to the engine, live debounced recalc, 3 data-driven inline-SVG charts → 13 tests.</div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-node">6</span>
+          <div class="tl-title">Verify</div>
+          <div class="tl-body">Independently reproduced build + tests, drove the running app via Playwright (desktop + mobile screenshots), console clean.</div>
+        </li>
+        <li class="tl-item">
+          <span class="tl-node">7</span>
+          <div class="tl-title">Iterate</div>
+          <div class="tl-body">Added a "car value over time (depreciation)" section (engine → 24 tests), switched font to Inter, softened the palette (UI agent).</div>
+        </li>
+        <li class="tl-item block">
+          <span class="tl-node">8</span>
+          <div class="tl-title">Deploy prep <span class="chip red" style="margin-left:6px"><span class="dot"></span>G3 BLOCKED</span></div>
+          <div class="tl-body">Dockerfile + nginx + <span class="mono">DEPLOY.md</span> created.</div>
+          <div class="tl-caught bk"><b>Blocked:</b> deploy itself blocked at G3 — needs VPS host / SSH / domain.</div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. ROLES -->
+  <section id="roles">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <h2>Roles Engaged</h2>
+      <span class="sub">Who did what</span>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th style="width:200px">Role</th><th>What they did</th></tr></thead>
+        <tbody>
+          <tr><td class="role">PM / BA</td><td>Ran domain research, gathered requirements, drove clarifying questions, and wrote the design records (CONTEXT, VALUE-AND-USE-CASES).</td></tr>
+          <tr><td class="role">UI/UX Designer</td><td>Produced 6 design directions, distilled them into 2 combinations, and softened the final palette / switched to Inter.</td></tr>
+          <tr><td class="role">Full-Stack Engineer</td><td>Built the finance engine test-first and the Vite + React + TS + Tailwind app, wiring live debounced recalc and the inline-SVG charts.</td></tr>
+          <tr><td class="role">QA / Verifier</td><td>Independently reproduced the build + tests and drove the running app via Playwright (desktop + mobile), confirming a clean console.</td></tr>
+          <tr><td class="role">DevOps (deploy prep)</td><td>Authored the Dockerfile, nginx config, and DEPLOY.md — staging production deploy up to the blocked G3 gate.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. PATTERNS -->
+  <section id="patterns">
+    <div class="sec-head">
+      <span class="sec-num">4</span>
+      <h2>Patterns Used — How &amp; When</h2>
+      <span class="sub">Hub patterns in play</span>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Pattern</th><th>Type</th><th>Used for</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><b>synthesize-project</b></td><td><span class="chip blue">skill</span></td><td>Provisioned hub patterns into the app.</td><td>Setup</td></tr>
+          <tr><td><b>TDD discipline</b></td><td><span class="chip blue">rule</span></td><td>Engine written test-first.</td><td>Build</td></tr>
+          <tr><td><b>engineering-roles / decision-authority / human-approval-gates / full-space-first</b></td><td><span class="chip blue">rules</span></td><td>Role routing, autonomy, G1 gate, completeness.</td><td>Throughout</td></tr>
+          <tr><td><b>prompt-enhance-reminder / no-overask-guard / ba-usecase-discovery-reminder</b></td><td><span class="chip blue">hooks</span></td><td>Governance / salience.</td><td>Every turn</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. AGENTS -->
+  <section id="agents">
+    <div class="sec-head">
+      <span class="sec-num">5</span>
+      <h2>Agents Dispatched</h2>
+      <span class="sub">Parallel workers</span>
+    </div>
+    <div class="card table-scroll">
+      <table>
+        <thead><tr><th>Agent</th><th style="width:90px">Count</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td><b>web-research-specialist-agent</b></td><td><span class="count-pill">×2</span></td><td>India car-tax domain facts; value + full use-case space.</td></tr>
+          <tr><td><b>general-purpose</b></td><td><span class="count-pill">×6</span></td><td>Design mockups V1–V6.</td></tr>
+          <tr><td><b>general-purpose</b></td><td><span class="count-pill">×2</span></td><td>Combo A / Combo B.</td></tr>
+          <tr><td><b>general-purpose</b></td><td><span class="count-pill">×1</span></td><td>Vite/React app build (port Combo B, wire engine).</td></tr>
+          <tr><td><b>general-purpose</b></td><td><span class="count-pill">×1</span></td><td>UI update (depreciation section + Inter font + softer colors).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. GATES & DECISIONS -->
+  <section id="gates">
+    <div class="sec-head">
+      <span class="sec-num">6</span>
+      <h2>Gates &amp; Decisions</h2>
+      <span class="sub">Approval checkpoints</span>
+    </div>
+    <div class="gates">
+      <div class="gate pass">
+        <div class="g-id">GATE G1</div>
+        <div class="g-name">UI approval</div>
+        <span class="chip green"><span class="dot"></span>PASSED — Combo B</span>
+      </div>
+      <div class="gate fold">
+        <div class="g-id">GATE G2</div>
+        <div class="g-name">Feature acceptance</div>
+        <span class="chip blue"><span class="dot"></span>Folded into deploy review</span>
+      </div>
+      <div class="gate pend">
+        <div class="g-id">GATE G3</div>
+        <div class="g-name">Production deploy</div>
+        <span class="chip red"><span class="dot"></span>PENDING — VPS creds</span>
+      </div>
+    </div>
+    <div class="card">
+      <ul class="decisions">
+        <li><b>Stack:</b> Vite + React + TS + Tailwind — KISS over Next.js.</li>
+        <li><b>Context:</b> INR / India.</li>
+        <li><b>Scale:</b> public + anonymous + stateless.</li>
+        <li><b>Opportunity-cost model:</b> compound on upfront capital <span class="chip amber"><span class="dot"></span>SIMPLIFIED — flagged; NPV mode deferred</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. DONE vs OPEN -->
+  <section id="done-open">
+    <div class="sec-head">
+      <span class="sec-num">7</span>
+      <h2>Done vs Open</h2>
+      <span class="sub">Honest status</span>
+    </div>
+    <div class="twocol">
+      <div class="col-card done">
+        <div class="head">✓ Done</div>
+        <ul>
+          <li>Finance engine (24 tests)</li>
+          <li>Live Combo B app (responsive)</li>
+          <li>3 charts</li>
+          <li>Depreciation-over-time view</li>
+          <li>Deploy artifacts</li>
+          <li>Design records (CONTEXT, VALUE-AND-USE-CASES, RETROSPECTIVE)</li>
+        </ul>
+      </div>
+      <div class="col-card open">
+        <div class="head">○ Open</div>
+        <ul>
+          <li>Production deploy (G3, blocked on VPS creds)</li>
+          <li>Dogfood feedback loop NOT wired (no GitHub remote / repos.yml enrollment — bootstrap gate BLOCKED 3/5)</li>
+          <li>v2 value scope (self-employed PRIMARY user, EV 40% depr, business-use %, lease-vs-buy, resale/STCG, tax-slab, break-even "aha" outputs — ~85% of the value surface)</li>
+          <li>L4 completeness judge</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. AUDIT -->
+  <section id="audit">
+    <div class="sec-head">
+      <span class="sec-num">8</span>
+      <h2>Loophole / Edge-Case Audit</h2>
+      <span class="sub">Honest checklist</span>
+    </div>
+    <div class="card">
+
+      <div class="audit-item">
+        <div class="audit-icon amber">⚠</div>
+        <div class="audit-body">
+          <div class="audit-title">BA — missed the primary user <span class="chip amber"><span class="dot"></span>process fixed; product v2 tracked</span></div>
+          <div class="audit-desc">Missed the primary user (self-employed) → built ~15% of the value surface.</div>
+          <div class="audit-status"><b>Status:</b> fixed process (encoded full-space-first + value/use-case rules); product v2 tracked.</div>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon green">✓</div>
+        <div class="audit-body">
+          <div class="audit-title">Engine edge cases <span class="chip green"><span class="dot"></span>handled</span> <span class="chip amber"><span class="dot"></span>open items</span></div>
+          <div class="audit-desc"><b>Handled:</b> zero-loan → EMI 0; zero-rate → straight-line; half-year depreciation; sane-bounds plausibility checks.</div>
+          <div class="audit-status"><b>Open:</b> opp-cost under-charges the loan EMI stream (simplified); no NPV mode; no resale/STCG; no business-use % proration.</div>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon red">✕</div>
+        <div class="audit-body">
+          <div class="audit-title">Process — merged a RED PR <span class="chip red"><span class="dot"></span>recurrence</span></div>
+          <div class="audit-desc">Merged a RED PR (#88) by skipping the full pytest (recurrence).</div>
+          <div class="audit-status"><b>Status:</b> fixed forward; recommend pre-push full-suite gate + branch protection.</div>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon red">✕</div>
+        <div class="audit-body">
+          <div class="audit-title">Dogfood — feedback loop not live <span class="chip red"><span class="dot"></span>gate BLOCKED</span></div>
+          <div class="audit-desc">Feedback loop not actually live (no remote / enrollment) → telemetry won't flow.</div>
+          <div class="audit-status"><b>Status:</b> gate BLOCKED, tracked.</div>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon green">✓</div>
+        <div class="audit-body">
+          <div class="audit-title">Git hygiene — silent file drop <span class="chip green"><span class="dot"></span>caught &amp; fixed</span></div>
+          <div class="audit-desc">A global <span class="mono">.claude/</span> ignore silently dropped a new file.</div>
+          <div class="audit-status"><b>Status:</b> caught by verifying the diff; fixed with a repo <span class="mono">!core/.claude/</span> override.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="gen">Generated by /provenance-report (hub skill).</div>
+    Per-project artifact — lives in the target project, differs per project.
+  </footer>
+
+</div>
+</body>
+</html>
