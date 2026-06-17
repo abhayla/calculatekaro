@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — Car: Loan vs Full payment</title>
+<style>
+  :root{
+    --bg:#0b1020;
+    --bg2:#0e1530;
+    --panel:#121a35;
+    --panel2:#162043;
+    --card:#141d3c;
+    --line:#26315c;
+    --line2:#2f3c70;
+    --text:#eaf0ff;
+    --muted:#9aa6cf;
+    --muted2:#6e7bab;
+    --accent:#6c8cff;
+    --good:#2fe6a8;
+    --good-dim:#13b483;
+    --warn:#ffb547;
+    --bad:#ff6b8a;
+
+    /* scenario accents */
+    --pc:#ff8a5c;   /* Person · cash  */
+    --pl:#ffd166;   /* Person · loan  */
+    --cc:#5cc8ff;   /* Company · cash */
+    --cl:#2fe6a8;   /* Company · loan (winner) */
+
+    --tnum:"tnum" 1, "lnum" 1;
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 700px at 80% -10%, rgba(108,140,255,.18), transparent 60%),
+      radial-gradient(900px 600px at -10% 10%, rgba(47,230,168,.12), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;
+    line-height:1.45;
+    min-height:100vh;
+  }
+  .num{font-variant-numeric:tabular-nums lining-nums; font-feature-settings:var(--tnum);}
+
+  .wrap{max-width:1320px; margin:0 auto; padding:22px 22px 60px;}
+
+  /* ---------- Header ---------- */
+  header.top{
+    display:flex; align-items:center; gap:16px; flex-wrap:wrap;
+    padding:16px 20px;
+    background:linear-gradient(120deg, rgba(108,140,255,.16), rgba(47,230,168,.08));
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 10px 40px rgba(0,0,0,.35);
+    margin-bottom:18px;
+  }
+  .logo{
+    width:44px;height:44px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#9b6bff);
+    display:grid;place-items:center;flex:0 0 auto;
+    box-shadow:0 6px 18px rgba(108,140,255,.45);
+  }
+  .logo svg{width:24px;height:24px;}
+  .htext h1{margin:0;font-size:22px;letter-spacing:.2px;}
+  .htext p{margin:2px 0 0;color:var(--muted);font-size:12.5px;}
+  .spacer{flex:1 1 auto;}
+  .pill-live{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(47,230,168,.12);
+    border:1px solid rgba(47,230,168,.45);
+    color:var(--good);
+    padding:7px 13px;border-radius:999px;font-weight:600;font-size:12.5px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--good);box-shadow:0 0 0 0 rgba(47,230,168,.6);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,230,168,.55);}70%{box-shadow:0 0 0 9px rgba(47,230,168,0);}100%{box-shadow:0 0 0 0 rgba(47,230,168,0);}}
+  .ctx-pill{
+    display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;background:rgba(255,255,255,.02);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid{display:grid;grid-template-columns:320px 1fr;gap:18px;align-items:start;}
+  @media (max-width:980px){.grid{grid-template-columns:1fr;}}
+
+  .panel{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);
+    border-radius:18px;
+    box-shadow:0 8px 30px rgba(0,0,0,.30);
+  }
+  .panel .phead{padding:16px 18px 4px;}
+  .phead .eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:var(--accent);font-weight:700;}
+  .phead h2{margin:4px 0 0;font-size:16px;}
+
+  /* ---------- Inputs ---------- */
+  .inputs{padding:8px 18px 18px;}
+  .field{margin-top:14px;}
+  .field label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:6px;}
+  .field label b{color:var(--text);font-size:13px;}
+  .control{
+    display:flex;align-items:center;gap:8px;
+    background:#0c1430;border:1px solid var(--line);border-radius:11px;padding:9px 12px;
+  }
+  .control .cur{color:var(--muted2);font-weight:700;}
+  .control input{
+    flex:1;background:transparent;border:0;outline:none;color:var(--text);
+    font-size:15px;font-weight:600;width:100%;
+    font-variant-numeric:tabular-nums;
+  }
+  .control .suffix{color:var(--muted2);font-size:12px;}
+  .track{height:5px;border-radius:99px;background:var(--line);margin-top:10px;position:relative;overflow:hidden;}
+  .track i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#9b6bff);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .hint{font-size:11.5px;color:var(--muted2);margin-top:6px;}
+
+  details.assume{margin:18px 16px 16px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.02);overflow:hidden;}
+  details.assume summary{
+    cursor:pointer;list-style:none;padding:12px 14px;display:flex;align-items:center;gap:10px;
+    font-weight:600;font-size:13px;color:var(--text);
+  }
+  details.assume summary::-webkit-details-marker{display:none;}
+  .chev{margin-left:auto;transition:transform .2s;color:var(--muted);}
+  details[open] .chev{transform:rotate(180deg);}
+  .assume-body{padding:2px 14px 14px;}
+  .arow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px dashed var(--line);font-size:12.5px;}
+  .arow:first-child{border-top:0;}
+  .arow span{color:var(--muted);}
+  .arow b{color:var(--text);}
+  .tag-yes{background:rgba(47,230,168,.15);color:var(--good);border:1px solid rgba(47,230,168,.4);padding:2px 9px;border-radius:99px;font-size:11px;font-weight:700;}
+
+  .btn-calc{
+    display:block;width:calc(100% - 32px);margin:0 16px 16px;
+    padding:12px;border:0;border-radius:12px;cursor:pointer;
+    background:linear-gradient(135deg,var(--accent),#9b6bff);
+    color:#fff;font-weight:700;font-size:14px;letter-spacing:.3px;
+    box-shadow:0 8px 24px rgba(108,140,255,.4);
+  }
+
+  /* ---------- KPI tiles ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+  @media (max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.kpis{grid-template-columns:1fr;}}
+  .kpi{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg,var(--card),#101733);
+    border:1px solid var(--line);border-radius:16px;padding:15px 16px;
+    box-shadow:0 8px 26px rgba(0,0,0,.28);
+  }
+  .kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent);}
+  .kpi.k-win::before{background:var(--cl);}
+  .kpi.k-save::before{background:var(--good);}
+  .kpi.k-emi::before{background:var(--pl);}
+  .kpi.k-int::before{background:var(--pc);}
+  .kpi .klabel{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:700;}
+  .kpi .kval{font-size:22px;font-weight:800;margin-top:6px;letter-spacing:.2px;}
+  .kpi .ksub{font-size:11.5px;color:var(--muted2);margin-top:3px;}
+  .kpi .kbadge{position:absolute;top:13px;right:13px;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;}
+  .kbadge.win{background:rgba(47,230,168,.16);color:var(--good);border:1px solid rgba(47,230,168,.45);}
+  .kbadge.save{background:rgba(47,230,168,.12);color:var(--good);}
+
+  /* ---------- Section titles ---------- */
+  .sec-title{display:flex;align-items:center;gap:10px;margin:4px 0 12px;}
+  .sec-title h3{margin:0;font-size:15px;}
+  .sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);}
+  .sec-title small{color:var(--muted2);font-size:11.5px;}
+
+  /* ---------- Scenario cards ---------- */
+  .scen{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+  @media (max-width:1100px){.scen{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:520px){.scen{grid-template-columns:1fr;}}
+  .scard{
+    position:relative;background:linear-gradient(180deg,var(--card),#0f1631);
+    border:1px solid var(--line);border-radius:16px;padding:16px;overflow:hidden;
+    box-shadow:0 8px 26px rgba(0,0,0,.26);
+  }
+  .scard .bar{position:absolute;top:0;left:0;right:0;height:4px;}
+  .scard.s-pc .bar{background:var(--pc);}
+  .scard.s-pl .bar{background:var(--pl);}
+  .scard.s-cc .bar{background:var(--cc);}
+  .scard.s-cl .bar{background:linear-gradient(90deg,var(--cl),#5cffd0);}
+  .scard.s-cl{border-color:rgba(47,230,168,.55);box-shadow:0 0 0 1px rgba(47,230,168,.25),0 12px 30px rgba(0,0,0,.4);}
+  .scard .stag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;}
+  .swatch{width:10px;height:10px;border-radius:3px;}
+  .s-pc .swatch{background:var(--pc);} .s-pl .swatch{background:var(--pl);} .s-cc .swatch{background:var(--cc);} .s-cl .swatch{background:var(--cl);}
+  .scard h4{margin:9px 0 2px;font-size:14.5px;}
+  .scard .sml{font-size:11.5px;color:var(--muted2);}
+  .scard .big{font-size:24px;font-weight:800;margin-top:12px;letter-spacing:.2px;}
+  .scard .big .u{font-size:13px;color:var(--muted);font-weight:600;}
+  .scard .delta{margin-top:6px;font-size:12px;font-weight:700;}
+  .delta.up{color:var(--bad);} .delta.flat{color:var(--muted);} .delta.best{color:var(--good);}
+  .best-ribbon{position:absolute;top:14px;right:-30px;transform:rotate(40deg);background:var(--cl);color:#04231a;font-size:10px;font-weight:900;letter-spacing:.6px;padding:4px 36px;box-shadow:0 4px 12px rgba(0,0,0,.4);}
+
+  /* ---------- Charts block ---------- */
+  .charts{display:grid;grid-template-columns:1fr 1.35fr;gap:18px;margin-bottom:22px;}
+  @media (max-width:900px){.charts{grid-template-columns:1fr;}}
+  .chart-card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 26px rgba(0,0,0,.26);}
+  .chart-card h3{margin:0 0 2px;font-size:14.5px;}
+  .chart-card .csub{font-size:11.5px;color:var(--muted2);margin-bottom:12px;}
+
+  .donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;}
+  .donut-center text{fill:var(--text);}
+  .legend{display:flex;flex-direction:column;gap:9px;flex:1;min-width:150px;}
+  .legend .li{display:flex;align-items:center;gap:9px;font-size:12.5px;}
+  .legend .li .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto;}
+  .legend .li .ln{color:var(--muted);flex:1;}
+  .legend .li b{font-variant-numeric:tabular-nums;}
+
+  .bars-x{display:flex;justify-content:space-between;margin-top:8px;padding:0 6px;}
+  .bars-x span{font-size:11px;color:var(--muted2);text-align:center;flex:1;}
+
+  /* ---------- Breakdown table ---------- */
+  .table-card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:6px 6px 14px;box-shadow:0 8px 26px rgba(0,0,0,.26);overflow:hidden;}
+  .table-scroll{overflow-x:auto;}
+  table.bd{width:100%;border-collapse:collapse;min-width:660px;}
+  table.bd th,table.bd td{padding:12px 14px;text-align:right;font-variant-numeric:tabular-nums lining-nums;}
+  table.bd thead th{position:sticky;top:0;}
+  table.bd th.rowh,table.bd td.rowh{text-align:left;color:var(--text);font-weight:600;white-space:nowrap;}
+  table.bd thead th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);border-bottom:1px solid var(--line2);font-weight:700;}
+  table.bd thead th .chead{display:inline-flex;align-items:center;gap:7px;justify-content:flex-end;}
+  table.bd thead th .sw{width:9px;height:9px;border-radius:2px;}
+  table.bd tbody td{border-bottom:1px solid var(--line);color:var(--text);font-weight:600;}
+  table.bd tbody tr:hover td{background:rgba(108,140,255,.06);}
+  table.bd td.rowh small{display:block;color:var(--muted2);font-size:11px;font-weight:500;}
+  .neg{color:var(--good);} /* tax saved = good */
+  .zero{color:var(--muted2);font-weight:500;}
+  .col-win{background:rgba(47,230,168,.06);}
+  table.bd tfoot td{padding:14px;font-size:15px;font-weight:800;border-top:2px solid var(--line2);}
+  table.bd tfoot td.rowh{text-transform:uppercase;letter-spacing:.6px;font-size:12px;color:var(--muted);}
+  table.bd tfoot .win-cell{color:var(--good);}
+  .winbadge{display:inline-block;margin-left:8px;font-size:9.5px;font-weight:900;background:var(--cl);color:#04231a;padding:2px 7px;border-radius:99px;vertical-align:middle;}
+
+  .caption{margin-top:18px;text-align:center;color:var(--muted2);font-size:12px;font-style:italic;}
+  footer{margin-top:10px;text-align:center;color:#4b5688;font-size:11px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="top">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/>
+        <line x1="8" y1="11" x2="9" y2="11"/><line x1="12" y1="11" x2="13" y2="11"/><line x1="15.5" y1="11" x2="16.5" y2="11"/>
+        <line x1="8" y1="15" x2="9" y2="15"/><line x1="12" y1="15" x2="13" y2="15"/><line x1="15.5" y1="15" x2="16.5" y2="15"/>
+      </svg>
+    </div>
+    <div class="htext">
+      <h1>Calculator</h1>
+      <p>Car — Loan vs Full payment · Person vs Company</p>
+    </div>
+    <div class="spacer"></div>
+    <span class="ctx-pill">🇮🇳 India · INR</span>
+    <span class="ctx-pill">Tenure 60 mo</span>
+    <span class="pill-live"><span class="dot"></span>Live</span>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT: INPUT PANEL -->
+    <aside class="panel">
+      <div class="phead">
+        <div class="eyebrow">Inputs</div>
+        <h2>Deal parameters</h2>
+      </div>
+      <div class="inputs">
+
+        <div class="field">
+          <label>Car price <b class="num">₹17,50,000</b></label>
+          <div class="control"><span class="cur">₹</span><input class="num" value="17,50,000" inputmode="numeric"></div>
+          <div class="track"><i style="width:88%"></i></div>
+        </div>
+
+        <div class="field">
+          <label>Loan amount <b class="num">₹14,00,000</b></label>
+          <div class="control"><span class="cur">₹</span><input class="num" value="14,00,000" inputmode="numeric"></div>
+          <div class="track"><i style="width:80%"></i></div>
+          <div class="hint">Down payment <b class="num">₹3,50,000</b> · 20% of price</div>
+        </div>
+
+        <div class="row2">
+          <div class="field">
+            <label>Interest p.a.</label>
+            <div class="control"><input class="num" value="9.25"><span class="suffix">%</span></div>
+            <div class="track"><i style="width:46%"></i></div>
+          </div>
+          <div class="field">
+            <label>Tenure</label>
+            <div class="control"><input class="num" value="60"><span class="suffix">mo</span></div>
+            <div class="track"><i style="width:83%"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <details class="assume" open>
+        <summary>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#9aa6cf" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Assumptions
+          <svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </summary>
+        <div class="assume-body">
+          <div class="arow"><span>Person has income</span><b class="tag-yes">Yes</b></div>
+          <div class="arow"><span>Company has profit</span><b class="tag-yes">Yes</b></div>
+          <div class="arow"><span>Corporate tax</span><b class="num">25.17%</b></div>
+          <div class="arow"><span>Depreciation (WDV)</span><b class="num">15%</b></div>
+          <div class="arow"><span>Opportunity cost</span><b class="num">8%</b></div>
+        </div>
+      </details>
+
+      <button class="btn-calc">Recalculate ▸</button>
+    </aside>
+
+    <!-- RIGHT: MAIN -->
+    <main>
+
+      <!-- KPI TILES -->
+      <section class="kpis">
+        <div class="kpi k-win">
+          <span class="kbadge win">★ BEST</span>
+          <div class="klabel">Best option</div>
+          <div class="kval">Company · loan</div>
+          <div class="ksub">Lowest net effective cost</div>
+        </div>
+        <div class="kpi k-save">
+          <span class="kbadge save">−17.1%</span>
+          <div class="klabel">You save</div>
+          <div class="kval num">₹4.48L</div>
+          <div class="ksub">vs Person · cash</div>
+        </div>
+        <div class="kpi k-emi">
+          <div class="klabel">Monthly EMI</div>
+          <div class="kval num">₹29,240</div>
+          <div class="ksub">× 60 months</div>
+        </div>
+        <div class="kpi k-int">
+          <div class="klabel">Total interest</div>
+          <div class="kval num">₹3.54L</div>
+          <div class="ksub">on ₹14.00L @ 9.25%</div>
+        </div>
+      </section>
+
+      <!-- SCENARIO CARDS -->
+      <div class="sec-title">
+        <h3>Scenarios</h3>
+        <small>Net effective cost — lower is better</small>
+        <span class="line"></span>
+      </div>
+      <section class="scen">
+        <div class="scard s-pc">
+          <div class="bar"></div>
+          <div class="stag"><span class="swatch"></span>Person · Cash</div>
+          <h4>Pay in full</h4>
+          <div class="sml">No loan · personal funds</div>
+          <div class="big num">₹21.65<span class="u">L</span></div>
+          <div class="delta up num">▲ ₹4.48L vs best</div>
+        </div>
+        <div class="scard s-pl">
+          <div class="bar"></div>
+          <div class="stag"><span class="swatch"></span>Person · Loan</div>
+          <h4>Finance it</h4>
+          <div class="sml">EMI ₹29,240 · no tax shield</div>
+          <div class="big num">₹20.10<span class="u">L</span></div>
+          <div class="delta up num">▲ ₹2.93L vs best</div>
+        </div>
+        <div class="scard s-cc">
+          <div class="bar"></div>
+          <div class="stag"><span class="swatch"></span>Company · Cash</div>
+          <h4>Pay in full</h4>
+          <div class="sml">Depreciation shield</div>
+          <div class="big num">₹18.91<span class="u">L</span></div>
+          <div class="delta up num">▲ ₹1.74L vs best</div>
+        </div>
+        <div class="scard s-cl">
+          <div class="bar"></div>
+          <div class="best-ribbon">★ BEST</div>
+          <div class="stag"><span class="swatch"></span>Company · Loan</div>
+          <h4>Finance it</h4>
+          <div class="sml">Depreciation + interest shield</div>
+          <div class="big num">₹17.17<span class="u">L</span></div>
+          <div class="delta best num">Lowest net cost ✓</div>
+        </div>
+      </section>
+
+      <!-- CHARTS -->
+      <section class="charts">
+
+        <!-- DONUT -->
+        <div class="chart-card">
+          <h3>Winner cost composition</h3>
+          <div class="csub">Company · Loan — how the net ₹17.17L is built</div>
+          <div class="donut-wrap">
+            <svg width="176" height="176" viewBox="0 0 42 42" role="img" aria-label="Cost composition donut">
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#0c1430" stroke-width="6"></circle>
+              <!-- Segments (circumference = 100). Composition of gross outflow before being netted to 17.17L -->
+              <!-- Down payment 3.50L -> 14.6%  | EMI principal+interest paid: Loan 14.00L + Interest 3.54L = 17.54L
+                   Build winner GROSS commitments then show shields as offsets in legend.
+                   For donut we show the make-up of total committed cash: DP 3.50, Loan principal 14.00, Interest 3.54, Opportunity 0.66 = 21.70 base -->
+              <!-- pct: DP 16.1, Principal 64.5, Interest 16.3, Opp 3.1 -->
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#5cc8ff" stroke-width="6"
+                      stroke-dasharray="16.1 83.9" stroke-dashoffset="25"></circle>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#2fe6a8" stroke-width="6"
+                      stroke-dasharray="64.5 35.5" stroke-dashoffset="8.9"></circle>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ff8a5c" stroke-width="6"
+                      stroke-dasharray="16.3 83.7" stroke-dashoffset="-55.6"></circle>
+              <circle cx="21" cy="21" r="15.915" fill="transparent" stroke="#ffd166" stroke-width="6"
+                      stroke-dasharray="3.1 96.9" stroke-dashoffset="-71.9"></circle>
+              <g class="donut-center">
+                <text x="21" y="20" text-anchor="middle" font-size="6.4" font-weight="800">₹17.17L</text>
+                <text x="21" y="26" text-anchor="middle" font-size="2.7" fill="#9aa6cf">NET COST</text>
+              </g>
+            </svg>
+            <div class="legend">
+              <div class="li"><span class="sw" style="background:#5cc8ff"></span><span class="ln">Down payment</span><b class="num">₹3.50L</b></div>
+              <div class="li"><span class="sw" style="background:#2fe6a8"></span><span class="ln">Loan principal</span><b class="num">₹14.00L</b></div>
+              <div class="li"><span class="sw" style="background:#ff8a5c"></span><span class="ln">Interest paid</span><b class="num">₹3.54L</b></div>
+              <div class="li"><span class="sw" style="background:#ffd166"></span><span class="ln">Opportunity cost</span><b class="num">₹0.66L</b></div>
+              <div class="li" style="border-top:1px dashed var(--line);padding-top:9px;"><span class="sw" style="background:var(--good-dim)"></span><span class="ln">Less: tax shields</span><b class="num neg">−₹3.28L</b></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROUPED BARS -->
+        <div class="chart-card">
+          <h3>Net cost across scenarios</h3>
+          <div class="csub">Grouped by ownership · INR lakh — winner highlighted</div>
+          <svg width="100%" height="230" viewBox="0 0 520 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grouped bar chart of net cost">
+            <!-- gridlines: scale 0..24L over 170px plot height (y 30..200) -->
+            <g stroke="#26315c" stroke-width="1" font-size="9" fill="#6e7bab">
+              <line x1="54" y1="200" x2="510" y2="200"></line>
+              <line x1="54" y1="158" x2="510" y2="158" stroke-dasharray="3 4"></line>
+              <line x1="54" y1="115" x2="510" y2="115" stroke-dasharray="3 4"></line>
+              <line x1="54" y1="73"  x2="510" y2="73"  stroke-dasharray="3 4"></line>
+              <line x1="54" y1="30"  x2="510" y2="30"  stroke-dasharray="3 4"></line>
+              <text x="48" y="203" text-anchor="end">0</text>
+              <text x="48" y="161" text-anchor="end">6L</text>
+              <text x="48" y="118" text-anchor="end">12L</text>
+              <text x="48" y="76"  text-anchor="end">18L</text>
+              <text x="48" y="33"  text-anchor="end">24L</text>
+            </g>
+            <!-- Bars: x positions grouped (Person pair / Company pair). plot top y for value: y=200 - (val/24)*170 -->
+            <!-- Person·cash 21.65 -> h=153.3 y=46.7 ; Person·loan 20.10 -> h=142.4 y=57.6 -->
+            <!-- Company·cash 18.91 -> h=133.9 y=66.1 ; Company·loan 17.17 -> h=121.6 y=78.4 -->
+            <g>
+              <!-- Person group -->
+              <rect x="96"  y="46.7" width="46" height="153.3" rx="5" fill="#ff8a5c"></rect>
+              <rect x="150" y="57.6" width="46" height="142.4" rx="5" fill="#ffd166"></rect>
+              <!-- Company group -->
+              <rect x="318" y="66.1" width="46" height="133.9" rx="5" fill="#5cc8ff"></rect>
+              <rect x="372" y="78.4" width="46" height="121.6" rx="5" fill="#2fe6a8"></rect>
+              <rect x="372" y="78.4" width="46" height="121.6" rx="5" fill="none" stroke="#5cffd0" stroke-width="1.5"></rect>
+              <!-- value labels -->
+              <g font-size="11" font-weight="800" text-anchor="middle" fill="#eaf0ff">
+                <text x="119" y="40">21.65</text>
+                <text x="173" y="51">20.10</text>
+                <text x="341" y="59">18.91</text>
+                <text x="395" y="71" fill="#2fe6a8">17.17 ★</text>
+              </g>
+            </g>
+            <!-- group labels -->
+            <g font-size="11" font-weight="700" fill="#9aa6cf" text-anchor="middle">
+              <text x="146" y="220">PERSON</text>
+              <text x="368" y="220">COMPANY</text>
+            </g>
+            <!-- mini legend -->
+            <g font-size="9" fill="#9aa6cf">
+              <rect x="96" y="6" width="9" height="9" rx="2" fill="#ff8a5c"></rect><text x="109" y="14">cash</text>
+              <rect x="150" y="6" width="9" height="9" rx="2" fill="#ffd166"></rect><text x="163" y="14">loan</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- BREAKDOWN TABLE -->
+      <div class="sec-title">
+        <h3>Side-by-side breakdown</h3>
+        <small>All values in ₹ · tax shields shown as negatives</small>
+        <span class="line"></span>
+      </div>
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="bd">
+            <thead>
+              <tr>
+                <th class="rowh">Line item</th>
+                <th><span class="chead"><span class="sw" style="background:var(--pc)"></span>Person · cash</span></th>
+                <th><span class="chead"><span class="sw" style="background:var(--pl)"></span>Person · loan</span></th>
+                <th><span class="chead"><span class="sw" style="background:var(--cc)"></span>Company · cash</span></th>
+                <th class="col-win"><span class="chead"><span class="sw" style="background:var(--cl)"></span>Company · loan</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="rowh">Down payment <small>cash outflow at purchase</small></td>
+                <td class="num">17,50,000</td><td class="num">3,50,000</td><td class="num">17,50,000</td><td class="num col-win">3,50,000</td>
+              </tr>
+              <tr>
+                <td class="rowh">Monthly EMI <small>× 60 months</small></td>
+                <td class="num zero">—</td><td class="num">29,240</td><td class="num zero">—</td><td class="num col-win">29,240</td>
+              </tr>
+              <tr>
+                <td class="rowh">Total interest</td>
+                <td class="num zero">0</td><td class="num">3,54,400</td><td class="num zero">0</td><td class="num col-win">3,54,400</td>
+              </tr>
+              <tr>
+                <td class="rowh">Depreciation tax saved <small>15% WDV @ 25.17%</small></td>
+                <td class="num zero">0</td><td class="num zero">0</td><td class="num neg">−2,38,900</td><td class="num neg col-win">−2,38,900</td>
+              </tr>
+              <tr>
+                <td class="rowh">Interest tax saved</td>
+                <td class="num zero">0</td><td class="num zero">0</td><td class="num zero">0</td><td class="num neg col-win">−89,200</td>
+              </tr>
+              <tr>
+                <td class="rowh">Opportunity cost <small>8% on locked capital</small></td>
+                <td class="num">4,15,000</td><td class="num">66,000</td><td class="num">4,15,000</td><td class="num col-win">66,000</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="rowh">Net effective cost</td>
+                <td class="num">21,65,000</td>
+                <td class="num">20,10,000</td>
+                <td class="num">18,91,000</td>
+                <td class="num win-cell col-win">17,17,000<span class="winbadge">★ BEST</span></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <p class="caption">Illustrative sample data — real engine computes from inputs.</p>
+      <footer>Calculator · Car — Loan vs Full payment · Person vs Company · India · INR</footer>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>

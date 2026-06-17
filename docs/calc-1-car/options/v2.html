@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calculator — Car · Loan vs Full payment</title>
+<style>
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.10);
+    --glass-bg-strong: rgba(255, 255, 255, 0.16);
+    --glass-border: rgba(255, 255, 255, 0.28);
+    --glass-border-soft: rgba(255, 255, 255, 0.16);
+    --txt: #ffffff;
+    --txt-dim: rgba(255, 255, 255, 0.74);
+    --txt-faint: rgba(255, 255, 255, 0.52);
+    --win: #b9ffce;
+    --win-glow: rgba(80, 255, 160, 0.55);
+    --pink: #ff7eb3;
+    --violet: #b18bff;
+    --teal: #6ee7e7;
+    --amber: #ffd27a;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body { height: 100%; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--txt);
+    min-height: 100vh;
+    padding: 28px;
+    background:
+      radial-gradient(1200px 800px at 12% 8%, #7b2ff7 0%, rgba(123,47,247,0) 55%),
+      radial-gradient(1000px 900px at 92% 18%, #ff2d95 0%, rgba(255,45,149,0) 50%),
+      radial-gradient(1100px 1000px at 80% 92%, #1fd1c8 0%, rgba(31,209,200,0) 52%),
+      radial-gradient(900px 900px at 10% 95%, #2b5cff 0%, rgba(43,92,255,0) 55%),
+      linear-gradient(135deg, #3a0ca3 0%, #4361ee 45%, #4cc9f0 100%);
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
+
+  .wrap { max-width: 1340px; margin: 0 auto; }
+
+  /* ---------- Header ---------- */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo {
+    width: 52px; height: 52px; border-radius: 16px;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, rgba(255,255,255,0.35), rgba(255,255,255,0.05));
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
+  .logo svg { width: 28px; height: 28px; }
+  .brand h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; line-height: 1; }
+  .brand p { font-size: 13.5px; color: var(--txt-dim); margin-top: 6px; }
+
+  .pill-live {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px 9px 13px; border-radius: 999px;
+    background: rgba(20, 230, 130, 0.16);
+    border: 1px solid rgba(120, 255, 180, 0.45);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    font-size: 12.5px; font-weight: 700; letter-spacing: 0.4px;
+    color: #d6ffe6;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.18), inset 0 1px 0 rgba(255,255,255,0.25);
+  }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: #5dff9e;
+    box-shadow: 0 0 0 0 rgba(93,255,158,0.7);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(93,255,158,0.65); }
+    70% { box-shadow: 0 0 0 9px rgba(93,255,158,0); }
+    100% { box-shadow: 0 0 0 0 rgba(93,255,158,0); }
+  }
+
+  /* ---------- Layout ---------- */
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 22px; align-items: start; }
+
+  .glass {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-soft);
+    border-radius: 22px;
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: 0 18px 50px rgba(20, 10, 60, 0.35), inset 0 1px 0 rgba(255,255,255,0.30);
+  }
+
+  /* ---------- Input panel ---------- */
+  .panel { padding: 24px 22px; position: sticky; top: 28px; }
+  .panel-title {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1.6px;
+    color: var(--txt-faint); font-weight: 700; margin-bottom: 18px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .panel-title::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--teal), var(--pink)); }
+
+  .field { margin-bottom: 16px; }
+  .field label {
+    display: block; font-size: 12.5px; color: var(--txt-dim);
+    margin-bottom: 7px; font-weight: 600;
+  }
+  .input-shell {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(0,0,0,0.18);
+    border: 1px solid var(--glass-border-soft);
+    border-radius: 13px; padding: 11px 14px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .input-shell:focus-within {
+    border-color: rgba(110, 231, 231, 0.7);
+    box-shadow: 0 0 0 3px rgba(110, 231, 231, 0.18);
+  }
+  .input-shell .prefix { color: var(--txt-faint); font-weight: 700; font-size: 15px; }
+  .input-shell input {
+    border: none; background: transparent; outline: none;
+    color: var(--txt); font-size: 16px; font-weight: 700; width: 100%;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+  }
+  .input-shell .suffix { color: var(--txt-faint); font-weight: 600; font-size: 13px; white-space: nowrap; }
+
+  .hint { font-size: 11.5px; color: var(--txt-faint); margin-top: 6px; }
+  .hint b { color: var(--teal); font-weight: 700; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  /* ---------- Collapsible Assumptions ---------- */
+  details.assume {
+    margin-top: 8px; border-radius: 14px; overflow: hidden;
+    background: rgba(0,0,0,0.16);
+    border: 1px solid var(--glass-border-soft);
+  }
+  details.assume summary {
+    list-style: none; cursor: pointer; user-select: none;
+    padding: 13px 15px; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: space-between;
+    color: var(--txt);
+  }
+  details.assume summary::-webkit-details-marker { display: none; }
+  .summary-left { display: flex; align-items: center; gap: 9px; }
+  .summary-left .ico { color: var(--amber); display: grid; place-items: center; }
+  details.assume .chev { transition: transform .25s ease; color: var(--txt-faint); }
+  details.assume[open] .chev { transform: rotate(180deg); }
+  .assume-body { padding: 4px 15px 15px; }
+  .arow {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 9px 0; border-top: 1px solid rgba(255,255,255,0.10);
+    font-size: 13px;
+  }
+  .arow:first-child { border-top: none; }
+  .arow .k { color: var(--txt-dim); }
+  .arow .v { font-weight: 700; font-family: var(--mono); }
+  .tag-yes {
+    font-family: var(--sans); font-size: 11px; font-weight: 800; letter-spacing: .4px;
+    padding: 3px 10px; border-radius: 999px;
+    background: rgba(20, 230, 130, 0.18); color: #c4ffd9;
+    border: 1px solid rgba(120,255,180,0.4);
+  }
+
+  /* ---------- Main column ---------- */
+  .main { display: flex; flex-direction: column; gap: 22px; }
+
+  /* Scenario cards */
+  .scen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .scen {
+    position: relative; padding: 20px 18px 18px; border-radius: 20px; overflow: hidden;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border-soft);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    box-shadow: 0 14px 40px rgba(20, 10, 60, 0.28), inset 0 1px 0 rgba(255,255,255,0.25);
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .scen:hover { transform: translateY(-4px); box-shadow: 0 22px 54px rgba(20,10,60,0.4), inset 0 1px 0 rgba(255,255,255,0.3); }
+  .scen .accent { position: absolute; inset: 0 0 auto 0; height: 4px; }
+  .scen.c1 .accent { background: linear-gradient(90deg, var(--violet), var(--pink)); }
+  .scen.c2 .accent { background: linear-gradient(90deg, var(--pink), var(--amber)); }
+  .scen.c3 .accent { background: linear-gradient(90deg, var(--teal), var(--violet)); }
+  .scen.c4 .accent { background: linear-gradient(90deg, #5dff9e, var(--teal)); }
+
+  .scen .who { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--txt-faint); font-weight: 700; }
+  .scen .mode { font-size: 15.5px; font-weight: 800; margin-top: 3px; letter-spacing: -0.2px; }
+  .scen .lbl { font-size: 11px; color: var(--txt-faint); margin-top: 16px; font-weight: 600; letter-spacing: .3px; }
+  .scen .amt { font-size: 27px; font-weight: 800; margin-top: 3px; letter-spacing: -1px; }
+  .scen .amt small { font-size: 15px; font-weight: 700; color: var(--txt-dim); margin-right: 1px; }
+
+  .scen.winner {
+    background: linear-gradient(160deg, rgba(60,255,160,0.20), rgba(110,231,231,0.10));
+    border: 1px solid rgba(120, 255, 180, 0.55);
+    box-shadow: 0 18px 50px rgba(30,200,120,0.32), 0 0 0 1px rgba(120,255,180,0.25), inset 0 1px 0 rgba(255,255,255,0.4);
+  }
+  .scen.winner .amt { color: var(--win); text-shadow: 0 0 22px var(--win-glow); }
+  .best-badge {
+    position: absolute; top: 12px; right: 12px;
+    font-size: 10.5px; font-weight: 900; letter-spacing: .6px;
+    padding: 5px 11px; border-radius: 999px;
+    background: linear-gradient(135deg, #2bff9e, #6ee7e7);
+    color: #073322;
+    box-shadow: 0 6px 18px rgba(40,255,160,0.5);
+  }
+  .delta { font-size: 11.5px; margin-top: 8px; font-weight: 700; }
+  .delta.save { color: var(--win); }
+  .delta.cost { color: var(--pink); }
+
+  /* ---------- Breakdown + chart row ---------- */
+  .lower { display: grid; grid-template-columns: 1fr 380px; gap: 22px; align-items: start; }
+
+  .card-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 22px 4px;
+  }
+  .card-head h2 { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; }
+  .card-head .sub { font-size: 12px; color: var(--txt-faint); }
+
+  /* Table */
+  .table-scroll { padding: 12px 14px 18px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  thead th {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .5px;
+    color: var(--txt-dim); font-weight: 700; text-align: right;
+    padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.16);
+  }
+  thead th:first-child { text-align: left; }
+  thead th .who2 { display: block; font-size: 10px; color: var(--txt-faint); font-weight: 600; letter-spacing: .4px; }
+  thead th.winhead {
+    color: var(--win); position: relative;
+    border-bottom: 2px solid rgba(120,255,180,0.5);
+  }
+  tbody td {
+    font-size: 13.5px; text-align: right; padding: 11px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: var(--txt); white-space: nowrap;
+  }
+  tbody td:first-child { text-align: left; color: var(--txt-dim); font-weight: 600; font-family: var(--sans); }
+  tbody td.wincol { background: rgba(60,255,160,0.08); color: var(--win); font-weight: 700; }
+  tbody td.neg { color: var(--win); }
+  tbody td.muted { color: var(--txt-faint); }
+  tbody tr.net td {
+    font-size: 15px; font-weight: 800; padding-top: 15px; padding-bottom: 15px;
+    border-top: 1.5px solid rgba(255,255,255,0.22); border-bottom: none;
+  }
+  tbody tr.net td:first-child { color: var(--txt); }
+  tbody tr.net td.wincol {
+    color: var(--win); text-shadow: 0 0 16px var(--win-glow);
+    background: rgba(60,255,160,0.14);
+    border-radius: 0 0 12px 12px;
+  }
+
+  /* ---------- Donut chart ---------- */
+  .chart-card { padding: 22px; }
+  .chart-card h2 { font-size: 16px; font-weight: 800; }
+  .chart-card .winner-line {
+    display: inline-flex; align-items: center; gap: 7px; margin-top: 6px;
+    font-size: 12px; color: var(--win); font-weight: 700;
+  }
+  .donut-wrap { display: flex; justify-content: center; margin: 14px 0 6px; position: relative; }
+  .donut-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    text-align: center; pointer-events: none;
+  }
+  .donut-center .cap { font-size: 10.5px; letter-spacing: 1px; text-transform: uppercase; color: var(--txt-faint); font-weight: 700; }
+  .donut-center .big { font-size: 24px; font-weight: 800; margin-top: 2px; color: var(--win); text-shadow: 0 0 18px var(--win-glow); }
+  .donut-center .tiny { font-size: 10.5px; color: var(--txt-dim); margin-top: 2px; }
+
+  .legend { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+  .leg-row { display: flex; align-items: center; gap: 11px; font-size: 13px; }
+  .swatch { width: 13px; height: 13px; border-radius: 4px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
+  .leg-row .lname { color: var(--txt-dim); flex: 1; }
+  .leg-row .lval { font-weight: 800; font-family: var(--mono); }
+  .leg-row .lpct { color: var(--txt-faint); font-size: 11.5px; width: 42px; text-align: right; font-family: var(--mono); }
+
+  .caption {
+    text-align: center; margin-top: 26px; font-size: 12.5px;
+    color: var(--txt-faint); font-style: italic;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .lower { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    body { padding: 16px; }
+    .scen-grid { grid-template-columns: 1fr 1fr; }
+    .scen .amt { font-size: 24px; }
+  }
+  @media (max-width: 460px) {
+    .scen-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Header -->
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <defs>
+              <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6ee7e7"/>
+                <stop offset="1" stop-color="#ff7eb3"/>
+              </linearGradient>
+            </defs>
+            <rect x="3" y="2.5" width="18" height="19" rx="4" stroke="url(#lg)" stroke-width="1.8"/>
+            <rect x="6.4" y="5.6" width="11.2" height="4" rx="1.4" fill="url(#lg)" opacity="0.85"/>
+            <circle cx="8" cy="13" r="1.3" fill="#fff"/><circle cx="12" cy="13" r="1.3" fill="#fff"/><circle cx="16" cy="13" r="1.3" fill="#fff"/>
+            <circle cx="8" cy="17.4" r="1.3" fill="#fff"/><circle cx="12" cy="17.4" r="1.3" fill="#fff"/>
+            <rect x="14.7" y="16.1" width="2.6" height="2.6" rx="0.7" fill="#6ee7e7"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Calculator</h1>
+          <p>Car — Loan vs Full payment · Person vs Company</p>
+        </div>
+      </div>
+      <span class="pill-live"><span class="dot"></span>LIVE</span>
+    </header>
+
+    <div class="grid">
+
+      <!-- LEFT: Inputs -->
+      <aside class="glass panel">
+        <div class="panel-title">Inputs</div>
+
+        <div class="field">
+          <label>Car price</label>
+          <div class="input-shell">
+            <span class="prefix">₹</span>
+            <input class="mono" value="17,50,000" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Loan amount</label>
+          <div class="input-shell">
+            <span class="prefix">₹</span>
+            <input class="mono" value="14,00,000" inputmode="numeric" />
+          </div>
+          <div class="hint">Down payment = <b>₹3,50,000</b></div>
+        </div>
+
+        <div class="two-col">
+          <div class="field" style="margin-bottom:14px;">
+            <label>Interest p.a.</label>
+            <div class="input-shell">
+              <input class="mono" value="9.25" inputmode="decimal" />
+              <span class="suffix">%</span>
+            </div>
+          </div>
+          <div class="field" style="margin-bottom:14px;">
+            <label>Tenure</label>
+            <div class="input-shell">
+              <input class="mono" value="60" inputmode="numeric" />
+              <span class="suffix">months</span>
+            </div>
+          </div>
+        </div>
+
+        <details class="assume" open>
+          <summary>
+            <span class="summary-left">
+              <span class="ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.7"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              </span>
+              Assumptions
+            </span>
+            <span class="chev" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </summary>
+          <div class="assume-body">
+            <div class="arow"><span class="k">Person has income</span><span class="tag-yes">YES</span></div>
+            <div class="arow"><span class="k">Company in profit</span><span class="tag-yes">YES</span></div>
+            <div class="arow"><span class="k">Corporate tax</span><span class="v mono">25.17%</span></div>
+            <div class="arow"><span class="k">Depreciation (WDV)</span><span class="v mono">15%</span></div>
+            <div class="arow"><span class="k">Opportunity cost</span><span class="v mono">8.00%</span></div>
+          </div>
+        </details>
+      </aside>
+
+      <!-- MAIN -->
+      <main class="main">
+
+        <!-- Scenario cards -->
+        <section class="scen-grid">
+          <div class="scen c1">
+            <div class="accent"></div>
+            <div class="who">Person</div>
+            <div class="mode">Full payment</div>
+            <div class="lbl">Net effective cost</div>
+            <div class="amt mono"><small>₹</small>21.65<small>L</small></div>
+            <div class="delta cost">+₹4.48L vs best</div>
+          </div>
+
+          <div class="scen c2">
+            <div class="accent"></div>
+            <div class="who">Person</div>
+            <div class="mode">Loan</div>
+            <div class="lbl">Net effective cost</div>
+            <div class="amt mono"><small>₹</small>20.10<small>L</small></div>
+            <div class="delta cost">+₹2.93L vs best</div>
+          </div>
+
+          <div class="scen c3">
+            <div class="accent"></div>
+            <div class="who">Company</div>
+            <div class="mode">Full payment</div>
+            <div class="lbl">Net effective cost</div>
+            <div class="amt mono"><small>₹</small>18.91<small>L</small></div>
+            <div class="delta cost">+₹1.74L vs best</div>
+          </div>
+
+          <div class="scen c4 winner">
+            <div class="accent"></div>
+            <div class="best-badge">★ BEST</div>
+            <div class="who">Company</div>
+            <div class="mode">Loan</div>
+            <div class="lbl">Net effective cost</div>
+            <div class="amt mono"><small>₹</small>17.17<small>L</small></div>
+            <div class="delta save">Lowest total cost</div>
+          </div>
+        </section>
+
+        <!-- Lower: table + donut -->
+        <section class="lower">
+
+          <!-- Breakdown table -->
+          <div class="glass">
+            <div class="card-head">
+              <h2>Cost breakdown</h2>
+              <span class="sub">All 4 scenarios · INR</span>
+            </div>
+            <div class="table-scroll">
+              <table class="mono">
+                <thead>
+                  <tr>
+                    <th>Component</th>
+                    <th>Cash<span class="who2">Person</span></th>
+                    <th>Loan<span class="who2">Person</span></th>
+                    <th>Cash<span class="who2">Company</span></th>
+                    <th class="winhead">Loan ★<span class="who2">Company</span></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Down payment</td>
+                    <td>17,50,000</td><td>3,50,000</td><td>17,50,000</td>
+                    <td class="wincol">3,50,000</td>
+                  </tr>
+                  <tr>
+                    <td>Monthly EMI</td>
+                    <td class="muted">—</td><td>29,240</td><td class="muted">—</td>
+                    <td class="wincol">29,240</td>
+                  </tr>
+                  <tr>
+                    <td>Total interest</td>
+                    <td class="muted">0</td><td>3,54,400</td><td class="muted">0</td>
+                    <td class="wincol">3,54,400</td>
+                  </tr>
+                  <tr>
+                    <td>Depreciation tax saved</td>
+                    <td class="muted">0</td><td class="muted">0</td><td class="neg">−2,38,900</td>
+                    <td class="wincol">−2,38,900</td>
+                  </tr>
+                  <tr>
+                    <td>Interest tax saved</td>
+                    <td class="muted">0</td><td class="muted">0</td><td class="muted">0</td>
+                    <td class="wincol">−89,200</td>
+                  </tr>
+                  <tr>
+                    <td>Opportunity cost of cash</td>
+                    <td>4,15,000</td><td>66,000</td><td>4,15,000</td>
+                    <td class="wincol">66,000</td>
+                  </tr>
+                  <tr class="net">
+                    <td>NET EFFECTIVE COST</td>
+                    <td>21,65,000</td><td>20,10,000</td><td>18,91,000</td>
+                    <td class="wincol">17,17,000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Donut chart -->
+          <div class="glass chart-card">
+            <h2>Winning cost composition</h2>
+            <div class="winner-line">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="#5dff9e"><path d="M12 2l2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7z"/></svg>
+              Company · Loan
+            </div>
+
+            <div class="donut-wrap">
+              <!--
+                Donut segments (net = ₹17,17,000):
+                  Principal (down payment)           3,50,000  -> share of gross components
+                  Interest                           3,54,400
+                  Opportunity cost of cash             66,000
+                  (offsets) Tax savings shown as a "saved" wedge: 3,28,100 reduces net
+                Gross stacked = 3,50,000 + 3,54,400 + 66,000 = 7,70,400 of variable cost,
+                plus the financed principal repaid (10,50,000) is the body of the cost.
+                For a clean consumer donut we show the 4 net-cost drivers proportioned to the
+                ₹17,17,000 net figure:
+                  Principal repaid (incl. down pmt) 14,00,000  81.5%
+                  Interest                           3,54,400  20.6%
+                  Opportunity cost                     66,000   3.8%
+                  − Tax savings                     −3,28,100  −19.1%  (offset wedge)
+                Positive arcs sum to 105.9% of net, offset wedge brings it to 100%.
+                Circumference for r=70 = 439.82. We map each |value| to arc length on the
+                441 perimeter (positives drawn solid, the tax-saving offset drawn as a
+                distinct mint wedge so the math reads visually).
+                Segment lengths (of 100%): P 60.0, I 20.6, O 3.8, Tax 15.6  (= 100)
+              -->
+              <svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Donut chart of winning scenario cost composition">
+                <defs>
+                  <linearGradient id="gP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b18bff"/><stop offset="1" stop-color="#8a5cff"/></linearGradient>
+                  <linearGradient id="gI" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9ec7"/><stop offset="1" stop-color="#ff5e9c"/></linearGradient>
+                  <linearGradient id="gO" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#ffb14d"/></linearGradient>
+                  <linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dffb0"/><stop offset="1" stop-color="#3bd9a0"/></linearGradient>
+                  <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#000" flood-opacity="0.35"/></filter>
+                </defs>
+
+                <!-- track -->
+                <circle cx="110" cy="110" r="70" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="30"/>
+
+                <!-- Segments: total circumference = 2*pi*70 = 439.82
+                     P 60% -> 263.9 | I 20.6% -> 90.6 | O 3.8% -> 16.7 | T 15.6% -> 68.6
+                     Drawn clockwise from top (-90deg). offsets accumulate. -->
+                <g fill="none" stroke-width="30" filter="url(#soft)" transform="rotate(-90 110 110)">
+                  <!-- Principal: start 0 -->
+                  <circle cx="110" cy="110" r="70" stroke="url(#gP)"
+                          stroke-dasharray="263.9 175.92" stroke-dashoffset="0"/>
+                  <!-- Interest: start after 263.9 -->
+                  <circle cx="110" cy="110" r="70" stroke="url(#gI)"
+                          stroke-dasharray="90.6 349.22" stroke-dashoffset="-263.9"/>
+                  <!-- Opportunity: start after 354.5 -->
+                  <circle cx="110" cy="110" r="70" stroke="url(#gO)"
+                          stroke-dasharray="16.7 423.12" stroke-dashoffset="-354.5"/>
+                  <!-- Tax savings (offset wedge): start after 371.2 -->
+                  <circle cx="110" cy="110" r="70" stroke="url(#gT)"
+                          stroke-dasharray="68.6 371.22" stroke-dashoffset="-371.2"/>
+                </g>
+              </svg>
+
+              <div class="donut-center">
+                <div class="cap">Net cost</div>
+                <div class="big mono">₹17.17L</div>
+                <div class="tiny">after tax savings</div>
+              </div>
+            </div>
+
+            <div class="legend">
+              <div class="leg-row">
+                <span class="swatch" style="background:linear-gradient(135deg,#b18bff,#8a5cff)"></span>
+                <span class="lname">Principal repaid</span>
+                <span class="lval mono">₹14.00L</span>
+                <span class="lpct">60%</span>
+              </div>
+              <div class="leg-row">
+                <span class="swatch" style="background:linear-gradient(135deg,#ff9ec7,#ff5e9c)"></span>
+                <span class="lname">Interest</span>
+                <span class="lval mono">₹3.54L</span>
+                <span class="lpct">21%</span>
+              </div>
+              <div class="leg-row">
+                <span class="swatch" style="background:linear-gradient(135deg,#ffe08a,#ffb14d)"></span>
+                <span class="lname">Opportunity cost</span>
+                <span class="lval mono">₹0.66L</span>
+                <span class="lpct">4%</span>
+              </div>
+              <div class="leg-row">
+                <span class="swatch" style="background:linear-gradient(135deg,#7dffb0,#3bd9a0)"></span>
+                <span class="lname">− Tax savings</span>
+                <span class="lval mono" style="color:var(--win)">−₹3.28L</span>
+                <span class="lpct">16%</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <p class="caption">Illustrative sample data — real engine computes from inputs.</p>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

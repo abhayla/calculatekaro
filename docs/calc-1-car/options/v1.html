@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculator — Car · Loan vs Full payment</title>
+<style>
+  :root {
+    --bg: #f3f6ff;
+    --ink: #1a1442;
+    --ink-soft: #6b6790;
+    --ink-faint: #9c98bd;
+    --card: #ffffff;
+    --line: #ece9fb;
+    --violet: #7c3aed;
+    --indigo: #4f46e5;
+    --pink: #ec4899;
+    --coral: #fb7185;
+    --teal: #14b8a6;
+    --emerald: #10b981;
+    --amber: #f59e0b;
+    --sky: #38bdf8;
+    --winner: #10b981;
+    --shadow-sm: 0 2px 8px rgba(79,70,229,.07);
+    --shadow-md: 0 10px 30px rgba(79,70,229,.10);
+    --shadow-lg: 0 22px 55px rgba(79,70,229,.16);
+    --radius: 22px;
+    --radius-sm: 14px;
+    --mono: "SF Mono", "JetBrains Mono", "Roboto Mono", ui-monospace, "Cascadia Code", "Consolas", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: var(--sans);
+    color: var(--ink);
+    background:
+      radial-gradient(1100px 600px at 8% -8%, #ffe6f3 0%, rgba(255,230,243,0) 55%),
+      radial-gradient(1000px 620px at 100% 0%, #ddf2ff 0%, rgba(221,242,255,0) 55%),
+      radial-gradient(900px 700px at 50% 110%, #e7fff4 0%, rgba(231,255,244,0) 55%),
+      var(--bg);
+    min-height: 100vh;
+    padding: 28px;
+    line-height: 1.45;
+  }
+
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; letter-spacing: -0.02em; }
+
+  .shell { max-width: 1280px; margin: 0 auto; }
+
+  /* ---------- HEADER ---------- */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 18px; flex-wrap: wrap;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: var(--radius);
+    padding: 18px 26px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 24px;
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .logo {
+    width: 52px; height: 52px; border-radius: 16px;
+    background: linear-gradient(135deg, var(--violet), var(--pink) 55%, var(--coral));
+    display: grid; place-items: center;
+    box-shadow: 0 10px 24px rgba(236,72,153,.40);
+    flex-shrink: 0;
+  }
+  .logo svg { width: 28px; height: 28px; }
+  .brand h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; }
+  .brand p { font-size: 13.5px; color: var(--ink-soft); font-weight: 500; }
+  .live {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+    color: #047857; font-weight: 700; font-size: 12.5px;
+    padding: 8px 15px; border-radius: 999px;
+    border: 1px solid #a7f3d0;
+  }
+  .live .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--emerald);
+    box-shadow: 0 0 0 0 rgba(16,185,129,.55);
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); }
+    70% { box-shadow: 0 0 0 9px rgba(16,185,129,0); }
+    100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .grid { display: grid; grid-template-columns: 360px 1fr; gap: 24px; align-items: start; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .section-label {
+    font-size: 11.5px; font-weight: 800; letter-spacing: 1.4px;
+    text-transform: uppercase; color: var(--ink-faint);
+  }
+
+  /* ---------- INPUT PANEL ---------- */
+  .panel { padding: 24px; position: sticky; top: 28px; }
+  .panel-head { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .panel-head .chip {
+    width: 34px; height: 34px; border-radius: 11px;
+    background: linear-gradient(135deg, var(--indigo), var(--sky));
+    display: grid; place-items: center; color: #fff;
+    box-shadow: 0 8px 18px rgba(79,70,229,.35);
+  }
+  .panel-head .chip svg { width: 18px; height: 18px; }
+  .panel-head h2 { font-size: 16px; font-weight: 800; }
+
+  .field { margin-bottom: 16px; }
+  .field > label {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 12.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 7px;
+  }
+  .field > label .hint { font-weight: 600; color: var(--ink-faint); font-size: 11px; }
+  .input-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: #f8f8ff;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 13px 16px;
+    transition: border-color .18s, box-shadow .18s, background .18s;
+  }
+  .input-wrap:focus-within {
+    border-color: var(--violet);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(124,58,237,.12);
+  }
+  .input-wrap .sym { color: var(--ink-faint); font-weight: 700; font-size: 15px; }
+  .input-wrap input {
+    border: 0; background: transparent; outline: none; width: 100%;
+    font-family: var(--mono); font-variant-numeric: tabular-nums;
+    font-size: 18px; font-weight: 700; color: var(--ink); letter-spacing: -0.02em;
+  }
+  .input-wrap .suffix { color: var(--ink-faint); font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+  .note {
+    font-size: 11.5px; color: var(--ink-faint); margin-top: -8px; margin-bottom: 16px;
+    padding-left: 4px; display: flex; gap: 6px; align-items: center;
+  }
+  .note b { color: var(--indigo); font-family: var(--mono); }
+
+  /* range track decoration under tenure */
+  .track { height: 6px; border-radius: 999px; background: var(--line); margin-top: 11px; overflow: hidden; }
+  .track > i { display: block; height: 100%; width: 50%;
+    background: linear-gradient(90deg, var(--violet), var(--pink)); border-radius: 999px; }
+
+  /* ---------- ASSUMPTIONS (collapsible) ---------- */
+  .assump {
+    margin-top: 6px;
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+  }
+  details > summary {
+    list-style: none; cursor: pointer; user-select: none;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 14px;
+    background: linear-gradient(135deg, #f5f3ff, #fdf2f8);
+    border: 1px solid #efe9ff;
+    border-radius: var(--radius-sm);
+    font-weight: 800; font-size: 13.5px; color: var(--violet);
+  }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary .caret { transition: transform .22s ease; color: var(--violet); }
+  details[open] > summary .caret { transform: rotate(180deg); }
+  details > summary .left { display: flex; align-items: center; gap: 9px; }
+  details > summary .badge {
+    background: var(--violet); color: #fff; font-size: 10.5px; font-weight: 800;
+    padding: 2px 8px; border-radius: 999px;
+  }
+  .assump-body { padding: 6px 4px 2px; }
+  .arow {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 6px; border-bottom: 1px solid var(--line); font-size: 13px;
+  }
+  .arow:last-child { border-bottom: 0; }
+  .arow .k { color: var(--ink-soft); font-weight: 600; }
+  .arow .v { font-weight: 800; }
+  .arow .v.mono { font-family: var(--mono); }
+  .pill-yes {
+    background: #d1fae5; color: #047857; font-weight: 800; font-size: 11.5px;
+    padding: 3px 11px; border-radius: 999px;
+  }
+
+  /* ---------- MAIN ---------- */
+  .main { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+
+  .main-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .main-head h2 { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; }
+  .main-head p { font-size: 13px; color: var(--ink-soft); margin-top: 3px; }
+
+  /* scenario summary cards */
+  .scen-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .scen {
+    position: relative; overflow: hidden;
+    border-radius: 20px; padding: 18px 18px 20px;
+    background: var(--card); border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    transition: transform .18s, box-shadow .18s;
+  }
+  .scen:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  .scen .stripe { position: absolute; left: 0; top: 0; height: 5px; width: 100%; }
+  .scen.s1 .stripe { background: linear-gradient(90deg, var(--pink), var(--coral)); }
+  .scen.s2 .stripe { background: linear-gradient(90deg, var(--amber), #fbbf24); }
+  .scen.s3 .stripe { background: linear-gradient(90deg, var(--sky), var(--indigo)); }
+  .scen.s4 .stripe { background: linear-gradient(90deg, var(--emerald), var(--teal)); }
+
+  .scen .tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 800; letter-spacing: .3px;
+    padding: 5px 10px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .scen.s1 .tag { background: #fce7f3; color: #be185d; }
+  .scen.s2 .tag { background: #fef3c7; color: #b45309; }
+  .scen.s3 .tag { background: #e0f2fe; color: #0369a1; }
+  .scen.s4 .tag { background: #d1fae5; color: #047857; }
+  .scen .tag .ic { width: 13px; height: 13px; }
+
+  .scen .label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+  .scen .cost { font-size: 30px; font-weight: 800; margin-top: 8px; letter-spacing: -1px; }
+  .scen .cost .cur { font-size: 17px; font-weight: 700; color: var(--ink-faint); margin-right: 2px; }
+  .scen .sub { font-size: 11.5px; color: var(--ink-faint); margin-top: 5px; font-weight: 600; }
+
+  .scen.best {
+    border: 2px solid var(--winner);
+    box-shadow: 0 18px 44px rgba(16,185,129,.26);
+    background: linear-gradient(180deg, #ffffff, #f3fdf8);
+  }
+  .scen.best .best-badge {
+    position: absolute; top: 14px; right: 14px;
+    background: linear-gradient(135deg, var(--emerald), var(--teal));
+    color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .5px;
+    padding: 5px 11px; border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(16,185,129,.45);
+  }
+
+  /* ---------- BREAKDOWN TABLE ---------- */
+  .table-card { padding: 22px 22px 10px; overflow: hidden; }
+  .table-head { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+  .table-head .chip {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--pink), var(--violet));
+    display: grid; place-items: center; color: #fff;
+  }
+  .table-head .chip svg { width: 17px; height: 17px; }
+  .table-head h3 { font-size: 16px; font-weight: 800; }
+
+  .table-scroll { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
+  table { width: 100%; border-collapse: collapse; min-width: 640px; }
+  thead th {
+    text-align: right; padding: 12px 14px; font-size: 12px; font-weight: 800;
+    color: var(--ink); border-bottom: 2px solid var(--line); white-space: nowrap;
+  }
+  thead th:first-child { text-align: left; color: var(--ink-faint); font-weight: 700; }
+  thead th .sc-pill {
+    display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .3px;
+    padding: 4px 10px; border-radius: 999px; margin-bottom: 5px;
+  }
+  thead th.h1 .sc-pill { background: #fce7f3; color: #be185d; }
+  thead th.h2 .sc-pill { background: #fef3c7; color: #b45309; }
+  thead th.h3 .sc-pill { background: #e0f2fe; color: #0369a1; }
+  thead th.h4 .sc-pill { background: #d1fae5; color: #047857; }
+  thead th .h-sub { display: block; font-size: 11px; color: var(--ink-faint); font-weight: 600; }
+
+  tbody td {
+    text-align: right; padding: 13px 14px; font-size: 14px; font-weight: 700;
+    border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  tbody td:first-child {
+    text-align: left; color: var(--ink-soft); font-weight: 700; font-size: 13px;
+  }
+  tbody tr:hover td { background: #faf9ff; }
+  td.winner-col { background: #f0fdf8; }
+  tbody tr:hover td.winner-col { background: #e7fbf2; }
+
+  .save { color: var(--emerald); }
+  .dash { color: var(--ink-faint); font-weight: 600; }
+
+  tbody tr.net td {
+    border-top: 2px solid var(--ink);
+    border-bottom: 0;
+    font-size: 16px; font-weight: 800; padding-top: 16px; padding-bottom: 18px;
+  }
+  tbody tr.net td:first-child { color: var(--ink); font-size: 13.5px; }
+  tbody tr.net td.winner-col {
+    color: var(--emerald); background: #e7fbf2;
+    position: relative;
+  }
+  tbody tr.net td.winner-col::after {
+    content: "★ BEST"; position: absolute; top: 2px; right: 14px;
+    font-size: 9px; font-weight: 800; color: var(--emerald); letter-spacing: .5px;
+  }
+
+  /* ---------- BAR CHART ---------- */
+  .chart-card { padding: 22px; }
+  .chart-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .chart-head .left { display: flex; align-items: center; gap: 10px; }
+  .chart-head .chip {
+    width: 32px; height: 32px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--teal), var(--sky));
+    display: grid; place-items: center; color: #fff;
+  }
+  .chart-head .chip svg { width: 17px; height: 17px; }
+  .chart-head h3 { font-size: 16px; font-weight: 800; }
+  .chart-head .unit { font-size: 12px; color: var(--ink-faint); font-weight: 700; }
+  .chart-wrap { width: 100%; overflow-x: auto; }
+  svg.chart { width: 100%; min-width: 560px; height: auto; display: block; }
+  .axis-line { stroke: var(--line); stroke-width: 1.5; }
+  .grid-line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 5; }
+  .axis-label { font-family: var(--mono); font-size: 12px; fill: var(--ink-faint); font-weight: 600; }
+  .bar-val { font-family: var(--mono); font-size: 13px; font-weight: 800; }
+  .bar-cat { font-size: 13px; font-weight: 800; fill: var(--ink); }
+  .bar-cat-sub { font-size: 11px; font-weight: 600; fill: var(--ink-faint); }
+  .chart-bar { transition: opacity .2s; }
+  .chart-bar:hover { opacity: .82; }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .legend .item { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+  .legend .swatch { width: 14px; height: 14px; border-radius: 5px; }
+
+  .caption {
+    margin-top: 18px; text-align: center; font-size: 12px; color: var(--ink-faint);
+    font-style: italic; font-weight: 500;
+  }
+  .caption b { font-style: normal; font-weight: 700; color: var(--ink-soft); }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1080px) {
+    .grid { grid-template-columns: 1fr; }
+    .panel { position: static; }
+    .scen-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    body { padding: 14px; }
+    .scen-grid { grid-template-columns: 1fr; }
+    .scen .cost { font-size: 27px; }
+    .topbar { padding: 16px 18px; }
+    .brand h1 { font-size: 21px; }
+    .panel, .table-card, .chart-card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="2" width="18" height="20" rx="3.5" fill="#fff" opacity=".22"/>
+          <rect x="6" y="5" width="12" height="4.2" rx="1.4" fill="#fff"/>
+          <circle cx="8" cy="13" r="1.5" fill="#fff"/><circle cx="12" cy="13" r="1.5" fill="#fff"/><circle cx="16" cy="13" r="1.5" fill="#fff"/>
+          <circle cx="8" cy="17.5" r="1.5" fill="#fff"/><circle cx="12" cy="17.5" r="1.5" fill="#fff"/>
+          <rect x="14.6" y="16" width="3" height="3" rx="1" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Calculator</h1>
+        <p>Car — Loan vs Full payment · Person vs Company</p>
+      </div>
+    </div>
+    <div class="live"><span class="dot"></span> Live</div>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT INPUT PANEL -->
+    <aside class="card panel">
+      <div class="panel-head">
+        <span class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h10"/>
+          </svg>
+        </span>
+        <h2>Inputs</h2>
+      </div>
+
+      <div class="field">
+        <label>Car price <span class="hint">on-road</span></label>
+        <div class="input-wrap">
+          <span class="sym">₹</span>
+          <input class="num" value="17,50,000" inputmode="numeric" aria-label="Car price">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Loan amount</label>
+        <div class="input-wrap">
+          <span class="sym">₹</span>
+          <input class="num" value="14,00,000" inputmode="numeric" aria-label="Loan amount">
+        </div>
+      </div>
+      <p class="note">Down payment = price − loan = <b>₹3,50,000</b></p>
+
+      <div class="field">
+        <label>Interest rate</label>
+        <div class="input-wrap">
+          <input class="num" value="9.25" inputmode="decimal" aria-label="Interest rate">
+          <span class="suffix">% p.a.</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Tenure <span class="hint">5 years</span></label>
+        <div class="input-wrap">
+          <input class="num" value="60" inputmode="numeric" aria-label="Tenure">
+          <span class="suffix">months</span>
+        </div>
+        <div class="track" aria-hidden="true"><i></i></div>
+      </div>
+
+      <!-- COLLAPSIBLE ASSUMPTIONS -->
+      <div class="assump">
+        <details open>
+          <summary>
+            <span class="left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Assumptions
+            </span>
+            <span style="display:flex;align-items:center;gap:8px;">
+              <span class="badge">6</span>
+              <span class="caret">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+              </span>
+            </span>
+          </summary>
+          <div class="assump-body">
+            <div class="arow"><span class="k">Person has income</span><span class="pill-yes">Yes</span></div>
+            <div class="arow"><span class="k">Company in profit</span><span class="pill-yes">Yes</span></div>
+            <div class="arow"><span class="k">Corporate tax</span><span class="v mono">25.17%</span></div>
+            <div class="arow"><span class="k">Depreciation (WDV)</span><span class="v mono">15%</span></div>
+            <div class="arow"><span class="k">Opportunity cost of cash</span><span class="v mono">8%</span></div>
+            <div class="arow"><span class="k">Currency · Region</span><span class="v">INR · India</span></div>
+          </div>
+        </details>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <div class="main-head">
+        <div>
+          <h2>Net effective cost by scenario</h2>
+          <p>Lower is better — the winner saves you the most over 5 years.</p>
+        </div>
+        <span class="section-label">4 scenarios</span>
+      </div>
+
+      <!-- SCENARIO CARDS -->
+      <section class="scen-grid">
+        <article class="scen s1">
+          <span class="stripe"></span>
+          <span class="tag">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+            Person · Cash
+          </span>
+          <div class="label">Net effective cost</div>
+          <div class="cost num"><span class="cur">₹</span>21.65<span style="font-size:18px;color:var(--ink-faint);">L</span></div>
+          <div class="sub">Full payment, no financing</div>
+        </article>
+
+        <article class="scen s2">
+          <span class="stripe"></span>
+          <span class="tag">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+            Person · Loan
+          </span>
+          <div class="label">Net effective cost</div>
+          <div class="cost num"><span class="cur">₹</span>20.10<span style="font-size:18px;color:var(--ink-faint);">L</span></div>
+          <div class="sub">EMI ₹29,240 · 60 mo</div>
+        </article>
+
+        <article class="scen s3">
+          <span class="stripe"></span>
+          <span class="tag">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            Company · Cash
+          </span>
+          <div class="label">Net effective cost</div>
+          <div class="cost num"><span class="cur">₹</span>18.91<span style="font-size:18px;color:var(--ink-faint);">L</span></div>
+          <div class="sub">Depreciation tax shield</div>
+        </article>
+
+        <article class="scen s4 best">
+          <span class="stripe"></span>
+          <span class="best-badge">★ BEST</span>
+          <span class="tag">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            Company · Loan
+          </span>
+          <div class="label">Net effective cost</div>
+          <div class="cost num"><span class="cur">₹</span>17.17<span style="font-size:18px;color:var(--emerald);">L</span></div>
+          <div class="sub">Depreciation + interest shield</div>
+        </article>
+      </section>
+
+      <!-- BREAKDOWN TABLE -->
+      <section class="card table-card">
+        <div class="table-head">
+          <span class="chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12M15 9v12"/></svg>
+          </span>
+          <h3>Cost breakdown</h3>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Component</th>
+                <th class="h1"><span class="sc-pill">Person · Cash</span></th>
+                <th class="h2"><span class="sc-pill">Person · Loan</span></th>
+                <th class="h3"><span class="sc-pill">Company · Cash</span></th>
+                <th class="h4"><span class="sc-pill">Company · Loan</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Down payment</td>
+                <td class="num">17,50,000</td>
+                <td class="num">3,50,000</td>
+                <td class="num">17,50,000</td>
+                <td class="num winner-col">3,50,000</td>
+              </tr>
+              <tr>
+                <td>Monthly EMI</td>
+                <td class="dash">—</td>
+                <td class="num">29,240</td>
+                <td class="dash">—</td>
+                <td class="num winner-col">29,240</td>
+              </tr>
+              <tr>
+                <td>Total interest</td>
+                <td class="num">0</td>
+                <td class="num">3,54,400</td>
+                <td class="num">0</td>
+                <td class="num winner-col">3,54,400</td>
+              </tr>
+              <tr>
+                <td>Depreciation tax saved</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num save">−2,38,900</td>
+                <td class="num winner-col save">−2,38,900</td>
+              </tr>
+              <tr>
+                <td>Interest tax saved</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num">0</td>
+                <td class="num winner-col save">−89,200</td>
+              </tr>
+              <tr>
+                <td>Opportunity cost of cash</td>
+                <td class="num">4,15,000</td>
+                <td class="num">66,000</td>
+                <td class="num">4,15,000</td>
+                <td class="num winner-col">66,000</td>
+              </tr>
+              <tr class="net">
+                <td>NET EFFECTIVE COST</td>
+                <td class="num">21,65,000</td>
+                <td class="num">20,10,000</td>
+                <td class="num">18,91,000</td>
+                <td class="num winner-col">17,17,000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- BAR CHART -->
+      <section class="card chart-card">
+        <div class="chart-head">
+          <div class="left">
+            <span class="chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+            </span>
+            <h3>Net cost per scenario</h3>
+          </div>
+          <span class="unit">₹ in lakhs · lower = better</span>
+        </div>
+
+        <div class="chart-wrap">
+          <!-- Hand-coded inline SVG grouped vertical bar chart.
+               Plot area: x 70..760, y 30..300 (baseline y=300). Scale: 0..24L over 270px => 11.25px per L. -->
+          <svg class="chart" viewBox="0 0 800 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Grouped vertical bar chart of net effective cost per scenario">
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fb7185"/><stop offset="1" stop-color="#ec4899"/></linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+              <linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#4f46e5"/></linearGradient>
+              <linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#10b981"/></linearGradient>
+            </defs>
+
+            <!-- gridlines + y axis labels (0,6,12,18,24 L) -->
+            <!-- y for value v = 300 - v*11.25 -->
+            <g>
+              <line class="axis-line" x1="70" y1="300" x2="770" y2="300"/>
+
+              <line class="grid-line" x1="70" y1="232.5" x2="770" y2="232.5"/>
+              <line class="grid-line" x1="70" y1="165" x2="770" y2="165"/>
+              <line class="grid-line" x1="70" y1="97.5" x2="770" y2="97.5"/>
+              <line class="grid-line" x1="70" y1="30" x2="770" y2="30"/>
+
+              <text class="axis-label" x="58" y="305" text-anchor="end">0</text>
+              <text class="axis-label" x="58" y="237" text-anchor="end">6</text>
+              <text class="axis-label" x="58" y="169.5" text-anchor="end">12</text>
+              <text class="axis-label" x="58" y="102" text-anchor="end">18</text>
+              <text class="axis-label" x="58" y="34.5" text-anchor="end">24</text>
+            </g>
+
+            <!-- Bar 1: Person·Cash = 21.65L -> h=243.56, y=56.44, center x=160 -->
+            <g>
+              <rect class="chart-bar" x="115" y="56.4" width="90" height="243.6" rx="9" fill="url(#g1)"/>
+              <text class="bar-val" x="160" y="46" text-anchor="middle" fill="#be185d">₹21.65L</text>
+              <text class="bar-cat" x="160" y="324" text-anchor="middle">Person</text>
+              <text class="bar-cat-sub" x="160" y="342" text-anchor="middle">Cash</text>
+            </g>
+
+            <!-- Bar 2: Person·Loan = 20.10L -> h=226.13, y=73.87, center x=320 -->
+            <g>
+              <rect class="chart-bar" x="275" y="73.9" width="90" height="226.1" rx="9" fill="url(#g2)"/>
+              <text class="bar-val" x="320" y="63" text-anchor="middle" fill="#b45309">₹20.10L</text>
+              <text class="bar-cat" x="320" y="324" text-anchor="middle">Person</text>
+              <text class="bar-cat-sub" x="320" y="342" text-anchor="middle">Loan</text>
+            </g>
+
+            <!-- Bar 3: Company·Cash = 18.91L -> h=212.74, y=87.26, center x=480 -->
+            <g>
+              <rect class="chart-bar" x="435" y="87.3" width="90" height="212.7" rx="9" fill="url(#g3)"/>
+              <text class="bar-val" x="480" y="76" text-anchor="middle" fill="#0369a1">₹18.91L</text>
+              <text class="bar-cat" x="480" y="324" text-anchor="middle">Company</text>
+              <text class="bar-cat-sub" x="480" y="342" text-anchor="middle">Cash</text>
+            </g>
+
+            <!-- Bar 4: Company·Loan = 17.17L (WINNER) -> h=193.16, y=106.84, center x=640 -->
+            <g>
+              <rect class="chart-bar" x="595" y="106.8" width="90" height="193.2" rx="9" fill="url(#g4)"/>
+              <rect x="595" y="106.8" width="90" height="193.2" rx="9" fill="none" stroke="#047857" stroke-width="2.5"/>
+              <text class="bar-val" x="640" y="95" text-anchor="middle" fill="#047857">₹17.17L</text>
+              <text x="640" y="79" text-anchor="middle" font-size="11" font-weight="800" fill="#047857">★ BEST</text>
+              <text class="bar-cat" x="640" y="324" text-anchor="middle">Company</text>
+              <text class="bar-cat-sub" x="640" y="342" text-anchor="middle">Loan</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="legend">
+          <div class="item"><span class="swatch" style="background:linear-gradient(135deg,#fb7185,#ec4899)"></span> Person · Cash</div>
+          <div class="item"><span class="swatch" style="background:linear-gradient(135deg,#fbbf24,#f59e0b)"></span> Person · Loan</div>
+          <div class="item"><span class="swatch" style="background:linear-gradient(135deg,#38bdf8,#4f46e5)"></span> Company · Cash</div>
+          <div class="item"><span class="swatch" style="background:linear-gradient(135deg,#34d399,#10b981)"></span> Company · Loan <b style="color:var(--emerald)">★</b></div>
+        </div>
+
+        <p class="caption"><b>Illustrative sample data</b> — real engine computes from inputs.</p>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
