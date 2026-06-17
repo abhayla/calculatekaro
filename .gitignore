@@ -10,3 +10,4 @@ test-results/
 test-evidence/
 .workflows/
 .pipeline/
+node_modules/
