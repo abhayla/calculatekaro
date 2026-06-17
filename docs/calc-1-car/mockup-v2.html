@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Car Buy Calculator v2 — Total Cost of Ownership (G1 mockup)</title>
+<style>
+:root{
+  --bg:#f3f6ff;--ink:#1a1442;--ink-soft:#5c5980;--ink-faint:#9c98bd;--card:#fff;
+  --line:#ece9fb;--line2:#ddd8f5;--violet:#9c7bf0;--indigo:#7b78e8;--pink:#ef9bc8;
+  --coral:#fda4b0;--teal:#5fc9bd;--emerald:#54c79f;--amber:#f6c267;--sky:#8fd4f5;
+  --winner:#54c79f;--shadow-sm:0 2px 10px rgba(124,110,200,.05);
+  --shadow-md:0 12px 32px rgba(124,110,200,.09);--radius:20px;--radius-sm:14px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);min-height:100vh;padding:26px;line-height:1.45;
+  background:radial-gradient(1100px 600px at 8% -8%,#fbeef5 0%,rgba(251,238,245,0) 55%),
+  radial-gradient(1000px 620px at 100% 0%,#eaf5fd 0%,rgba(234,245,253,0) 55%),
+  radial-gradient(900px 700px at 50% 115%,#eefbf5 0%,rgba(238,251,245,0) 55%),var(--bg);}
+.num{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.shell{max-width:1320px;margin:0 auto}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);
+  border-radius:var(--radius);padding:18px 26px;box-shadow:var(--shadow-md);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;
+  background:linear-gradient(135deg,var(--violet),var(--pink) 55%,var(--coral));
+  box-shadow:0 10px 24px rgba(239,155,200,.32);color:#fff;font-size:26px}
+.brand h1{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.brand p{font-size:13px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+.head-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctx-pill{font-size:12px;font-weight:700;color:var(--ink-soft);border:1px solid var(--line2);
+  border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.7)}
+.live{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+  color:#047857;font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;border:1px solid #a7f3d0}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.section-label{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-faint)}
+.panel{padding:22px;position:sticky;top:26px;max-height:calc(100vh - 52px);overflow-y:auto}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel-head .chip{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;font-size:17px;
+  background:linear-gradient(135deg,var(--indigo),var(--sky));box-shadow:0 8px 18px rgba(123,120,232,.28)}
+.panel-head h2{font-size:16px;font-weight:800}
+.field{margin-bottom:14px}
+.field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;
+  font-weight:700;color:var(--ink-soft);margin-bottom:7px}
+.field>label b{color:var(--ink);font-weight:800}
+.input-wrap{display:flex;align-items:center;gap:8px;background:#f8f8ff;border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);padding:11px 14px;transition:.18s}
+.input-wrap:focus-within{border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+.input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:14px}
+.input-wrap input{border:0;background:transparent;outline:none;width:100%;font-size:16px;font-weight:700;
+  color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums}
+.input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:12px;white-space:nowrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+details.assump{margin:6px 0 14px}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  padding:11px 13px;background:linear-gradient(135deg,#f5f3ff,#fdf2f8);border:1px solid #efe9ff;
+  border-radius:var(--radius-sm);font-weight:800;font-size:13px;color:var(--violet)}
+details>summary::-webkit-details-marker{display:none}
+.assump-body{padding:10px 4px 2px}
+.arow{display:flex;align-items:center;justify-content:space-between;padding:8px 6px;border-bottom:1px solid var(--line);font-size:12.5px}
+.arow:last-child{border-bottom:0}.arow .k{color:var(--ink-soft);font-weight:600}
+.arow .ainput{display:flex;align-items:center;gap:4px;background:#f8f8ff;border:1.5px solid var(--line);border-radius:9px;padding:3px 8px}
+.arow .ainput input{border:0;background:transparent;outline:none;width:62px;text-align:right;font-size:12.5px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+.arow .ainput .suffix{color:var(--ink-faint);font-weight:700;font-size:11px}
+.sub-label{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin:12px 4px 4px}
+.selector{margin-top:6px;border-top:1px dashed var(--line);padding-top:16px}
+.sel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.sel-top .mini{font-size:11px;font-weight:700;color:var(--indigo);cursor:pointer;background:none;border:0;font-family:var(--sans)}
+.actor{border:1px solid var(--line);border-radius:var(--radius-sm);margin-bottom:9px;overflow:hidden}
+.actor-h{display:flex;align-items:center;gap:9px;padding:10px 12px;background:#faf9ff}
+.actor-h .an{font-size:12.5px;font-weight:800;color:var(--ink)}
+.actor-h .anote{font-size:10.5px;font-weight:600;color:var(--ink-faint);margin-left:auto;text-align:right}
+.fins{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px 12px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;
+  border:1.5px solid var(--line2);border-radius:999px;padding:6px 12px;background:#fff;transition:.15s;user-select:none}
+.chk:hover{border-color:var(--violet)}
+.chk input{accent-color:var(--violet);width:14px;height:14px;cursor:pointer}
+.chk.on{border-color:var(--violet);background:#f5f3ff;color:var(--violet)}
+.chk .sw{width:10px;height:10px;border-radius:3px}
+.main{display:flex;flex-direction:column;gap:22px;min-width:0}
+.sec-title{display:flex;align-items:center;gap:12px}
+.sec-title h3{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.sec-title small{color:var(--ink-faint);font-size:11.5px;font-weight:600}
+.sec-title .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--indigo)}
+.kpi.k-win::before{background:var(--emerald)}.kpi.k-save::before{background:var(--teal)}
+.kpi.k-cmp::before{background:var(--violet)}.kpi.k-slab::before{background:var(--amber)}
+.kpi .klabel{font-size:10.5px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-faint);font-weight:800}
+.kpi .kval{font-size:20px;font-weight:800;margin-top:7px;letter-spacing:-.4px}
+.kpi .ksub{font-size:11px;color:var(--ink-faint);margin-top:3px;font-weight:600}
+.rankrow{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.rankrow .rlabel{width:220px;flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:8px}
+.rankrow .rlabel .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.rbar-track{flex:1;height:26px;background:#f5f3ff;border-radius:8px;overflow:hidden;position:relative}
+.rbar{height:100%;border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+  color:#fff;font-size:12px;font-weight:800;min-width:64px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.rbar.win{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
+.wintag{font-size:9.5px;font-weight:900;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;padding:3px 8px;border-radius:999px;margin-left:6px}
+.scen{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.scard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:17px;overflow:hidden;box-shadow:var(--shadow-sm);transition:.18s}
+.scard:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.scard .bar{position:absolute;top:0;left:0;right:0;height:5px}
+.scard.win{border:2px solid var(--winner);background:linear-gradient(180deg,#fff,#f5fdf9)}
+.scard .stag{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;background:#f1eefb;color:var(--ink-soft)}
+.scard h4{margin:12px 0 1px;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+.scard .sml{font-size:11px;color:var(--ink-faint);font-weight:600}
+.scard .big{font-size:25px;font-weight:800;margin-top:11px;letter-spacing:-1px}
+.scard .delta{margin-top:6px;font-size:11.5px;font-weight:800}
+.delta.up{color:var(--coral)}.delta.best{color:var(--emerald)}
+.best-badge{position:absolute;top:13px;right:13px;background:linear-gradient(135deg,var(--emerald),var(--teal));
+  color:#fff;font-size:10px;font-weight:800;padding:5px 10px;border-radius:999px;box-shadow:0 6px 16px rgba(84,199,159,.32)}
+.chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow-sm)}
+.chart-card h3{font-size:15px;font-weight:800;margin-bottom:2px}
+.chart-card .csub{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-bottom:16px}
+.table-scroll{overflow-x:auto}
+table.bd{width:100%;border-collapse:collapse;min-width:540px}
+table.bd thead th{text-align:right;padding:11px 13px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+table.bd thead th:first-child{text-align:left;color:var(--ink-faint)}
+table.bd thead th .sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+table.bd tbody td{text-align:right;padding:10px 13px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+table.bd tbody td:first-child{text-align:left;color:var(--ink-soft);font-weight:700;font-size:12.5px}
+table.bd tbody tr:hover td{background:#faf9ff}
+table.bd tbody tr.group td{background:#faf9ff;color:var(--ink-faint);font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:7px 13px}
+.save-c{color:var(--emerald);font-weight:800}.dash{color:var(--ink-faint)}
+table.bd tbody tr.net td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:800;padding-top:14px}
+table.bd tbody tr.net td:first-child{color:var(--ink);text-transform:uppercase;letter-spacing:.5px;font-size:12px}
+.empty{padding:50px 20px;text-align:center;color:var(--ink-faint);font-weight:600}
+.callout{font-size:12px;color:var(--ink-soft);font-weight:600;background:#f5fdf9;border:1px solid #bbf3da;border-radius:12px;padding:12px 14px;margin-top:4px}
+.callout b{color:#047857}
+.flag{font-size:11px;color:#92722a;font-weight:600;background:#fef6e3;border:1px solid #f6e0a8;border-radius:10px;padding:9px 12px;margin-top:14px}
+.line-svg text{font-family:var(--sans)}
+@media(max-width:1080px){.grid{grid-template-columns:1fr}.panel{position:static;max-height:none}.kpis{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){body{padding:14px}.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">🚗</div>
+      <div><h1>Car Buy Calculator <span style="font-size:14px;color:var(--violet)">v2</span></h1>
+      <p>Net after-tax <b>cost of owning + running</b> a car — India, FY25-26</p></div>
+    </div>
+    <div class="head-pills">
+      <span class="ctx-pill">🇮🇳 INR · after-tax TCO</span>
+      <span class="ctx-pill" id="pill-count">6 scenarios</span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <aside class="card panel">
+      <div class="panel-head"><div class="chip">⚙️</div><h2>Inputs</h2></div>
+
+      <div class="field"><label>Car price (ex-showroom) <b id="l-price">₹20,00,000</b></label>
+        <div class="input-wrap"><span class="sym">₹</span><input id="price" type="number" value="2000000"/><span class="suffix">ex-showroom</span></div></div>
+      <div class="field"><label>Loan amount <b id="l-loan">₹15,00,000</b></label>
+        <div class="input-wrap"><span class="sym">₹</span><input id="loan" type="number" value="1500000"/><span class="suffix">financed</span></div></div>
+      <div class="row2">
+        <div class="field"><label>Interest</label><div class="input-wrap"><input id="rate" type="number" value="9.5" step="0.1"/><span class="suffix">% p.a.</span></div></div>
+        <div class="field"><label>Tenure</label><div class="input-wrap"><input id="tenure" type="number" value="72"/><span class="suffix">months</span></div></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label>Hold for</label><div class="input-wrap"><input id="years" type="number" value="6"/><span class="suffix">years</span></div></div>
+        <div class="field"><label>Tax slab</label><div class="input-wrap"><input id="slab" type="number" value="30"/><span class="suffix">%</span></div></div>
+      </div>
+      <div class="field"><label>Business use <b id="l-biz">100%</b></label>
+        <div class="input-wrap"><input id="biz" type="number" value="100"/><span class="suffix">% (business actors)</span></div></div>
+
+      <details class="assump" open>
+        <summary><span>📌 Assumptions &amp; running costs</span><span>▾</span></summary>
+        <div class="assump-body">
+          <div class="sub-label">Running costs (per year)</div>
+          <div class="arow"><span class="k">Fuel / yr</span><span class="ainput"><span style="color:var(--ink-faint);font-size:11px">₹</span><input id="fuel" type="number" value="90000"/></span></div>
+          <div class="arow"><span class="k">Maintenance (yr 1)</span><span class="ainput"><span style="color:var(--ink-faint);font-size:11px">₹</span><input id="maint" type="number" value="10000"/><span class="suffix">+25%/yr</span></span></div>
+          <div class="arow"><span class="k">Insurance (yr 1)</span><span class="ainput"><span style="color:var(--ink-faint);font-size:11px">₹</span><input id="ins" type="number" value="40000"/><span class="suffix">−10%/yr</span></span></div>
+          <div class="arow"><span class="k">Tolls / parking / yr</span><span class="ainput"><span style="color:var(--ink-faint);font-size:11px">₹</span><input id="misc" type="number" value="12000"/></span></div>
+          <div class="sub-label">One-time &amp; financial</div>
+          <div class="arow"><span class="k">GST in price (18/40/5 EV)</span><span class="ainput"><input id="gst" type="number" value="40"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">Road tax (of price)</span><span class="ainput"><input id="roadtax" type="number" value="10"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">Lease rental / yr (of price)</span><span class="ainput"><input id="lease" type="number" value="28"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">Company tax rate</span><span class="ainput"><input id="corp" type="number" value="25.17"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">Opportunity cost</span><span class="ainput"><input id="opp" type="number" value="8"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">Resale drop / yr</span><span class="ainput"><input id="resaledrop" type="number" value="15"/><span class="suffix">%</span></span></div>
+          <div class="arow"><span class="k">CTC perquisite / mo</span><span class="ainput"><span style="color:var(--ink-faint);font-size:11px">₹</span><input id="perq" type="number" value="2400"/></span></div>
+        </div>
+      </details>
+
+      <div class="selector">
+        <div class="sel-top"><span class="section-label">Scenarios to compare</span>
+          <button class="mini" id="btn-clear">clear all</button></div>
+        <div id="actor-list"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="kpis">
+        <div class="kpi k-win"><div class="klabel">Cheapest to own</div><div class="kval" id="kpi-win">—</div><div class="ksub" id="kpi-win-sub"></div></div>
+        <div class="kpi k-save"><div class="klabel">You save vs costliest</div><div class="kval" id="kpi-save">—</div><div class="ksub" id="kpi-save-sub"></div></div>
+        <div class="kpi k-cmp"><div class="klabel">Comparing</div><div class="kval" id="kpi-cmp">—</div><div class="ksub" id="kpi-cmp-sub">over hold period</div></div>
+        <div class="kpi k-slab"><div class="klabel">Effective interest</div><div class="kval" id="kpi-eff">—</div><div class="ksub" id="kpi-eff-sub">after tax set-off</div></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="sec-title" style="margin-bottom:16px"><h3>Ranked by net cost of ownership</h3><small>acquisition + running − tax shields − resale</small><span class="line"></span></div>
+        <div id="ranks"></div>
+        <div class="callout" id="insight">—</div>
+      </div>
+
+      <div>
+        <div class="sec-title" style="margin-bottom:16px"><h3>Scenario cards</h3><small>only what you checked</small><span class="line"></span></div>
+        <div class="scen" id="cards"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="sec-title" style="margin-bottom:6px"><h3>Cumulative cost vs years owned</h3><small>running costs pile up; resale recovers at exit</small><span class="line"></span></div>
+        <div class="csub">Each line = total net spend if you sell at that year. Where lines cross, the cheaper choice flips.</div>
+        <svg id="line" class="line-svg" width="100%" height="250" viewBox="0 0 760 250" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="chart-card table-scroll">
+        <div class="sec-title" style="margin-bottom:16px"><h3>Full TCO breakdown</h3><small>columns = your selected scenarios · over the hold period</small><span class="line"></span></div>
+        <table class="bd"><thead id="thead"></thead><tbody id="tbody"></tbody></table>
+        <div class="flag">⚠ Mockup-level figures for G1 layout sign-off. Running-cost curves, perquisite rules (draft 2026), depreciation blocks, GST ITC eligibility and business STCG-on-exit are modeled simply here — the TDD build implements each per-actor rule precisely, with tests + source citations (see VALUE-AND-USE-CASES.md).</div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script>
+// 9 actors. Each financing checkbox = one scenario. Flags drive the per-actor tax treatment.
+const ACTORS = [
+  {id:'sal', name:'Salaried — personal', note:'no tax benefit', dep:0, deductsDep:false, deductsInt:false, deductsOpex:false, biz:false, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease']]},
+  {id:'ctc', name:'Salaried — employer / CTC car', note:'employer owns + runs it; you pay perquisite tax only', special:'ctc', fins:[['ctc','Employer-provided']]},
+  {id:'se',  name:'Self-employed / proprietor', note:'15% WDV; opex+interest deductible × biz-use', dep:.15, deductsDep:true, deductsInt:true, deductsOpex:true, biz:true, slabBased:true, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease'],['presumptive','Presumptive 44AD']]},
+  {id:'llp', name:'Partnership / LLP', note:'flat 30%; full deductions', dep:.15, deductsDep:true, deductsInt:true, deductsOpex:true, biz:true, rate:.30, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease']]},
+  {id:'co',  name:'Company (Pvt Ltd)', note:'15% WDV · 25.17%', dep:.15, deductsDep:true, deductsInt:true, deductsOpex:true, biz:true, useCorp:true, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease']]},
+  {id:'huf', name:'HUF (business income)', note:'slab-rated; full deductions', dep:.15, deductsDep:true, deductsInt:true, deductsOpex:true, biz:true, slabBased:true, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease']]},
+  {id:'hire',name:'Hire / transport business', note:'30% depr + GST ITC on vehicle', dep:.30, deductsDep:true, deductsInt:true, deductsOpex:true, biz:true, gstItc:true, rate:.30, fins:[['loan','Loan'],['cash','Full cash'],['lease','Lease']]},
+  {id:'driver',name:'Owner-driver (gig cab · 44AE)', note:'presumptive 44AE: deemed income, no separate deductions', dep:0, deductsDep:false, deductsInt:false, deductsOpex:false, biz:true, presumptive:true, fins:[['loan','Loan'],['cash','Full cash']]},
+  {id:'trust',name:'Trust / NGO (exempt)', note:'Sec 11(6); exempt → no rate arbitrage', dep:0, deductsDep:false, deductsInt:false, deductsOpex:false, biz:false, fins:[['loan','Loan'],['cash','Full cash']]},
+  {id:'dealer',name:'Car dealer (inventory)', note:'stock; full GST ITC, no depreciation', special:'dealer', gstItc:true, fins:[['stock','As stock']]},
+];
+const PALETTE=['#fda4b0','#f6c267','#8fd4f5','#54c79f','#9c7bf0','#5fc9bd','#ef9bc8','#7b78e8','#f0a868','#67c2a0','#c08fe0','#6fb8e8'];
+const DEFAULT_ON = new Set(['sal:cash','co:loan','co:lease','ctc:ctc','se:loan','hire:loan']);
+const selected = new Set(DEFAULT_ON);
+
+const $=id=>document.getElementById(id);
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inrShort=n=>{n=Math.round(n);const a=Math.abs(n);const s=n<0?'−':'';if(a>=1e7)return s+'₹'+(a/1e7).toFixed(2)+'Cr';if(a>=1e5)return s+'₹'+(a/1e5).toFixed(2)+'L';return s+'₹'+a.toLocaleString('en-IN');};
+
+function emi(p,rate,m){if(p<=0||m<=0)return 0;const r=rate/12/100;if(r===0)return p/m;const f=Math.pow(1+r,m);return p*r*f/(f-1);}
+function wdv(base,rate,years){let v=base,t=0;for(let y=1;y<=years;y++){const yr=(y===1?rate/2:rate);const d=v*yr;t+=d;v-=d;}return t;}
+
+function I(){return{price:+$('price').value||0,loan:+$('loan').value||0,rate:+$('rate').value||0,
+  tenure:+$('tenure').value||1,years:Math.max(1,+$('years').value||1),slab:(+$('slab').value||0)/100,
+  biz:(+$('biz').value||0)/100,fuel:+$('fuel').value||0,maint:+$('maint').value||0,ins:+$('ins').value||0,
+  misc:+$('misc').value||0,gst:(+$('gst').value||0)/100,roadtax:(+$('roadtax').value||0)/100,lease:(+$('lease').value||0)/100,corp:(+$('corp').value||0)/100,
+  opp:(+$('opp').value||0)/100,resaledrop:(+$('resaledrop').value||0)/100,perq:+$('perq').value||0};}
+
+// running cost for a single year y (1-based): maintenance escalates, insurance declines
+function opexYear(inp,y){
+  const maint=inp.maint*Math.pow(1.25,y-1);
+  const ins=inp.ins*Math.pow(0.90,Math.min(y-1,5));
+  return inp.fuel+maint+ins+inp.misc;
+}
+function opexTotal(inp,h){let t=0;for(let y=1;y<=h;y++)t+=opexYear(inp,y);return t;}
+
+// full net-after-tax TCO for one scenario over h years
+function compute(actor,fin,inp,h){
+  const taxRate=actor.useCorp?inp.corp:(actor.rate||inp.slab);
+  const buse=actor.biz?inp.biz:1;
+  const gstEmb=inp.price*inp.gst/(1+inp.gst);
+  const roadTax=inp.price*inp.roadtax;
+  const tcs=inp.price>1000000?inp.price*0.01:0;
+  const zero={acq:0,tcs:0,interest:0,opex:0,rental:0,depSaved:0,intSaved:0,opexSaved:0,itc:0,tcsCredit:0,clawback:0,opp:0,resale:0};
+
+  if(actor.special==='ctc'){
+    const net=inp.perq*12*h*inp.slab; // employer owns+runs; you're taxed on the perquisite only
+    return {...zero,net,note:'perquisite tax only — employer bears price + running costs'};
+  }
+  if(actor.special==='dealer'){
+    const itc=gstEmb,resale=inp.price*Math.pow(1-inp.resaledrop,h),opp=inp.price*(Math.pow(1+inp.opp,h)-1);
+    const net=inp.price-itc-resale+opp;
+    return {...zero,acq:inp.price,itc,resale,opp,net,note:'inventory — full GST ITC, resold'};
+  }
+
+  if(fin==='lease'){
+    const rental=inp.price*inp.lease*h, opexL=opexTotal(inp,h);
+    const opexSaved=actor.deductsOpex?(rental+opexL)*buse*taxRate:0;
+    const net=rental+opexL-opexSaved;
+    return {...zero,rental,opex:opexL,opexSaved,net,
+            note:actor.deductsOpex?'lease — rental fully deductible, no capital tied up':'lease — rental not deductible (personal)'};
+  }
+  const presumptive=fin==='presumptive'||actor.presumptive;
+  const hasLoan=fin==='loan';
+  const loan=hasLoan?inp.loan:0;
+  const down=inp.price-loan;
+  const emiVal=hasLoan?emi(loan,inp.rate,inp.tenure):0;
+  const monthsHeld=Math.min(h*12,inp.tenure);
+  const paidHeld=emiVal*monthsHeld;
+  const principalPaid=hasLoan?loan*monthsHeld/inp.tenure:0;
+  const interest=Math.max(0,paidHeld-principalPaid);
+  const acq=inp.price+roadTax;
+  const opex=opexTotal(inp,h);
+
+  const deductsDep=actor.deductsDep&&!presumptive;
+  const deductsInt=actor.deductsInt&&!presumptive;
+  const deductsOpex=actor.deductsOpex&&!presumptive;
+  const itc=actor.gstItc?gstEmb:0; // GST recovered only by hire/transport + dealer
+  const depBase=(actor.gstItc?inp.price-gstEmb:inp.price)*buse; // ITC recovered → depreciate ex-GST base
+  const totalDep=deductsDep?wdv(depBase,actor.dep,h):0;
+  const depSaved=totalDep*taxRate;
+  const intSaved=deductsInt?interest*buse*taxRate:0;
+  const opexSaved=deductsOpex?(opex+roadTax)*buse*taxRate:0;
+  const tcsCredit=tcs; // TCS adjustable against income tax on the return
+  const resale=inp.price*Math.pow(1-inp.resaledrop,h);
+  const closingWDV=deductsDep?depBase-totalDep:0;
+  const clawback=deductsDep?Math.max(0,resale-closingWDV)*taxRate:0; // Sec 50: sale above WDV is taxable
+  const capitalDeployed=(hasLoan?down:inp.price)+roadTax+tcs;
+  const opp=capitalDeployed*(Math.pow(1+inp.opp,h)-1);
+
+  const net=acq+tcs+interest+opex-depSaved-intSaved-opexSaved-itc-tcsCredit+clawback+opp-resale;
+  return {acq,tcs,interest,opex,depSaved,intSaved,opexSaved,itc,tcsCredit,clawback,resale,opp,net,
+          effRate:deductsInt?inp.rate*(1-taxRate):inp.rate, hasLoan,
+          note:presumptive?'presumptive — depreciation/interest deemed included':''};
+}
+
+function selectedList(){
+  const out=[];let ci=0;
+  for(const a of ACTORS)for(const [fk,fl] of a.fins){const key=a.id+':'+fk;
+    if(selected.has(key))out.push({key,actor:a,fk,fl,label:a.name.split('—')[0].trim()+' · '+fl,full:a.name+' · '+fl,color:PALETTE[ci%PALETTE.length]});ci++;}
+  return out;
+}
+
+function renderSelector(){
+  const wrap=$('actor-list');wrap.innerHTML='';let ci=0;
+  for(const a of ACTORS){
+    const box=document.createElement('div');box.className='actor';
+    const fins=a.fins.map(([fk,fl])=>{const key=a.id+':'+fk;const color=PALETTE[ci%PALETTE.length];ci++;
+      const on=selected.has(key)?'on':'';
+      return `<label class="chk ${on}" data-key="${key}"><input type="checkbox" ${selected.has(key)?'checked':''} data-key="${key}"><span class="sw" style="background:${color}"></span>${fl}</label>`;}).join('');
+    box.innerHTML=`<div class="actor-h"><span class="an">${a.name}</span><span class="anote">${a.note}</span></div><div class="fins">${fins}</div>`;
+    wrap.appendChild(box);
+  }
+  wrap.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',e=>{
+    const k=e.target.dataset.key;e.target.checked?selected.add(k):selected.delete(k);
+    e.target.closest('.chk').classList.toggle('on',e.target.checked);render();}));
+}
+
+function render(){
+  const inp=I();
+  $('l-price').textContent=inrShort(inp.price);$('l-loan').textContent=inrShort(inp.loan);
+  $('l-biz').textContent=(inp.biz*100).toFixed(0)+'%';
+  const list=selectedList();
+  $('pill-count').textContent=list.length+' scenario'+(list.length===1?'':'s');
+  $('kpi-cmp').textContent=list.length;$('kpi-cmp-sub').textContent='over '+inp.years+' yrs';
+
+  const cards=$('cards'),ranks=$('ranks'),tb=$('tbody'),th=$('thead');
+  if(list.length===0){
+    cards.innerHTML='';ranks.innerHTML='';tb.innerHTML='';th.innerHTML='';
+    $('kpi-win').textContent='—';$('kpi-save').textContent='—';$('kpi-eff').textContent='—';
+    $('insight').textContent='Tick scenarios on the left to compare.';
+    $('line').innerHTML='<text x="380" y="125" text-anchor="middle" fill="#9c98bd" font-size="14" font-weight="700">Select scenarios to compare</text>';
+    return;
+  }
+  const rows=list.map(s=>({...s,r:compute(s.actor,s.fk,inp,inp.years)}));
+  rows.sort((a,b)=>a.r.net-b.r.net);
+  const min=rows[0].r.net,max=rows[rows.length-1].r.net;
+  const winner=rows[0];
+
+  $('kpi-win').textContent=inrShort(min);$('kpi-win-sub').textContent=winner.label;
+  $('kpi-save').textContent=inrShort(max-min);$('kpi-save-sub').textContent='vs '+rows[rows.length-1].label;
+  const effRows=rows.filter(s=>s.r.hasLoan&&s.r.effRate!=null&&s.r.effRate<inp.rate);
+  if(effRows.length){const best=effRows.reduce((a,b)=>a.r.effRate<b.r.effRate?a:b);
+    $('kpi-eff').textContent=best.r.effRate.toFixed(1)+'%';$('kpi-eff-sub').textContent='vs '+inp.rate+'% nominal ('+best.label.split('·')[0].trim()+')';}
+  else{$('kpi-eff').textContent=inp.rate.toFixed(1)+'%';$('kpi-eff-sub').textContent='no set-off (personal)';}
+
+  $('insight').innerHTML=`Cheapest to own over ${inp.years} yrs: <b>${winner.full}</b> at <b>${inr(winner.r.net)}</b> — `+
+    `<b>${inrShort(max-min)}</b> less than the costliest. `+
+    (winner.actor.special==='ctc'?'The employer-provided car wins because the company buys AND runs it — you pay tax only on a small perquisite.'
+      :(winner.r.intSaved>0?`Its loan interest is set off against income, so the <b>effective rate is ${winner.r.effRate.toFixed(1)}%</b>, and depreciation + running-cost deductions cut the rest.`:''));
+
+  const lo=Math.min(0,min),span=Math.max(1,max-lo);
+  ranks.innerHTML=rows.map((s,i)=>{const w=Math.max(6,((s.r.net-lo)/span)*100);
+    return `<div class="rankrow"><div class="rlabel"><span class="sw" style="background:${s.color}"></span>${s.label}${i===0?'<span class="wintag">CHEAPEST</span>':''}</div>
+      <div class="rbar-track"><div class="rbar ${i===0?'win':''}" style="width:${w}%;background:${s.color}">${inrShort(s.r.net)}</div></div></div>`;}).join('');
+
+  cards.innerHTML=rows.map((s,i)=>{const d=s.r.net-min;
+    return `<div class="scard ${i===0?'win':''}"><div class="bar" style="background:${s.color}"></div>
+      ${i===0?'<span class="best-badge">★ BEST</span>':''}
+      <span class="stag"><span class="sw" style="width:9px;height:9px;border-radius:2px;background:${s.color};display:inline-block"></span>${s.fl}</span>
+      <h4>${s.actor.name}</h4><div class="sml">${s.r.note||('net cost of ownership · '+inp.years+' yrs')}</div>
+      <div class="big num">${inrShort(s.r.net)}</div>
+      <div class="delta ${i===0?'best':'up'}">${i===0?'cheapest option':'+'+inrShort(d)+' vs best'}</div></div>`;}).join('');
+
+  drawLine(rows,inp,Math.max(inp.years,6));
+
+  th.innerHTML='<tr><th>Component</th>'+rows.map(s=>`<th><span class="sw" style="background:${s.color}"></span>${s.label}</th>`).join('')+'</tr>';
+  const fmt=(v,neg)=>(!v)?'<span class="dash">—</span>':(neg?'<span class="save-c">−'+inrShort(v)+'</span>':inrShort(v));
+  const line=(name,get,neg)=>`<tr><td>${name}</td>`+rows.map(s=>`<td>${fmt(get(s.r),neg)}</td>`).join('')+'</tr>';
+  const grp=t=>`<tr class="group"><td colspan="${rows.length+1}">${t}</td></tr>`;
+  tb.innerHTML=
+    grp('Outflows')+
+    line('Acquisition (ex-showroom incl. GST + road tax)',r=>r.acq,false)+
+    line('Lease rental ('+inp.years+' yrs)',r=>r.rental,false)+
+    line('TCS 1% (>₹10L, Sec 206C)',r=>r.tcs,false)+
+    line('Loan interest paid',r=>r.interest,false)+
+    line('Running costs ('+inp.years+' yrs)',r=>r.opex,false)+
+    line('Resale tax — Sec 50 (sale > WDV)',r=>r.clawback,false)+
+    line('Opportunity cost of capital',r=>r.opp,false)+
+    grp('Tax shields & recovery')+
+    line('− Depreciation tax saved',r=>r.depSaved,true)+
+    line('− Interest tax saved',r=>r.intSaved,true)+
+    line('− Running-cost / lease tax saved',r=>r.opexSaved,true)+
+    line('− GST input credit',r=>r.itc,true)+
+    line('− TCS credited on return',r=>r.tcsCredit,true)+
+    line('− Resale recovered',r=>r.resale,true)+
+    '<tr class="net"><td>Net cost of ownership</td>'+rows.map(s=>`<td style="color:${s.r.net===min?'#047857':'inherit'}">${inrShort(s.r.net)}</td>`).join('')+'</tr>';
+}
+
+function drawLine(rows,inp,H){
+  const svg=$('line'),W=760,Ht=250,padL=58,padR=14,padT=14,padB=28,xs=Math.max(1,H-1);
+  let all=[];for(let y=1;y<=H;y++)rows.forEach(s=>all.push(compute(s.actor,s.fk,inp,y).net));
+  const lo=Math.min(...all,0),hi=Math.max(...all),span=Math.max(1,hi-lo);
+  const X=y=>padL+((y-1)/xs)*(W-padL-padR);
+  const Y=v=>padT+(1-(v-lo)/span)*(Ht-padT-padB);
+  let g='';
+  for(let i=0;i<=4;i++){const v=lo+span*i/4,yy=Y(v);
+    g+=`<line x1="${padL}" y1="${yy}" x2="${W-padR}" y2="${yy}" stroke="#ece9fb"/>`+
+       `<text x="${padL-8}" y="${yy+4}" text-anchor="end" font-size="10" fill="#9c98bd">${inrShort(v)}</text>`;}
+  for(let y=1;y<=H;y++)g+=`<text x="${X(y)}" y="${Ht-8}" text-anchor="middle" font-size="10" fill="#9c98bd">${y}y</text>`;
+  rows.forEach(s=>{let pts=[];for(let y=1;y<=H;y++)pts.push(X(y)+','+Y(compute(s.actor,s.fk,inp,y).net));
+    g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${s.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
+    const last=pts[pts.length-1].split(',');g+=`<circle cx="${last[0]}" cy="${last[1]}" r="3.5" fill="${s.color}"/>`;});
+  svg.innerHTML=g;
+}
+
+['price','loan','rate','tenure','years','slab','biz','fuel','maint','ins','misc','gst','roadtax','lease','corp','opp','resaledrop','perq'].forEach(id=>$(id).addEventListener('input',render));
+$('btn-clear').addEventListener('click',()=>{selected.clear();renderSelector();render();});
+renderSelector();render();
+</script>
+</body>
+</html>
