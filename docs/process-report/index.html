@@ -207,6 +207,52 @@
   .decisions li:last-child { border-bottom: none; }
   .decisions b { color: var(--ink); }
 
+  /* Process Flow diagram */
+  .flow-wrap { display: grid; grid-template-columns: 1fr; gap: 18px; }
+  @media (min-width: 900px) { .flow-wrap { grid-template-columns: 1.35fr 1fr; align-items: start; } }
+  .flow-svg-box { width: 100%; overflow-x: auto; }
+  .flow-svg-box svg { width: 100%; height: auto; display: block; min-width: 520px; }
+  .fl-node { cursor: pointer; }
+  .fl-node rect {
+    fill: var(--panel); stroke: var(--line); stroke-width: 1.5;
+    transition: fill .15s, stroke .15s;
+  }
+  .fl-node:hover rect { fill: var(--brand-soft); }
+  .fl-node.active rect { fill: var(--brand-soft); stroke: var(--brand); stroke-width: 2.5; }
+  .fl-node .fl-id { fill: var(--brand); font-weight: 800; font-size: 11px; }
+  .fl-node .fl-name { fill: var(--ink); font-weight: 700; font-size: 11px; }
+  .fl-node.active .fl-name { fill: var(--brand); }
+  .fl-arrow { stroke: var(--muted); stroke-width: 1.8; fill: none; }
+  .fl-loop { stroke-width: 1.8; fill: none; stroke-dasharray: 5 4; }
+  .fl-loop.b1 { stroke: var(--brand); }
+  .fl-loop-lbl { font-size: 10px; font-weight: 800; fill: var(--brand); }
+  .fl-gate { font-size: 9.5px; font-weight: 800; }
+  .fl-gate.pass { fill: var(--green); }
+  .fl-gate.pend { fill: var(--red); }
+  .fl-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+  .fl-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .fl-legend i { width: 18px; height: 0; border-top: 2px dashed var(--brand); display: inline-block; }
+
+  .fl-detail { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); padding: 18px 20px; }
+  .fl-detail .fl-d-head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+  .fl-detail .fl-d-id {
+    width: 30px; height: 30px; flex: none; background: var(--brand-soft); color: var(--brand);
+    border-radius: 9px; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center;
+  }
+  .fl-detail .fl-d-title { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
+  .fl-detail .fl-d-loop {
+    font-size: 11.5px; font-weight: 700; color: var(--brand); background: var(--brand-soft);
+    border-radius: 8px; padding: 6px 10px; margin: 8px 0 12px; display: inline-block;
+  }
+  .fl-detail dl { margin: 0; }
+  .fl-detail .fl-row { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .fl-detail .fl-row:last-child { border-bottom: none; }
+  .fl-detail dt { color: var(--muted); font-weight: 700; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; padding-top: 1px; }
+  .fl-detail dd { margin: 0; color: var(--ink); }
+  .fl-detail dd.dim { color: var(--muted); }
+  .fl-detail .fl-out { background: var(--green-soft); border-radius: 8px; padding: 8px 11px; color: #14532d; }
+  .fl-hint { font-size: 12px; color: var(--muted); margin: 0 0 14px; }
+
   /* Footer */
   footer {
     margin-top: 44px; text-align: center; color: var(--muted); font-size: 12.5px;
@@ -282,6 +328,223 @@
       </div>
     </div>
   </section>
+
+  <!-- 1.5 PROCESS FLOW (interactive) -->
+  <section id="process-flow">
+    <div class="sec-head">
+      <span class="sec-num">▸</span>
+      <h2>Process Flow — how this was built (click a stage)</h2>
+      <span class="sub">Interactive SDLC with loops</span>
+    </div>
+    <div class="card">
+      <p class="fl-hint">Click any stage node to see its Roles, Skills/Workflows, Agents, Hooks, Rules, Gate, and Outputs. Dashed curved arrows are the loops that actually fired during the build.</p>
+      <div class="flow-wrap">
+        <div>
+          <div class="flow-svg-box">
+            <svg viewBox="0 0 760 360" role="img" aria-label="Process flow diagram with stages and loops">
+              <defs>
+                <marker id="flArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#5d6b82"></path>
+                </marker>
+                <marker id="flArrowB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"></path>
+                </marker>
+              </defs>
+
+              <!-- Forward arrows (drawn first, under nodes) -->
+              <!-- Row 1: S1->S2->S3->S4 -->
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M150,58 L180,58"></path>
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M330,58 L360,58"></path>
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M510,58 L540,58"></path>
+              <!-- S4 (row1, x=540..690) down to S5 (row2, x=540..690) -->
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M615,88 L615,150"></path>
+              <!-- Row 2 flows right-to-left: S5<-... so S5->S6->S7->S8 but laid right to left -->
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M540,178 L510,178"></path>
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M360,178 L330,178"></path>
+              <path class="fl-arrow" marker-end="url(#flArrow)" d="M180,178 L150,178"></path>
+
+              <!-- LOOP A: self-loop on S2 (top) -->
+              <path class="fl-loop b1" marker-end="url(#flArrowB)" d="M210,28 C210,2 300,2 300,28"></path>
+              <text class="fl-loop-lbl" x="255" y="8" text-anchor="middle">A · Clarify</text>
+              <!-- LOOP B: self-loop on S3 (top) -->
+              <path class="fl-loop b1" marker-end="url(#flArrowB)" d="M390,28 C390,2 480,2 480,28"></path>
+              <text class="fl-loop-lbl" x="435" y="8" text-anchor="middle">B · Design iter.</text>
+              <!-- LOOP D: S5 -> S4 (fix -> verify until green), right side up -->
+              <path class="fl-loop b1" marker-end="url(#flArrowB)" d="M693,164 C740,150 740,92 693,78"></path>
+              <text class="fl-loop-lbl" x="752" y="124" text-anchor="middle" transform="rotate(90 752 124)">D · Fix→Verify</text>
+              <!-- LOOP E: S6 -> S3 / S4 (feedback back up to design/build) -->
+              <path class="fl-loop b1" marker-end="url(#flArrowB)" d="M390,148 C420,110 460,110 490,90"></path>
+              <text class="fl-loop-lbl" x="455" y="118" text-anchor="middle">E · Feedback</text>
+              <!-- LOOP F: S8 -> whole flow (bottom-left big sweep back to S1) -->
+              <path class="fl-loop b1" marker-end="url(#flArrowB)" d="M75,208 C30,250 30,300 220,300 C420,300 560,300 615,300 L615,300"></path>
+              <text class="fl-loop-lbl" x="320" y="318" text-anchor="middle">F · Learn — feeds back into the whole process</text>
+
+              <!-- Gate markers -->
+              <text class="fl-gate pass" x="435" y="98" text-anchor="middle">◆ G1 PASSED</text>
+              <text class="fl-gate pend" x="75" y="218" text-anchor="middle">◆ G3 PENDING</text>
+
+              <!-- NODES -->
+              <!-- Row 1 -->
+              <g class="fl-node" data-stage="s1" tabindex="0" role="button" aria-label="Stage 1 Requirement">
+                <rect x="0" y="38" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="12" y="55">S1</text>
+                <text class="fl-name" x="12" y="69">Requirement</text>
+              </g>
+              <g class="fl-node" data-stage="s2" tabindex="0" role="button" aria-label="Stage 2 BA Discovery">
+                <rect x="180" y="38" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="192" y="55">S2</text>
+                <text class="fl-name" x="192" y="69">BA / Discovery</text>
+              </g>
+              <g class="fl-node" data-stage="s3" tabindex="0" role="button" aria-label="Stage 3 Design">
+                <rect x="360" y="38" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="372" y="55">S3</text>
+                <text class="fl-name" x="372" y="69">Design / UI-UX</text>
+              </g>
+              <g class="fl-node" data-stage="s4" tabindex="0" role="button" aria-label="Stage 4 Build">
+                <rect x="540" y="38" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="552" y="55">S4</text>
+                <text class="fl-name" x="552" y="69">Build (TDD)</text>
+              </g>
+              <!-- Row 2 -->
+              <g class="fl-node" data-stage="s5" tabindex="0" role="button" aria-label="Stage 5 Verify">
+                <rect x="540" y="158" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="552" y="175">S5</text>
+                <text class="fl-name" x="552" y="189">Verify</text>
+              </g>
+              <g class="fl-node" data-stage="s6" tabindex="0" role="button" aria-label="Stage 6 Iterate">
+                <rect x="360" y="158" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="372" y="175">S6</text>
+                <text class="fl-name" x="372" y="189">Iterate</text>
+              </g>
+              <g class="fl-node" data-stage="s7" tabindex="0" role="button" aria-label="Stage 7 Deploy prep">
+                <rect x="180" y="158" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="192" y="175">S7</text>
+                <text class="fl-name" x="192" y="189">Deploy prep</text>
+              </g>
+              <g class="fl-node" data-stage="s8" tabindex="0" role="button" aria-label="Stage 8 Learn">
+                <rect x="0" y="158" width="150" height="40" rx="10"></rect>
+                <text class="fl-id" x="12" y="175">S8</text>
+                <text class="fl-name" x="12" y="189">Learn</text>
+              </g>
+            </svg>
+          </div>
+          <div class="fl-legend">
+            <span><i></i> dashed = loop-back</span>
+            <span style="color:var(--green)">◆ G1 gate PASSED</span>
+            <span style="color:var(--red)">◆ G3 gate PENDING</span>
+          </div>
+        </div>
+
+        <div class="fl-detail" id="flDetail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    var STAGES = {
+      s1: {
+        id: "S1", title: "Requirement (owner input)", loop: null,
+        roles: "Owner → PM", skills: "—", agents: "—",
+        hooks: "prompt-enhance-reminder", rules: "—", gate: "—",
+        outputs: "The brief (car: loan vs cash, person vs company, 4 scenarios)."
+      },
+      s2: {
+        id: "S2", title: "BA / Discovery", loop: "LOOP A — \"Clarify\": ask ONE question at a time until clear (self-loop)",
+        roles: "BA / Product Manager", skills: "domain web-research",
+        agents: "web-research-specialist-agent ×2 (India car-tax facts; value + full use-case space)",
+        hooks: "ba-usecase-discovery-reminder, prompt-enhance-reminder, no-overask-guard",
+        rules: "engineering-roles (PM mandate), full-space-first, decision-authority", gate: "—",
+        outputs: "CONTEXT.md, VALUE-AND-USE-CASES.md. Note: research was done late → encoded full-space-first."
+      },
+      s3: {
+        id: "S3", title: "Design / UI-UX", loop: "LOOP B — \"Design iteration\": options → combine → feedback → approve",
+        roles: "UI/UX Designer", skills: "html-prototype / ui-ux-pro-max (design)",
+        agents: "6 design agents (V1–V6) + 2 combo agents",
+        hooks: "prompt-enhance-reminder", rules: "human-approval-gates",
+        gate: "G1 (UI approval — PASSED, Combo B)",
+        outputs: "6 mockups + 2 combos; Combo B approved."
+      },
+      s4: {
+        id: "S4", title: "Build", loop: "LOOP C — \"Red-Green-Refactor\" (TDD)",
+        roles: "Full-Stack Engineer", skills: "TDD",
+        agents: "1 build agent (Vite/React port + engine wiring)",
+        hooks: "—", rules: "tdd, error-handling, output-plausibility-verification", gate: "—",
+        outputs: "Finance engine (24 tests) + Vite+React+TS+Tailwind app (Combo B, live recalc, 3 SVG charts)."
+      },
+      s5: {
+        id: "S5", title: "Verify", loop: "LOOP D — \"Fix → Verify until green\"",
+        roles: "QA / Verifier", skills: "auto-verify-style checks", agents: "—",
+        hooks: "—", rules: "supervisor-verification, independent-test-verification (Tool: Playwright — desktop + mobile screenshots)", gate: "—",
+        outputs: "Build green, 24 tests, console clean, screenshots."
+      },
+      s6: {
+        id: "S6", title: "Iterate (owner feedback)", loop: "LOOP E — \"Feedback\": loops BACK to Design/Build",
+        roles: "PM + Full-Stack + UI/UX", skills: "—",
+        agents: "1 UI-update agent", hooks: "prompt-enhance-reminder", rules: "full-space-first", gate: "—",
+        outputs: "Depreciation-over-time section, Inter font, softened palette."
+      },
+      s7: {
+        id: "S7", title: "Deploy prep", loop: "Gate G3 PENDING",
+        roles: "DevOps", skills: "deploy-strategy (artifacts)", agents: "—",
+        hooks: "—", rules: "decision-authority, human-approval-gates",
+        gate: "G3 production deploy — PENDING (needs VPS host / SSH / domain)",
+        outputs: "Dockerfile, nginx.conf, DEPLOY.md."
+      },
+      s8: {
+        id: "S8", title: "Learn (self-improve)", loop: "LOOP F — \"Learn\": feeds back into the whole process",
+        roles: "Continuous-Improvement", skills: "learn-n-improve", agents: "—",
+        hooks: "no-overask-guard", rules: "learnings-routing", gate: "—",
+        outputs: "Lessons captured; hub rules/hooks updated (engineering-roles, full-space-first, ba-usecase-discovery-reminder hook)."
+      }
+    };
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function row(label, value, opts) {
+      opts = opts || {};
+      var cls = opts.out ? "fl-out" : (value === "—" ? "dim" : "");
+      return '<div class="fl-row"><dt>' + esc(label) + '</dt><dd class="' + cls + '">' + esc(value) + '</dd></div>';
+    }
+
+    var detail = document.getElementById("flDetail");
+    var nodes = document.querySelectorAll(".fl-node");
+
+    function render(key) {
+      var s = STAGES[key];
+      if (!s) return;
+      var loopHtml = s.loop ? '<div class="fl-d-loop">↻ ' + esc(s.loop) + '</div>' : '';
+      detail.innerHTML =
+        '<div class="fl-d-head"><span class="fl-d-id">' + esc(s.id) + '</span>' +
+        '<span class="fl-d-title">' + esc(s.title) + '</span></div>' +
+        loopHtml +
+        '<dl>' +
+        row("Roles", s.roles) +
+        row("Skills", s.skills) +
+        row("Agents", s.agents) +
+        row("Hooks", s.hooks) +
+        row("Rules", s.rules) +
+        row("Gate", s.gate) +
+        row("Outputs", s.outputs, { out: true }) +
+        '</dl>';
+      nodes.forEach(function (n) {
+        n.classList.toggle("active", n.getAttribute("data-stage") === key);
+      });
+    }
+
+    nodes.forEach(function (n) {
+      var key = n.getAttribute("data-stage");
+      n.addEventListener("click", function () { render(key); });
+      n.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); render(key); }
+      });
+    });
+
+    render("s1");
+  })();
+  </script>
 
   <!-- 2. TIMELINE -->
   <section id="timeline">
