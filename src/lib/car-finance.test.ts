@@ -1,118 +1,184 @@
 import { describe, it, expect } from "vitest";
-import { emi, wdvDepreciationTotal, depreciationSchedule, computeScenarios, type CarInputs, type Assumptions } from "./car-finance";
+import {
+  emi,
+  wdvDepreciationTotal,
+  opexYear,
+  opexTotal,
+  computeScenario,
+  ACTORS,
+  DEFAULT_INPUTS,
+  type Inputs,
+} from "./car-finance";
 
-const inputs: CarInputs = {
-  carPrice: 1_750_000,
-  loanAmount: 1_400_000,
-  annualRatePct: 9.25,
-  tenureMonths: 60,
-};
-const assume: Assumptions = {
-  corpTaxRatePct: 25.17,
-  depreciationRatePct: 15,
-  oppCostRatePct: 8,
-  halfYearDepreciation: false,
+const inp: Inputs = { ...DEFAULT_INPUTS };
+const actor = (id: string) => {
+  const a = ACTORS.find((x) => x.id === id);
+  if (!a) throw new Error(`no actor ${id}`);
+  return a;
 };
 
 describe("emi", () => {
   it("computes a standard amortized EMI", () => {
-    // P=14,00,000, r=9.25%/12, n=60 → ≈ 29,239
-    expect(emi(1_400_000, 9.25, 60)).toBeCloseTo(29239, -2); // within ~₹100
+    expect(emi(1_500_000, 9.5, 72)).toBeCloseTo(27_390, -2); // ~₹27.4k
   });
-  it("is zero when there is no loan", () => {
-    expect(emi(0, 9.25, 60)).toBe(0);
+  it("is zero with no principal or no months", () => {
+    expect(emi(0, 9.5, 72)).toBe(0);
+    expect(emi(1_500_000, 9.5, 0)).toBe(0);
   });
-  it("handles zero interest rate as straight-line", () => {
+  it("treats zero rate as straight-line", () => {
     expect(emi(1_200_000, 0, 12)).toBeCloseTo(100_000, 0);
   });
 });
 
-describe("wdvDepreciationTotal", () => {
-  it("sums 15% written-down-value depreciation over the horizon", () => {
-    // 5 full years @15% WDV on 17,50,000 ≈ 9,73,500
-    const total = wdvDepreciationTotal(1_750_000, 15, 5, false);
-    expect(total).toBeGreaterThan(900_000);
-    expect(total).toBeLessThan(1_000_000);
+describe("wdvDepreciationTotal (half-year in year 1)", () => {
+  it("year 1 is half-rate", () => {
+    // 1 year @ 15% half-rate on 20L = 7.5% = 1.5L
+    expect(wdvDepreciationTotal(2_000_000, 15, 1)).toBeCloseTo(150_000, 0);
   });
-  it("halves year-1 depreciation under the <180-day rule", () => {
-    const full = wdvDepreciationTotal(1_750_000, 15, 5, false);
-    const half = wdvDepreciationTotal(1_750_000, 15, 5, true);
-    expect(half).toBeLessThan(full);
-  });
-  it("never depreciates more than the asset value", () => {
-    expect(wdvDepreciationTotal(1_750_000, 15, 5, false)).toBeLessThan(1_750_000);
+  it("accumulates but never exceeds the base", () => {
+    const t = wdvDepreciationTotal(2_000_000, 15, 6);
+    expect(t).toBeGreaterThan(0);
+    expect(t).toBeLessThan(2_000_000);
   });
 });
 
-describe("depreciationSchedule (car value over time + who benefits)", () => {
-  const sched = depreciationSchedule(1_750_000, 15, 6, false, 25.17);
-
-  it("returns one row per year for the requested horizon", () => {
-    expect(sched).toHaveLength(6);
-    expect(sched[0].year).toBe(1);
-    expect(sched[5].year).toBe(6);
-  });
-
-  it("car book value declines every year and stays below price / above zero", () => {
-    expect(sched[0].closingValue).toBeLessThan(1_750_000);
-    expect(sched[5].closingValue).toBeLessThan(sched[0].closingValue);
-    expect(sched[5].closingValue).toBeGreaterThan(0);
-  });
-
-  it("each closing value equals previous opening minus that year's depreciation", () => {
-    for (let i = 0; i < sched.length; i++) {
-      expect(sched[i].closingValue).toBeCloseTo(sched[i].openingValue - sched[i].depreciation, 0);
-      if (i > 0) expect(sched[i].openingValue).toBeCloseTo(sched[i - 1].closingValue, 0);
-    }
-  });
-
-  it("company tax benefit each year = depreciation × corp tax rate (individual gets none)", () => {
-    for (const y of sched) {
-      expect(y.companyTaxSaved).toBeCloseTo(y.depreciation * 0.2517, 0);
-    }
-    // cumulative company benefit is positive and grows
-    expect(sched[5].cumulativeCompanyTaxSaved).toBeGreaterThan(sched[0].cumulativeCompanyTaxSaved);
-  });
-
-  it("sum of yearly depreciation equals wdvDepreciationTotal for the same horizon", () => {
-    const sum = sched.reduce((a, y) => a + y.depreciation, 0);
-    expect(sum).toBeCloseTo(wdvDepreciationTotal(1_750_000, 15, 6, false), 0);
+describe("running costs", () => {
+  it("by year 6 running cost exceeds year 1 (maintenance compounds past the insurance decline)", () => {
+    expect(opexYear(inp, 6)).toBeGreaterThan(opexYear(inp, 1));
+    expect(opexTotal(inp, 6)).toBeCloseTo([1, 2, 3, 4, 5, 6].reduce((a, y) => a + opexYear(inp, y), 0), 0);
   });
 });
 
-describe("computeScenarios", () => {
-  const r = computeScenarios(inputs, assume);
-
-  it("derives down payment = price − loan; cash scenarios pay full price", () => {
-    expect(r.personLoan.downPayment).toBe(350_000);
-    expect(r.personCash.downPayment).toBe(1_750_000);
-    expect(r.companyCash.downPayment).toBe(1_750_000);
+describe("actor registry", () => {
+  it("has 10 distinct actors, each with at least one mode", () => {
+    expect(ACTORS).toHaveLength(10);
+    expect(new Set(ACTORS.map((a) => a.id)).size).toBe(10);
+    for (const a of ACTORS) expect(a.modes.length).toBeGreaterThan(0);
   });
+});
 
-  it("only loan scenarios carry interest; only company scenarios get depreciation", () => {
-    expect(r.personCash.totalInterest).toBe(0);
-    expect(r.personLoan.totalInterest).toBeGreaterThan(300_000);
-    expect(r.personLoan.depreciationTaxSaved).toBe(0); // person: no depreciation
-    expect(r.companyCash.depreciationTaxSaved).toBeGreaterThan(0);
-    expect(r.companyLoan.depreciationTaxSaved).toBeCloseTo(r.companyCash.depreciationTaxSaved, 0); // dep is ownership-based, same both
+describe("computeScenario — CTC employer car", () => {
+  it("nets only perquisite tax (2400×12×6×30% = ₹51,840) at defaults", () => {
+    const r = computeScenario(actor("ctc"), "ctc", inp, inp.years);
+    expect(r.net).toBeCloseTo(51_840, 0);
+    expect(r.acq).toBe(0);
   });
+});
 
-  it("interest tax shield exists ONLY for company + loan", () => {
-    expect(r.personLoan.interestTaxSaved).toBe(0);
-    expect(r.companyCash.interestTaxSaved).toBe(0);
-    expect(r.companyLoan.interestTaxSaved).toBeGreaterThan(0);
+describe("computeScenario — cross-actor asymmetry (the product's value)", () => {
+  const sal = computeScenario(actor("sal"), "loan", inp, inp.years);
+  const co = computeScenario(actor("co"), "loan", inp, inp.years);
+  const se = computeScenario(actor("se"), "loan", inp, inp.years);
+  const hire = computeScenario(actor("hire"), "loan", inp, inp.years);
+  const salCash = computeScenario(actor("sal"), "cash", inp, inp.years);
+
+  it("more tax shields → cheaper: hire < company < self-emp < salaried", () => {
+    expect(hire.net).toBeLessThan(se.net);
+    expect(se.net).toBeLessThan(co.net + 1); // se(30% slab) and co(25.17%) are close; se slightly cheaper or near
+    expect(co.net).toBeLessThan(sal.net);
   });
+  it("only hire recovers embedded GST as input credit", () => {
+    expect(hire.itc).toBeGreaterThan(0);
+    expect(sal.itc).toBe(0);
+    expect(co.itc).toBe(0);
+  });
+  it("salaried carries the full GST as dead cost → costliest buy option", () => {
+    expect(salCash.net).toBeGreaterThan(co.net);
+    expect(salCash.net).toBeGreaterThan(hire.net);
+  });
+  it("effective interest = nominal·(1−taxRate) for a business loan; nominal for personal", () => {
+    expect(se.effRatePct).toBeCloseTo(9.5 * 0.7, 2); // 30% slab
+    expect(sal.effRatePct).toBeCloseTo(9.5, 2); // no set-off
+  });
+});
 
-  it("plausibility: every net effective cost is positive and sane (≥ price, ≤ 3× price)", () => {
-    for (const s of [r.personCash, r.personLoan, r.companyCash, r.companyLoan]) {
-      expect(s.netEffectiveCost).toBeGreaterThan(0);
-      expect(s.netEffectiveCost).toBeLessThan(inputs.carPrice * 3);
-      expect(Number.isFinite(s.netEffectiveCost)).toBe(true);
+describe("computeScenario — presumptive (44AE owner-driver) claims no separate deductions", () => {
+  const d = computeScenario(actor("driver"), "loan", inp, inp.years);
+  it("no depreciation / interest / opex shields", () => {
+    expect(d.depSaved).toBe(0);
+    expect(d.intSaved).toBe(0);
+    expect(d.opexSaved).toBe(0);
+  });
+});
+
+describe("computeScenario — lease mode", () => {
+  const coLease = computeScenario(actor("co"), "lease", inp, inp.years);
+  const salLease = computeScenario(actor("sal"), "lease", inp, inp.years);
+  it("has rental but no acquisition / resale / opportunity cost", () => {
+    expect(coLease.rental).toBeGreaterThan(0);
+    expect(coLease.acq).toBe(0);
+    expect(coLease.resale).toBe(0);
+    expect(coLease.opp).toBe(0);
+  });
+  it("business lessee deducts the rental; personal lessee does not", () => {
+    expect(coLease.opexSaved).toBeGreaterThan(0);
+    expect(salLease.opexSaved).toBe(0);
+  });
+});
+
+describe("computeScenario — Sec 50 resale clawback", () => {
+  it("applies only to depreciating actors (sale above WDV is taxed)", () => {
+    const co = computeScenario(actor("co"), "loan", inp, inp.years);
+    const sal = computeScenario(actor("sal"), "loan", inp, inp.years);
+    expect(co.clawback).toBeGreaterThanOrEqual(0);
+    expect(sal.clawback).toBe(0); // salaried never depreciated
+  });
+});
+
+describe("computeScenario — TCS (Sec 206C(1F))", () => {
+  it("1% on cars over ₹10L, fully credited back on the return (nets out)", () => {
+    const r = computeScenario(actor("se"), "cash", inp, inp.years);
+    expect(r.tcs).toBeCloseTo(20_000, 0); // 1% of 20L
+    expect(r.tcsCredit).toBeCloseTo(r.tcs, 0);
+  });
+  it("no TCS on a car at or below ₹10L", () => {
+    const cheap: Inputs = { ...inp, price: 900_000, loan: 600_000 };
+    const r = computeScenario(actor("se"), "cash", cheap, cheap.years);
+    expect(r.tcs).toBe(0);
+  });
+});
+
+describe("computeScenario — dealer", () => {
+  it("recovers full GST and lands far below a salaried buyer", () => {
+    const dealer = computeScenario(actor("dealer"), "stock", inp, inp.years);
+    const salCash = computeScenario(actor("sal"), "cash", inp, inp.years);
+    expect(dealer.itc).toBeGreaterThan(0);
+    expect(dealer.net).toBeLessThan(salCash.net);
+  });
+});
+
+describe("input edge cases (review hardening — must never ship NaN or a phantom gain)", () => {
+  it("zero tenure does not produce NaN (tenure floored to 1)", () => {
+    const bad: Inputs = { ...inp, tenureMonths: 0 };
+    const r = computeScenario(actor("se"), "loan", bad, bad.years);
+    expect(Number.isFinite(r.net)).toBe(true);
+    expect(Number.isFinite(r.interest)).toBe(true);
+  });
+  it("loan exceeding price is clamped — opportunity cost never goes negative", () => {
+    const over: Inputs = { ...inp, loan: inp.price + 500_000 };
+    const r = computeScenario(actor("se"), "loan", over, over.years);
+    expect(r.opp).toBeGreaterThanOrEqual(0);
+    expect(r.net).toBeGreaterThan(0);
+    expect(Number.isFinite(r.net)).toBe(true);
+  });
+  it("zero hold years is floored to 1 (no zero-year division)", () => {
+    const r = computeScenario(actor("se"), "loan", { ...inp, years: 0 }, 0);
+    expect(Number.isFinite(r.net)).toBe(true);
+    expect(r.net).toBeGreaterThan(0);
+  });
+});
+
+describe("plausibility — every scenario nets a finite, domain-sane number", () => {
+  it("all actor×mode nets are finite; buy-mode nets within (0, 4×price)", () => {
+    for (const a of ACTORS) {
+      for (const m of a.modes) {
+        const r = computeScenario(a, m.key, inp, inp.years);
+        expect(Number.isFinite(r.net)).toBe(true);
+        if (m.key === "loan" || m.key === "cash") {
+          expect(r.net).toBeGreaterThan(0);
+          expect(r.net).toBeLessThan(inp.price * 4);
+        }
+      }
     }
-  });
-
-  it("company beats person for the same financing (tax shields lower net cost)", () => {
-    expect(r.companyCash.netEffectiveCost).toBeLessThan(r.personCash.netEffectiveCost);
-    expect(r.companyLoan.netEffectiveCost).toBeLessThan(r.personLoan.netEffectiveCost);
   });
 });

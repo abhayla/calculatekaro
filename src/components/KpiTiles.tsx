@@ -1,54 +1,76 @@
-import type { ScenarioSet } from "../lib/car-finance";
-import { SCENARIO_META, type ScenarioKey } from "../lib/chart-geometry";
-import { inrLakh, inrGroup } from "../lib/format";
+import type { SelectedScenario } from "../lib/scenario-model";
+import { inrShort } from "../lib/format";
 
 interface KpiTilesProps {
-  set: ScenarioSet;
-  winner: ScenarioKey;
-  loanAmount: number;
-  annualRatePct: number;
-  tenureMonths: number;
+  /** Selected scenarios sorted ascending by net cost (winner first). Possibly empty. */
+  rows: SelectedScenario[];
+  years: number;
+  nominalRatePct: number;
 }
 
-export function KpiTiles({ set, winner, loanAmount, annualRatePct, tenureMonths }: KpiTilesProps) {
-  const winnerCost = set[winner].netEffectiveCost;
-  const baseline = set.personCash.netEffectiveCost;
-  const savings = baseline - winnerCost;
-  const savingsPct = baseline > 0 ? (savings / baseline) * 100 : 0;
+/**
+ * The four headline tiles. With no selection every value falls back to "—",
+ * mirroring the mockup's empty state.
+ */
+export function KpiTiles({ rows, years, nominalRatePct }: KpiTilesProps) {
+  const has = rows.length > 0;
+  const min = has ? rows[0].result.net : 0;
+  const max = has ? rows[rows.length - 1].result.net : 0;
+  const winner = has ? rows[0] : undefined;
+  const costliest = has ? rows[rows.length - 1] : undefined;
 
-  // EMI / total interest come from the company-loan scenario (same financing terms).
-  const emi = set.companyLoan.emi;
-  const totalInterest = set.companyLoan.totalInterest;
-
-  const meta = SCENARIO_META[winner];
-  const bestLabel = `${meta.group === "PERSON" ? "Person" : "Company"} · ${meta.financing}`;
+  // Lowest effective interest among loan scenarios that actually got a set-off.
+  const effRows = rows.filter(
+    (s) => s.result.hasLoan && s.result.effRatePct < nominalRatePct,
+  );
+  const bestEff =
+    effRows.length > 0
+      ? effRows.reduce((a, b) => (a.result.effRatePct < b.result.effRatePct ? a : b))
+      : undefined;
 
   return (
-    <section className="kpis">
+    <div className="kpis">
       <div className="kpi k-win">
-        <span className="kbadge win">★ BEST</span>
-        <div className="klabel">Best option</div>
-        <div className="kval">{bestLabel}</div>
-        <div className="ksub">Lowest net effective cost</div>
+        <div className="klabel">Cheapest to own</div>
+        <div className="kval num" data-testid="kpi-win">
+          {has ? inrShort(min) : "—"}
+        </div>
+        <div className="ksub">{winner ? winner.label : ""}</div>
       </div>
+
       <div className="kpi k-save">
-        <span className="kbadge save">−{savingsPct.toFixed(1)}%</span>
-        <div className="klabel">You save</div>
-        <div className="kval num">{inrLakh(savings, 2)}</div>
-        <div className="ksub">vs Person · cash</div>
+        <div className="klabel">You save vs costliest</div>
+        <div className="kval num" data-testid="kpi-save">
+          {has ? inrShort(max - min) : "—"}
+        </div>
+        <div className="ksub">{costliest ? `vs ${costliest.label}` : ""}</div>
       </div>
-      <div className="kpi k-emi">
-        <div className="klabel">Monthly EMI</div>
-        <div className="kval num">₹{inrGroup(emi)}</div>
-        <div className="ksub">× {tenureMonths} months</div>
+
+      <div className="kpi k-cmp">
+        <div className="klabel">Comparing</div>
+        <div className="kval num" data-testid="kpi-cmp">
+          {rows.length}
+        </div>
+        <div className="ksub">over {years} yrs</div>
       </div>
-      <div className="kpi k-int">
-        <div className="klabel">Total interest</div>
-        <div className="kval num">{inrLakh(totalInterest, 2)}</div>
+
+      <div className="kpi k-slab">
+        <div className="klabel">Effective interest</div>
+        <div className="kval num" data-testid="kpi-eff">
+          {!has
+            ? "—"
+            : bestEff
+              ? `${bestEff.result.effRatePct.toFixed(1)}%`
+              : `${nominalRatePct.toFixed(1)}%`}
+        </div>
         <div className="ksub">
-          on {inrLakh(loanAmount, 2)} @ {annualRatePct}%
+          {!has
+            ? "after tax set-off"
+            : bestEff
+              ? `vs ${nominalRatePct}% nominal (${bestEff.label.split("·")[0].trim()})`
+              : "no set-off (personal)"}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
