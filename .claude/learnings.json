@@ -1,1 +1,19 @@
-{"learnings": []}
+{
+  "learnings": [
+    {
+      "hub_pattern_link": "synthesize-project",
+      "signal": "provisioning_gap",
+      "tags": [
+        "synthesize-project",
+        "provisioning_gap",
+        "pipeline-rules-not-must-have"
+      ],
+      "type": "GENERIC",
+      "error": {
+        "message": "recommend.py --provision tier-gated pipeline-critical global rules (engineering-roles, human-approval-gates) into nice-to-have, so the idea->deploy machinery did not all land by default; copied manually."
+      },
+      "fix": "Hub follow-up: re-tier the goal-#3 pipeline rules as must-have OR add a 'pipeline-closure' provisioning group so they ship together.",
+      "ts": "2026-06-17"
+    }
+  ]
+}
