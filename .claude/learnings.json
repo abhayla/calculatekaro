@@ -29,6 +29,22 @@
       },
       "fix": "Refined clarification gate (v3.2.0) + lessons.md.",
       "ts": "2026-06-17"
+    },
+    {
+      "hub_pattern_link": "prompt-auto-enhance-rule",
+      "signal": "escalated",
+      "tags": [
+        "process",
+        "ci-green-before-declaring",
+        "full-pytest-not-run",
+        "RECURRENCE"
+      ],
+      "type": "GENERIC",
+      "error": {
+        "message": "Edited a pinned rule + merged PR #88 red \u2014 ran only --validate-all + integrity test, not the full pytest. RECURRENCE of the 2026-06-16 'validators are necessary but not sufficient' lesson."
+      },
+      "fix": "Before push/merge: reproduce the FULL CI command set (validate-pr.yml) incl. complete pytest, every time a registered pattern changes. Fixed forward in PR #89.",
+      "ts": "2026-06-17"
     }
   ]
 }
