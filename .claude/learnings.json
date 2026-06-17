@@ -45,6 +45,21 @@
       },
       "fix": "Before push/merge: reproduce the FULL CI command set (validate-pr.yml) incl. complete pytest, every time a registered pattern changes. Fixed forward in PR #89.",
       "ts": "2026-06-17"
+    },
+    {
+      "hub_pattern_link": "engineering-roles",
+      "signal": "healed",
+      "tags": [
+        "engineering-roles",
+        "BA",
+        "domain-research-before-asking"
+      ],
+      "type": "GENERIC",
+      "error": {
+        "message": "Asked a clarification question premised on an unverified domain assumption (personal vs company car-loan rate difference) instead of researching first."
+      },
+      "fix": "engineering-roles v1.1.0 \u2014 PM mandate now requires domain research BEFORE asking; decide domain matters as overridable assumptions; ask only product/preference forks.",
+      "ts": "2026-06-17"
     }
   ]
 }
