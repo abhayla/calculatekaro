@@ -1,5 +1,4 @@
 import { type Inputs } from "../lib/car-finance";
-import { inrShort } from "../lib/format";
 import { CarSpecs } from "./CarSpecs";
 import type { CarSelection } from "../lib/car-selection";
 
@@ -55,41 +54,6 @@ function Field({
   );
 }
 
-function MoneyField({
-  label,
-  badge,
-  value,
-  suffix,
-  ariaLabel,
-  onChange,
-}: {
-  label: string;
-  badge: string;
-  value: number;
-  suffix: string;
-  ariaLabel: string;
-  onChange: (n: number) => void;
-}) {
-  return (
-    <div className="field">
-      <label>
-        {label} <b>{badge}</b>
-      </label>
-      <div className="input-wrap">
-        <span className="sym">₹</span>
-        <input
-          className="num"
-          type="number"
-          aria-label={ariaLabel}
-          value={value}
-          onChange={(e) => onChange(parseNum(e.target.value))}
-        />
-        <span className="suffix">{suffix}</span>
-      </div>
-    </div>
-  );
-}
-
 function ARow({
   label,
   value,
@@ -132,31 +96,10 @@ export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPan
     <div className="card panel panel-top">
       <CarSpecs car={car} inputs={inputs} onCarChange={onCarChange} onInputChange={onInputChange} />
 
+      {/* Top level holds ONLY what's common to the car + the comparison horizon.
+          Anything that differs by buyer (price, loan, interest, tax, business-use,
+          perquisite, commercial deltas) lives on the per-actor cards in section 2. */}
       <div className="panel-grid">
-        <MoneyField
-          label="Ex-showroom price"
-          badge={inrShort(inputs.price)}
-          value={inputs.price}
-          suffix="ex-showroom"
-          ariaLabel="Car price"
-          onChange={(n) => onInputChange({ price: n })}
-        />
-        <MoneyField
-          label="Loan amount"
-          badge={inrShort(inputs.loan)}
-          value={inputs.loan}
-          suffix="financed"
-          ariaLabel="Loan amount"
-          onChange={(n) => onInputChange({ loan: n })}
-        />
-        <Field
-          label="Base interest"
-          value={inputs.ratePct}
-          suffix="% p.a."
-          ariaLabel="Interest rate"
-          step="0.1"
-          onChange={(n) => onInputChange({ ratePct: n })}
-        />
         <Field
           label="Tenure"
           value={inputs.tenureMonths}
@@ -171,19 +114,11 @@ export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPan
           ariaLabel="Hold years"
           onChange={(n) => onInputChange({ years: n })}
         />
-        <Field
-          label="Business use"
-          badge={`${inputs.bizPct.toFixed(0)}%`}
-          value={inputs.bizPct}
-          suffix="% (biz)"
-          ariaLabel="Business use"
-          onChange={(n) => onInputChange({ bizPct: n })}
-        />
       </div>
 
       <details className="assump">
         <summary>
-          <span className="left">📌 Running costs &amp; assumptions</span>
+          <span className="left">📌 Running costs &amp; assumptions (this car)</span>
           <span className="caret">▾</span>
         </summary>
         <div className="assump-body">
@@ -193,15 +128,10 @@ export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPan
           <ARow label="Insurance (yr 1)" value={inputs.insYr1} ariaLabel="Insurance year 1" money suffix="−10%/yr" onChange={(n) => onInputChange({ insYr1: n })} />
           <ARow label="Tolls / parking / yr" value={inputs.miscYr} ariaLabel="Tolls and parking per year" money onChange={(n) => onInputChange({ miscYr: n })} />
 
-          <div className="sub-label">Financial</div>
+          <div className="sub-label">Financial (common)</div>
           <ARow label="Lease rental / yr (of price)" value={inputs.leasePct} ariaLabel="Lease rental percent" suffix="%" onChange={(n) => onInputChange({ leasePct: n })} />
           <ARow label="Opportunity cost" value={inputs.oppPct} ariaLabel="Opportunity cost" suffix="%" onChange={(n) => onInputChange({ oppPct: n })} />
           <ARow label="Resale drop / yr" value={inputs.resaleDropPct} ariaLabel="Resale drop per year" suffix="%" onChange={(n) => onInputChange({ resaleDropPct: n })} />
-          <ARow label="CTC perquisite / mo" value={inputs.perqMonthly} ariaLabel="CTC perquisite per month" money onChange={(n) => onInputChange({ perqMonthly: n })} />
-
-          <div className="sub-label">Commercial registration (yellow-board actors)</div>
-          <ARow label="Insurance uplift" value={inputs.commercialInsUpliftPct} ariaLabel="Commercial insurance uplift" suffix="%" onChange={(n) => onInputChange({ commercialInsUpliftPct: n })} />
-          <ARow label="Extra registration" value={inputs.commercialRegExtra} ariaLabel="Commercial registration extra" money onChange={(n) => onInputChange({ commercialRegExtra: n })} />
         </div>
       </details>
     </div>

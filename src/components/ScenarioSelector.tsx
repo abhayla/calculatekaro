@@ -1,6 +1,12 @@
-import { ACTORS, actorTaxRate, actorLoanRatePct, actorBuyPrice, type Inputs } from "../lib/car-finance";
+import {
+  ACTORS,
+  actorTaxRate,
+  actorLoanRatePct,
+  actorBuyPrice,
+  actorLoanAmount,
+  type Inputs,
+} from "../lib/car-finance";
 import { scenarioKey, colorFor } from "../lib/scenario-model";
-import { inrShort } from "../lib/format";
 
 interface ScenarioSelectorProps {
   inputs: Inputs;
@@ -10,6 +16,10 @@ interface ScenarioSelectorProps {
   onActorTaxChange: (actorId: string, pct: number) => void;
   onActorRateChange: (actorId: string, pct: number) => void;
   onActorPriceChange: (actorId: string, price: number) => void;
+  onActorLoanChange: (actorId: string, amount: number) => void;
+  onActorBizChange: (actorId: string, pct: number) => void;
+  /** For actor-conditional GLOBAL values edited in context (CTC perquisite, commercial deltas). */
+  onInputChange: (patch: Partial<Inputs>) => void;
 }
 
 function parseNum(raw: string): number {
@@ -18,7 +28,11 @@ function parseNum(raw: string): number {
   return Number.isFinite(n) ? n : 0;
 }
 
-/** The actor × mode tree — each actor shows its OWN editable tax % and loan rate %. */
+/**
+ * The actor × mode tree. Each actor card owns EVERYTHING that genuinely differs by buyer:
+ * buy price, tax %, loan + interest (loan actors), business-use % (business actors),
+ * perquisite (CTC), commercial deltas (yellow-board) — nothing duplicated at the top.
+ */
 export function ScenarioSelector({
   inputs,
   selected,
@@ -27,11 +41,14 @@ export function ScenarioSelector({
   onActorTaxChange,
   onActorRateChange,
   onActorPriceChange,
+  onActorLoanChange,
+  onActorBizChange,
+  onInputChange,
 }: ScenarioSelectorProps) {
   return (
     <div className="selector" style={{ borderTop: 0, paddingTop: 0, marginTop: 0 }}>
       <div className="sel-top">
-        <span className="section-label">Buyer types — each with its own tax, interest &amp; buy price</span>
+        <span className="section-label">Buyer types — each owns its price, loan, rates &amp; use</span>
         <button className="mini" type="button" onClick={onClearAll}>
           clear all
         </button>
@@ -43,6 +60,8 @@ export function ScenarioSelector({
           const taxPct = +(actorTaxRate(actor, inputs) * 100).toFixed(2);
           const ratePct = +actorLoanRatePct(actor, inputs).toFixed(2);
           const buyPrice = actorBuyPrice(actor, inputs);
+          const loanAmt = actorLoanAmount(actor, inputs);
+          const bizPct = inputs.actorBizPct?.[actor.id] ?? inputs.bizPct;
           return (
             <div className="actor" key={actor.id}>
               <div className="actor-h">
@@ -60,20 +79,7 @@ export function ScenarioSelector({
                     onChange={(e) => onActorTaxChange(actor.id, parseNum(e.target.value))}
                   />
                 </label>
-                {hasLoan ? (
-                  <label className="rate-fld">
-                    Interest %
-                    <input
-                      type="number"
-                      step="0.1"
-                      aria-label={`${actor.name} interest rate`}
-                      value={ratePct}
-                      onChange={(e) => onActorRateChange(actor.id, parseNum(e.target.value))}
-                    />
-                  </label>
-                ) : (
-                  <span className="rate-na">no loan</span>
-                )}
+
                 {!isCtc ? (
                   <label className="rate-fld price">
                     Buy ₹
@@ -85,9 +91,77 @@ export function ScenarioSelector({
                     />
                   </label>
                 ) : null}
-                <span className="rate-na" title="default — same sticker for every buyer">
-                  {isCtc ? "employer-owned" : inrShort(buyPrice)}
-                </span>
+
+                {hasLoan ? (
+                  <>
+                    <label className="rate-fld price">
+                      Loan ₹
+                      <input
+                        type="number"
+                        aria-label={`${actor.name} loan amount`}
+                        value={inputs.actorLoan?.[actor.id] ?? loanAmt}
+                        onChange={(e) => onActorLoanChange(actor.id, parseNum(e.target.value))}
+                      />
+                    </label>
+                    <label className="rate-fld">
+                      Interest %
+                      <input
+                        type="number"
+                        step="0.1"
+                        aria-label={`${actor.name} interest rate`}
+                        value={ratePct}
+                        onChange={(e) => onActorRateChange(actor.id, parseNum(e.target.value))}
+                      />
+                    </label>
+                  </>
+                ) : null}
+
+                {actor.biz ? (
+                  <label className="rate-fld">
+                    Business use %
+                    <input
+                      type="number"
+                      aria-label={`${actor.name} business use`}
+                      value={bizPct}
+                      onChange={(e) => onActorBizChange(actor.id, parseNum(e.target.value))}
+                    />
+                  </label>
+                ) : null}
+
+                {isCtc ? (
+                  <label className="rate-fld price">
+                    Perquisite ₹/mo
+                    <input
+                      type="number"
+                      aria-label={`${actor.name} perquisite`}
+                      value={inputs.perqMonthly}
+                      onChange={(e) => onInputChange({ perqMonthly: parseNum(e.target.value) })}
+                    />
+                  </label>
+                ) : null}
+
+                {actor.commercialReg ? (
+                  <>
+                    <label className="rate-fld">
+                      Comm. ins +%
+                      <input
+                        type="number"
+                        aria-label={`${actor.name} commercial insurance uplift`}
+                        value={inputs.commercialInsUpliftPct}
+                        onChange={(e) => onInputChange({ commercialInsUpliftPct: parseNum(e.target.value) })}
+                      />
+                    </label>
+                    <label className="rate-fld price">
+                      Comm. reg ₹
+                      <input
+                        type="number"
+                        aria-label={`${actor.name} commercial registration extra`}
+                        value={inputs.commercialRegExtra}
+                        onChange={(e) => onInputChange({ commercialRegExtra: parseNum(e.target.value) })}
+                      />
+                    </label>
+                  </>
+                ) : null}
               </div>
               <div className="fins">
                 {actor.modes.map((m) => {

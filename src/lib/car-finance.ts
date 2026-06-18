@@ -90,6 +90,10 @@ export interface Inputs {
   actorRatePct?: Record<string, number>;
   /** Per-actor ex-showroom buy-price overrides (₹), keyed by actor id. Defaults to `price`. */
   actorPrice?: Record<string, number>;
+  /** Per-actor loan-amount overrides (₹), keyed by actor id. Defaults to `loan`. */
+  actorLoan?: Record<string, number>;
+  /** Per-actor business-use % overrides, keyed by actor id (business actors only). Defaults to bizPct. */
+  actorBizPct?: Record<string, number>;
   /** Car used ≥180 days in the acquisition year → full year-1 depreciation (else half-year). */
   firstYearFullDep: boolean;
 }
@@ -174,6 +178,20 @@ export function actorBuyPrice(actor: ActorConfig, inp: Inputs): number {
   return override !== undefined && override > 0 ? override : inp.price;
 }
 
+/** Per-actor loan amount (₹). Uses the user's per-actor override if set, else the common loan. */
+export function actorLoanAmount(actor: ActorConfig, inp: Inputs): number {
+  const override = inp.actorLoan?.[actor.id];
+  return override !== undefined && override >= 0 ? override : inp.loan;
+}
+
+/** Per-actor business-use fraction (0–1). 1 for non-business actors; business actors use their
+ *  per-actor override if set, else the common bizPct default. */
+export function actorBizFraction(actor: ActorConfig, inp: Inputs): number {
+  if (!actor.biz) return 1;
+  const override = inp.actorBizPct?.[actor.id];
+  return (override !== undefined && override >= 0 ? override : inp.bizPct) / 100;
+}
+
 /** Standard amortized monthly EMI. Zero principal/months → 0; zero rate → straight-line. */
 export function emi(principal: number, annualRatePct: number, months: number): number {
   if (principal <= 0 || months <= 0) return 0;
@@ -237,7 +255,7 @@ export function actorDepreciationSchedule(
   if (!actor.deductsDep || presumptive) return { base: 0, perYear: [], total: 0, taxSaved: 0 };
   const price = actorBuyPrice(actor, inp);
   const gstEmb = (price * (inp.gstPct / 100)) / (1 + inp.gstPct / 100);
-  const buse = actor.biz ? inp.bizPct / 100 : 1;
+  const buse = actorBizFraction(actor, inp);
   const base = (actor.gstItc ? price - gstEmb : price) * buse;
   const perYear = wdvDepreciationSchedule(base, actor.dep * 100, h, inp.firstYearFullDep);
   const total = perYear.reduce((a, b) => a + b, 0);
@@ -284,7 +302,7 @@ export function computeScenario(
   const taxRate = actorTaxRate(actor, inp);
   const nominalRate = actorLoanRatePct(actor, inp);
   const price = actorBuyPrice(actor, inp); // per-actor buy-price override, else the common price
-  const buse = actor.biz ? inp.bizPct / 100 : 1;
+  const buse = actorBizFraction(actor, inp);
   const gstEmb = (price * (inp.gstPct / 100)) / (1 + inp.gstPct / 100);
   const roadTax = price * (inp.roadTaxPct / 100);
   const tcs = price > 1_000_000 ? price * 0.01 : 0; // Sec 206C(1F)
@@ -334,7 +352,7 @@ export function computeScenario(
   const hasLoan = mode === "loan";
   // Clamp: a car loan cannot exceed the price (else down-payment and the
   // opportunity cost on deployed capital go negative — a phantom gain).
-  const loan = hasLoan ? Math.min(Math.max(0, inp.loan), price) : 0;
+  const loan = hasLoan ? Math.min(Math.max(0, actorLoanAmount(actor, inp)), price) : 0;
   const down = price - loan;
   // Floor tenure at 1 month (a cleared/zero tenure field must not divide by zero → NaN).
   const tenure = Math.max(1, inp.tenureMonths);
@@ -390,5 +408,6 @@ export const DEFAULT_INPUTS: Inputs = {
   miscYr: 12_000, gstPct: 40, roadTaxPct: 10, leasePct: 28, corpPct: 25.17,
   oppPct: 8, resaleDropPct: 15, perqMonthly: 2_400,
   commercialInsUpliftPct: 35, commercialRegExtra: 15_000,
-  actorTaxPct: {}, actorRatePct: {}, actorPrice: {}, firstYearFullDep: false,
+  actorTaxPct: {}, actorRatePct: {}, actorPrice: {}, actorLoan: {}, actorBizPct: {},
+  firstYearFullDep: false,
 };

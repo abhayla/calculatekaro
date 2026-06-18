@@ -54,6 +54,14 @@ export function App() {
     setInputs((prev) => ({ ...prev, actorPrice: { ...prev.actorPrice, [actorId]: priceVal } }));
   }, []);
 
+  const onActorLoanChange = useCallback((actorId: string, amt: number) => {
+    setInputs((prev) => ({ ...prev, actorLoan: { ...prev.actorLoan, [actorId]: amt } }));
+  }, []);
+
+  const onActorBizChange = useCallback((actorId: string, pct: number) => {
+    setInputs((prev) => ({ ...prev, actorBizPct: { ...prev.actorBizPct, [actorId]: pct } }));
+  }, []);
+
   const onToggle = useCallback((key: string, checked: boolean) => {
     setSelected((prev) => {
       const nextSet = new Set(prev);
@@ -149,6 +157,9 @@ export function App() {
             onActorTaxChange={onActorTaxChange}
             onActorRateChange={onActorRateChange}
             onActorPriceChange={onActorPriceChange}
+            onActorLoanChange={onActorLoanChange}
+            onActorBizChange={onActorBizChange}
+            onInputChange={onInputChange}
           />
         </div>
       </details>

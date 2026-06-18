@@ -155,19 +155,41 @@ describe("App — multi-actor TCO", () => {
     expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
   });
 
-  it("recomputes the comparison when the car price changes", async () => {
+  it("has no top-level price/loan/interest/business-use (they are per-actor only)", () => {
     render(<App />);
-    // The CTC winner is price-independent, but the costliest scenario (and thus
-    // the "save vs costliest" KPI) moves with price — assert on that.
+    expect(screen.queryByLabelText("Car price")).toBeNull();
+    expect(screen.queryByLabelText("Loan amount")).toBeNull();
+    expect(screen.queryByLabelText("Interest rate")).toBeNull();
+    expect(screen.queryByLabelText("Business use")).toBeNull();
+    // tenure + holding period DO remain at the top
+    expect(screen.getByLabelText("Tenure")).toBeInTheDocument();
+    expect(screen.getByLabelText("Hold years")).toBeInTheDocument();
+  });
+
+  it("recomputes when a per-actor buy price changes (salaried-cash is the costliest)", async () => {
+    render(<App />);
     const before = screen.getByTestId("kpi-save").textContent ?? "";
     expect(before.length).toBeGreaterThan(0);
-
-    const priceInput = screen.getByLabelText("Car price") as HTMLInputElement;
-    fireEvent.change(priceInput, { target: { value: "3500000" } });
-
+    fireEvent.change(screen.getByLabelText("Salaried — personal buy price"), {
+      target: { value: "3500000" },
+    });
     await waitFor(
       () => expect(screen.getByTestId("kpi-save").textContent).not.toEqual(before),
       { timeout: 2000 },
     );
+  });
+
+  it("shows actor-conditional fields only where they apply", () => {
+    render(<App />);
+    // business-use only on business actors
+    expect(screen.getByLabelText("Company (Pvt Ltd) business use")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Salaried — personal business use")).toBeNull();
+    // perquisite only on CTC
+    expect(screen.getByLabelText("Salaried — employer / CTC car perquisite")).toBeInTheDocument();
+    // commercial deltas only on yellow-board actors
+    expect(screen.getByLabelText("Hire / transport business commercial registration extra")).toBeInTheDocument();
+    expect(screen.queryByLabelText("Company (Pvt Ltd) commercial registration extra")).toBeNull();
+    // per-actor loan only on loan-mode actors
+    expect(screen.getByLabelText("Company (Pvt Ltd) loan amount")).toBeInTheDocument();
   });
 });

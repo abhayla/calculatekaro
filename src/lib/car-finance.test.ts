@@ -10,6 +10,8 @@ import {
   actorTaxRate,
   actorLoanRatePct,
   actorBuyPrice,
+  actorLoanAmount,
+  actorBizFraction,
   ACTORS,
   DEFAULT_INPUTS,
   type Inputs,
@@ -139,6 +141,28 @@ describe("per-actor overrides (user edits one actor's tax/rate)", () => {
     const inp2: Inputs = { ...DEFAULT_INPUTS, ratePct: 9.5, actorRatePct: { se: 12.5 } };
     expect(actorLoanRatePct(actor("se"), inp2)).toBeCloseTo(12.5, 2); // override
     expect(actorLoanRatePct(actor("co"), inp2)).toBeCloseTo(10.0, 2); // default base+premium
+  });
+});
+
+describe("per-actor loan & business-use (default common, override per actor)", () => {
+  it("actorLoanAmount defaults to the common loan; override applies per actor", () => {
+    expect(actorLoanAmount(actor("co"), inp)).toBe(inp.loan);
+    const o: Inputs = { ...inp, actorLoan: { co: 800_000 } };
+    expect(actorLoanAmount(actor("co"), o)).toBe(800_000);
+    expect(actorLoanAmount(actor("se"), o)).toBe(inp.loan); // untouched
+  });
+  it("actorBizFraction is 1 for non-business actors, the biz % for business actors", () => {
+    expect(actorBizFraction(actor("sal"), inp)).toBe(1); // not a business actor
+    expect(actorBizFraction(actor("co"), inp)).toBeCloseTo(inp.bizPct / 100, 4);
+    const o: Inputs = { ...inp, actorBizPct: { co: 60 } };
+    expect(actorBizFraction(actor("co"), o)).toBeCloseTo(0.6, 4);
+    expect(actorBizFraction(actor("se"), o)).toBeCloseTo(inp.bizPct / 100, 4); // untouched
+  });
+  it("a per-actor business-use override changes only that actor's shields", () => {
+    const lo: Inputs = { ...inp, actorBizPct: { co: 40 } };
+    const coLo = computeScenario(actor("co"), "loan", lo, lo.years);
+    const coHi = computeScenario(actor("co"), "loan", inp, inp.years);
+    expect(coLo.depSaved).toBeLessThan(coHi.depSaved); // less business use → smaller shield
   });
 });
 
