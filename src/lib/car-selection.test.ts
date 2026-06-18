@@ -1,38 +1,19 @@
 import { describe, it, expect } from "vitest";
-import {
-  INITIAL_CAR,
-  deriveInputsFromCar,
-  roadTaxForPrice,
-  type CarSelection,
-} from "./car-selection";
-import { DEFAULT_INPUTS } from "./car-finance";
+import { INITIAL_CAR, deriveInputsFromCar, specOf, type CarSelection } from "./car-selection";
 
-describe("deriveInputsFromCar", () => {
-  it("picker mode fills price from the variant and derives GST + road tax", () => {
-    const patch = deriveInputsFromCar(INITIAL_CAR, DEFAULT_INPUTS);
-    expect(patch.price).toBeGreaterThan(0);
-    expect(patch.gstPct).toBe(40); // Grand Vitara SUV
-    expect(patch.roadTaxPct).toBeGreaterThan(0);
+describe("deriveInputsFromCar (generic specs → GST band)", () => {
+  it("default specs (mid SUV) derive 40% GST", () => {
+    expect(deriveInputsFromCar(INITIAL_CAR).gstPct).toBe(40);
   });
-  it("manual mode keeps the user's price and derives GST/road tax from typed specs", () => {
-    const manual: CarSelection = { ...INITIAL_CAR, manual: true, fuel: "ev", cc: 0, lengthMm: 4300 };
-    const patch = deriveInputsFromCar(manual, DEFAULT_INPUTS);
-    expect(patch.price).toBeUndefined(); // not overridden in manual mode
-    expect(patch.gstPct).toBe(5); // EV
+  it("small petrol derives 18%", () => {
+    const small: CarSelection = { fuel: "petrol", cc: 1197, lengthMm: 3990 };
+    expect(deriveInputsFromCar(small).gstPct).toBe(18);
   });
-  it("invalid picker selection is a no-op (never pairs one car's price with another's GST)", () => {
-    const bad: CarSelection = { ...INITIAL_CAR, variant: "does-not-exist" };
-    expect(deriveInputsFromCar(bad, DEFAULT_INPUTS)).toEqual({});
+  it("EV derives 5%", () => {
+    const ev: CarSelection = { fuel: "ev", cc: 0, lengthMm: 4300 };
+    expect(deriveInputsFromCar(ev).gstPct).toBe(5);
   });
-});
-
-describe("roadTaxForPrice — re-derive on manual price edit (review fix)", () => {
-  it("road tax changes when the edited price crosses a state band boundary", () => {
-    const mh: CarSelection = { ...INITIAL_CAR, state: "Maharashtra", fuel: "petrol" };
-    const lo = roadTaxForPrice(mh, 900_000); // ≤10L band → 11%
-    const hi = roadTaxForPrice(mh, 2_500_000); // >20L band → 13%
-    expect(lo).toBe(11);
-    expect(hi).toBe(13);
-    expect(hi).toBeGreaterThan(lo);
+  it("specOf projects the CarSpec shape", () => {
+    expect(specOf(INITIAL_CAR)).toEqual({ fuel: "petrol", cc: 1462, lengthMm: 4345 });
   });
 });

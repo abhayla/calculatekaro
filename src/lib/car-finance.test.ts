@@ -2,6 +2,8 @@ import { describe, it, expect } from "vitest";
 import {
   emi,
   wdvDepreciationTotal,
+  wdvDepreciationSchedule,
+  actorDepreciationSchedule,
   opexYear,
   opexTotal,
   computeScenario,
@@ -122,6 +124,42 @@ describe("per-actor car-loan interest premium (risk tier, not entity)", () => {
     expect(actorLoanRatePct(actor("se"), inp2)).toBeCloseTo(10.5, 2);
     expect(actorLoanRatePct(actor("co"), inp2)).toBeCloseTo(10.0, 2);
     expect(actorLoanRatePct(actor("driver"), inp2)).toBeCloseTo(11.0, 2);
+  });
+});
+
+describe("per-actor overrides (user edits one actor's tax/rate)", () => {
+  it("actorTaxRate uses the per-actor override when present", () => {
+    const inp2: Inputs = { ...DEFAULT_INPUTS, actorTaxPct: { co: 22 } };
+    expect(actorTaxRate(actor("co"), inp2)).toBeCloseTo(0.22, 4); // override, not 25.17
+    expect(actorTaxRate(actor("sal"), inp2)).toBeCloseTo(0.3, 4); // untouched actor → basis
+  });
+  it("actorLoanRatePct uses the per-actor override when present", () => {
+    const inp2: Inputs = { ...DEFAULT_INPUTS, ratePct: 9.5, actorRatePct: { se: 12.5 } };
+    expect(actorLoanRatePct(actor("se"), inp2)).toBeCloseTo(12.5, 2); // override
+    expect(actorLoanRatePct(actor("co"), inp2)).toBeCloseTo(10.0, 2); // default base+premium
+  });
+});
+
+describe("depreciation schedule (15% WDV per year, half-year yr1)", () => {
+  it("returns one entry per held year, year 1 at half-rate", () => {
+    const s = wdvDepreciationSchedule(2_000_000, 15, 6);
+    expect(s).toHaveLength(6);
+    expect(s[0]).toBeCloseTo(150_000, 0); // 7.5% of 20L
+    expect(s[1]).toBeCloseTo(277_500, 0); // 15% of remaining 18.5L
+    expect(s.reduce((a, b) => a + b, 0)).toBeCloseTo(wdvDepreciationTotal(2_000_000, 15, 6), 0);
+  });
+  it("actorDepreciationSchedule: company depreciates ~59% over 6yrs; tax saved = total×rate", () => {
+    const inp2: Inputs = { ...DEFAULT_INPUTS, price: 2_000_000, gstPct: 40, bizPct: 100 };
+    const d = actorDepreciationSchedule(actor("co"), inp2, 6);
+    expect(d.base).toBeCloseTo(2_000_000, 0); // no ITC → full price capitalised
+    expect(d.total / d.base).toBeCloseTo(0.59, 1);
+    expect(d.taxSaved).toBeCloseTo(d.total * 0.2517, 0); // company rate
+    expect(d.perYear).toHaveLength(6);
+  });
+  it("non-depreciating actors (salaried) return an empty schedule", () => {
+    const d = actorDepreciationSchedule(actor("sal"), DEFAULT_INPUTS, 6);
+    expect(d.total).toBe(0);
+    expect(d.perYear).toHaveLength(0);
   });
 });
 

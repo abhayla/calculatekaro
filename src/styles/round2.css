@@ -295,6 +295,66 @@
   margin: 4px 0 16px;
 }
 
+/* generic spec number inputs */
+.spec-in {
+  border: 1.5px solid var(--line);
+  background: #f8f8ff;
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+.spec-in:focus {
+  outline: none;
+  border-color: var(--violet);
+  background: #fff;
+}
+.spec-in:disabled {
+  opacity: 0.5;
+}
+
+/* per-actor editable tax + interest rows */
+.actor-rates {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px 0;
+}
+.rate-fld {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.rate-fld input {
+  width: 64px;
+  border: 1.5px solid var(--line);
+  background: #f8f8ff;
+  border-radius: 8px;
+  padding: 5px 8px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.rate-fld input:focus {
+  outline: none;
+  border-color: var(--violet);
+  background: #fff;
+}
+.rate-na {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+
 /* derived chips */
 .derived-chips {
   display: flex;

@@ -84,6 +84,10 @@ export interface Inputs {
   commercialInsUpliftPct: number;
   /** One-time extra registration cost for a commercial (yellow-board) car, ₹. */
   commercialRegExtra: number;
+  /** Per-actor income/corporate tax-rate overrides (%), keyed by actor id. */
+  actorTaxPct?: Record<string, number>;
+  /** Per-actor car-loan rate overrides (%), keyed by actor id. */
+  actorRatePct?: Record<string, number>;
 }
 
 export interface ScenarioResult {
@@ -123,24 +127,38 @@ export const ACTORS: ActorConfig[] = [
   { id: "dealer", name: "Car dealer (inventory)", note: "stock; full GST ITC, no depreciation", special: "dealer", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: true, taxBasis: "corp", loanRatePremiumPct: 0.5, modes: [{ key: "stock", label: "As stock" }] },
 ];
 
-/** Per-actor effective income/corporate tax rate (fraction), from its tax basis. */
-export function actorTaxRate(actor: ActorConfig, inp: Inputs): number {
+/** This actor's tax rate (%) from its basis — the default before any user override. */
+export function actorTaxBasisPct(actor: ActorConfig, inp: Inputs): number {
   switch (actor.taxBasis) {
     case "corp":
-      return inp.corpPct / 100;
+      return inp.corpPct;
     case "exempt":
       return 0;
     case "flat":
-      return (actor.taxRatePct ?? 30) / 100;
+      return actor.taxRatePct ?? 30;
     case "slab":
     default:
-      return inp.slabPct / 100;
+      return inp.slabPct;
   }
 }
 
-/** Per-actor nominal car-loan rate (%) = headline rate + the actor's risk premium. */
-export function actorLoanRatePct(actor: ActorConfig, inp: Inputs): number {
+/**
+ * Per-actor effective income/corporate tax rate (fraction). Uses the user's
+ * per-actor override if present, else the actor's tax basis.
+ */
+export function actorTaxRate(actor: ActorConfig, inp: Inputs): number {
+  const override = inp.actorTaxPct?.[actor.id];
+  return (override ?? actorTaxBasisPct(actor, inp)) / 100;
+}
+
+/** This actor's default loan rate (%) = headline rate + the actor's risk premium. */
+export function actorLoanRateDefaultPct(actor: ActorConfig, inp: Inputs): number {
   return inp.ratePct + (actor.loanRatePremiumPct ?? 0);
+}
+
+/** Per-actor nominal car-loan rate (%). Uses the user's per-actor override if set. */
+export function actorLoanRatePct(actor: ActorConfig, inp: Inputs): number {
+  return inp.actorRatePct?.[actor.id] ?? actorLoanRateDefaultPct(actor, inp);
 }
 
 /** Standard amortized monthly EMI. Zero principal/months → 0; zero rate → straight-line. */
@@ -152,18 +170,46 @@ export function emi(principal: number, annualRatePct: number, months: number): n
   return (principal * r * f) / (f - 1);
 }
 
-/** Total written-down-value depreciation over `years`, with the half-year rule in year 1. */
-export function wdvDepreciationTotal(base: number, ratePct: number, years: number): number {
+/** Per-year written-down-value depreciation (half-rate in year 1, then full rate on the
+ *  reducing balance). Returns the depreciation amount for each held year. */
+export function wdvDepreciationSchedule(base: number, ratePct: number, years: number): number[] {
   const rate = ratePct / 100;
   let v = base;
-  let total = 0;
+  const out: number[] = [];
   for (let y = 1; y <= years; y++) {
     const yearRate = y === 1 ? rate / 2 : rate;
     const d = v * yearRate;
-    total += d;
+    out.push(d);
     v -= d;
   }
-  return total;
+  return out;
+}
+
+/** Total written-down-value depreciation over `years`, with the half-year rule in year 1. */
+export function wdvDepreciationTotal(base: number, ratePct: number, years: number): number {
+  return wdvDepreciationSchedule(base, ratePct, years).reduce((a, b) => a + b, 0);
+}
+
+/**
+ * Per-actor depreciation view for the UI: the capitalised base, the per-year WDV
+ * amounts, the cumulative depreciation, and the tax SAVED on it (depreciation ×
+ * the actor's tax rate). Non-depreciating actors return zeros. This is the same
+ * base + rate computeScenario uses for the depreciation shield.
+ */
+export function actorDepreciationSchedule(
+  actor: ActorConfig,
+  inp: Inputs,
+  years: number,
+): { base: number; perYear: number[]; total: number; taxSaved: number } {
+  const h = Math.max(1, years);
+  const presumptive = !!actor.presumptive;
+  if (!actor.deductsDep || presumptive) return { base: 0, perYear: [], total: 0, taxSaved: 0 };
+  const gstEmb = (inp.price * (inp.gstPct / 100)) / (1 + inp.gstPct / 100);
+  const buse = actor.biz ? inp.bizPct / 100 : 1;
+  const base = (actor.gstItc ? inp.price - gstEmb : inp.price) * buse;
+  const perYear = wdvDepreciationSchedule(base, actor.dep * 100, h);
+  const total = perYear.reduce((a, b) => a + b, 0);
+  return { base, perYear, total, taxSaved: total * actorTaxRate(actor, inp) };
 }
 
 /** Running cost for a single year (1-based): maintenance escalates 25%/yr, insurance declines 10%/yr (5-yr floor). */
@@ -221,7 +267,7 @@ export function computeScenario(
   // Employer-provided / CTC car: the company buys + runs it; the employee is
   // taxed only on a nominal perquisite. No purchase outflow for the employee.
   if (actor.special === "ctc") {
-    const net = inp.perqMonthly * 12 * h * (inp.slabPct / 100);
+    const net = inp.perqMonthly * 12 * h * taxRate;
     return { ...base, net, note: "perquisite tax only — employer bears price + running costs" };
   }
 
@@ -305,4 +351,17 @@ export const DEFAULT_INPUTS: Inputs = {
   miscYr: 12_000, gstPct: 40, roadTaxPct: 10, leasePct: 28, corpPct: 25.17,
   oppPct: 8, resaleDropPct: 15, perqMonthly: 2_400,
   commercialInsUpliftPct: 35, commercialRegExtra: 15_000,
+  actorTaxPct: {}, actorRatePct: {},
 };
+
+/** Seed per-actor tax% + loan-rate% maps from each actor's defaults (for editable UI). */
+export function seedActorTax(inp: Inputs): Record<string, number> {
+  const m: Record<string, number> = {};
+  for (const a of ACTORS) m[a.id] = actorTaxBasisPct(a, inp);
+  return m;
+}
+export function seedActorRate(inp: Inputs): Record<string, number> {
+  const m: Record<string, number> = {};
+  for (const a of ACTORS) m[a.id] = actorLoanRateDefaultPct(a, inp);
+  return m;
+}

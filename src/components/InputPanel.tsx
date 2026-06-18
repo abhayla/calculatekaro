@@ -1,14 +1,12 @@
 import { type Inputs } from "../lib/car-finance";
 import { inrShort } from "../lib/format";
-import { CarPicker } from "./CarPicker";
+import { CarSpecs } from "./CarSpecs";
 import type { CarSelection } from "../lib/car-selection";
 
 interface InputPanelProps {
   inputs: Inputs;
   car: CarSelection;
   onInputChange: (patch: Partial<Inputs>) => void;
-  /** Edits ex-showroom price AND re-derives road tax (band-by-price). */
-  onPriceChange: (n: number) => void;
   onCarChange: (next: CarSelection) => void;
 }
 
@@ -129,25 +127,19 @@ function ARow({
  * Top input panel: pick the car (auto-derives GST + road tax), then the loan /
  * holding terms, with running-cost & financial assumptions collapsed below.
  */
-export function InputPanel({ inputs, car, onInputChange, onPriceChange, onCarChange }: InputPanelProps) {
+export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPanelProps) {
   return (
     <div className="card panel panel-top">
-      <CarPicker
-        car={car}
-        price={inputs.price}
-        gstPct={inputs.gstPct}
-        roadTaxPct={inputs.roadTaxPct}
-        onCarChange={onCarChange}
-      />
+      <CarSpecs car={car} inputs={inputs} onCarChange={onCarChange} onInputChange={onInputChange} />
 
       <div className="panel-grid">
         <MoneyField
           label="Ex-showroom price"
           badge={inrShort(inputs.price)}
           value={inputs.price}
-          suffix={car.manual ? "manual" : "auto"}
+          suffix="ex-showroom"
           ariaLabel="Car price"
-          onChange={onPriceChange}
+          onChange={(n) => onInputChange({ price: n })}
         />
         <MoneyField
           label="Loan amount"
@@ -178,21 +170,6 @@ export function InputPanel({ inputs, car, onInputChange, onPriceChange, onCarCha
           suffix="years"
           ariaLabel="Hold years"
           onChange={(n) => onInputChange({ years: n })}
-        />
-        <Field
-          label="Personal slab"
-          value={inputs.slabPct}
-          suffix="%"
-          ariaLabel="Tax slab"
-          onChange={(n) => onInputChange({ slabPct: n })}
-        />
-        <Field
-          label="Company rate"
-          value={inputs.corpPct}
-          suffix="%"
-          ariaLabel="Company tax rate"
-          step="0.01"
-          onChange={(n) => onInputChange({ corpPct: n })}
         />
         <Field
           label="Business use"

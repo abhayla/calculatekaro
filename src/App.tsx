@@ -1,12 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
-import { DEFAULT_INPUTS, type Inputs } from "./lib/car-finance";
+import { DEFAULT_INPUTS, seedActorTax, seedActorRate, type Inputs } from "./lib/car-finance";
 import { DEFAULT_ON, selectedScenarios } from "./lib/scenario-model";
-import {
-  INITIAL_CAR,
-  deriveInputsFromCar,
-  roadTaxForPrice,
-  type CarSelection,
-} from "./lib/car-selection";
+import { INITIAL_CAR, deriveInputsFromCar, type CarSelection } from "./lib/car-selection";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
 import { Nav } from "./components/Nav";
 import { HomeGrid } from "./components/HomeGrid";
@@ -17,9 +12,16 @@ import { RankList } from "./components/RankList";
 import { ScenarioCards } from "./components/ScenarioCards";
 import { CumulativeChart } from "./components/CumulativeChart";
 import { BreakdownTable } from "./components/BreakdownTable";
+import { DepreciationSchedule } from "./components/DepreciationSchedule";
 
-/** Defaults seeded from the picker's initial car (GST + road tax auto-derived). */
-const INITIAL_INPUTS: Inputs = { ...DEFAULT_INPUTS, ...deriveInputsFromCar(INITIAL_CAR, DEFAULT_INPUTS) };
+/** Defaults: GST derived from the initial car specs; per-actor tax/rate maps seeded
+ *  from each actor's own basis so the editable per-actor fields start correct. */
+const INITIAL_INPUTS: Inputs = {
+  ...DEFAULT_INPUTS,
+  ...deriveInputsFromCar(INITIAL_CAR),
+  actorTaxPct: seedActorTax(DEFAULT_INPUTS),
+  actorRatePct: seedActorRate(DEFAULT_INPUTS),
+};
 
 export function App() {
   const [view, setView] = useState<string>("car");
@@ -33,20 +35,19 @@ export function App() {
     setInputs((prev) => ({ ...prev, ...patch }));
   }, []);
 
-  // Editing the ex-showroom price must re-derive road tax (it is band-by-price),
-  // else the road-tax % and every net cost go stale. Depends on the current car's
-  // state + fuel, so it is re-memoized when those change.
-  const onPriceChange = useCallback(
-    (n: number) => {
-      setInputs((prev) => ({ ...prev, price: n, roadTaxPct: roadTaxForPrice(car, n) }));
-    },
-    [car],
-  );
-
-  // A car-selection change re-derives price (picker mode) + GST% + road-tax%.
+  // A car-spec change (fuel / cc / length) re-derives the GST band. The user can
+  // still override GST% directly (that is a plain onInputChange on gstPct).
   const onCarChange = useCallback((next: CarSelection) => {
     setCar(next);
-    setInputs((prev) => ({ ...prev, ...deriveInputsFromCar(next, prev) }));
+    setInputs((prev) => ({ ...prev, ...deriveInputsFromCar(next) }));
+  }, []);
+
+  const onActorTaxChange = useCallback((actorId: string, pct: number) => {
+    setInputs((prev) => ({ ...prev, actorTaxPct: { ...prev.actorTaxPct, [actorId]: pct } }));
+  }, []);
+
+  const onActorRateChange = useCallback((actorId: string, pct: number) => {
+    setInputs((prev) => ({ ...prev, actorRatePct: { ...prev.actorRatePct, [actorId]: pct } }));
   }, []);
 
   const onToggle = useCallback((key: string, checked: boolean) => {
@@ -122,7 +123,6 @@ export function App() {
             inputs={inputs}
             car={car}
             onInputChange={onInputChange}
-            onPriceChange={onPriceChange}
             onCarChange={onCarChange}
           />
         </div>
@@ -137,7 +137,14 @@ export function App() {
           <span className="caret">▾</span>
         </summary>
         <div className="sec-body">
-          <ScenarioSelector selected={selected} onToggle={onToggle} onClearAll={onClearAll} />
+          <ScenarioSelector
+            inputs={inputs}
+            selected={selected}
+            onToggle={onToggle}
+            onClearAll={onClearAll}
+            onActorTaxChange={onActorTaxChange}
+            onActorRateChange={onActorRateChange}
+          />
         </div>
       </details>
 
@@ -218,10 +225,26 @@ export function App() {
             )}
             <div className="flag">
               ⚠ Planning-grade estimates, India FY 2025-26. GST per the 56th GST Council reform
-              (22 Sep 2025) — compensation cess abolished; 18% small / 40% large / 5% EV. Per-actor
-              tax &amp; loan rates and commercial-registration deltas applied per the engine rules
-              (see VALUE-AND-USE-CASES.md). Not tax advice.
+              (22 Sep 2025) — compensation cess abolished; 18% small / 40% large / 5% EV. The
+              <b> ex-showroom price is the same for every buyer type</b> — what differs is the tax
+              rate, loan rate, GST input-credit, depreciation and (for commercial/yellow-board
+              actors) insurance &amp; registration, all editable per actor above. Not tax advice.
             </div>
+          </div>
+        </details>
+
+        <details className="sec">
+          <summary className="sec-sum">
+            7 · Depreciation schedule (15%/yr WDV)
+            <small>per-year, not once — total is large; tax saved = total × rate</small>
+            <span className="caret">▾</span>
+          </summary>
+          <div className="sec-body table-scroll">
+            {has ? (
+              <DepreciationSchedule rows={rows} inputs={debInputs} years={effYears} />
+            ) : (
+              <div className="empty">Select scenarios to compare.</div>
+            )}
           </div>
         </details>
       </main>

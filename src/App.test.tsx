@@ -71,20 +71,53 @@ describe("App — multi-actor TCO", () => {
     expect(screen.getByText("Select scenarios to compare")).toBeInTheDocument();
   });
 
-  it("shows derived GST + on-road chips for the default car (no GST asked)", () => {
+  it("derives GST from generic specs (no brand/model/state asked)", () => {
     const { container } = render(<App />);
+    // No picker selects exist any more.
+    expect(screen.queryByLabelText("Brand")).toBeNull();
+    expect(screen.queryByLabelText("Registration state")).toBeNull();
     const chips = container.querySelector(".derived-chips")?.textContent ?? "";
-    expect(chips).toMatch(/GST \(derived\)/i);
-    expect(chips).toMatch(/40%/); // default Grand Vitara is a >4m SUV → 40%
+    expect(chips).toMatch(/GST/i);
+    expect(chips).toMatch(/40%/); // default specs: 1462cc / 4345mm petrol → 40%
     expect(chips).toMatch(/On-road price/i);
   });
 
-  it("re-derives GST to 5% when an EV model is picked", () => {
+  it("re-derives GST to 5% when fuel is switched to EV", () => {
     const { container } = render(<App />);
-    fireEvent.change(screen.getByLabelText("Brand"), { target: { value: "Tata" } });
-    fireEvent.change(screen.getByLabelText("Model"), { target: { value: "Nexon EV" } });
+    fireEvent.change(screen.getByLabelText("Fuel"), { target: { value: "ev" } });
     const chips = container.querySelector(".derived-chips")?.textContent ?? "";
     expect(chips).toMatch(/5%/);
+  });
+
+  it("lets the user override GST% directly", () => {
+    render(<App />);
+    const gst = screen.getByLabelText("GST percent") as HTMLInputElement;
+    fireEvent.change(gst, { target: { value: "28" } });
+    expect(gst.value).toBe("28");
+  });
+
+  it("surfaces and lets the user edit each actor's own tax rate", () => {
+    render(<App />);
+    const coTax = screen.getByLabelText("Company (Pvt Ltd) tax rate") as HTMLInputElement;
+    expect(Number(coTax.value)).toBeCloseTo(25.17, 1); // seeded from corp basis
+    const salTax = screen.getByLabelText("Salaried — personal tax rate") as HTMLInputElement;
+    expect(Number(salTax.value)).toBeCloseTo(30, 1); // slab
+    fireEvent.change(coTax, { target: { value: "22" } });
+    expect(coTax.value).toBe("22");
+  });
+
+  it("shows business-vs-individual interest difference per actor", () => {
+    render(<App />);
+    const salRate = screen.getByLabelText("Salaried — personal interest rate") as HTMLInputElement;
+    const seRate = screen.getByLabelText("Self-employed / proprietor interest rate") as HTMLInputElement;
+    expect(Number(seRate.value)).toBeGreaterThan(Number(salRate.value)); // business carries a premium
+  });
+
+  it("shows a year-by-year depreciation schedule (not a single lump)", () => {
+    render(<App />);
+    expect(screen.getByText(/Depreciation schedule/i)).toBeInTheDocument();
+    // company is in the default selection and depreciates → a Year 1 row exists
+    expect(screen.getByText(/Year 1/i)).toBeInTheDocument();
   });
 
   it("surfaces each scenario's own tax rate on its card", () => {
@@ -100,18 +133,6 @@ describe("App — multi-actor TCO", () => {
     expect(screen.getByText("All calculators")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Car Buy/i }));
     expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
-  });
-
-  it("re-derives the road-tax chip when the ex-showroom price is edited across a band", () => {
-    const { container } = render(<App />);
-    const chipsBefore = container.querySelector(".derived-chips")?.textContent ?? "";
-    expect(chipsBefore).toMatch(/Road tax \(derived\)/i);
-    // Default Grand Vitara (~₹16.9L, Maharashtra) sits in the ≤20L band (12%);
-    // drop to ₹9L → ≤10L band (11%). The chip must follow.
-    fireEvent.change(screen.getByLabelText("Car price"), { target: { value: "900000" } });
-    const chipsAfter = container.querySelector(".derived-chips")?.textContent ?? "";
-    expect(chipsAfter).toMatch(/11%/);
-    expect(chipsAfter).not.toEqual(chipsBefore);
   });
 
   it("recomputes the comparison when the car price changes", async () => {
