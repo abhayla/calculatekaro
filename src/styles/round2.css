@@ -295,9 +295,14 @@
   margin: 4px 0 16px;
 }
 
-/* assumptions (running-cost) inputs were truncating ₹ values like 90000 — widen them */
+/* assumptions (running-cost) inputs hold full ₹ amounts (up to 7 digits). Give headroom
+   so the number-spinner never overlaps the last digit on focus; right-align like the
+   per-actor rate fields for a consistent, never-clipped read. */
 .arow .ainput input {
-  width: 96px;
+  width: 120px;
+  text-align: right;
+  padding-right: 18px;
+  font-variant-numeric: tabular-nums;
 }
 
 /* TCO breakdown: pin the Component (first) column so it stays visible while ONLY the
