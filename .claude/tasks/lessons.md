@@ -9,3 +9,16 @@ screenshot (e.g. Playwright `locator(sel).screenshot()`) and read the actual val
 just the full page. Watch number inputs especially — the spin-button eats ~16px, so size
 for the widest real value + spinner. (Ties to supervisor-verification.md / output-
 plausibility: verify substance, drive the real UI.)
+
+## BA must check input-model PLACEMENT (information architecture), not just domain coverage
+**2026-06-18.** Owner caught ex-showroom price / loan / interest being asked at BOTH the top
+AND per-actor. The BA completeness audit checked actors/components/lifecycle (domain coverage)
+but never asked, for each input, "at what LEVEL does this belong?" — an information-architecture
+question owned by the **UI/UX Design + Domain-Analyst** roles, which weren't applied. Adding
+per-actor fields without removing the now-redundant global ones created the double-ask.
+**Apply:** when an input model changes, run the deciding question on EVERY field —
+*"holding car + horizon fixed, can two actors legitimately differ on this?"* yes → actor card
+(conditional if only some actors); no → top (car property / horizon / global assumption). A
+field with BOTH a top control and a per-actor override is the redundancy red flag. Use the
+right role (domain + UI/UX IA), and run an INDEPENDENT pass — it caught 3 misplacements beyond
+the ones reported. (Ties to ba-discovery-checklist.md + engineering-roles.md role routing.)
