@@ -295,6 +295,27 @@
   margin: 4px 0 16px;
 }
 
+/* assumptions (running-cost) inputs were truncating ₹ values like 90000 — widen them */
+.arow .ainput input {
+  width: 96px;
+}
+
+/* TCO breakdown: pin the Component (first) column so it stays visible while ONLY the
+   actor columns scroll horizontally. Solid background so scrolled cells pass underneath. */
+table.bd thead th:first-child,
+table.bd tbody td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #fff;
+}
+table.bd tbody tr:hover td:first-child {
+  background: #faf9ff;
+}
+table.bd tbody tr.net td:first-child {
+  background: #fff;
+}
+
 /* generic spec number inputs */
 .spec-in {
   border: 1.5px solid var(--line);
