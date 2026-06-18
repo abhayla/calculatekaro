@@ -5,6 +5,8 @@ import {
   opexYear,
   opexTotal,
   computeScenario,
+  actorTaxRate,
+  actorLoanRatePct,
   ACTORS,
   DEFAULT_INPUTS,
   type Inputs,
@@ -86,9 +88,52 @@ describe("computeScenario — cross-actor asymmetry (the product's value)", () =
     expect(salCash.net).toBeGreaterThan(co.net);
     expect(salCash.net).toBeGreaterThan(hire.net);
   });
-  it("effective interest = nominal·(1−taxRate) for a business loan; nominal for personal", () => {
-    expect(se.effRatePct).toBeCloseTo(9.5 * 0.7, 2); // 30% slab
-    expect(sal.effRatePct).toBeCloseTo(9.5, 2); // no set-off
+  it("effective interest = per-actor nominal·(1−taxRate) for a business loan; nominal for personal", () => {
+    // self-emp nominal = 9.5 base + 1.0 premium = 10.5; slab 30% → 7.35
+    expect(se.effRatePct).toBeCloseTo(10.5 * 0.7, 2);
+    expect(sal.effRatePct).toBeCloseTo(9.5, 2); // salaried: no premium, no set-off
+  });
+});
+
+describe("per-actor tax rate (dedicated, not global)", () => {
+  const inp2: Inputs = { ...DEFAULT_INPUTS, slabPct: 30, corpPct: 25.17 };
+  const a = (id: string) => actor(id);
+  it("company uses the corporate rate; salaried/self-emp/HUF use the slab; LLP & hire flat 30%; trust exempt", () => {
+    expect(actorTaxRate(a("co"), inp2)).toBeCloseTo(0.2517, 4);
+    expect(actorTaxRate(a("sal"), inp2)).toBeCloseTo(0.3, 4);
+    expect(actorTaxRate(a("se"), inp2)).toBeCloseTo(0.3, 4);
+    expect(actorTaxRate(a("huf"), inp2)).toBeCloseTo(0.3, 4);
+    expect(actorTaxRate(a("llp"), inp2)).toBeCloseTo(0.3, 4);
+    expect(actorTaxRate(a("hire"), inp2)).toBeCloseTo(0.3, 4);
+    expect(actorTaxRate(a("trust"), inp2)).toBe(0);
+  });
+  it("editing the global slab moves only slab-based actors, not the company", () => {
+    const lower: Inputs = { ...inp2, slabPct: 20 };
+    expect(actorTaxRate(a("sal"), lower)).toBeCloseTo(0.2, 4);
+    expect(actorTaxRate(a("co"), lower)).toBeCloseTo(0.2517, 4); // unchanged
+  });
+});
+
+describe("per-actor car-loan interest premium (risk tier, not entity)", () => {
+  const inp2: Inputs = { ...DEFAULT_INPUTS, ratePct: 9.5 };
+  it("salaried = base; business actors carry a premium; owner-driver highest", () => {
+    expect(actorLoanRatePct(actor("sal"), inp2)).toBeCloseTo(9.5, 2);
+    expect(actorLoanRatePct(actor("se"), inp2)).toBeCloseTo(10.5, 2);
+    expect(actorLoanRatePct(actor("co"), inp2)).toBeCloseTo(10.0, 2);
+    expect(actorLoanRatePct(actor("driver"), inp2)).toBeCloseTo(11.0, 2);
+  });
+});
+
+describe("commercial-registration delta — honest 'company pays more' model", () => {
+  it("commercial (yellow-board) actors carry an insurance + registration delta", () => {
+    const hire = computeScenario(actor("hire"), "loan", inp, inp.years);
+    expect(hire.commercial).toBeGreaterThan(0);
+  });
+  it("a normal company office car is white-board — NO purchase/registration premium", () => {
+    const co = computeScenario(actor("co"), "loan", inp, inp.years);
+    const sal = computeScenario(actor("sal"), "cash", inp, inp.years);
+    expect(co.commercial).toBe(0); // the 'company pays more for the same car' myth
+    expect(sal.commercial).toBe(0);
   });
 });
 

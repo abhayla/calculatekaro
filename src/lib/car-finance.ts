@@ -40,10 +40,24 @@ export interface ActorConfig {
   biz: boolean;
   /** Recovers embedded GST as input tax credit (hire/transport + dealer only). */
   gstItc: boolean;
-  /** Flat tax-rate override (e.g. LLP/hire 30%); else the personal slab is used. */
-  rate?: number;
-  /** Use the corporate rate (company) rather than the personal slab. */
-  useCorp?: boolean;
+  /**
+   * How this actor's income is taxed — drives the per-actor effective tax rate:
+   * - "slab"   → the editable personal slab (inp.slabPct): salaried, self-emp, HUF
+   * - "corp"   → the editable corporate rate (inp.corpPct, 115BAA 25.17%): company, dealer
+   * - "flat"   → a statutory flat rate carried on the actor (taxRatePct): LLP/firm 30%, hire 30%
+   * - "exempt" → 0 (Trust/NGO)
+   */
+  taxBasis: "slab" | "corp" | "flat" | "exempt";
+  /** Flat statutory rate (%) when taxBasis === "flat". */
+  taxRatePct?: number;
+  /**
+   * Car-loan rate premium (percentage points) over the headline rate for this
+   * actor's risk tier — banks price on risk, not entity: salaried = base (0);
+   * self-employed/business carry ~0.5–1.5 pts; commercial loans are pricier.
+   */
+  loanRatePremiumPct?: number;
+  /** Registers the car commercially (yellow board) → higher insurance + reg cost. */
+  commercialReg?: boolean;
   modes: ModeOption[];
 }
 
@@ -66,6 +80,10 @@ export interface Inputs {
   oppPct: number;
   resaleDropPct: number;
   perqMonthly: number;
+  /** Commercial-registration insurance uplift (%) over private insurance. */
+  commercialInsUpliftPct: number;
+  /** One-time extra registration cost for a commercial (yellow-board) car, ₹. */
+  commercialRegExtra: number;
 }
 
 export interface ScenarioResult {
@@ -82,6 +100,8 @@ export interface ScenarioResult {
   clawback: number;
   opp: number;
   resale: number;
+  /** Commercial-registration delta (extra insurance + reg) for yellow-board actors. */
+  commercial: number;
   net: number;
   /** Effective interest rate after the income-tax set-off (rate·(1−taxRate)). */
   effRatePct: number;
@@ -91,17 +111,37 @@ export interface ScenarioResult {
 
 /** The 10 distinct India car-buyer actors and the acquisition modes each supports. */
 export const ACTORS: ActorConfig[] = [
-  { id: "sal", name: "Salaried — personal", note: "no tax benefit", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
-  { id: "ctc", name: "Salaried — employer / CTC car", note: "employer owns + runs it; you pay perquisite tax only", special: "ctc", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "ctc", label: "Employer-provided" }] },
-  { id: "se", name: "Self-employed / proprietor", note: "15% WDV; opex+interest deductible × biz-use", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }, { key: "presumptive", label: "Presumptive 44AD" }] },
-  { id: "llp", name: "Partnership / LLP", note: "flat 30%; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, rate: 0.3, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
-  { id: "co", name: "Company (Pvt Ltd)", note: "15% WDV · 25.17%", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, useCorp: true, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
-  { id: "huf", name: "HUF (business income)", note: "slab-rated; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
-  { id: "hire", name: "Hire / transport business", note: "30% depr + GST ITC on vehicle", dep: 0.3, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: true, rate: 0.3, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
-  { id: "driver", name: "Owner-driver (gig cab · 44AE)", note: "presumptive 44AE: deemed income, no separate deductions", presumptive: true, dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: true, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
-  { id: "trust", name: "Trust / NGO (exempt)", note: "Sec 11(6); exempt → no rate arbitrage", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
-  { id: "dealer", name: "Car dealer (inventory)", note: "stock; full GST ITC, no depreciation", special: "dealer", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: true, modes: [{ key: "stock", label: "As stock" }] },
+  { id: "sal", name: "Salaried — personal", note: "no tax benefit", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, taxBasis: "slab", loanRatePremiumPct: 0, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "ctc", name: "Salaried — employer / CTC car", note: "employer owns + runs it; you pay perquisite tax only", special: "ctc", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, taxBasis: "slab", loanRatePremiumPct: 0, modes: [{ key: "ctc", label: "Employer-provided" }] },
+  { id: "se", name: "Self-employed / proprietor", note: "15% WDV; opex+interest deductible × biz-use", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, taxBasis: "slab", loanRatePremiumPct: 1.0, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }, { key: "presumptive", label: "Presumptive 44AD" }] },
+  { id: "llp", name: "Partnership / LLP", note: "flat 30%; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, taxBasis: "flat", taxRatePct: 30, loanRatePremiumPct: 0.5, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "co", name: "Company (Pvt Ltd)", note: "15% WDV · 25.17%", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, taxBasis: "corp", loanRatePremiumPct: 0.5, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "huf", name: "HUF (business income)", note: "slab-rated; full deductions", dep: 0.15, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: false, taxBasis: "slab", loanRatePremiumPct: 0.75, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "hire", name: "Hire / transport business", note: "30% depr + GST ITC on vehicle", dep: 0.3, deductsDep: true, deductsInt: true, deductsOpex: true, biz: true, gstItc: true, taxBasis: "flat", taxRatePct: 30, loanRatePremiumPct: 0.5, commercialReg: true, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }, { key: "lease", label: "Lease" }] },
+  { id: "driver", name: "Owner-driver (gig cab · 44AE)", note: "presumptive 44AE: deemed income, no separate deductions", presumptive: true, dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: true, gstItc: false, taxBasis: "slab", loanRatePremiumPct: 1.5, commercialReg: true, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
+  { id: "trust", name: "Trust / NGO (exempt)", note: "Sec 11(6); exempt → no rate arbitrage", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: false, taxBasis: "exempt", loanRatePremiumPct: 0, modes: [{ key: "loan", label: "Loan" }, { key: "cash", label: "Full cash" }] },
+  { id: "dealer", name: "Car dealer (inventory)", note: "stock; full GST ITC, no depreciation", special: "dealer", dep: 0, deductsDep: false, deductsInt: false, deductsOpex: false, biz: false, gstItc: true, taxBasis: "corp", loanRatePremiumPct: 0.5, modes: [{ key: "stock", label: "As stock" }] },
 ];
+
+/** Per-actor effective income/corporate tax rate (fraction), from its tax basis. */
+export function actorTaxRate(actor: ActorConfig, inp: Inputs): number {
+  switch (actor.taxBasis) {
+    case "corp":
+      return inp.corpPct / 100;
+    case "exempt":
+      return 0;
+    case "flat":
+      return (actor.taxRatePct ?? 30) / 100;
+    case "slab":
+    default:
+      return inp.slabPct / 100;
+  }
+}
+
+/** Per-actor nominal car-loan rate (%) = headline rate + the actor's risk premium. */
+export function actorLoanRatePct(actor: ActorConfig, inp: Inputs): number {
+  return inp.ratePct + (actor.loanRatePremiumPct ?? 0);
+}
 
 /** Standard amortized monthly EMI. Zero principal/months → 0; zero rate → straight-line. */
 export function emi(principal: number, annualRatePct: number, months: number): number {
@@ -142,8 +182,15 @@ export function opexTotal(inp: Inputs, years: number): number {
 
 const ZERO = {
   acq: 0, tcs: 0, interest: 0, opex: 0, rental: 0, depSaved: 0, intSaved: 0,
-  opexSaved: 0, itc: 0, tcsCredit: 0, clawback: 0, opp: 0, resale: 0,
+  opexSaved: 0, itc: 0, tcsCredit: 0, clawback: 0, opp: 0, resale: 0, commercial: 0,
 };
+
+/** Total insurance paid over the hold (year-1 premium declining 10%/yr, 5-yr floor). */
+export function insuranceTotal(inp: Inputs, years: number): number {
+  let t = 0;
+  for (let y = 1; y <= years; y++) t += inp.insYr1 * Math.pow(0.9, Math.min(y - 1, 5));
+  return t;
+}
 
 /**
  * Net after-tax cost of owning a car for `holdYears`, for one actor × mode.
@@ -156,15 +203,20 @@ export function computeScenario(
   holdYears: number,
 ): ScenarioResult {
   const h = Math.max(1, holdYears);
-  const taxRate = actor.useCorp ? inp.corpPct / 100 : (actor.rate ?? inp.slabPct / 100);
+  const taxRate = actorTaxRate(actor, inp);
+  const nominalRate = actorLoanRatePct(actor, inp);
   const buse = actor.biz ? inp.bizPct / 100 : 1;
   const gstEmb = (inp.price * (inp.gstPct / 100)) / (1 + inp.gstPct / 100);
   const roadTax = inp.price * (inp.roadTaxPct / 100);
   const tcs = inp.price > 1_000_000 ? inp.price * 0.01 : 0; // Sec 206C(1F)
   const resale = inp.price * Math.pow(1 - inp.resaleDropPct / 100, h);
   const base: ScenarioResult = {
-    ...ZERO, net: 0, effRatePct: inp.ratePct, hasLoan: false, note: "",
+    ...ZERO, net: 0, effRatePct: nominalRate, hasLoan: false, note: "",
   };
+  // Commercial (yellow-board) registration costs more to insure + register.
+  const commercial = actor.commercialReg
+    ? inp.commercialRegExtra + insuranceTotal(inp, h) * (inp.commercialInsUpliftPct / 100)
+    : 0;
 
   // Employer-provided / CTC car: the company buys + runs it; the employee is
   // taxed only on a nominal perquisite. No purchase outflow for the employee.
@@ -205,7 +257,7 @@ export function computeScenario(
   const down = inp.price - loan;
   // Floor tenure at 1 month (a cleared/zero tenure field must not divide by zero → NaN).
   const tenure = Math.max(1, inp.tenureMonths);
-  const emiVal = hasLoan ? emi(loan, inp.ratePct, tenure) : 0;
+  const emiVal = hasLoan ? emi(loan, nominalRate, tenure) : 0;
   const monthsHeld = Math.min(h * 12, tenure);
   const paidHeld = emiVal * monthsHeld;
   const principalPaid = hasLoan ? (loan * monthsHeld) / tenure : 0;
@@ -233,12 +285,12 @@ export function computeScenario(
   const opp = capitalDeployed * (Math.pow(1 + inp.oppPct / 100, h) - 1);
 
   const net =
-    acq + tcs + interest + opex - depSaved - intSaved - opexSaved - itc - tcsCredit + clawback + opp - resale;
+    acq + tcs + interest + opex - depSaved - intSaved - opexSaved - itc - tcsCredit + clawback + opp - resale + commercial;
 
   return {
     acq, tcs, interest, opex, rental: 0, depSaved, intSaved, opexSaved, itc,
-    tcsCredit, clawback, opp, resale, net,
-    effRatePct: deductsInt ? inp.ratePct * (1 - taxRate) : inp.ratePct,
+    tcsCredit, clawback, opp, resale, commercial, net,
+    effRatePct: deductsInt ? nominalRate * (1 - taxRate) : nominalRate,
     hasLoan,
     note: presumptive ? "presumptive — depreciation/interest deemed included" : "",
   };
@@ -250,4 +302,5 @@ export const DEFAULT_INPUTS: Inputs = {
   slabPct: 30, bizPct: 100, fuelYr: 90_000, maintYr1: 10_000, insYr1: 40_000,
   miscYr: 12_000, gstPct: 40, roadTaxPct: 10, leasePct: 28, corpPct: 25.17,
   oppPct: 8, resaleDropPct: 15, perqMonthly: 2_400,
+  commercialInsUpliftPct: 35, commercialRegExtra: 15_000,
 };
