@@ -235,7 +235,7 @@ export function App() {
           </summary>
           <div className="sec-body table-scroll">
             {has ? (
-              <BreakdownTable rows={rows} years={effYears} />
+              <BreakdownTable rows={rows} years={effYears} inputs={debInputs} />
             ) : (
               <div className="empty">Select scenarios to compare.</div>
             )}

@@ -461,3 +461,76 @@ table.bd tbody tr.net td:first-child {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- A + C: per-column Tax-DNA strip + per-cell "why" tooltips (TCO breakdown) ---------- */
+/* A — the tax-profile strip under each actor column header (right-aligned to match the column). */
+table.bd thead th { vertical-align: top; }
+table.bd thead th .dna {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 7px;
+  align-items: flex-end;
+  font-weight: 600;
+}
+table.bd thead th .dna .d {
+  font-size: 9.8px;
+  color: var(--ink-soft);
+  background: #f5f3ff;
+  border: 1px solid #ece7fb;
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+table.bd thead th .dna .d.no {
+  color: var(--ink-faint);
+  background: #fafafd;
+  border-color: #f0eef8;
+}
+
+/* C — info-dot + tooltip. The tip is position:fixed (set on hover/focus) so it escapes the
+   horizontally-scrollable table wrapper instead of being clipped by it. */
+table.bd .why { position: relative; cursor: help; outline: none; }
+table.bd .why .dot {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f1eefb;
+  color: var(--violet);
+  font-size: 9px;
+  font-weight: 800;
+  font-style: normal;
+  margin-left: 5px;
+  vertical-align: middle;
+}
+table.bd .why:focus .dot { box-shadow: 0 0 0 2px var(--violet); }
+table.bd .why .tip {
+  position: fixed;
+  left: var(--tx, 0);
+  top: var(--ty, 0);
+  transform: translate(-50%, -100%);
+  width: 232px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 10px;
+  padding: 9px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: left;
+  white-space: normal;
+  z-index: 60;
+  box-shadow: var(--shadow-lg);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.12s;
+  pointer-events: none;
+}
+table.bd .why:hover .tip,
+table.bd .why:focus .tip,
+table.bd .why:focus-within .tip {
+  visibility: visible;
+  opacity: 1;
+}
