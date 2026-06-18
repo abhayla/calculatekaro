@@ -1,0 +1,28 @@
+/**
+ * Catalogue of CalculateKaro calculators — drives the home-grid landing and the
+ * "Calculators" mega-dropdown. Only "car" is live today; the rest are seeded as
+ * "soon" so the shell is ready as each calculator ships. Adding a calculator =
+ * one entry here (plus its view).
+ */
+
+export type CalcCategory = "Vehicle" | "Loans" | "Investing" | "Tax";
+
+export interface CalcEntry {
+  id: string;
+  name: string;
+  icon: string;
+  category: CalcCategory;
+  blurb: string;
+  live: boolean;
+}
+
+export const CALCULATORS: CalcEntry[] = [
+  { id: "car", name: "Car Buy", icon: "🚗", category: "Vehicle", blurb: "After-tax cost of owning a car by buyer type & financing.", live: true },
+  { id: "home-loan", name: "Home Loan", icon: "🏠", category: "Loans", blurb: "EMI, prepayment & tax-benefit planner.", live: false },
+  { id: "rent-vs-buy", name: "Rent vs Buy", icon: "🔁", category: "Loans", blurb: "Should you rent or buy a home?", live: false },
+  { id: "sip", name: "SIP", icon: "📈", category: "Investing", blurb: "Mutual-fund SIP growth & goal planner.", live: false },
+  { id: "income-tax", name: "Income Tax", icon: "🧾", category: "Tax", blurb: "Old vs new regime, FY 2025-26.", live: false },
+  { id: "credit-card", name: "Credit Card", icon: "💳", category: "Loans", blurb: "Interest & minimum-due trap calculator.", live: false },
+];
+
+export const CATEGORY_ORDER: CalcCategory[] = ["Vehicle", "Loans", "Investing", "Tax"];

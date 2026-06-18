@@ -1,0 +1,369 @@
+/* Round-2 overlay (loads after dashboard.css; intentional cascade winner).
+   Implements the G1 round-2 mockup: CalculateKaro shell (home grid + mega
+   dropdown), top collapsible input with a car picker, collapsible result
+   sections, per-actor chips. */
+
+/* ---------- CalculateKaro top nav ---------- */
+.cknav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  padding: 14px 22px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 18px;
+  position: relative;
+}
+.cklogo {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.cklogo b {
+  color: var(--violet);
+}
+.ckmenu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f5f3ff;
+  color: var(--violet);
+  font-weight: 800;
+  font-size: 13.5px;
+  padding: 9px 15px;
+  border-radius: 11px;
+  border: 1px solid #efe9ff;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+.ckctx {
+  margin-left: auto;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.ckmega {
+  position: absolute;
+  top: 64px;
+  left: 120px;
+  z-index: 40;
+  background: #fff;
+  border: 1px solid var(--line2);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 180px);
+  gap: 4px 18px;
+}
+.ckmega .grp {
+  grid-column: 1 / -1;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-faint);
+  font-weight: 800;
+  padding: 6px 8px 2px;
+}
+.ckmega button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 10px;
+  border: 0;
+  background: none;
+  border-radius: 9px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--sans);
+}
+.ckmega button:hover {
+  background: var(--bg);
+}
+.ckmega button.on {
+  color: var(--violet);
+}
+.ckmega button.soon {
+  color: var(--ink-faint);
+  font-weight: 600;
+  cursor: default;
+}
+
+/* ---------- breadcrumb + calc header ---------- */
+.crumb {
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin: 2px 2px 8px;
+}
+.crumb button {
+  background: none;
+  border: 0;
+  color: var(--ink-faint);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.crumb button:hover {
+  color: var(--violet);
+}
+
+/* ---------- home grid (landing) ---------- */
+.home-head {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 6px 2px 2px;
+}
+.home-sub {
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin: 0 2px 20px;
+}
+.home-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.home-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: transform 0.14s, box-shadow 0.14s;
+  text-align: left;
+  font-family: var(--sans);
+}
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.home-card.live {
+  border-color: #bbf3da;
+}
+.home-card.soon {
+  cursor: default;
+}
+.home-card .hc-ic {
+  font-size: 26px;
+}
+.home-card h3 {
+  margin: 10px 0 4px;
+  font-size: 16px;
+  font-weight: 800;
+}
+.home-card p {
+  margin: 0 0 12px;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.hc-stat {
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.hc-stat.live {
+  background: #d1fae5;
+  color: #047857;
+}
+.hc-stat.soon {
+  background: #f1eefb;
+  color: var(--ink-faint);
+}
+
+/* ---------- collapsible result/input sections ---------- */
+.sec {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.sec > summary.sec-sum {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  background: #fff;
+  border: 0;
+  border-radius: 0;
+}
+.sec > summary.sec-sum::-webkit-details-marker {
+  display: none;
+}
+.sec > summary.sec-sum small {
+  color: var(--ink-faint);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.sec > summary.sec-sum .caret {
+  margin-left: auto;
+  color: var(--ink-faint);
+  transition: transform 0.2s;
+}
+.sec[open] > summary.sec-sum .caret {
+  transform: rotate(180deg);
+}
+.sec .sec-body {
+  padding: 4px 20px 20px;
+}
+.sectag {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #d1fae5;
+  color: #047857;
+}
+
+/* ---------- top input layout (panel now full-width) ---------- */
+.grid {
+  display: block;
+}
+.main {
+  margin-top: 18px;
+}
+.panel.panel-top {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.panel-top .field {
+  margin-bottom: 0;
+}
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.fld-sel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fld-sel > label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.fld-sel select {
+  border: 1.5px solid var(--line);
+  background: #f8f8ff;
+  border-radius: var(--radius-sm);
+  padding: 12px 13px;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  font-family: var(--sans);
+  cursor: pointer;
+}
+.fld-sel select:focus {
+  outline: none;
+  border-color: var(--violet);
+  background: #fff;
+}
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin: 4px 0 16px;
+}
+
+/* derived chips */
+.derived-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 16px;
+}
+.dchip {
+  font-size: 12px;
+  font-weight: 700;
+  background: #f5f7ff;
+  border: 1px solid #e6ebff;
+  border-radius: 10px;
+  padding: 8px 11px;
+  color: var(--ink-soft);
+}
+.dchip b {
+  color: var(--violet);
+}
+.dchip.g {
+  background: #ecfdf5;
+  border-color: #bbf3da;
+}
+.dchip.g b {
+  color: #047857;
+}
+.dchip .new {
+  color: #92722a;
+  font-weight: 800;
+  font-size: 10.5px;
+}
+
+/* ---------- per-actor chips on scenario cards ---------- */
+.actor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.actor-meta .am {
+  font-size: 10.5px;
+  font-weight: 700;
+  background: #f5f7ff;
+  border: 1px solid #eaeefc;
+  border-radius: 7px;
+  padding: 3px 7px;
+  color: var(--ink-faint);
+}
+.actor-meta .am b {
+  color: var(--ink-soft);
+}
+
+@media (max-width: 900px) {
+  .home-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .picker-grid,
+  .panel-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ckmega {
+    left: 16px;
+    grid-template-columns: repeat(2, 150px);
+  }
+}
+@media (max-width: 560px) {
+  .home-grid,
+  .picker-grid,
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}

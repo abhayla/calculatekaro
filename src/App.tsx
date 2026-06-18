@@ -1,37 +1,50 @@
 import { useCallback, useMemo, useState } from "react";
 import { DEFAULT_INPUTS, type Inputs } from "./lib/car-finance";
 import { DEFAULT_ON, selectedScenarios } from "./lib/scenario-model";
+import { INITIAL_CAR, deriveInputsFromCar, type CarSelection } from "./lib/car-selection";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
+import { Nav } from "./components/Nav";
+import { HomeGrid } from "./components/HomeGrid";
 import { InputPanel } from "./components/InputPanel";
+import { ScenarioSelector } from "./components/ScenarioSelector";
 import { KpiTiles } from "./components/KpiTiles";
 import { RankList } from "./components/RankList";
 import { ScenarioCards } from "./components/ScenarioCards";
 import { CumulativeChart } from "./components/CumulativeChart";
 import { BreakdownTable } from "./components/BreakdownTable";
 
+/** Defaults seeded from the picker's initial car (GST + road tax auto-derived). */
+const INITIAL_INPUTS: Inputs = { ...DEFAULT_INPUTS, ...deriveInputsFromCar(INITIAL_CAR, DEFAULT_INPUTS) };
+
 export function App() {
-  const [inputs, setInputs] = useState<Inputs>(DEFAULT_INPUTS);
+  const [view, setView] = useState<string>("car");
+  const [inputs, setInputs] = useState<Inputs>(INITIAL_INPUTS);
+  const [car, setCar] = useState<CarSelection>(INITIAL_CAR);
   const [selected, setSelected] = useState<ReadonlySet<string>>(() => new Set(DEFAULT_ON));
 
-  // Debounce recompute ~200ms so typing doesn't thrash the engine.
   const debInputs = useDebouncedValue(inputs, 200);
 
   const onInputChange = useCallback((patch: Partial<Inputs>) => {
     setInputs((prev) => ({ ...prev, ...patch }));
   }, []);
 
+  // A car-selection change re-derives price (picker mode) + GST% + road-tax%.
+  const onCarChange = useCallback((next: CarSelection) => {
+    setCar(next);
+    setInputs((prev) => ({ ...prev, ...deriveInputsFromCar(next, prev) }));
+  }, []);
+
   const onToggle = useCallback((key: string, checked: boolean) => {
     setSelected((prev) => {
-      const next = new Set(prev);
-      if (checked) next.add(key);
-      else next.delete(key);
-      return next;
+      const nextSet = new Set(prev);
+      if (checked) nextSet.add(key);
+      else nextSet.delete(key);
+      return nextSet;
     });
   }, []);
 
   const onClearAll = useCallback(() => setSelected(new Set()), []);
 
-  // Selected scenarios, sorted ascending by net cost (winner first).
   const rows = useMemo(() => {
     const list = selectedScenarios(debInputs, selected);
     list.sort((a, b) => a.result.net - b.result.net);
@@ -39,23 +52,34 @@ export function App() {
   }, [debInputs, selected]);
 
   const has = rows.length > 0;
-  // Floor to 1 so displayed horizon == the horizon the engine computes with
-  // (computeScenario floors holdYears at 1); otherwise labels could read "0 yrs".
   const effYears = Math.max(1, debInputs.years);
   const horizon = Math.max(effYears, 6);
   const countLabel = `${rows.length} scenario${rows.length === 1 ? "" : "s"}`;
 
+  if (view === "home") {
+    return (
+      <div className="shell">
+        <Nav current="home" onNavigate={setView} />
+        <HomeGrid onOpen={setView} />
+      </div>
+    );
+  }
+
   return (
     <div className="shell">
+      <Nav current="car" onNavigate={setView} />
+
+      <div className="crumb">
+        <button onClick={() => setView("home")}>Calculators</button> › Car Buy
+      </div>
+
       <header className="topbar">
         <div className="brand">
           <div className="logo" aria-hidden="true">
             🚗
           </div>
           <div>
-            <h1>
-              Car Buy Calculator <span style={{ fontSize: 14, color: "var(--violet)" }}>v2</span>
-            </h1>
+            <h1>Car Buy Calculator</h1>
             <p>
               Net after-tax <b>cost of owning + running</b> a car — India, FY25-26
             </p>
@@ -72,56 +96,79 @@ export function App() {
         </div>
       </header>
 
-      <div className="grid">
-        <InputPanel
-          inputs={inputs}
-          selected={selected}
-          onInputChange={onInputChange}
-          onToggle={onToggle}
-          onClearAll={onClearAll}
-        />
+      <details className="sec" open>
+        <summary className="sec-sum">
+          1 · Your car &amp; loan
+          <span className="sectag">GST &amp; road-tax auto-derived</span>
+          <span className="caret">▾</span>
+        </summary>
+        <div className="sec-body">
+          <InputPanel
+            inputs={inputs}
+            car={car}
+            onInputChange={onInputChange}
+            onCarChange={onCarChange}
+          />
+        </div>
+      </details>
 
-        <main className="main">
-          <KpiTiles rows={rows} years={effYears} nominalRatePct={debInputs.ratePct} />
+      <details className="sec" open style={{ marginTop: 18 }}>
+        <summary className="sec-sum">
+          2 · Compare buyer types
+          <span className="sectag" style={{ background: "#f1eefb", color: "var(--ink-soft)" }}>
+            {countLabel} selected
+          </span>
+          <span className="caret">▾</span>
+        </summary>
+        <div className="sec-body">
+          <ScenarioSelector selected={selected} onToggle={onToggle} onClearAll={onClearAll} />
+        </div>
+      </details>
 
-          <div className="chart-card">
-            <div className="sec-title" style={{ marginBottom: 16 }}>
-              <h3>Ranked by net cost of ownership</h3>
-              <small>acquisition + running − tax shields − resale</small>
-              <span className="line"></span>
-            </div>
+      <main className="main">
+        <KpiTiles rows={rows} years={effYears} nominalRatePct={debInputs.ratePct} />
+
+        <details className="sec" open>
+          <summary className="sec-sum">
+            3 · Ranked by net cost of ownership
+            <small>acquisition + running − tax shields − resale</small>
+            <span className="caret">▾</span>
+          </summary>
+          <div className="sec-body">
             {has ? (
               <RankList rows={rows} years={effYears} />
             ) : (
               <div className="callout" data-testid="insight">
-                Tick scenarios on the left to compare.
+                Tick scenarios above to compare.
               </div>
             )}
           </div>
+        </details>
 
-          <div>
-            <div className="sec-title" style={{ marginBottom: 16 }}>
-              <h3>Scenario cards</h3>
-              <small>only what you checked</small>
-              <span className="line"></span>
-            </div>
+        <details className="sec" open>
+          <summary className="sec-sum">
+            4 · Scenario detail
+            <span className="sectag" style={{ background: "#f1eefb", color: "var(--ink-soft)" }}>
+              per-actor tax &amp; interest
+            </span>
+            <span className="caret">▾</span>
+          </summary>
+          <div className="sec-body">
             {has ? (
-              <ScenarioCards rows={rows} years={effYears} />
+              <ScenarioCards rows={rows} years={effYears} inputs={debInputs} />
             ) : (
               <div className="empty">Select scenarios to compare.</div>
             )}
           </div>
+        </details>
 
-          <div className="chart-card">
-            <div className="sec-title" style={{ marginBottom: 6 }}>
-              <h3>Cumulative cost vs years owned</h3>
-              <small>running costs pile up; resale recovers at exit</small>
-              <span className="line"></span>
-            </div>
-            <div className="csub">
-              Each line = total net spend if you sell at that year. Where lines cross, the cheaper
-              choice flips.
-            </div>
+        <details className="sec" open>
+          <summary className="sec-sum">
+            5 · Cumulative cost vs years owned
+            <small>running costs pile up; resale recovers at exit</small>
+            <span className="caret">▾</span>
+          </summary>
+          <div className="sec-body">
             {has ? (
               <CumulativeChart rows={rows} inputs={debInputs} horizon={horizon} />
             ) : (
@@ -133,40 +180,35 @@ export function App() {
                 viewBox="0 0 760 250"
                 preserveAspectRatio="xMidYMid meet"
               >
-                <text
-                  x="380"
-                  y="125"
-                  textAnchor="middle"
-                  fill="#9c98bd"
-                  fontSize="14"
-                  fontWeight="700"
-                >
+                <text x="380" y="125" textAnchor="middle" fill="#9c98bd" fontSize="14" fontWeight="700">
                   Select scenarios to compare
                 </text>
               </svg>
             )}
           </div>
+        </details>
 
-          <div className="chart-card table-scroll">
-            <div className="sec-title" style={{ marginBottom: 16 }}>
-              <h3>Full TCO breakdown</h3>
-              <small>columns = your selected scenarios · over the hold period</small>
-              <span className="line"></span>
-            </div>
+        <details className="sec">
+          <summary className="sec-sum">
+            6 · Full TCO breakdown
+            <small>columns = selected scenarios · over the hold period</small>
+            <span className="caret">▾</span>
+          </summary>
+          <div className="sec-body table-scroll">
             {has ? (
               <BreakdownTable rows={rows} years={effYears} />
             ) : (
               <div className="empty">Select scenarios to compare.</div>
             )}
             <div className="flag">
-              ⚠ Mockup-level figures for G1 layout sign-off. Running-cost curves, perquisite rules
-              (draft 2026), depreciation blocks, GST ITC eligibility and business STCG-on-exit are
-              modeled simply here — the TDD build implements each per-actor rule precisely, with
-              tests + source citations (see VALUE-AND-USE-CASES.md).
+              ⚠ Planning-grade estimates, India FY 2025-26. GST per the 56th GST Council reform
+              (22 Sep 2025) — compensation cess abolished; 18% small / 40% large / 5% EV. Per-actor
+              tax &amp; loan rates and commercial-registration deltas applied per the engine rules
+              (see VALUE-AND-USE-CASES.md). Not tax advice.
             </div>
           </div>
-        </main>
-      </div>
+        </details>
+      </main>
     </div>
   );
 }

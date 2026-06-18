@@ -73,7 +73,6 @@ describe("deriveRoadTaxPct — state tables, % of ex-showroom", () => {
   });
   it("unknown state falls back to 'Other' default", () => {
     const other = deriveRoadTaxPct({ state: "Other", price: 1_500_000, fuel: "petrol" });
-    // @ts-expect-error testing the runtime fallback for an unlisted state
     const unknown = deriveRoadTaxPct({ state: "Goa", price: 1_500_000, fuel: "petrol" });
     expect(unknown).toBe(other);
   });

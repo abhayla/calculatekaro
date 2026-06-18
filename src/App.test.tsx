@@ -4,11 +4,12 @@ import { App } from "./App";
 
 afterEach(cleanup);
 
-describe("App — v2 multi-actor TCO", () => {
-  it("renders without crashing and shows the v2 title", () => {
+describe("App — multi-actor TCO", () => {
+  it("renders without crashing and shows the title (no version label)", () => {
     render(<App />);
-    expect(screen.getByText(/Car Buy Calculator/i)).toBeInTheDocument();
-    expect(screen.getByText("Full TCO breakdown")).toBeInTheDocument();
+    expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
+    expect(screen.queryByText(/Car Buy Calculator v2/i)).toBeNull();
+    expect(screen.getByText(/Full TCO breakdown/i)).toBeInTheDocument();
   });
 
   it("starts with the 6 default scenarios and counts them in the KPI + pill", () => {
@@ -66,8 +67,39 @@ describe("App — v2 multi-actor TCO", () => {
     await waitFor(() => {
       expect(screen.getByTestId("kpi-cmp")).toHaveTextContent("0");
     });
-    expect(screen.getByText("Tick scenarios on the left to compare.")).toBeInTheDocument();
+    expect(screen.getByText("Tick scenarios above to compare.")).toBeInTheDocument();
     expect(screen.getByText("Select scenarios to compare")).toBeInTheDocument();
+  });
+
+  it("shows derived GST + on-road chips for the default car (no GST asked)", () => {
+    const { container } = render(<App />);
+    const chips = container.querySelector(".derived-chips")?.textContent ?? "";
+    expect(chips).toMatch(/GST \(derived\)/i);
+    expect(chips).toMatch(/40%/); // default Grand Vitara is a >4m SUV → 40%
+    expect(chips).toMatch(/On-road price/i);
+  });
+
+  it("re-derives GST to 5% when an EV model is picked", () => {
+    const { container } = render(<App />);
+    fireEvent.change(screen.getByLabelText("Brand"), { target: { value: "Tata" } });
+    fireEvent.change(screen.getByLabelText("Model"), { target: { value: "Nexon EV" } });
+    const chips = container.querySelector(".derived-chips")?.textContent ?? "";
+    expect(chips).toMatch(/5%/);
+  });
+
+  it("surfaces each scenario's own tax rate on its card", () => {
+    const { container } = render(<App />);
+    const meta = container.querySelector(".scard .actor-meta")?.textContent ?? "";
+    expect(meta).toMatch(/Tax/);
+    expect(meta).toMatch(/%/);
+  });
+
+  it("navigates to the home grid and back into the calculator", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /CalculateKaro home/i }));
+    expect(screen.getByText("All calculators")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Car Buy/i }));
+    expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
   });
 
   it("recomputes the comparison when the car price changes", async () => {
