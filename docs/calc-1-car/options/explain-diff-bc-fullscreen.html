@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CalculateKaro — Car Buy (B + C: Compare mode + tooltips)</title>
+<style>
+  :root{
+    --bg:#f3f6ff; --card:#fff; --ink:#1a1442; --ink-soft:#5c5980; --ink-faint:#9c98bd;
+    --line:#ece9fb; --line2:#ddd8f5; --violet:#9c7bf0; --indigo:#7b78e8;
+    --emerald:#54c79f; --emerald-d:#047857; --amber:#f6c267; --pink:#ef9bc8; --sky:#8fd4f5; --coral:#fda4b0;
+    --shadow-sm:0 2px 10px rgba(124,110,200,.05); --shadow-md:0 12px 32px rgba(124,110,200,.09);
+    --shadow-lg:0 22px 55px rgba(124,110,200,.12);
+    --r:20px; --r-sm:13px;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 22px 70px}
+
+  /* top nav shell */
+  .nav{display:flex;align-items:center;gap:16px;background:rgba(255,255,255,.82);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.9);border-radius:var(--r);padding:13px 20px;box-shadow:var(--shadow-md);margin:18px 0}
+  .logo{font-size:18px;font-weight:800;letter-spacing:-.02em}.logo b{color:var(--violet)}
+  .menu-btn{display:inline-flex;align-items:center;gap:7px;background:#f5f3ff;color:var(--violet);font-weight:800;font-size:13px;padding:8px 14px;border-radius:11px;border:1px solid #efe9ff}
+  .ctx{margin-left:auto;color:var(--ink-soft);font-size:12.5px;font-weight:700}
+  .crumb{font-size:12.5px;color:var(--ink-faint);font-weight:700;margin:2px 2px 10px}
+  .banner{display:flex;align-items:center;gap:12px;margin:0 2px 14px}
+  .banner .ic{font-size:24px}
+  .banner h1{font-size:22px;letter-spacing:-.02em;margin:0}
+  .banner .tags{margin-left:auto;display:flex;gap:8px}
+  .tg{font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 10px;background:#f1eefb;color:var(--indigo)}
+  .tg.live{background:#d1fae5;color:var(--emerald-d)}
+
+  /* section shell */
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);margin:13px 0;overflow:hidden}
+  .sec>.sum{cursor:pointer;display:flex;align-items:center;gap:11px;padding:15px 20px;font-weight:800;font-size:15px}
+  .sec>.sum small{color:var(--ink-faint);font-size:11.5px;font-weight:600}
+  .sec>.sum .chev{margin-left:auto;color:var(--ink-faint)}
+  .sec.open>.sum .chev{transform:rotate(180deg)}
+  .sec .body{padding:6px 20px 20px}
+  .sec.collapsed .body{display:none}
+
+  /* compare toolbar (B) */
+  .cmp-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px;padding:12px 14px;background:#faf9ff;border:1px solid var(--line);border-radius:14px}
+  .cmp-toggle{display:inline-flex;align-items:center;gap:7px;background:var(--violet);color:#fff;font-weight:800;font-size:13px;padding:8px 14px;border-radius:11px;border:0;box-shadow:var(--shadow-sm)}
+  .cmp-pick{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line2);border-radius:11px;padding:7px 12px;font-weight:800;background:#fff;font-size:12.7px}
+  .cmp-pick .sw{width:10px;height:10px;border-radius:3px}
+  .vs{color:var(--ink-faint);font-weight:800}
+  .cmp-hint{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-left:auto}
+
+  /* compare delta panel (B) */
+  .delta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .dl{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:#fff}
+  .dl .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .dl .lab{font-weight:800;color:var(--ink);font-size:12.8px}
+  .dl .amt{font-weight:800;font-size:13px;white-space:nowrap}
+  .dl .amt.more{color:#c2548b} .dl .amt.less{color:var(--emerald-d)}
+  .dl .ex{font-size:11.8px;color:var(--ink-soft)} .dl .ex b{color:var(--ink)}
+  .dl.netrow{grid-column:1/-1;background:#f3fbf7;border-color:#bfe8d4}
+  .dl.netrow .lab{font-size:13.5px}
+
+  /* breakdown table (with C tooltips) */
+  .bd-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  table.bd{border-collapse:collapse;width:100%;font-size:12.5px;min-width:680px}
+  table.bd th,table.bd td{padding:8px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  table.bd thead th{background:#faf9ff;font-weight:800;color:var(--ink);border-bottom:1.5px solid var(--line2);font-size:11.8px}
+  table.bd th:first-child,table.bd td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2;font-weight:600;color:var(--ink-soft)}
+  table.bd thead th:first-child{background:#faf9ff}
+  table.bd .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:middle}
+  table.bd tbody tr.sel-col-a td:nth-child(4),table.bd tbody tr.sel-col-b td:nth-child(6){background:#faf8ff}
+  table.bd thead th.hl{box-shadow:inset 0 -3px 0 var(--violet)}
+  table.bd tr.net td{font-weight:800;color:var(--ink);border-top:2px solid var(--line2);background:#fbfaff}
+  table.bd tr.net td.win{color:var(--emerald-d)}
+  .dash{color:var(--ink-faint)} .save{color:var(--emerald-d)}
+
+  /* C: info dot + tooltip */
+  .why{position:relative;cursor:help}
+  .why .dot{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#f1eefb;color:var(--violet);font-size:9px;font-weight:800;margin-left:5px;vertical-align:middle}
+  .why .tip{visibility:hidden;opacity:0;position:absolute;right:0;bottom:135%;width:236px;background:var(--ink);color:#fff;border-radius:10px;padding:9px 11px;font-size:11px;font-weight:500;line-height:1.45;text-align:left;white-space:normal;z-index:30;box-shadow:var(--shadow-lg);transition:opacity .12s}
+  .why .tip b{color:var(--amber)}
+  .why .tip::after{content:"";position:absolute;top:100%;right:14px;border:6px solid transparent;border-top-color:var(--ink)}
+  .why:hover .tip{visibility:visible;opacity:1}
+  .why.open .tip{visibility:visible;opacity:1}
+
+  .legend{font-size:11.5px;color:var(--ink-faint);margin-top:10px}
+  .legend b{color:var(--violet)}
+  .annot{background:#fff;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:12px;padding:11px 15px;margin:16px 2px 0;color:var(--ink-soft);font-size:13px}
+  .annot b{color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav">
+    <span class="logo">Calculate<b>Karo</b></span>
+    <span class="menu-btn">▦ Calculators ▾</span>
+    <span class="ctx">India · FY 2025-26</span>
+  </div>
+  <div class="crumb">Calculators › Car Buy</div>
+  <div class="banner">
+    <span class="ic">🚗</span>
+    <h1>Car Buy — net cost of ownership</h1>
+    <span class="tags"><span class="tg">6 scenarios</span><span class="tg live">Live</span></span>
+  </div>
+
+  <div class="annot"><b>Mock: Option B + C</b> — pairwise <b>Compare mode</b> (plain-language "why") + per-cell <b>tooltips</b> (exact math). No always-on Tax-DNA strip (that was A). Real engine numbers, 6-yr hold, ₹22L car.</div>
+
+  <!-- collapsed sections for screen context -->
+  <div class="sec collapsed"><div class="sum">1 · Your car &amp; loan <small>GST &amp; road-tax auto-derived</small><span class="chev">▾</span></div></div>
+  <div class="sec collapsed"><div class="sum">2 · Compare buyer types <small>6 scenarios selected</small><span class="chev">▾</span></div></div>
+  <div class="sec collapsed"><div class="sum">3 · Ranked by net cost of ownership <small>acquisition + running − shields − resale</small><span class="chev">▾</span></div></div>
+  <div class="sec collapsed"><div class="sum">4 · Scenario detail <small>per-actor tax &amp; interest</small><span class="chev">▾</span></div></div>
+  <div class="sec collapsed"><div class="sum">5 · Cumulative cost vs years owned <small>resale recovers at exit</small><span class="chev">▾</span></div></div>
+
+  <!-- section 6 EXPANDED with B + C -->
+  <div class="sec open">
+    <div class="sum">6 · Full TCO breakdown <small>columns = selected scenarios · over the hold period</small><span class="chev">▴</span></div>
+    <div class="body">
+
+      <!-- B: compare toolbar (shown active) -->
+      <div class="cmp-tools">
+        <button class="cmp-toggle">⚖ Compare two ✓</button>
+        <span class="cmp-pick"><span class="sw" style="background:var(--emerald)"></span>Company (Pvt Ltd) · Loan ▾</span>
+        <span class="vs">vs</span>
+        <span class="cmp-pick"><span class="sw" style="background:var(--sky)"></span>Salaried · Full cash ▾</span>
+        <span class="cmp-hint">the two picked columns are highlighted below ↓</span>
+      </div>
+
+      <!-- B: plain-language delta panel for the picked pair -->
+      <div class="delta">
+        <div class="dl"><div class="top"><span class="lab">Loan interest paid</span><span class="amt less">Company +₹5.01L</span></div>
+          <span class="ex">Only the company financed the car, so it pays <b>₹5.01L</b> interest; the salaried buyer paid all cash — <b>no loan, no interest</b>.</span></div>
+        <div class="dl"><div class="top"><span class="lab">Opportunity cost of capital</span><span class="amt more">Salaried +₹8.80L</span></div>
+          <span class="ex">Paying the full <b>₹22L</b> in cash ties up all the money; the company only locked its down-payment, so its capital cost is far lower (<b>₹4.23L vs ₹13.03L</b>).</span></div>
+        <div class="dl"><div class="top"><span class="lab">− Depreciation tax saved</span><span class="amt less">Company −₹2.97L</span></div>
+          <span class="ex">A company writes the car off at <b>15%/yr</b> against <b>25.17%</b> tax; a salaried person <b>can't depreciate a personal car at all</b>.</span></div>
+        <div class="dl"><div class="top"><span class="lab">− Interest + running-cost tax saved</span><span class="amt less">Company −₹4.06L</span></div>
+          <span class="ex">The company deducts loan interest &amp; running costs; the salaried buyer <b>deducts nothing</b> (personal use).</span></div>
+        <div class="dl netrow"><div class="top"><span class="lab">Net cost of ownership</span><span class="amt less">Company is ₹10.83L cheaper</span></div>
+          <span class="ex">Even after paying ₹5.01L interest, the company wins: <b>tax shields (~₹7L) + far lower capital lock-up</b> outweigh it. <b>₹25.78L vs ₹36.61L.</b></span></div>
+      </div>
+
+      <!-- C: breakdown table with per-cell tooltips -->
+      <div class="bd-wrap">
+        <table class="bd">
+          <thead><tr>
+            <th>Component</th>
+            <th><span class="sw" style="background:var(--coral)"></span>Hire / transport · Loan</th>
+            <th><span class="sw" style="background:var(--amber)"></span>Self-emp / HUF · Loan</th>
+            <th class="hl"><span class="sw" style="background:var(--emerald)"></span>Company · Loan</th>
+            <th><span class="sw" style="background:var(--indigo)"></span>Company · Lease</th>
+            <th class="hl"><span class="sw" style="background:var(--sky)"></span>Salaried · Cash</th>
+          </tr></thead>
+          <tbody>
+            <tr><td>Acquisition (ex-showroom incl. GST + road tax)</td><td>₹22.00L</td><td>₹22.00L</td><td>₹22.00L</td><td class="dash">—</td><td>₹22.00L</td></tr>
+            <tr><td>Lease rental (6 yrs)</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td>₹33.60L</td><td class="dash">—</td></tr>
+            <tr><td>TCS 1% (&gt;₹10L, Sec 206C)</td><td>₹20,000</td><td>₹20,000</td><td>₹20,000</td><td class="dash">—</td><td>₹20,000</td></tr>
+            <tr><td>Loan interest paid</td>
+              <td><span class="why">₹5.01L<span class="dot">i</span><span class="tip">EMI on ₹18L at <b>9.5%</b> (9.0% + 0.5% premium), 6 yrs.</span></span></td>
+              <td><span class="why">₹5.28L<span class="dot">i</span><span class="tip">EMI on ₹18L at <b>10.0%</b> (9.0% + <b>1.0%</b> self-employed premium), 6 yrs.</span></span></td>
+              <td><span class="why open">₹5.01L<span class="dot">i</span><span class="tip">EMI on ₹18L at <b>9.5%</b> (9.0% headline + <b>0.5%</b> corporate premium) over 6 yrs.</span></span></td>
+              <td class="dash">—</td>
+              <td><span class="why">—<span class="dot">i</span><span class="tip">Paid in full cash — <b>no loan</b>, so no interest.</span></span></td></tr>
+            <tr><td>Running costs (6 yrs)</td><td>₹9.12L</td><td>₹9.12L</td><td>₹9.12L</td><td>₹9.12L</td><td>₹9.12L</td></tr>
+            <tr><td>Commercial insurance + registration</td>
+              <td><span class="why">₹80,598<span class="dot">i</span><span class="tip">Yellow-board commercial vehicle — extra insurance + registration. Only commercial actors pay this.</span></span></td>
+              <td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+            <tr><td>Resale tax — Sec 50 (sale &gt; WDV)</td><td>₹1.65L</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+            <tr><td>Opportunity cost of capital</td>
+              <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Down-payment tied up × <b>8%</b>, 6 yrs.</span></span></td>
+              <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Down-payment tied up × <b>8%</b>, 6 yrs.</span></span></td>
+              <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Only the down-payment is locked (rest financed) × <b>8%</b>.</span></span></td>
+              <td class="dash">—</td>
+              <td><span class="why">₹13.03L<span class="dot">i</span><span class="tip">Whole <b>₹22L</b> cash is tied up × <b>8%</b> over 6 yrs — no loan to spread it.</span></span></td></tr>
+            <tr><td>− Depreciation tax saved</td>
+              <td><span class="why save">−₹3.67L<span class="dot">i</span><span class="tip">30% WDV × <b>30%</b> tax × business use.</span></span></td>
+              <td><span class="why save">−₹3.54L<span class="dot">i</span><span class="tip">15% WDV × <b>30%</b> slab × business use.</span></span></td>
+              <td><span class="why save">−₹2.97L<span class="dot">i</span><span class="tip">15% WDV × <b>25.17%</b> corp × business use.</span></span></td>
+              <td class="dash">—</td>
+              <td><span class="why">—<span class="dot">i</span><span class="tip"><b>No depreciation</b> — a personal car isn't a business asset.</span></span></td></tr>
+            <tr><td>− Interest tax saved</td><td class="save">−₹1.50L</td><td class="save">−₹1.58L</td><td class="save">−₹1.26L</td><td class="dash">—</td><td class="dash">—</td></tr>
+            <tr><td>− Running-cost / lease tax saved</td><td class="save">−₹3.20L</td><td class="save">−₹3.34L</td><td class="save">−₹2.80L</td><td class="save">−₹10.75L</td><td class="dash">—</td></tr>
+            <tr><td>− GST input credit (vehicle)</td>
+              <td><span class="why save">−₹5.71L<span class="dot">i</span><span class="tip">Hire/transport &amp; dealers claim full <b>GST input credit</b> on the vehicle; other buyers can't.</span></span></td>
+              <td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+            <tr><td>− GST credit on running costs</td><td class="save">−₹45,764</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td><td class="dash">—</td></tr>
+            <tr><td>− TCS credited on return</td><td class="save">−₹20,000</td><td class="save">−₹20,000</td><td class="save">−₹20,000</td><td class="dash">—</td><td class="save">−₹20,000</td></tr>
+            <tr><td>− Resale recovered</td><td class="save">−₹7.54L</td><td class="save">−₹7.54L</td><td class="save">−₹7.54L</td><td class="dash">—</td><td class="save">−₹7.54L</td></tr>
+            <tr class="net"><td>Net cost of ownership</td><td class="win">₹20.72L</td><td>₹24.63L</td><td>₹25.78L</td><td>₹31.97L</td><td>₹36.61L</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="legend">Hover any <b>ⓘ</b> for the exact math (Option C). Use <b>⚖ Compare two</b> to read the plain-language "why" for any pair (Option B). The Company·Loan example tooltip is shown open.</p>
+    </div>
+  </div>
+
+  <div class="sec collapsed"><div class="sum">7 · Depreciation schedule (15%/yr WDV) <small>tax saved = total × rate</small><span class="chev">▾</span></div></div>
+</div>
+</body>
+</html>
