@@ -28,6 +28,17 @@ describe("car-models dataset integrity", () => {
       expect(deriveGstPct(m)).toBe(5);
     }
   });
+  it("golden GST for named real cars (guards the band rule from silent drift)", () => {
+    const gst = (brand: string, model: string, variant: string) => {
+      const m = findVariant(brand, model, variant)!;
+      return deriveGstPct(m);
+    };
+    expect(gst("Maruti Suzuki", "Swift", "LXi")).toBe(18); // 1197cc / 3860mm small
+    expect(gst("Maruti Suzuki", "Grand Vitara", "Alpha 1.5 AT")).toBe(40); // SUV >4m
+    expect(gst("Hyundai", "Creta", "SX diesel AT")).toBe(40); // 1493cc but >4m
+    expect(gst("Tata", "Nexon EV", "Empowered+ LR")).toBe(5); // EV
+    expect(gst("Toyota", "Fortuner", "4x2 AT diesel")).toBe(40); // large diesel SUV
+  });
   it("navigation helpers resolve a real variant", () => {
     const b = brands()[0];
     const mdl = modelsFor(b)[0];

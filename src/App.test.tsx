@@ -102,6 +102,18 @@ describe("App — multi-actor TCO", () => {
     expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
   });
 
+  it("re-derives the road-tax chip when the ex-showroom price is edited across a band", () => {
+    const { container } = render(<App />);
+    const chipsBefore = container.querySelector(".derived-chips")?.textContent ?? "";
+    expect(chipsBefore).toMatch(/Road tax \(derived\)/i);
+    // Default Grand Vitara (~₹16.9L, Maharashtra) sits in the ≤20L band (12%);
+    // drop to ₹9L → ≤10L band (11%). The chip must follow.
+    fireEvent.change(screen.getByLabelText("Car price"), { target: { value: "900000" } });
+    const chipsAfter = container.querySelector(".derived-chips")?.textContent ?? "";
+    expect(chipsAfter).toMatch(/11%/);
+    expect(chipsAfter).not.toEqual(chipsBefore);
+  });
+
   it("recomputes the comparison when the car price changes", async () => {
     render(<App />);
     // The CTC winner is price-independent, but the costliest scenario (and thus

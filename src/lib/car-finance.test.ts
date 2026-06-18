@@ -74,10 +74,11 @@ describe("computeScenario — cross-actor asymmetry (the product's value)", () =
   const hire = computeScenario(actor("hire"), "loan", inp, inp.years);
   const salCash = computeScenario(actor("sal"), "cash", inp, inp.years);
 
-  it("more tax shields → cheaper: hire < company < self-emp < salaried", () => {
+  it("more tax shields / ITC → cheaper: hire is cheapest; business beats salaried", () => {
+    expect(hire.net).toBeLessThan(co.net); // hire recovers GST ITC + 30% depr
     expect(hire.net).toBeLessThan(se.net);
-    expect(se.net).toBeLessThan(co.net + 1); // se(30% slab) and co(25.17%) are close; se slightly cheaper or near
-    expect(co.net).toBeLessThan(sal.net);
+    expect(co.net).toBeLessThan(sal.net); // company shields beat salaried (no shields)
+    expect(se.net).toBeLessThan(sal.net); // self-emp shields beat salaried
   });
   it("only hire recovers embedded GST as input credit", () => {
     expect(hire.itc).toBeGreaterThan(0);
@@ -134,6 +135,10 @@ describe("commercial-registration delta — honest 'company pays more' model", (
     const sal = computeScenario(actor("sal"), "cash", inp, inp.years);
     expect(co.commercial).toBe(0); // the 'company pays more for the same car' myth
     expect(sal.commercial).toBe(0);
+  });
+  it("lease does not apply a commercial delta (the lessor registers, not the lessee)", () => {
+    const hireLease = computeScenario(actor("hire"), "lease", inp, inp.years);
+    expect(hireLease.commercial).toBe(0);
   });
 });
 

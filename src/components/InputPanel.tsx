@@ -7,6 +7,8 @@ interface InputPanelProps {
   inputs: Inputs;
   car: CarSelection;
   onInputChange: (patch: Partial<Inputs>) => void;
+  /** Edits ex-showroom price AND re-derives road tax (band-by-price). */
+  onPriceChange: (n: number) => void;
   onCarChange: (next: CarSelection) => void;
 }
 
@@ -127,7 +129,7 @@ function ARow({
  * Top input panel: pick the car (auto-derives GST + road tax), then the loan /
  * holding terms, with running-cost & financial assumptions collapsed below.
  */
-export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPanelProps) {
+export function InputPanel({ inputs, car, onInputChange, onPriceChange, onCarChange }: InputPanelProps) {
   return (
     <div className="card panel panel-top">
       <CarPicker
@@ -145,7 +147,7 @@ export function InputPanel({ inputs, car, onInputChange, onCarChange }: InputPan
           value={inputs.price}
           suffix={car.manual ? "manual" : "auto"}
           ariaLabel="Car price"
-          onChange={(n) => onInputChange({ price: n })}
+          onChange={onPriceChange}
         />
         <MoneyField
           label="Loan amount"

@@ -236,6 +236,8 @@ export function computeScenario(
 
   // Lease: no purchase, no loan, no depreciation, no resale, no capital tied up.
   // A business lessee deducts the full rental; a personal lessee deducts nothing.
+  // The commercial-registration delta is intentionally NOT applied: the lessor
+  // owns and registers the vehicle, not the lessee.
   if (mode === "lease") {
     const rental = inp.price * (inp.leasePct / 100) * h;
     const opex = opexTotal(inp, h);

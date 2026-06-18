@@ -33,6 +33,13 @@ describe("deriveGstPct — 56th GST Council regime (22 Sep 2025, cess abolished)
   it("diesel over 1500cc is 40%", () => {
     expect(deriveGstPct({ fuel: "diesel", cc: 1600, lengthMm: 3990 })).toBe(40);
   });
+  it("is inclusive at the exact boundaries (≤1200/≤1500 & ≤4000)", () => {
+    expect(deriveGstPct({ fuel: "petrol", cc: 1200, lengthMm: 4000 })).toBe(18); // both at limit
+    expect(deriveGstPct({ fuel: "petrol", cc: 1200, lengthMm: 4001 })).toBe(40); // 1mm over
+    expect(deriveGstPct({ fuel: "petrol", cc: 1201, lengthMm: 4000 })).toBe(40); // 1cc over
+    expect(deriveGstPct({ fuel: "diesel", cc: 1500, lengthMm: 4000 })).toBe(18); // diesel at limit
+    expect(deriveGstPct({ fuel: "diesel", cc: 1501, lengthMm: 4000 })).toBe(40); // 1cc over
+  });
   it("CNG/LPG follow the small-petrol limits", () => {
     expect(deriveGstPct({ fuel: "cng", cc: 1197, lengthMm: 3990 })).toBe(18);
     expect(deriveGstPct({ fuel: "cng", cc: 1400, lengthMm: 3990 })).toBe(40);
@@ -70,6 +77,13 @@ describe("deriveRoadTaxPct — state tables, % of ex-showroom", () => {
     const ka = deriveRoadTaxPct({ state: "Karnataka", price: 2_500_000, fuel: "petrol" });
     const dl = deriveRoadTaxPct({ state: "Delhi", price: 2_500_000, fuel: "petrol" });
     expect(ka).toBeGreaterThan(dl);
+  });
+  it("price band lookup is inclusive at the exact boundary", () => {
+    // Maharashtra bands: ≤10L=11%, ≤20L=12%, else 13% (petrol)
+    expect(deriveRoadTaxPct({ state: "Maharashtra", price: 1_000_000, fuel: "petrol" })).toBe(11);
+    expect(deriveRoadTaxPct({ state: "Maharashtra", price: 1_000_001, fuel: "petrol" })).toBe(12);
+    expect(deriveRoadTaxPct({ state: "Maharashtra", price: 2_000_000, fuel: "petrol" })).toBe(12);
+    expect(deriveRoadTaxPct({ state: "Maharashtra", price: 2_000_001, fuel: "petrol" })).toBe(13);
   });
   it("unknown state falls back to 'Other' default", () => {
     const other = deriveRoadTaxPct({ state: "Other", price: 1_500_000, fuel: "petrol" });

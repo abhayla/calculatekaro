@@ -45,8 +45,16 @@ export function deriveInputsFromCar(sel: CarSelection, base: Inputs): Partial<In
   let price = base.price;
   if (!sel.manual) {
     const v = findVariant(sel.brand, sel.model, sel.variant);
-    if (v) price = v.exShowroom;
+    // Invalid picker selection (no matching variant): no-op rather than pairing
+    // one car's price with another's GST band.
+    if (!v) return {};
+    price = v.exShowroom;
   }
   const roadTaxPct = deriveRoadTaxPct({ state: sel.state, price, fuel: sel.fuel });
   return sel.manual ? { gstPct, roadTaxPct } : { price, gstPct, roadTaxPct };
+}
+
+/** Road-tax % re-derived for a (possibly manually edited) ex-showroom price. */
+export function roadTaxForPrice(sel: CarSelection, price: number): number {
+  return deriveRoadTaxPct({ state: sel.state, price, fuel: sel.fuel });
 }

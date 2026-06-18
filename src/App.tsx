@@ -1,7 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import { DEFAULT_INPUTS, type Inputs } from "./lib/car-finance";
 import { DEFAULT_ON, selectedScenarios } from "./lib/scenario-model";
-import { INITIAL_CAR, deriveInputsFromCar, type CarSelection } from "./lib/car-selection";
+import {
+  INITIAL_CAR,
+  deriveInputsFromCar,
+  roadTaxForPrice,
+  type CarSelection,
+} from "./lib/car-selection";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
 import { Nav } from "./components/Nav";
 import { HomeGrid } from "./components/HomeGrid";
@@ -27,6 +32,16 @@ export function App() {
   const onInputChange = useCallback((patch: Partial<Inputs>) => {
     setInputs((prev) => ({ ...prev, ...patch }));
   }, []);
+
+  // Editing the ex-showroom price must re-derive road tax (it is band-by-price),
+  // else the road-tax % and every net cost go stale. Depends on the current car's
+  // state + fuel, so it is re-memoized when those change.
+  const onPriceChange = useCallback(
+    (n: number) => {
+      setInputs((prev) => ({ ...prev, price: n, roadTaxPct: roadTaxForPrice(car, n) }));
+    },
+    [car],
+  );
 
   // A car-selection change re-derives price (picker mode) + GST% + road-tax%.
   const onCarChange = useCallback((next: CarSelection) => {
@@ -107,6 +122,7 @@ export function App() {
             inputs={inputs}
             car={car}
             onInputChange={onInputChange}
+            onPriceChange={onPriceChange}
             onCarChange={onCarChange}
           />
         </div>
