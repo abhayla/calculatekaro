@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CalculateKaro — "Why do values differ?" UX options</title>
+<style>
+  :root{
+    --bg:#f3f6ff; --card:#fff; --ink:#1a1442; --ink-soft:#5c5980; --ink-faint:#9c98bd;
+    --line:#ece9fb; --line2:#ddd8f5; --violet:#9c7bf0; --indigo:#7b78e8;
+    --emerald:#54c79f; --emerald-d:#047857; --amber:#f6c267; --pink:#ef9bc8; --sky:#8fd4f5;
+    --shadow-sm:0 2px 10px rgba(124,110,200,.05); --shadow-md:0 12px 32px rgba(124,110,200,.09);
+    --r:20px; --r-sm:13px;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.5}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 22px 70px}
+  h1{font-size:25px;letter-spacing:-.02em;margin:0 0 4px}
+  h1 b{color:var(--violet)}
+  .sub{color:var(--ink-soft);margin:0 0 8px;max-width:780px}
+  .lede{background:#fff;border:1px solid var(--line);border-left:4px solid var(--violet);border-radius:12px;padding:13px 16px;margin:16px 0 26px;color:var(--ink-soft);max-width:820px}
+  .lede b{color:var(--ink)}
+
+  .opt{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm);padding:20px 22px;margin:0 0 26px}
+  .opt.rec{border:1.5px solid var(--emerald);box-shadow:var(--shadow-md)}
+  .opt h2{font-size:17px;margin:0 0 2px;display:flex;align-items:center;gap:10px}
+  .pill{font-size:10.5px;font-weight:800;border-radius:999px;padding:3px 10px;letter-spacing:.02em;text-transform:uppercase}
+  .pill.rec{background:#d1fae5;color:var(--emerald-d)}
+  .pill.pure{background:#f1eefb;color:var(--indigo)}
+  .pill.combo{background:#fff4e1;color:#a9741b}
+  .opt .desc{color:var(--ink-soft);margin:4px 0 16px;max-width:820px}
+  .opt .desc .pro{color:var(--emerald-d);font-weight:700}
+  .opt .desc .con{color:#c2548b;font-weight:700}
+
+  /* ---------- breakdown table ---------- */
+  .bd-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  table.bd{border-collapse:collapse;width:100%;font-size:12.7px;min-width:560px}
+  table.bd th,table.bd td{padding:9px 13px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+  table.bd thead th{background:#faf9ff;font-weight:800;color:var(--ink);vertical-align:top;border-bottom:1.5px solid var(--line2)}
+  table.bd th:first-child,table.bd td:first-child{text-align:left;position:sticky;left:0;background:#fff;z-index:2;font-weight:600;color:var(--ink-soft)}
+  table.bd thead th:first-child{background:#faf9ff}
+  table.bd .sw{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:middle}
+  table.bd tr.net td{font-weight:800;color:var(--ink);border-top:2px solid var(--line2);background:#fbfaff}
+  table.bd tr.net td.win{color:var(--emerald-d)}
+  .dash{color:var(--ink-faint)}
+  .save{color:var(--emerald-d)}
+
+  /* ---------- A: tax-DNA strip ---------- */
+  .dna{display:flex;flex-direction:column;gap:3px;margin-top:7px;font-weight:600}
+  .dna .d{display:inline-flex;align-items:center;gap:5px;font-size:10.3px;color:var(--ink-soft);background:#f5f3ff;border:1px solid #ece7fb;border-radius:6px;padding:2px 6px;white-space:nowrap}
+  .dna .d.no{color:var(--ink-faint);background:#fafafd;border-color:#f0eef8}
+  .dna .d b{color:var(--violet);font-weight:800}
+  .dna .y{color:var(--emerald-d)} .dna .n{color:#c2548b}
+
+  /* ---------- C: tooltip / why-dot ---------- */
+  .why{position:relative;cursor:help;border-bottom:1.5px dotted var(--violet)}
+  .why .dot{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:50%;background:#f1eefb;color:var(--violet);font-size:9px;font-weight:800;margin-left:5px;vertical-align:middle}
+  .why .tip{visibility:hidden;opacity:0;position:absolute;right:0;bottom:130%;width:240px;background:var(--ink);color:#fff;
+    border-radius:10px;padding:9px 11px;font-size:11px;font-weight:500;line-height:1.45;text-align:left;white-space:normal;z-index:9;box-shadow:var(--shadow-md);transition:opacity .12s}
+  .why .tip b{color:var(--amber)}
+  .why .tip::after{content:"";position:absolute;top:100%;right:14px;border:6px solid transparent;border-top-color:var(--ink)}
+  .why:hover .tip{visibility:visible;opacity:1}
+  .why.open .tip{visibility:visible;opacity:1}   /* statically shown example */
+
+  /* ---------- B: compare & explain ---------- */
+  .cmp-bar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:14px;font-size:13px}
+  .sel{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line2);border-radius:11px;padding:7px 12px;font-weight:800;background:#faf9ff}
+  .sel .sw{width:10px;height:10px;border-radius:3px}
+  .vs{color:var(--ink-faint);font-weight:800}
+  .delta{display:flex;flex-direction:column;gap:9px}
+  .dl{display:grid;grid-template-columns:200px 110px 1fr;gap:14px;align-items:start;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .dl .lab{font-weight:700;color:var(--ink-soft);font-size:12.5px}
+  .dl .amt{font-weight:800;text-align:right}
+  .dl .amt.more{color:#c2548b} .dl .amt.less{color:var(--emerald-d)}
+  .dl .ex{font-size:12px;color:var(--ink-soft)} .dl .ex b{color:var(--ink)}
+  .dl.netrow{background:#f3fbf7;border-color:#bfe8d4}
+
+  .foot{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin-top:6px}
+  table.cmp{border-collapse:collapse;width:100%;font-size:12.6px;margin-top:8px}
+  table.cmp th,table.cmp td{padding:8px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.cmp th{font-weight:800;color:var(--ink-soft);background:#faf9ff}
+  table.cmp td b{color:var(--ink)}
+  .rule{height:1px;background:var(--line);margin:30px 0}
+  .note{font-size:12px;color:var(--ink-faint);margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Calculate<b>Karo</b> — "Why do these values differ?" <span style="color:var(--ink-faint);font-weight:600">· UX options</span></h1>
+  <p class="sub">Three ways to help a non-expert understand why two buyers show different numbers on the same line, plus the meaningful combinations. Real rows &amp; real figures from the live engine (Company · Loan vs Self-employed/HUF · Loan vs Salaried · Full cash).</p>
+  <div class="lede">
+    <b>The core insight:</b> almost every per-actor difference is driven by the buyer's <b>tax identity</b> — their tax rate, whether they can depreciate the car, what's deductible, GST input-credit eligibility, and their loan-rate premium — not by the row itself. So the strongest fix makes that identity <b>visible</b>, then explains the specific cell on demand.
+  </div>
+
+  <!-- ============ OPTION A ============ -->
+  <section class="opt rec">
+    <h2>Option A — Actor "Tax-DNA" strip <span class="pill rec">Recommended base</span> <span class="pill pure">Pure</span></h2>
+    <p class="desc">A compact tax-profile under each column header. The whole column's behaviour is explained once, at a glance, with no clicking. <span class="pro">Pros:</span> cheapest, always-on, mobile-fine, generalises to every compare view. <span class="con">Cons:</span> doesn't give the exact math of one cell (pair it with A+C below).</p>
+    <div class="bd-wrap">
+      <table class="bd">
+        <thead><tr>
+          <th>Component</th>
+          <th><span class="sw" style="background:var(--emerald)"></span>Company (Pvt Ltd) · Loan
+            <div class="dna">
+              <span class="d"><b>25.17%</b> corp tax</span>
+              <span class="d">deprec <b>15%</b> WDV</span>
+              <span class="d">int <span class="y">✓</span> · opex <span class="y">✓</span></span>
+              <span class="d no">GST-ITC <span class="n">✗</span></span>
+              <span class="d">loan <b>+0.5%</b></span>
+            </div></th>
+          <th><span class="sw" style="background:var(--amber)"></span>Self-emp / HUF · Loan
+            <div class="dna">
+              <span class="d"><b>30%</b> slab tax</span>
+              <span class="d">deprec <b>15%</b> WDV</span>
+              <span class="d">int <span class="y">✓</span> · opex <span class="y">✓</span></span>
+              <span class="d no">GST-ITC <span class="n">✗</span></span>
+              <span class="d">loan <b>+1.0%</b></span>
+            </div></th>
+          <th><span class="sw" style="background:var(--sky)"></span>Salaried · Full cash
+            <div class="dna">
+              <span class="d">slab tax</span>
+              <span class="d no">no depreciation</span>
+              <span class="d no">int <span class="n">✗</span> · opex <span class="n">✗</span></span>
+              <span class="d no">GST-ITC <span class="n">✗</span></span>
+              <span class="d no">no loan (cash)</span>
+            </div></th>
+        </tr></thead>
+        <tbody>
+          <tr><td>Loan interest paid</td><td>₹5.01L</td><td>₹5.28L</td><td class="dash">—</td></tr>
+          <tr><td>Running costs (6 yrs)</td><td>₹9.12L</td><td>₹9.12L</td><td>₹9.12L</td></tr>
+          <tr><td>Opportunity cost of capital</td><td>₹4.23L</td><td>₹4.23L</td><td>₹13.03L</td></tr>
+          <tr><td>− Depreciation tax saved</td><td class="save">−₹2.97L</td><td class="save">−₹3.54L</td><td class="dash">—</td></tr>
+          <tr><td>− Interest tax saved</td><td class="save">−₹1.26L</td><td class="save">−₹1.58L</td><td class="dash">—</td></tr>
+          <tr><td>− Running-cost tax saved</td><td class="save">−₹2.80L</td><td class="save">−₹3.34L</td><td class="dash">—</td></tr>
+          <tr class="net"><td>Net cost of ownership</td><td class="win">₹25.78L</td><td>₹24.63L</td><td>₹36.61L</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">Read it as: Salaried-cash's column is worst because it can't depreciate, deduct nothing, and locks all capital up (₹13.03L opportunity cost) — the strip says exactly why.</p>
+  </section>
+
+  <!-- ============ OPTION B ============ -->
+  <section class="opt">
+    <h2>Option B — Pairwise "Explain the difference" <span class="pill pure">Pure</span></h2>
+    <p class="desc">Pick two buyers; each differing line gets a plain-language sentence. <span class="pro">Pros:</span> answers the exact question you asked, very teachable. <span class="con">Cons:</span> a new mode, two-at-a-time, more build.</p>
+    <div class="cmp-bar">
+      <span class="sel"><span class="sw" style="background:var(--emerald)"></span>Company (Pvt Ltd) · Loan ▾</span>
+      <span class="vs">vs</span>
+      <span class="sel"><span class="sw" style="background:var(--amber)"></span>Self-emp / HUF · Loan ▾</span>
+    </div>
+    <div class="delta">
+      <div class="dl"><span class="lab">Loan interest paid</span><span class="amt more">+₹27,000</span>
+        <span class="ex">Self-employed pays <b>more interest</b> — its loan carries a <b>+1.0%</b> risk premium vs the company's <b>+0.5%</b>, so the EMI is computed at a higher rate.</span></div>
+      <div class="dl"><span class="lab">− Depreciation tax saved</span><span class="amt less">−₹57,000</span>
+        <span class="ex">Self-employed <b>saves more tax</b> — same 15% write-off, but its income is taxed at <b>30%</b> vs the company's <b>25.17%</b>, so each ₹ of depreciation shields more.</span></div>
+      <div class="dl"><span class="lab">− Interest / running-cost tax saved</span><span class="amt less">−₹86,000</span>
+        <span class="ex">Same reason — deductions are worth the buyer's tax rate; <b>30% &gt; 25.17%</b>.</span></div>
+      <div class="dl netrow"><span class="lab">Net cost of ownership</span><span class="amt less">−₹1.15L</span>
+        <span class="ex">Net, Self-employed is <b>₹1.15L cheaper</b>: the bigger tax shields outweigh the slightly higher loan rate.</span></div>
+    </div>
+    <p class="note">Switch either dropdown (e.g. Company vs Salaried) and the sentences regenerate — "Salaried can't depreciate a personal car, so saves ₹2.97L less," etc.</p>
+  </section>
+
+  <!-- ============ OPTION C ============ -->
+  <section class="opt">
+    <h2>Option C — Per-cell tooltips <span class="pill pure">Pure</span></h2>
+    <p class="desc">Each number gets a hover/tap popover with its own formula + drivers. <span class="pro">Pros:</span> lightest, no layout change. <span class="con">Cons:</span> hunt-and-peck, weak on mobile, no at-a-glance or A-vs-B view. (First cell shown open as an example; hover the others.)</p>
+    <div class="bd-wrap">
+      <table class="bd">
+        <thead><tr><th>Component</th>
+          <th><span class="sw" style="background:var(--emerald)"></span>Company · Loan</th>
+          <th><span class="sw" style="background:var(--amber)"></span>Self-emp · Loan</th>
+          <th><span class="sw" style="background:var(--sky)"></span>Salaried · Cash</th></tr></thead>
+        <tbody>
+          <tr><td>Loan interest paid</td>
+            <td><span class="why open">₹5.01L<span class="dot">i</span><span class="tip">EMI on ₹18L at <b>9.5%</b> (9.0% headline + <b>0.5%</b> corporate premium) over 6 yrs.</span></span></td>
+            <td><span class="why">₹5.28L<span class="dot">i</span><span class="tip">EMI on ₹18L at <b>10.0%</b> (9.0% + <b>1.0%</b> self-employed premium) over 6 yrs.</span></span></td>
+            <td class="dash">—</td></tr>
+          <tr><td>− Depreciation tax saved</td>
+            <td><span class="why save">−₹2.97L<span class="dot">i</span><span class="tip">15% WDV depreciation × <b>25.17%</b> corp rate × 100% business use.</span></span></td>
+            <td><span class="why save">−₹3.54L<span class="dot">i</span><span class="tip">15% WDV depreciation × <b>30%</b> slab rate × 100% business use.</span></span></td>
+            <td class="dash">—</td></tr>
+          <tr><td>Opportunity cost of capital</td>
+            <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Only the down-payment is tied up (rest financed) × <b>8%</b> over 6 yrs.</span></span></td>
+            <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Same down-payment tied up × <b>8%</b> over 6 yrs.</span></span></td>
+            <td><span class="why">₹13.03L<span class="dot">i</span><span class="tip">Whole ₹22L paid in cash is tied up × <b>8%</b> over 6 yrs — no loan to spread it.</span></span></td></tr>
+          <tr class="net"><td>Net cost of ownership</td><td class="win">₹25.78L</td><td>₹24.63L</td><td>₹36.61L</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="rule"></div>
+  <h1 style="font-size:19px">Combinations</h1>
+  <p class="sub">The pure options stack. These are the combos worth seeing.</p>
+
+  <!-- ============ A + C ============ -->
+  <section class="opt rec">
+    <h2>A + C — Tax-DNA strip + cell tooltips <span class="pill rec">My pick</span> <span class="pill combo">Combo</span></h2>
+    <p class="desc">The strip answers "why is this column different" at a glance; the info-dot answers "what's the exact math of this number" on demand. Covers ~100% of the question with the least new UI and no separate mode. <span class="pro">Best effort-to-value.</span></p>
+    <div class="bd-wrap">
+      <table class="bd">
+        <thead><tr><th>Component</th>
+          <th><span class="sw" style="background:var(--emerald)"></span>Company · Loan
+            <div class="dna"><span class="d"><b>25.17%</b> corp</span><span class="d">deprec <b>15%</b></span><span class="d">int <span class="y">✓</span> opex <span class="y">✓</span></span><span class="d">loan <b>+0.5%</b></span></div></th>
+          <th><span class="sw" style="background:var(--sky)"></span>Salaried · Cash
+            <div class="dna"><span class="d">slab</span><span class="d no">no deprec</span><span class="d no">int <span class="n">✗</span> opex <span class="n">✗</span></span><span class="d no">cash</span></div></th></tr></thead>
+        <tbody>
+          <tr><td>− Depreciation tax saved</td>
+            <td><span class="why save open">−₹2.97L<span class="dot">i</span><span class="tip">15% WDV × <b>25.17%</b> × 100% business use.</span></span></td>
+            <td class="dash">—</td></tr>
+          <tr><td>Opportunity cost of capital</td>
+            <td><span class="why">₹4.23L<span class="dot">i</span><span class="tip">Down-payment only × 8%.</span></span></td>
+            <td><span class="why">₹13.03L<span class="dot">i</span><span class="tip">Whole ₹22L cash tied up × 8%.</span></span></td></tr>
+          <tr class="net"><td>Net cost of ownership</td><td class="win">₹25.78L</td><td>₹36.61L</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ A + B ============ -->
+  <section class="opt">
+    <h2>A + B — Strip always on + "Compare" button for the deep dive <span class="pill combo">Combo</span></h2>
+    <p class="desc">Default view carries the Tax-DNA strip; a <b>Compare two ▸</b> button opens Option B's plain-language delta panel for any pair. Strongest teaching experience, but it's the most to build.</p>
+    <div class="cmp-bar" style="margin-bottom:10px">
+      <span class="sel" style="background:#f1eefb;border-color:var(--violet);color:var(--violet)">⚖ Compare two ▸</span>
+      <span class="note" style="margin:0">↳ opens the explain panel from Option B, with the strip still visible above.</span>
+    </div>
+    <div class="delta">
+      <div class="dl"><span class="lab">Loan interest paid</span><span class="amt more">+₹27,000</span>
+        <span class="ex">Self-employed's <b>+1.0%</b> premium vs the company's <b>+0.5%</b>.</span></div>
+      <div class="dl netrow"><span class="lab">Net cost of ownership</span><span class="amt less">−₹1.15L</span>
+        <span class="ex">Self-employed cheaper — tax shields beat the higher loan rate.</span></div>
+    </div>
+  </section>
+
+  <!-- ============ A + B + C ============ -->
+  <section class="opt">
+    <h2>A + B + C — The works <span class="pill combo">Combo</span></h2>
+    <p class="desc">Strip (glance) + tooltips (cell math) + compare mode (pairwise sentences). Most complete, most surface area — only worth it if "explain the difference" becomes a headline feature of the product. <span class="con">Risk:</span> over-built for a first pass.</p>
+    <p class="note">Visually = Option A's table (with the info-dots from C) + the "⚖ Compare two ▸" entry point from B. No new mock needed — it's the union of the three above.</p>
+  </section>
+
+  <!-- ============ recommendation ============ -->
+  <div class="foot">
+    <h2 style="margin-top:0;font-size:17px">My recommendation</h2>
+    <p class="desc" style="margin-bottom:6px">Ship <b>A + C</b> first (the green ones): the Tax-DNA strip explains the systemic "why" for free, the info-dot gives the exact math, and there's no new mode to build. Add <b>B</b> (compare mode) later <i>if</i> users want guided two-way comparisons — it's the biggest lift.</p>
+    <table class="cmp">
+      <thead><tr><th>Option</th><th>Answers "why different?"</th><th>Build effort</th><th>Mobile</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><b>A — Tax-DNA strip</b></td><td>Systemic (column-level), at a glance</td><td>Low</td><td>Good</td><td>The foundation; generalises everywhere</td></tr>
+        <tr><td><b>C — Tooltips</b></td><td>Exact cell math, on demand</td><td>Low</td><td>OK (tap)</td><td>Weak alone; great paired with A</td></tr>
+        <tr><td><b>B — Compare mode</b></td><td>Pairwise, plain-language</td><td>High</td><td>Good</td><td>Best teaching; new mode, 2-at-a-time</td></tr>
+        <tr style="background:#f3fbf7"><td><b>A + C (pick)</b></td><td>Both, ~100%</td><td>Low–med</td><td>Good</td><td>Best value-to-effort</td></tr>
+        <tr><td><b>A + B + C</b></td><td>Everything</td><td>Highest</td><td>Good</td><td>Only if it's a headline feature</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Numbers are live engine output (6-yr hold, ₹22L car). Tell me which row you like and I'll build it on the branch for you to test at localhost.</p>
+  </div>
+</div>
+</body>
+</html>
