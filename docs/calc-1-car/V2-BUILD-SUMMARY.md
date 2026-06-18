@@ -1,7 +1,12 @@
 # Calculator v2 — Build Summary (for review)
 
-**Status: built, tested, reviewed, merged to `master`.** Awaiting your **G2** (feature
-acceptance) sign-off; **G3** (production deploy) is blocked on VPS credentials.
+> **SUPERSEDED (2026-06-18):** v2 was deployed to production (`calculatekaro.in`,
+> Hostinger VPS + nginx + Let's Encrypt + Cloudflare) — the "G3 blocked" note below is
+> historical. Round-2 feedback then reworked the app; see `ROUND2-BUILD-SUMMARY.md` and
+> `DESIGN-DECISIONS-round2.md` for current status.
+
+**Status (historical): built, tested, reviewed, merged to `master`.** Awaiting **G2**
+acceptance; **G3** production deploy was blocked on VPS credentials at the time of writing.
 
 ## How to run / review
 ```bash
