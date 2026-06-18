@@ -75,7 +75,7 @@ export function ScenarioSelector({
                   <span className="rate-na">no loan</span>
                 )}
                 {!isCtc ? (
-                  <label className="rate-fld">
+                  <label className="rate-fld price">
                     Buy ₹
                     <input
                       type="number"

@@ -332,7 +332,7 @@
   color: var(--ink-faint);
 }
 .rate-fld input {
-  width: 64px;
+  width: 82px; /* fits "25.17" + the number-input spinner without clipping */
   border: 1.5px solid var(--line);
   background: #f8f8ff;
   border-radius: 8px;
@@ -348,6 +348,14 @@
   outline: none;
   border-color: var(--violet);
   background: #fff;
+}
+/* the buy-price field holds a full ₹ amount (up to 8 digits) — must not truncate */
+.rate-fld.price input {
+  width: 120px;
+}
+.actor-rates {
+  flex-wrap: wrap;
+  row-gap: 6px;
 }
 .rate-na {
   font-size: 11px;
