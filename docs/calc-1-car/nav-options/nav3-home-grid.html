@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 3 — Home grid landing</title><link rel="stylesheet" href="_shared.css">
+<style>
+.nav{border-bottom:1px solid var(--line);background:#fff}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 22px;display:flex;align-items:center}
+.nav .right{margin-left:auto;color:var(--muted);font-size:13px}
+.wrap{max-width:1080px;margin:0 auto;padding:26px 22px 50px}
+.lead{font-size:28px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px}
+.lead2{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid{grid-template-columns:1fr 1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:transform .12s}
+.card:hover{transform:translateY(-2px)}
+.card .ic{font-size:26px}
+.card h3{margin:10px 0 4px;font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:12.5px}
+.card.live{border-color:#bfe8d4}
+.card .pillstat{font-size:10.5px;font-weight:700;border-radius:999px;padding:2px 8px}
+.live .pillstat{background:var(--good-soft);color:var(--good)}
+.soon .pillstat{background:#f1f3f9;color:#9aa1b2}
+.cap{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+</style></head><body>
+<div class="optlabel">Option 3 · Home grid + breadcrumb</div>
+<nav class="nav"><div class="nav-in"><div class="logo">Calculate<b>Karo</b></div><div class="right">India · FY 25-26</div></div></nav>
+<div class="wrap">
+  <h2 class="lead">All calculators</h2>
+  <p class="lead2">Pick a calculator. Each opens with a breadcrumb back to here.</p>
+  <div class="grid">
+    <div class="card live"><div class="ic">🚗</div><h3>Car Buy</h3><p>After-tax cost of owning a car by buyer type & financing.</p><div class="cap"><span class="pillstat">LIVE</span></div></div>
+    <div class="card soon"><div class="ic">🏠</div><h3>Home Loan</h3><p>EMI, prepayment & tax-benefit planner.</p><div class="cap"><span class="pillstat">SOON</span></div></div>
+    <div class="card soon"><div class="ic">🔁</div><h3>Rent vs Buy</h3><p>Should you rent or buy a home?</p><div class="cap"><span class="pillstat">SOON</span></div></div>
+    <div class="card soon"><div class="ic">📈</div><h3>SIP</h3><p>Mutual-fund SIP growth & goal planner.</p><div class="cap"><span class="pillstat">SOON</span></div></div>
+    <div class="card soon"><div class="ic">🧾</div><h3>Income Tax</h3><p>Old vs new regime, FY 25-26.</p><div class="cap"><span class="pillstat">SOON</span></div></div>
+    <div class="card soon"><div class="ic">💳</div><h3>Credit Card</h3><p>Interest & min-due trap calculator.</p><div class="cap"><span class="pillstat">SOON</span></div></div>
+  </div>
+</div></body></html>

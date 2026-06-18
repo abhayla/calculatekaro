@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CalculateKaro — Car Buy Calculator (G1 round-2 mockup)</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#ffffff; --ink:#1d2433; --muted:#6b7488; --line:#e7eaf3;
+    --brand:#3b5bfd; --brand-soft:#eef1ff; --good:#16a06a; --good-soft:#e6f7ef;
+    --warn:#d98324; --shadow:0 1px 2px rgba(20,30,60,.04),0 8px 24px rgba(20,30,60,.06);
+    --r:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:14px;line-height:1.45}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px 56px}
+
+  /* ---- top nav (multi-calculator shell) ---- */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.86);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .nav-in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+  .logo{font-weight:800;letter-spacing:-.02em;font-size:17px}
+  .logo b{color:var(--brand)}
+  .calc-menu{display:flex;gap:6px;flex-wrap:wrap;margin-left:6px}
+  .calc-pill{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;border:1px solid transparent;cursor:pointer}
+  .calc-pill.active{background:var(--brand-soft);color:var(--brand);font-weight:600;border-color:#dfe4ff}
+  .calc-pill.soon{opacity:.6}
+  .calc-pill.soon::after{content:" · soon";font-size:11px}
+  .nav-cta{margin-left:auto;font-size:13px;color:var(--muted)}
+
+  .crumb{font-size:12.5px;color:var(--muted);padding:16px 0 4px}
+  .crumb a{color:var(--muted);text-decoration:none}
+  h1{font-size:26px;letter-spacing:-.02em;margin:2px 0 2px}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:760px}
+
+  /* ---- collapsible section shell ---- */
+  .sec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);margin:14px 0;overflow:hidden}
+  .sec>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:15px 18px;font-weight:700}
+  .sec>summary::-webkit-details-marker{display:none}
+  .chev{margin-left:auto;color:var(--muted);transition:transform .15s;font-size:13px}
+  details[open]>summary .chev{transform:rotate(180deg)}
+  .sec .body{padding:4px 18px 18px}
+  .tag{font-size:11px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+  .tag.auto{background:var(--good-soft);color:var(--good)}
+
+  /* ---- INPUT PANEL (now at top) ---- */
+  .grid{display:grid;gap:16px}
+  .in-grid{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:880px){.in-grid{grid-template-columns:1fr 1fr}}
+  .fld{display:flex;flex-direction:column;gap:5px}
+  .fld label{font-size:12px;color:var(--muted);font-weight:600}
+  .fld .ctl{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:#fbfcff}
+  .fld select,.fld input{border:0;background:transparent;width:100%;font:inherit;color:var(--ink);outline:none}
+  .pre{color:var(--muted);font-weight:600}
+  .derived{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .derived .chip{font-size:12px;background:#f5f7ff;border:1px solid #e6ebff;border-radius:10px;padding:8px 11px;color:var(--ink)}
+  .derived .chip b{color:var(--brand)}
+  .derived .chip.g b{color:var(--good)}
+  .switchrow{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .seg span{padding:7px 13px;font-size:12.5px;color:var(--muted);cursor:pointer}
+  .seg span.on{background:var(--brand);color:#fff;font-weight:600}
+  .hint{font-size:12px;color:var(--muted);margin-top:10px}
+
+  /* ---- KPI tiles ---- */
+  .kpis{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:880px){.kpis{grid-template-columns:1fr 1fr}}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow)}
+  .kpi .l{font-size:12px;color:var(--muted);font-weight:600}
+  .kpi .v{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:3px}
+  .kpi.win{border-color:#bfe8d4;background:linear-gradient(180deg,#f3fbf7,#fff)}
+  .kpi.win .v{color:var(--good)}
+  .kpi .x{font-size:11.5px;color:var(--muted);margin-top:4px}
+
+  /* ---- ranked list ---- */
+  .rank{display:flex;flex-direction:column;gap:11px}
+  .row{display:grid;grid-template-columns:26px 1fr auto;align-items:center;gap:12px}
+  .row .n{width:24px;height:24px;border-radius:7px;background:#eef1ff;color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:12px}
+  .bar{height:30px;border-radius:8px;display:flex;align-items:center;padding:0 10px;color:#1d2433;font-weight:600;font-size:12.5px;min-width:40px}
+  .row .amt{font-weight:800;letter-spacing:-.01em}
+  .row.win .n{background:var(--good);color:#fff}
+
+  /* ---- scenario cards (with per-actor chips) ---- */
+  .cards{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:880px){.cards{grid-template-columns:1fr}}
+  .scard{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+  .scard .top{display:flex;align-items:center;gap:8px}
+  .dot{width:10px;height:10px;border-radius:3px}
+  .scard h4{margin:0;font-size:14px}
+  .scard .net{font-size:20px;font-weight:800;margin:8px 0 2px}
+  .scard.win{outline:2px solid var(--good);outline-offset:-2px}
+  .badge{font-size:10.5px;font-weight:700;color:var(--good);background:var(--good-soft);padding:2px 7px;border-radius:999px}
+  .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+  .meta .m{font-size:11px;background:#f5f7ff;border:1px solid #eaeefc;border-radius:7px;padding:3px 7px;color:var(--muted)}
+  .meta .m b{color:var(--ink)}
+
+  /* ---- chart ---- */
+  .chart{height:230px;width:100%}
+  /* ---- table ---- */
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  thead th{color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+  tr.tot td{font-weight:800;border-top:2px solid var(--line);border-bottom:0}
+  .pos{color:#c0392b}.neg{color:var(--good)}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;padding:12px 14px;background:#fbfcff;border:1px dashed var(--line);border-radius:12px}
+  .flag{display:inline-block;font-size:11px;font-weight:700;color:var(--warn);background:#fdf2e3;border-radius:999px;padding:2px 9px;margin-left:6px}
+</style>
+</head>
+<body>
+
+<!-- ===== multi-calculator nav (Option chosen for this mockup: top bar + pill menu) ===== -->
+<nav class="nav"><div class="nav-in">
+  <div class="logo">Calculate<b>Karo</b></div>
+  <div class="calc-menu">
+    <span class="calc-pill active">Car Buy</span>
+    <span class="calc-pill soon">Home Loan</span>
+    <span class="calc-pill soon">Rent vs Buy</span>
+    <span class="calc-pill soon">SIP</span>
+    <span class="calc-pill soon">Income Tax</span>
+    <span class="calc-pill">All calculators →</span>
+  </div>
+  <div class="nav-cta">India · FY 2025-26</div>
+</div></nav>
+
+<div class="wrap">
+  <div class="crumb"><a href="#">Calculators</a> › Car Buy</div>
+  <h1>Car Buy Calculator</h1>
+  <p class="sub">The real, after-tax cost of putting the same car on the road — by who buys it
+  (salaried, business, company…) and how (loan / cash / lease). Tick the scenarios to compare.</p>
+
+  <!-- ===== INPUT PANEL — now at TOP, collapsible ===== -->
+  <details class="sec" open>
+    <summary>1 · Your car &amp; loan <span class="tag auto">GST &amp; road-tax auto-derived</span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="grid in-grid">
+        <div class="fld"><label>Brand</label><div class="ctl"><select><option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option><option>Mahindra</option><option>Toyota</option><option>— Other / enter manually —</option></select></div></div>
+        <div class="fld"><label>Model</label><div class="ctl"><select><option>Grand Vitara</option><option>Brezza</option><option>Baleno</option></select></div></div>
+        <div class="fld"><label>Variant</label><div class="ctl"><select><option>Alpha 1.5 AT</option><option>Zeta</option><option>Delta</option></select></div></div>
+        <div class="fld"><label>Registration state</label><div class="ctl"><select><option>Maharashtra</option><option>Karnataka</option><option>Delhi</option><option>Tamil Nadu</option></select></div></div>
+
+        <div class="fld"><label>Ex-showroom price <span style="color:var(--good)">· auto-filled</span></label><div class="ctl"><span class="pre">₹</span><input value="20,00,000"></div></div>
+        <div class="fld"><label>Loan amount</label><div class="ctl"><span class="pre">₹</span><input value="15,00,000"></div></div>
+        <div class="fld"><label>Tenure</label><div class="ctl"><input value="72"><span class="pre">months</span></div></div>
+        <div class="fld"><label>Holding period</label><div class="ctl"><input value="6"><span class="pre">years</span></div></div>
+      </div>
+
+      <!-- derived, not asked -->
+      <div class="derived">
+        <span class="chip g">GST (derived): <b>40%</b> · &gt;1500cc / &gt;4m petrol-SUV <span class="flag">new 2025 regime · cess abolished</span></span>
+        <span class="chip g">Road tax (derived): <b>11%</b> · Maharashtra band</span>
+        <span class="chip">On-road price: <b>₹22.7L</b></span>
+        <span class="chip">Fuel: <b>Petrol</b> · Engine <b>1462cc</b> · Length <b>4345mm</b></span>
+      </div>
+      <p class="hint">You only pick the car + state. GST band, cess (now nil), road-tax %, and on-road
+      price are computed for you. Picked “Other”? You’ll get manual fields for price, fuel &amp; segment.</p>
+    </div>
+  </details>
+
+  <!-- ===== SCENARIOS to compare ===== -->
+  <details class="sec" open>
+    <summary>2 · Compare buyer types <span class="tag">6 of 18 selected</span><span class="chev">▾</span></summary>
+    <div class="body">
+      <div class="switchrow">
+        <div class="seg"><span class="on">Salaried · Cash</span><span class="on">Company · Loan</span><span class="on">Company · Lease</span><span class="on">CTC car</span><span class="on">Self-emp · Loan</span><span class="on">Hire/transport</span></div>
+        <span class="hint">+ tap to add: LLP, HUF, Owner-driver 44AE, Trust/NGO, Dealer…</span>
+      </div>
+    </div>
+  </details>
+
+  <!-- ===== KPI tiles ===== -->
+  <div class="grid kpis">
+    <div class="kpi win"><div class="l">Cheapest (net, 6 yrs)</div><div class="v">₹51,840</div><div class="x">CTC / employer car</div></div>
+    <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div><div class="x">Salaried · full cash</div></div>
+    <div class="kpi"><div class="l">Spread across buyers</div><div class="v">₹36.1L</div><div class="x">why the buyer type matters</div></div>
+    <div class="kpi"><div class="l">Embedded GST recovered</div><div class="v">6.4%</div><div class="x">only hire/transport &amp; dealer</div></div>
+  </div>
+
+  <!-- ===== ranked list ===== -->
+  <details class="sec" open>
+    <summary>3 · Ranked by net cost of ownership <span class="chev">▾</span></summary>
+    <div class="body"><div class="rank">
+      <div class="row win"><div class="n">1</div><div class="bar" style="background:#54c79f;width:6%">₹51.8K</div><div class="amt">₹51,840</div></div>
+      <div class="row"><div class="n">2</div><div class="bar" style="background:#8fd4f5;width:55%">Hire/transport · ₹20.05L</div><div class="amt">₹20.05L</div></div>
+      <div class="row"><div class="n">3</div><div class="bar" style="background:#9c7bf0;width:60%">Self-employed · loan · ₹24.2L</div><div class="amt">₹24.24L</div></div>
+      <div class="row"><div class="n">4</div><div class="bar" style="background:#f6c267;width:64%">Company · loan · ₹25.6L</div><div class="amt">₹25.58L</div></div>
+      <div class="row"><div class="n">5</div><div class="bar" style="background:#7b78e8;width:80%">Company · lease · ₹31.9L</div><div class="amt">₹31.97L</div></div>
+      <div class="row"><div class="n">6</div><div class="bar" style="background:#fda4b0;width:92%">Salaried · cash · ₹36.6L</div><div class="amt">₹36.61L</div></div>
+    </div></div>
+  </details>
+
+  <!-- ===== scenario cards w/ per-actor tax + interest ===== -->
+  <details class="sec" open>
+    <summary>4 · Scenario detail <span class="tag">per-actor tax &amp; interest</span><span class="chev">▾</span></summary>
+    <div class="body"><div class="grid cards">
+      <div class="scard win"><div class="top"><span class="dot" style="background:#54c79f"></span><h4>CTC / employer car</h4><span class="badge">CHEAPEST</span></div><div class="net">₹51,840</div><div class="meta"><span class="m">Tax rate <b>30% slab</b></span><span class="m">Perquisite only</span><span class="m">Employer bears cost</span></div></div>
+      <div class="scard"><div class="top"><span class="dot" style="background:#8fd4f5"></span><h4>Hire / transport</h4></div><div class="net">₹20.05L</div><div class="meta"><span class="m">Tax <b>30% firm</b></span><span class="m">Interest <b>9.2%</b></span><span class="m">GST ITC <b>full</b></span><span class="m">Depr <b>30%</b></span></div></div>
+      <div class="scard"><div class="top"><span class="dot" style="background:#f6c267"></span><h4>Company · loan</h4></div><div class="net">₹25.58L</div><div class="meta"><span class="m">Tax <b>25.17%</b></span><span class="m">Interest <b>9.5%</b></span><span class="m">Depr <b>15%</b></span><span class="m">Ins <b>+commercial</b></span></div></div>
+      <div class="scard"><div class="top"><span class="dot" style="background:#9c7bf0"></span><h4>Self-employed · loan</h4></div><div class="net">₹24.24L</div><div class="meta"><span class="m">Tax <b>30% slab</b></span><span class="m">Interest <b>10.0%</b></span><span class="m">Depr <b>15%×biz</b></span></div></div>
+      <div class="scard"><div class="top"><span class="dot" style="background:#7b78e8"></span><h4>Company · lease</h4></div><div class="net">₹31.97L</div><div class="meta"><span class="m">Tax <b>25.17%</b></span><span class="m">Rental deductible</span></div></div>
+      <div class="scard"><div class="top"><span class="dot" style="background:#fda4b0"></span><h4>Salaried · cash</h4></div><div class="net">₹36.61L</div><div class="meta"><span class="m">Tax <b>30% slab</b></span><span class="m">No deductions</span><span class="m">GST <b>dead cost</b></span></div></div>
+    </div>
+    <p class="hint">Each buyer now carries its <b>own</b> tax rate and loan-rate tier (editable in Assumptions),
+    instead of one global rate. “Company pays more” shows up only as <b>commercial insurance</b> + yellow-board
+    registration — the ex-showroom price is identical.</p>
+    </div>
+  </details>
+
+  <!-- ===== chart ===== -->
+  <details class="sec" open>
+    <summary>5 · Cumulative cost over years <span class="chev">▾</span></summary>
+    <div class="body">
+      <svg class="chart" viewBox="0 0 900 230" preserveAspectRatio="none">
+        <line x1="40" y1="200" x2="880" y2="200" stroke="#e7eaf3"/>
+        <line x1="40" y1="20" x2="40" y2="200" stroke="#e7eaf3"/>
+        <polyline fill="none" stroke="#fda4b0" stroke-width="3" points="40,180 180,150 320,120 460,92 600,66 740,44 880,30"/>
+        <polyline fill="none" stroke="#f6c267" stroke-width="3" points="40,185 180,168 320,150 460,132 600,116 740,100 880,92"/>
+        <polyline fill="none" stroke="#8fd4f5" stroke-width="3" points="40,190 180,182 320,172 460,160 600,150 740,140 880,128"/>
+        <polyline fill="none" stroke="#54c79f" stroke-width="3" points="40,198 180,197 320,196 460,195 600,194 740,193 880,192"/>
+      </svg>
+      <p class="hint">Net cumulative cost, year 1 → 6. CTC stays flat near zero; salaried-cash climbs fastest.</p>
+    </div>
+  </details>
+
+  <!-- ===== breakdown table ===== -->
+  <details class="sec">
+    <summary>6 · Full TCO breakdown <span class="tag">collapsed by default</span><span class="chev">▾</span></summary>
+    <div class="body"><table>
+      <thead><tr><th>Component</th><th>Salaried·cash</th><th>Company·loan</th><th>Hire·loan</th></tr></thead>
+      <tbody>
+        <tr><td>Acquisition (ex-showroom, GST in)</td><td>₹20.0L</td><td>₹20.0L</td><td>₹20.0L</td></tr>
+        <tr><td>Road tax (derived)</td><td>₹2.2L</td><td>₹2.2L</td><td>₹2.2L</td></tr>
+        <tr><td>Loan interest</td><td>—</td><td>₹3.9L</td><td>₹3.8L</td></tr>
+        <tr><td>Running cost (6 yr)</td><td>₹9.2L</td><td>₹9.2L</td><td>₹9.2L</td></tr>
+        <tr><td>− Depreciation shield</td><td class="neg">—</td><td class="neg">−₹2.1L</td><td class="neg">−₹4.0L</td></tr>
+        <tr><td>− Interest shield</td><td class="neg">—</td><td class="neg">−₹1.0L</td><td class="neg">−₹1.1L</td></tr>
+        <tr><td>− GST input credit</td><td class="neg">—</td><td class="neg">—</td><td class="neg">−₹5.7L</td></tr>
+        <tr><td>+ Opportunity cost</td><td class="pos">+₹9.8L</td><td class="pos">+₹2.4L</td><td class="pos">+₹2.4L</td></tr>
+        <tr><td>− Resale</td><td class="neg">−₹7.5L</td><td class="neg">−₹7.5L</td><td class="neg">−₹7.5L</td></tr>
+        <tr class="tot"><td>Net cost of ownership</td><td>₹36.61L</td><td>₹25.58L</td><td>₹20.05L</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Planning-grade estimates, India FY 2025-26. GST per the 56th GST Council reform
+    (22 Sep 2025) — compensation cess abolished; 18% small / 40% large / 5% EV. Per-actor tax &amp;
+    loan rates editable in Assumptions. Not tax advice.</div>
+    </div>
+  </details>
+
+</div>
+</body>
+</html>

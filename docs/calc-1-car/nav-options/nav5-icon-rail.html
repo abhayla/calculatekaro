@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 5 — Slim icon rail</title><link rel="stylesheet" href="_shared.css">
+<style>
+.shell{display:grid;grid-template-columns:68px 1fr;min-height:100vh}
+.rail{background:#fff;border-right:1px solid var(--line);padding:14px 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.rail .mark{width:38px;height:38px;border-radius:11px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:10px}
+.rail .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;color:var(--muted);cursor:pointer;position:relative}
+.rail .i.on{background:var(--brand-soft);color:var(--brand)}
+.rail .i.soon{opacity:.5}
+.rail .i .tip{position:absolute;left:54px;white-space:nowrap;background:var(--ink);color:#fff;font-size:11.5px;
+  padding:4px 9px;border-radius:7px;opacity:0;pointer-events:none}
+.rail .i.on .tip{opacity:1}
+.main{padding:0 30px 40px}.wrap{max-width:900px}
+</style></head><body>
+<div class="optlabel">Option 5 · Slim icon rail (app-like)</div>
+<div class="shell">
+  <aside class="rail">
+    <div class="mark">C</div>
+    <div class="i on">🚗<span class="tip">Car Buy</span></div>
+    <div class="i soon">🏠</div>
+    <div class="i soon">🔁</div>
+    <div class="i soon">📈</div>
+    <div class="i soon">🧾</div>
+    <div class="i soon">💳</div>
+  </aside>
+  <div class="main"><div class="wrap">
+    <div class="crumb">Car Buy</div>
+    <h1>Car Buy Calculator</h1>
+    <p class="sub">Real after-tax cost of the same car by who buys it and how.</p>
+    <div class="panel"><div class="hd">1 · Your car & loan <span class="tag">GST & road-tax auto-derived</span></div>
+      <div class="bd"><div class="in-grid">
+        <div class="fld"><label>Brand</label><div class="ctl">Maruti Suzuki ▾</div></div>
+        <div class="fld"><label>Model</label><div class="ctl">Grand Vitara ▾</div></div>
+        <div class="fld"><label>Variant</label><div class="ctl">Alpha 1.5 AT ▾</div></div>
+        <div class="fld"><label>State</label><div class="ctl">Maharashtra ▾</div></div>
+      </div></div></div>
+    <div class="kpis">
+      <div class="kpi win"><div class="l">Cheapest</div><div class="v">₹51,840</div></div>
+      <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div></div>
+      <div class="kpi"><div class="l">Spread</div><div class="v">₹36.1L</div></div>
+      <div class="kpi"><div class="l">GST recovered</div><div class="v">6.4%</div></div>
+    </div>
+  </div></div>
+</div></body></html>

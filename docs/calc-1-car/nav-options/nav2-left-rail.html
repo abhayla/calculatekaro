@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 2 — Left labelled rail</title><link rel="stylesheet" href="_shared.css">
+<style>
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.rail{background:#fff;border-right:1px solid var(--line);padding:16px 12px}
+.rail .logo{padding:6px 10px 14px}
+.rail a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;margin-bottom:2px}
+.rail a .ic{width:22px;text-align:center}
+.rail a.on{background:var(--brand-soft);color:var(--brand)}
+.rail a.soon{opacity:.55}
+.rail .grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#9aa1b2;padding:12px 12px 4px}
+.main{padding:0 28px 40px}
+.wrap{max-width:900px}
+</style></head><body>
+<div class="optlabel">Option 2 · Left labelled rail</div>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo">Calculate<b>Karo</b></div>
+    <div class="grp">Vehicle</div>
+    <a class="on"><span class="ic">🚗</span> Car Buy</a>
+    <div class="grp">Loans</div>
+    <a class="soon"><span class="ic">🏠</span> Home Loan</a>
+    <a class="soon"><span class="ic">🔁</span> Rent vs Buy</a>
+    <div class="grp">Investing</div>
+    <a class="soon"><span class="ic">📈</span> SIP</a>
+    <div class="grp">Tax</div>
+    <a class="soon"><span class="ic">🧾</span> Income Tax</a>
+  </aside>
+  <div class="main"><div class="wrap">
+    <div class="crumb">Vehicle › Car Buy</div>
+    <h1>Car Buy Calculator</h1>
+    <p class="sub">Real after-tax cost of the same car by who buys it and how.</p>
+    <div class="panel"><div class="hd">1 · Your car & loan <span class="tag">GST & road-tax auto-derived</span></div>
+      <div class="bd"><div class="in-grid">
+        <div class="fld"><label>Brand</label><div class="ctl">Maruti Suzuki ▾</div></div>
+        <div class="fld"><label>Model</label><div class="ctl">Grand Vitara ▾</div></div>
+        <div class="fld"><label>Variant</label><div class="ctl">Alpha 1.5 AT ▾</div></div>
+        <div class="fld"><label>State</label><div class="ctl">Maharashtra ▾</div></div>
+      </div></div></div>
+    <div class="kpis">
+      <div class="kpi win"><div class="l">Cheapest</div><div class="v">₹51,840</div></div>
+      <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div></div>
+      <div class="kpi"><div class="l">Spread</div><div class="v">₹36.1L</div></div>
+      <div class="kpi"><div class="l">GST recovered</div><div class="v">6.4%</div></div>
+    </div>
+  </div></div>
+</div></body></html>

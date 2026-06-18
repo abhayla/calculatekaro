@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 4 — Top bar + mega dropdown</title><link rel="stylesheet" href="_shared.css">
+<style>
+.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.menubtn{display:flex;align-items:center;gap:7px;background:var(--brand-soft);color:var(--brand);font-weight:700;
+  font-size:13.5px;padding:8px 14px;border-radius:10px;cursor:pointer}
+.right{margin-left:auto;color:var(--muted);font-size:13px}
+.mega{position:absolute;top:54px;left:130px;background:#fff;border:1px solid var(--line);border-radius:14px;
+  box-shadow:0 16px 40px rgba(20,30,60,.14);padding:16px;display:grid;grid-template-columns:repeat(3,180px);gap:6px 20px;z-index:30}
+.mega .grp{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#9aa1b2;padding:4px 8px;grid-column:1/-1}
+.mega .grp:not(:first-child){margin-top:6px}
+.mega a{display:block;padding:8px 8px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.mega a:hover{background:var(--bg)}
+.mega a.on{color:var(--brand)}
+.mega a.soon{color:var(--muted);font-weight:500}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 40px}
+</style></head><body>
+<div class="optlabel">Option 4 · Top bar + mega dropdown</div>
+<nav class="nav"><div class="nav-in">
+  <div class="logo">Calculate<b>Karo</b></div>
+  <div class="menubtn">Calculators ▾</div>
+  <div class="right">India · FY 25-26</div>
+</div></nav>
+<div class="mega">
+  <div class="grp">Vehicle</div><a class="on">🚗 Car Buy</a>
+  <div class="grp">Loans</div><a class="soon">🏠 Home Loan</a><a class="soon">🔁 Rent vs Buy</a>
+  <div class="grp">Investing</div><a class="soon">📈 SIP</a><a class="soon">🎯 Goal / FIRE</a>
+  <div class="grp">Tax</div><a class="soon">🧾 Income Tax</a><a class="soon">💼 Capital Gains</a>
+</div>
+<div class="wrap">
+  <div class="crumb"><a>Calculators</a> › Vehicle › Car Buy</div>
+  <h1>Car Buy Calculator</h1>
+  <p class="sub">Real after-tax cost of the same car by who buys it and how.</p>
+  <div class="panel"><div class="hd">1 · Your car & loan <span class="tag">GST & road-tax auto-derived</span></div>
+    <div class="bd"><div class="in-grid">
+      <div class="fld"><label>Brand</label><div class="ctl">Maruti Suzuki ▾</div></div>
+      <div class="fld"><label>Model</label><div class="ctl">Grand Vitara ▾</div></div>
+      <div class="fld"><label>Variant</label><div class="ctl">Alpha 1.5 AT ▾</div></div>
+      <div class="fld"><label>State</label><div class="ctl">Maharashtra ▾</div></div>
+    </div></div></div>
+  <div class="kpis">
+    <div class="kpi win"><div class="l">Cheapest</div><div class="v">₹51,840</div></div>
+    <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div></div>
+    <div class="kpi"><div class="l">Spread</div><div class="v">₹36.1L</div></div>
+    <div class="kpi"><div class="l">GST recovered</div><div class="v">6.4%</div></div>
+  </div>
+</div></body></html>

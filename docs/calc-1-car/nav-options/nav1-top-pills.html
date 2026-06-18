@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 1 — Top pill bar</title><link rel="stylesheet" href="_shared.css">
+<style>
+.nav{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{font-size:13px;color:var(--muted);padding:6px 12px;border-radius:999px;cursor:pointer}
+.pill.on{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.pill.soon{opacity:.55}
+.right{margin-left:auto;color:var(--muted);font-size:13px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 40px}
+</style></head><body>
+<div class="optlabel">Option 1 · Top pill bar</div>
+<nav class="nav"><div class="nav-in">
+  <div class="logo">Calculate<b>Karo</b></div>
+  <div class="pills"><span class="pill on">Car Buy</span><span class="pill soon">Home Loan</span><span class="pill soon">Rent vs Buy</span><span class="pill soon">SIP</span><span class="pill soon">Income Tax</span><span class="pill">All calculators →</span></div>
+  <div class="right">India · FY 25-26</div>
+</div></nav>
+<div class="wrap">
+  <div class="crumb"><a>Calculators</a> › Car Buy</div>
+  <h1>Car Buy Calculator</h1>
+  <p class="sub">Real after-tax cost of the same car by who buys it and how.</p>
+  <div class="panel"><div class="hd">1 · Your car & loan <span class="tag">GST & road-tax auto-derived</span></div>
+    <div class="bd"><div class="in-grid">
+      <div class="fld"><label>Brand</label><div class="ctl">Maruti Suzuki ▾</div></div>
+      <div class="fld"><label>Model</label><div class="ctl">Grand Vitara ▾</div></div>
+      <div class="fld"><label>Variant</label><div class="ctl">Alpha 1.5 AT ▾</div></div>
+      <div class="fld"><label>State</label><div class="ctl">Maharashtra ▾</div></div>
+    </div></div></div>
+  <div class="kpis">
+    <div class="kpi win"><div class="l">Cheapest</div><div class="v">₹51,840</div></div>
+    <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div></div>
+    <div class="kpi"><div class="l">Spread</div><div class="v">₹36.1L</div></div>
+    <div class="kpi"><div class="l">GST recovered</div><div class="v">6.4%</div></div>
+  </div>
+</div></body></html>

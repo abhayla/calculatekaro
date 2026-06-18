@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nav 6 — Top bar + search + category tabs</title><link rel="stylesheet" href="_shared.css">
+<style>
+.nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line)}
+.row1{max-width:1120px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:16px}
+.search{flex:1;max-width:420px;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);
+  border-radius:10px;padding:8px 12px;color:var(--muted);font-size:13px}
+.right{margin-left:auto;color:var(--muted);font-size:13px}
+.tabs{max-width:1120px;margin:0 auto;padding:0 22px;display:flex;gap:20px}
+.tabs span{padding:11px 2px;font-size:13.5px;color:var(--muted);font-weight:600;cursor:pointer;border-bottom:2px solid transparent}
+.tabs span.on{color:var(--brand);border-bottom-color:var(--brand)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px 40px}
+</style></head><body>
+<div class="optlabel">Option 6 · Search + category tabs</div>
+<nav class="nav">
+  <div class="row1">
+    <div class="logo">Calculate<b>Karo</b></div>
+    <div class="search">🔍 Search calculators… (car, home loan, SIP, tax)</div>
+    <div class="right">India · FY 25-26</div>
+  </div>
+  <div class="tabs"><span class="on">Vehicle</span><span>Loans</span><span>Investing</span><span>Tax</span><span>All</span></div>
+</nav>
+<div class="wrap">
+  <div class="crumb"><a>Vehicle</a> › Car Buy</div>
+  <h1>Car Buy Calculator</h1>
+  <p class="sub">Real after-tax cost of the same car by who buys it and how.</p>
+  <div class="panel"><div class="hd">1 · Your car & loan <span class="tag">GST & road-tax auto-derived</span></div>
+    <div class="bd"><div class="in-grid">
+      <div class="fld"><label>Brand</label><div class="ctl">Maruti Suzuki ▾</div></div>
+      <div class="fld"><label>Model</label><div class="ctl">Grand Vitara ▾</div></div>
+      <div class="fld"><label>Variant</label><div class="ctl">Alpha 1.5 AT ▾</div></div>
+      <div class="fld"><label>State</label><div class="ctl">Maharashtra ▾</div></div>
+    </div></div></div>
+  <div class="kpis">
+    <div class="kpi win"><div class="l">Cheapest</div><div class="v">₹51,840</div></div>
+    <div class="kpi"><div class="l">Most expensive</div><div class="v">₹36.6L</div></div>
+    <div class="kpi"><div class="l">Spread</div><div class="v">₹36.1L</div></div>
+    <div class="kpi"><div class="l">GST recovered</div><div class="v">6.4%</div></div>
+  </div>
+</div></body></html>
