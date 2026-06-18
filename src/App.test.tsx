@@ -7,8 +7,8 @@ afterEach(cleanup);
 describe("App — multi-actor TCO", () => {
   it("renders without crashing and shows the title (no version label)", () => {
     render(<App />);
-    expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
-    expect(screen.queryByText(/Car Buy Calculator v2/i)).toBeNull();
+    expect(screen.getByText("Car Cost Calculator (India)")).toBeInTheDocument();
+    expect(screen.queryByText(/Car Cost Calculator.*v2/i)).toBeNull();
     expect(screen.getByText(/Full TCO breakdown/i)).toBeInTheDocument();
   });
 
@@ -152,7 +152,7 @@ describe("App — multi-actor TCO", () => {
     fireEvent.click(screen.getByRole("button", { name: /CalculateKaro home/i }));
     expect(screen.getByText("All calculators")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Car Buy/i }));
-    expect(screen.getByText("Car Buy Calculator")).toBeInTheDocument();
+    expect(screen.getByText("Car Cost Calculator (India)")).toBeInTheDocument();
   });
 
   it("has no top-level price/loan/interest/business-use (they are per-actor only)", () => {

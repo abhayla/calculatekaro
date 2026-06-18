@@ -107,7 +107,7 @@ export function App() {
             🚗
           </div>
           <div>
-            <h1>Car Buy Calculator</h1>
+            <h1>Car Cost Calculator (India)</h1>
             <p>
               Net after-tax <b>cost of owning + running</b> a car — India, FY25-26
             </p>
