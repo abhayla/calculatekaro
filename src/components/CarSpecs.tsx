@@ -1,5 +1,5 @@
 import { type Inputs } from "../lib/car-finance";
-import { FUELS, onRoadPrice, type Fuel } from "../lib/derive";
+import { FUELS, onRoadPrice, roadTaxRefPct, ROAD_TAX_STATES, type Fuel } from "../lib/derive";
 import type { CarSelection } from "../lib/car-selection";
 import { inrShort } from "../lib/format";
 
@@ -50,7 +50,6 @@ export function CarSpecs({ car, inputs, onCarChange, onInputChange }: CarSpecsPr
             type="number"
             aria-label="Engine cc"
             value={car.cc}
-            disabled={car.fuel === "ev"}
             onChange={(e) => onCarChange({ ...car, cc: parseNum(e.target.value) })}
           />
         </div>
@@ -89,12 +88,30 @@ export function CarSpecs({ car, inputs, onCarChange, onInputChange }: CarSpecsPr
             onChange={(e) => onInputChange({ roadTaxPct: parseNum(e.target.value) })}
           />
         </div>
+        <div className="fld-sel">
+          <label htmlFor="cs-state">State (pre-fills road tax)</label>
+          <select
+            id="cs-state"
+            aria-label="State road-tax reference"
+            defaultValue=""
+            onChange={(e) =>
+              e.target.value && onInputChange({ roadTaxPct: roadTaxRefPct(e.target.value) })
+            }
+          >
+            <option value="">— reference —</option>
+            {ROAD_TAX_STATES.map((s) => (
+              <option key={s} value={s}>
+                {s}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div className="derived-chips">
         <span className="dchip g">
           GST: <b>{inputs.gstPct}%</b>{" "}
-          <span className="new">· from {car.fuel} {car.fuel === "ev" ? "" : `${car.cc}cc`} / {car.lengthMm}mm, 2025 regime</span>
+          <span className="new">· from {car.fuel} {car.cc}cc / {car.lengthMm}mm, 2025 regime</span>
         </span>
         <span className="dchip">
           Road tax: <b>{inputs.roadTaxPct}%</b>

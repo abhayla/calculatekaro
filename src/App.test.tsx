@@ -82,11 +82,20 @@ describe("App — multi-actor TCO", () => {
     expect(chips).toMatch(/On-road price/i);
   });
 
-  it("re-derives GST to 5% when fuel is switched to EV", () => {
+  it("re-derives GST to 18% when specs become a small car (no EV option exists)", () => {
     const { container } = render(<App />);
-    fireEvent.change(screen.getByLabelText("Fuel"), { target: { value: "ev" } });
+    expect((screen.getByLabelText("Fuel") as HTMLSelectElement).innerHTML).not.toMatch(/ev/i);
+    fireEvent.change(screen.getByLabelText("Engine cc"), { target: { value: "1000" } });
+    fireEvent.change(screen.getByLabelText("Length mm"), { target: { value: "3900" } });
     const chips = container.querySelector(".derived-chips")?.textContent ?? "";
-    expect(chips).toMatch(/5%/);
+    expect(chips).toMatch(/18%/); // ≤1200cc & ≤4000mm → small-car 18%
+  });
+
+  it("pre-fills road tax from the optional state reference", () => {
+    const { container } = render(<App />);
+    fireEvent.change(screen.getByLabelText("State road-tax reference"), { target: { value: "Karnataka" } });
+    const chips = container.querySelector(".derived-chips")?.textContent ?? "";
+    expect(chips).toMatch(/Road tax:.*17%/);
   });
 
   it("lets the user override GST% directly", () => {
@@ -109,15 +118,26 @@ describe("App — multi-actor TCO", () => {
   it("shows business-vs-individual interest difference per actor", () => {
     render(<App />);
     const salRate = screen.getByLabelText("Salaried — personal interest rate") as HTMLInputElement;
-    const seRate = screen.getByLabelText("Self-employed / proprietor interest rate") as HTMLInputElement;
+    const seRate = screen.getByLabelText("Self-employed / HUF (business income) interest rate") as HTMLInputElement;
     expect(Number(seRate.value)).toBeGreaterThan(Number(salRate.value)); // business carries a premium
   });
 
-  it("shows a year-by-year depreciation schedule (not a single lump)", () => {
+  it("exposes a per-actor editable buy price (defaults to the common price)", () => {
+    render(<App />);
+    const coPrice = screen.getByLabelText("Company (Pvt Ltd) buy price") as HTMLInputElement;
+    const salPrice = screen.getByLabelText("Salaried — personal buy price") as HTMLInputElement;
+    expect(coPrice.value).toBe(salPrice.value); // identical by default
+    fireEvent.change(coPrice, { target: { value: "2200000" } });
+    expect(coPrice.value).toBe("2200000");
+  });
+
+  it("shows a year-by-year depreciation schedule (not a single lump) + 180-day toggle", () => {
     render(<App />);
     expect(screen.getByText(/Depreciation schedule/i)).toBeInTheDocument();
-    // company is in the default selection and depreciates → a Year 1 row exists
-    expect(screen.getByText(/Year 1/i)).toBeInTheDocument();
+    // the conditional half-year fix shipped (toggle present)
+    expect(screen.getByLabelText("Car used 180 days or more in year 1")).toBeInTheDocument();
+    // company is in the default selection and depreciates → a per-year row exists
+    expect(screen.getByText(/^Year 1/i)).toBeInTheDocument();
   });
 
   it("surfaces each scenario's own tax rate on its card", () => {

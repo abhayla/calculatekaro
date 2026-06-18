@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { DEFAULT_INPUTS, seedActorTax, seedActorRate, type Inputs } from "./lib/car-finance";
+import { DEFAULT_INPUTS, type Inputs } from "./lib/car-finance";
 import { DEFAULT_ON, selectedScenarios } from "./lib/scenario-model";
 import { INITIAL_CAR, deriveInputsFromCar, type CarSelection } from "./lib/car-selection";
 import { useDebouncedValue } from "./hooks/useDebouncedValue";
@@ -14,13 +14,13 @@ import { CumulativeChart } from "./components/CumulativeChart";
 import { BreakdownTable } from "./components/BreakdownTable";
 import { DepreciationSchedule } from "./components/DepreciationSchedule";
 
-/** Defaults: GST derived from the initial car specs; per-actor tax/rate maps seeded
- *  from each actor's own basis so the editable per-actor fields start correct. */
+/** Defaults: GST derived from the initial car specs. Per-actor override maps start EMPTY —
+ *  each per-actor field DISPLAYS the resolved default (basis tax / base+premium rate / common
+ *  price) and only stores an override when the user edits it, so the global price/rate fields
+ *  still drive every non-overridden actor. */
 const INITIAL_INPUTS: Inputs = {
   ...DEFAULT_INPUTS,
   ...deriveInputsFromCar(INITIAL_CAR),
-  actorTaxPct: seedActorTax(DEFAULT_INPUTS),
-  actorRatePct: seedActorRate(DEFAULT_INPUTS),
 };
 
 export function App() {
@@ -48,6 +48,10 @@ export function App() {
 
   const onActorRateChange = useCallback((actorId: string, pct: number) => {
     setInputs((prev) => ({ ...prev, actorRatePct: { ...prev.actorRatePct, [actorId]: pct } }));
+  }, []);
+
+  const onActorPriceChange = useCallback((actorId: string, priceVal: number) => {
+    setInputs((prev) => ({ ...prev, actorPrice: { ...prev.actorPrice, [actorId]: priceVal } }));
   }, []);
 
   const onToggle = useCallback((key: string, checked: boolean) => {
@@ -144,6 +148,7 @@ export function App() {
             onClearAll={onClearAll}
             onActorTaxChange={onActorTaxChange}
             onActorRateChange={onActorRateChange}
+            onActorPriceChange={onActorPriceChange}
           />
         </div>
       </details>
@@ -225,10 +230,11 @@ export function App() {
             )}
             <div className="flag">
               ⚠ Planning-grade estimates, India FY 2025-26. GST per the 56th GST Council reform
-              (22 Sep 2025) — compensation cess abolished; 18% small / 40% large / 5% EV. The
-              <b> ex-showroom price is the same for every buyer type</b> — what differs is the tax
-              rate, loan rate, GST input-credit, depreciation and (for commercial/yellow-board
-              actors) insurance &amp; registration, all editable per actor above. Not tax advice.
+              (22 Sep 2025) — compensation cess abolished; 18% small / 40% large. Ex-showroom price
+              <b> defaults the same for every buyer type</b> (the honest finding) — editable per actor
+              if you have a real delta; what genuinely differs is the tax rate, loan rate, GST
+              input-credit, depreciation and (for commercial/yellow-board actors) insurance &amp;
+              registration — all editable per actor above. Rates are editable estimates. Not tax advice.
             </div>
           </div>
         </details>
@@ -240,6 +246,15 @@ export function App() {
             <span className="caret">▾</span>
           </summary>
           <div className="sec-body table-scroll">
+            <label className="rate-fld" style={{ marginBottom: 12 }}>
+              <input
+                type="checkbox"
+                aria-label="Car used 180 days or more in year 1"
+                checked={inputs.firstYearFullDep}
+                onChange={(e) => onInputChange({ firstYearFullDep: e.target.checked })}
+              />
+              Car used ≥180 days in year 1 (full year-1 depreciation; else half-rate)
+            </label>
             {has ? (
               <DepreciationSchedule rows={rows} inputs={debInputs} years={effYears} />
             ) : (

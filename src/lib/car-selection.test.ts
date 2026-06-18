@@ -9,9 +9,9 @@ describe("deriveInputsFromCar (generic specs → GST band)", () => {
     const small: CarSelection = { fuel: "petrol", cc: 1197, lengthMm: 3990 };
     expect(deriveInputsFromCar(small).gstPct).toBe(18);
   });
-  it("EV derives 5%", () => {
-    const ev: CarSelection = { fuel: "ev", cc: 0, lengthMm: 4300 };
-    expect(deriveInputsFromCar(ev).gstPct).toBe(5);
+  it("a large diesel derives 40%", () => {
+    const big: CarSelection = { fuel: "diesel", cc: 1956, lengthMm: 4600 };
+    expect(deriveInputsFromCar(big).gstPct).toBe(40);
   });
   it("specOf projects the CarSpec shape", () => {
     expect(specOf(INITIAL_CAR)).toEqual({ fuel: "petrol", cc: 1462, lengthMm: 4345 });

@@ -1,5 +1,6 @@
-import { ACTORS, actorTaxRate, actorLoanRatePct, type Inputs } from "../lib/car-finance";
+import { ACTORS, actorTaxRate, actorLoanRatePct, actorBuyPrice, type Inputs } from "../lib/car-finance";
 import { scenarioKey, colorFor } from "../lib/scenario-model";
+import { inrShort } from "../lib/format";
 
 interface ScenarioSelectorProps {
   inputs: Inputs;
@@ -8,6 +9,7 @@ interface ScenarioSelectorProps {
   onClearAll: () => void;
   onActorTaxChange: (actorId: string, pct: number) => void;
   onActorRateChange: (actorId: string, pct: number) => void;
+  onActorPriceChange: (actorId: string, price: number) => void;
 }
 
 function parseNum(raw: string): number {
@@ -24,11 +26,12 @@ export function ScenarioSelector({
   onClearAll,
   onActorTaxChange,
   onActorRateChange,
+  onActorPriceChange,
 }: ScenarioSelectorProps) {
   return (
     <div className="selector" style={{ borderTop: 0, paddingTop: 0, marginTop: 0 }}>
       <div className="sel-top">
-        <span className="section-label">Buyer types — each with its own tax &amp; interest rate</span>
+        <span className="section-label">Buyer types — each with its own tax, interest &amp; buy price</span>
         <button className="mini" type="button" onClick={onClearAll}>
           clear all
         </button>
@@ -36,8 +39,10 @@ export function ScenarioSelector({
       <div id="actor-list" data-testid="actor-list">
         {ACTORS.map((actor) => {
           const hasLoan = actor.modes.some((m) => m.key === "loan");
+          const isCtc = actor.special === "ctc";
           const taxPct = +(actorTaxRate(actor, inputs) * 100).toFixed(2);
           const ratePct = +actorLoanRatePct(actor, inputs).toFixed(2);
+          const buyPrice = actorBuyPrice(actor, inputs);
           return (
             <div className="actor" key={actor.id}>
               <div className="actor-h">
@@ -69,6 +74,20 @@ export function ScenarioSelector({
                 ) : (
                   <span className="rate-na">no loan</span>
                 )}
+                {!isCtc ? (
+                  <label className="rate-fld">
+                    Buy ₹
+                    <input
+                      type="number"
+                      aria-label={`${actor.name} buy price`}
+                      value={buyPrice}
+                      onChange={(e) => onActorPriceChange(actor.id, parseNum(e.target.value))}
+                    />
+                  </label>
+                ) : null}
+                <span className="rate-na" title="default — same sticker for every buyer">
+                  {isCtc ? "employer-owned" : inrShort(buyPrice)}
+                </span>
               </div>
               <div className="fins">
                 {actor.modes.map((m) => {

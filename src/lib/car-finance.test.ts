@@ -9,6 +9,7 @@ import {
   computeScenario,
   actorTaxRate,
   actorLoanRatePct,
+  actorBuyPrice,
   ACTORS,
   DEFAULT_INPUTS,
   type Inputs,
@@ -54,10 +55,12 @@ describe("running costs", () => {
 });
 
 describe("actor registry", () => {
-  it("has 10 distinct actors, each with at least one mode", () => {
-    expect(ACTORS).toHaveLength(10);
-    expect(new Set(ACTORS.map((a) => a.id)).size).toBe(10);
+  it("has 9 distinct actors (Self-employed/HUF merged), each with at least one mode", () => {
+    expect(ACTORS).toHaveLength(9);
+    expect(new Set(ACTORS.map((a) => a.id)).size).toBe(9);
     for (const a of ACTORS) expect(a.modes.length).toBeGreaterThan(0);
+    expect(ACTORS.find((a) => a.id === "huf")).toBeUndefined(); // merged into "se"
+    expect(actor("se").name).toMatch(/Self-employed \/ HUF/);
   });
 });
 
@@ -105,7 +108,6 @@ describe("per-actor tax rate (dedicated, not global)", () => {
     expect(actorTaxRate(a("co"), inp2)).toBeCloseTo(0.2517, 4);
     expect(actorTaxRate(a("sal"), inp2)).toBeCloseTo(0.3, 4);
     expect(actorTaxRate(a("se"), inp2)).toBeCloseTo(0.3, 4);
-    expect(actorTaxRate(a("huf"), inp2)).toBeCloseTo(0.3, 4);
     expect(actorTaxRate(a("llp"), inp2)).toBeCloseTo(0.3, 4);
     expect(actorTaxRate(a("hire"), inp2)).toBeCloseTo(0.3, 4);
     expect(actorTaxRate(a("trust"), inp2)).toBe(0);
@@ -137,6 +139,49 @@ describe("per-actor overrides (user edits one actor's tax/rate)", () => {
     const inp2: Inputs = { ...DEFAULT_INPUTS, ratePct: 9.5, actorRatePct: { se: 12.5 } };
     expect(actorLoanRatePct(actor("se"), inp2)).toBeCloseTo(12.5, 2); // override
     expect(actorLoanRatePct(actor("co"), inp2)).toBeCloseTo(10.0, 2); // default base+premium
+  });
+});
+
+describe("per-actor buy price (default identical, override per actor)", () => {
+  it("defaults to the common price (every buyer same sticker = the honest finding)", () => {
+    expect(actorBuyPrice(actor("co"), inp)).toBe(inp.price);
+    expect(actorBuyPrice(actor("sal"), inp)).toBe(inp.price);
+  });
+  it("a per-actor override changes only that actor's net cost", () => {
+    const base = computeScenario(actor("co"), "cash", inp, inp.years);
+    const bumped: Inputs = { ...inp, actorPrice: { co: inp.price + 200_000 } };
+    const co2 = computeScenario(actor("co"), "cash", bumped, bumped.years);
+    const sal2 = computeScenario(actor("sal"), "cash", bumped, bumped.years);
+    expect(actorBuyPrice(actor("co"), bumped)).toBe(inp.price + 200_000);
+    expect(co2.net).toBeGreaterThan(base.net); // company costs more with a higher sticker
+    expect(sal2.net).toBeCloseTo(computeScenario(actor("sal"), "cash", inp, inp.years).net, 0); // sal untouched
+  });
+});
+
+describe("depreciation half-year rule is CONDITIONAL (180-day rule)", () => {
+  it("full year-1 rate when used ≥180 days; half otherwise", () => {
+    const half = wdvDepreciationSchedule(2_000_000, 15, 1); // default: half
+    const full = wdvDepreciationSchedule(2_000_000, 15, 1, true); // ≥180 days
+    expect(half[0]).toBeCloseTo(150_000, 0); // 7.5%
+    expect(full[0]).toBeCloseTo(300_000, 0); // 15%
+    expect(full[0]).toBeCloseTo(half[0] * 2, 0);
+  });
+  it("firstYearFullDep flows into the actor depreciation + a bigger year-1 shield", () => {
+    const halfInp: Inputs = { ...inp, firstYearFullDep: false };
+    const fullInp: Inputs = { ...inp, firstYearFullDep: true };
+    const dHalf = actorDepreciationSchedule(actor("co"), halfInp, 6);
+    const dFull = actorDepreciationSchedule(actor("co"), fullInp, 6);
+    expect(dFull.perYear[0]).toBeGreaterThan(dHalf.perYear[0]);
+    expect(dFull.total).toBeGreaterThan(dHalf.total);
+  });
+});
+
+describe("GST-ITC on running costs for ITC actors", () => {
+  it("hire/transport recovers GST on insurance + maintenance; salaried does not", () => {
+    const hire = computeScenario(actor("hire"), "loan", inp, inp.years);
+    const sal = computeScenario(actor("sal"), "loan", inp, inp.years);
+    expect(hire.itcOpex).toBeGreaterThan(0);
+    expect(sal.itcOpex).toBe(0);
   });
 });
 
