@@ -80,7 +80,7 @@ export function ScenarioSelector({
                     <input
                       type="number"
                       aria-label={`${actor.name} buy price`}
-                      value={buyPrice}
+                      value={inputs.actorPrice?.[actor.id] ?? buyPrice}
                       onChange={(e) => onActorPriceChange(actor.id, parseNum(e.target.value))}
                     />
                   </label>

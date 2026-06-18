@@ -359,7 +359,9 @@ export function computeScenario(
   const totalDep = deductsDep ? wdvDepreciationTotal(depBase, actor.dep * 100, h, inp.firstYearFullDep) : 0;
   const depSaved = totalDep * taxRate;
   const intSaved = deductsInt ? interest * buse * taxRate : 0;
-  const opexSaved = deductsOpex ? (opex + roadTax) * buse * taxRate : 0;
+  // Income-tax opex shield is on opex NET of any GST recovered as ITC (else the GST
+  // portion of insurance+maintenance would be relieved twice — ITC + income-tax deduction).
+  const opexSaved = deductsOpex ? (opex - itcOpex + roadTax) * buse * taxRate : 0;
   // TCS is adjustable against income tax on the return, so it nets out for any
   // taxpayer who files. Simplification: an income-tax-exempt Trust/NGO may not
   // recover it — modeled as a wash here (flagged in the in-app disclaimer).
@@ -390,20 +392,3 @@ export const DEFAULT_INPUTS: Inputs = {
   commercialInsUpliftPct: 35, commercialRegExtra: 15_000,
   actorTaxPct: {}, actorRatePct: {}, actorPrice: {}, firstYearFullDep: false,
 };
-
-/** Seed per-actor tax% + loan-rate% + buy-price maps from each actor's defaults (editable UI). */
-export function seedActorTax(inp: Inputs): Record<string, number> {
-  const m: Record<string, number> = {};
-  for (const a of ACTORS) m[a.id] = actorTaxBasisPct(a, inp);
-  return m;
-}
-export function seedActorRate(inp: Inputs): Record<string, number> {
-  const m: Record<string, number> = {};
-  for (const a of ACTORS) m[a.id] = actorLoanRateDefaultPct(a, inp);
-  return m;
-}
-export function seedActorPrice(inp: Inputs): Record<string, number> {
-  const m: Record<string, number> = {};
-  for (const a of ACTORS) m[a.id] = inp.price;
-  return m;
-}
