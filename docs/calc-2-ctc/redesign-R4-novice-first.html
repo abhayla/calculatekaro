@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salary &amp; Tax Optimizer — explained simply, for your first job (FY 2025-26) | CalculateKaro</title>
+<meta name="description" content="A salary tax optimizer that teaches, not just calculates. Plain-English answer first: your take-home, the cheaper tax system, and the one move that saves you money. India FY 2025-26 planning-grade estimates." />
+<style>
+/* ===== Tokens — ported verbatim from src/styles/dashboard.css :root ===== */
+:root{
+  --bg:#f3f6ff;--ink:#1a1442;--ink-soft:#5c5980;--ink-faint:#9c98bd;
+  --card:#ffffff;--line:#ece9fb;--line2:#ddd8f5;
+  --violet:#9c7bf0;--indigo:#7b78e8;--pink:#ef9bc8;--coral:#fda4b0;
+  --teal:#5fc9bd;--emerald:#54c79f;--amber:#f6c267;--sky:#8fd4f5;--winner:#54c79f;
+  --shadow-sm:0 2px 10px rgba(124,110,200,.05);
+  --shadow-md:0 12px 32px rgba(124,110,200,.09);
+  --shadow-lg:0 22px 55px rgba(124,110,200,.12);
+  --radius:20px;--radius-sm:14px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:
+    radial-gradient(1100px 600px at 8% -8%,#fbeef5 0%,rgba(251,238,245,0) 55%),
+    radial-gradient(1000px 620px at 100% 0%,#eaf5fd 0%,rgba(234,245,253,0) 55%),
+    radial-gradient(900px 700px at 50% 115%,#eefbf5 0%,rgba(238,251,245,0) 55%),
+    var(--bg);
+  min-height:100vh;padding:26px;line-height:1.5;
+}
+.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:-.01em}
+.shell{max-width:1060px;margin:0 auto}
+
+/* ===== car-calc chrome: nav + date ===== */
+.cknav{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  font-size:13px;font-weight:700;color:var(--ink-soft);padding:2px 8px 14px;flex-wrap:wrap}
+.cknav .brand-mini{display:flex;align-items:center;gap:9px}
+.cknav .brand-mini .mk{font-weight:900;color:var(--ink);font-size:15px;letter-spacing:-.4px}
+.cknav .brand-mini .mk b{color:var(--violet)}
+.cknav .navlink{display:inline-flex;align-items:center;gap:5px;color:var(--ink-soft);font-weight:700}
+.cknav .navlink .car{font-size:11px;color:var(--ink-faint)}
+.cknav .date{color:var(--ink-faint);font-weight:600;font-size:12.5px}
+.crumb{font-size:12px;font-weight:600;color:var(--ink-faint);padding:0 8px 16px}
+.crumb b{color:var(--ink-soft);font-weight:700}
+.crumb .sep{margin:0 7px;opacity:.6}
+
+/* ===== brand header (topbar) ===== */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+  padding:18px 26px;box-shadow:var(--shadow-md);margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--violet),var(--pink) 55%,var(--coral));
+  display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 24px rgba(239,155,200,.32);color:#fff;font-size:24px}
+.brand h1{font-size:24px;font-weight:800;letter-spacing:-.5px}
+.brand p{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+.head-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctx-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ink-soft);
+  border:1px solid var(--line2);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.7)}
+.live{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+  color:#047857;font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;border:1px solid #a7f3d0}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.section{margin-bottom:18px}
+.section-label{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ===== section title ===== */
+.sec-head{display:flex;align-items:center;gap:13px;margin:0 4px 13px}
+.sec-num{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:13px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--sky))}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.4px}
+.sec-head p{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+
+/* ===== "What's a regime?" explainer (open by default) ===== */
+.explainer{padding:0;overflow:hidden;border:1px solid #e6ddff;background:linear-gradient(180deg,#fbfaff,#fff)}
+.explainer>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:12px;
+  padding:16px 20px;font-weight:800;font-size:14.5px;color:var(--ink)}
+.explainer>summary::-webkit-details-marker{display:none}
+.explainer>summary .qmk{width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:16px;color:#fff;background:linear-gradient(135deg,var(--violet),var(--indigo))}
+.explainer>summary .caret{margin-left:auto;color:var(--violet);transition:transform .22s}
+.explainer[open]>summary .caret{transform:rotate(180deg)}
+.explainer .ex-body{padding:2px 20px 20px}
+.explainer .ex-lead{font-size:13.5px;color:var(--ink-soft);font-weight:500;line-height:1.65;margin-bottom:16px}
+.explainer .ex-lead b{color:var(--ink);font-weight:800}
+.regduo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:560px){.regduo{grid-template-columns:1fr}}
+.regbox{border:1.5px solid var(--line2);border-radius:var(--radius-sm);padding:15px 16px;background:#fff}
+.regbox.new{border-color:#a7d8f5;background:linear-gradient(180deg,#f6fbff,#fff)}
+.regbox.old{border-color:#e3d4f2}
+.regbox .rh{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;margin-bottom:8px}
+.regbox .rpill{font-size:10px;font-weight:900;letter-spacing:.4px;padding:3px 10px;border-radius:999px}
+.regbox.new .rpill{background:#e0f2fe;color:#0369a1}
+.regbox.old .rpill{background:#f3eefe;color:#6d28d9}
+.regbox ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.regbox li{font-size:12.5px;color:var(--ink-soft);font-weight:600;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
+.regbox li .tk{flex:0 0 auto;font-weight:900}
+.regbox.new li .tk{color:var(--emerald)}
+.regbox.old li .tk{color:var(--amber)}
+.autopick{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#f5fdf9,#ecfdf5);
+  border:1px solid #bbf3da;border-radius:var(--radius-sm);padding:13px 16px}
+.autopick .ap-ic{font-size:24px;line-height:1}
+.autopick .ap-t{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.5}
+.autopick .ap-t b{color:#047857;font-weight:900}
+/* simple inline "two doors, auto-pick" visual */
+.regviz{display:flex;align-items:stretch;gap:10px;margin:4px 0 16px}
+.regviz .door{flex:1;border-radius:var(--radius-sm);padding:13px 14px;border:2px solid var(--line2);text-align:center;position:relative;background:#fff}
+.regviz .door .dn{font-size:13px;font-weight:900}
+.regviz .door .dd{font-size:11px;font-weight:700;color:var(--ink-faint);margin-top:3px}
+.regviz .door.lit{border-color:var(--emerald);background:linear-gradient(180deg,#f5fdf9,#ecfdf5);box-shadow:0 10px 26px rgba(84,199,159,.18)}
+.regviz .door.lit .pick{position:absolute;top:-11px;left:50%;transform:translateX(-50%);
+  background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;font-size:9.5px;font-weight:900;
+  letter-spacing:.4px;padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px rgba(84,199,159,.32)}
+.regviz .vs{display:grid;place-items:center;font-size:11px;font-weight:900;color:var(--ink-faint)}
+
+/* ===== HEADLINE ANSWER (big, jargon-free) ===== */
+.headline{padding:24px 26px;background:linear-gradient(160deg,#fff,#fbfaff);border:1.5px solid #e6ddff}
+.hl-kicker{font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+.hl-grid{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:14px;margin-bottom:16px}
+@media(max-width:720px){.hl-grid{grid-template-columns:1fr}}
+.hl-item{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:16px 18px}
+.hl-item.take{border-color:#c9bdf3;background:linear-gradient(180deg,#fbfaff,#fff)}
+.hl-item.best{border-color:#a7d8f5;background:linear-gradient(180deg,#f6fbff,#fff)}
+.hl-item.move{border:2px solid var(--winner);background:linear-gradient(180deg,#fff,#f5fdf9);box-shadow:0 14px 34px rgba(84,199,159,.14)}
+.hl-item .hl-l{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-faint)}
+.hl-item .hl-v{font-size:30px;font-weight:800;letter-spacing:-1.2px;margin-top:8px;line-height:1.04}
+.hl-item .hl-v .u{font-size:15px;color:var(--ink-faint);font-weight:700;letter-spacing:0}
+.hl-item.take .hl-v{color:var(--indigo)}
+.hl-item .hl-v.small{font-size:21px;letter-spacing:-.6px}
+.hl-item .hl-s{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:7px;line-height:1.45}
+.hl-item.move .hl-s b{color:#047857;font-weight:800}
+.hl-plain{font-size:14px;color:var(--ink-soft);font-weight:600;line-height:1.6;background:#faf9ff;
+  border:1px dashed var(--line2);border-radius:var(--radius-sm);padding:14px 16px}
+.hl-plain b{color:var(--ink);font-weight:800}
+.hl-plain .gp{color:#047857;font-weight:900}
+
+/* ===== Intake questions ===== */
+.intake-card{padding:20px 22px}
+.intake-lead{font-size:13px;color:var(--ink-soft);font-weight:600;margin-bottom:16px;line-height:1.55}
+.intake-lead b{color:var(--ink);font-weight:800}
+.qrow{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.qrow:last-of-type{border-bottom:0}
+.qrow .qtext{flex:1;min-width:210px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.qrow .qtext small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-faint);margin-top:2px}
+.yn{display:inline-flex;background:#f1eefb;border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+.yn button{border:0;background:transparent;font-family:var(--sans);font-size:12.5px;font-weight:800;color:var(--ink-soft);
+  padding:8px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+.yn button.on{background:#fff;color:var(--violet);box-shadow:var(--shadow-sm)}
+.qextra{flex-basis:100%;display:none;margin-top:4px}
+.qextra.show{display:flex;align-items:center;gap:10px}
+.qextra .qel{font-size:12px;font-weight:700;color:var(--ink-soft)}
+.miniwrap{display:flex;align-items:center;gap:6px;background:#f8f8ff;border:1.5px solid var(--line);border-radius:10px;padding:7px 12px}
+.miniwrap:focus-within{border-color:var(--violet);background:#fff}
+.miniwrap .sym{color:var(--ink-faint);font-weight:700;font-size:13px}
+.miniwrap input{border:0;background:transparent;outline:none;width:96px;font-size:13px;font-weight:800;color:var(--ink);
+  font-family:var(--sans);font-variant-numeric:tabular-nums}
+.ctc-field{margin-bottom:18px}
+.ctc-field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:7px}
+.ctc-field>label .hint{font-weight:600;color:var(--ink-faint);font-size:11px}
+.input-wrap{display:flex;align-items:center;gap:8px;background:#f8f8ff;border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);padding:13px 16px;transition:border-color .18s,box-shadow .18s,background .18s;max-width:340px}
+.input-wrap:focus-within{border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+.input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:16px}
+.input-wrap input{border:0;background:transparent;outline:none;width:100%;font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;font-size:20px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+.input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:13px;white-space:nowrap}
+
+/* ===== Reassurance / normalize "few levers" ===== */
+.reassure{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border-radius:var(--radius-sm);
+  background:linear-gradient(135deg,#f6fbff,#f5fdf9);border:1px solid #cfe9f6;margin-top:16px}
+.reassure .ri{font-size:24px;line-height:1;flex:0 0 auto}
+.reassure .rt{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.6}
+.reassure .rt b{color:var(--ink);font-weight:800}
+
+/* ===== Explained levers (teaching cards — never red) ===== */
+.levers-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.levers-grid{grid-template-columns:1fr}}
+.tcard{border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px;background:#fcfbff}
+.tcard.on{border-color:#a7f3d0;background:linear-gradient(180deg,#f5fdf9,#fff)}
+.tcard.star{border-color:#f6e0a8;background:linear-gradient(180deg,#fffaf0,#fff)}
+.tcard .tc-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:900;color:var(--ink-soft);margin-bottom:9px;flex-wrap:wrap}
+.tcard.on .tc-h,.tcard.star .tc-h{color:var(--ink)}
+.tcard .tc-state{margin-left:auto;font-size:10px;font-weight:900;letter-spacing:.3px;padding:3px 9px;border-radius:999px}
+.tc-state.off{background:#f1eefb;color:var(--ink-soft)}
+.tc-state.onp{background:#d1fae5;color:#047857}
+.tc-state.both{background:#fef3c7;color:#b45309}
+.tcard .tc-line{font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.5;display:flex;gap:7px;margin-bottom:5px}
+.tcard .tc-line:last-child{margin-bottom:0}
+.tcard .tc-line .k{flex:0 0 auto;font-weight:900;color:var(--ink-faint);width:42px}
+.tcard.on .tc-line,.tcard.star .tc-line{color:var(--ink-soft)}
+.tcard .tc-line b{color:var(--ink);font-weight:800}
+
+/* ===== "?" tooltip on jargon ===== */
+.term{border-bottom:1.5px dotted var(--violet);cursor:help;position:relative;font-weight:800;color:var(--ink)}
+.term .tt{visibility:hidden;opacity:0;position:absolute;bottom:150%;left:50%;transform:translateX(-50%);
+  width:230px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;line-height:1.5;
+  padding:10px 12px;border-radius:11px;box-shadow:var(--shadow-md);transition:.16s;z-index:20;text-align:left}
+.term .tt b{color:#ffe8a3;font-weight:800}
+.term .tt::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:var(--ink)}
+.term:hover .tt,.term:focus .tt{visibility:visible;opacity:1}
+.qhint{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#efe9ff;
+  color:var(--violet);font-size:10px;font-weight:900;margin-left:1px}
+
+/* ===== Why this regime won (plain words) ===== */
+.why-card{padding:20px 22px}
+.why-bars{display:flex;flex-direction:column;gap:11px;margin:4px 0 16px}
+.wbar-row{display:flex;align-items:center;gap:12px}
+.wbar-row .wl{width:120px;flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+.wbar-row .wl .dt{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.wbar-track{flex:1;height:30px;background:#f5f3ff;border-radius:9px;overflow:hidden;position:relative}
+.wbar{height:100%;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;padding-right:11px;
+  color:#fff;font-size:12.5px;font-weight:800;min-width:70px;font-variant-numeric:tabular-nums}
+.wbar.old{background:linear-gradient(90deg,var(--coral),var(--pink))}
+.wbar.new{background:linear-gradient(90deg,var(--sky),var(--indigo));box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.wbar .wintag{font-size:9px;font-weight:900;background:rgba(255,255,255,.25);padding:2px 7px;border-radius:999px;margin-left:8px}
+.why-text{font-size:13.5px;color:var(--ink-soft);font-weight:600;line-height:1.65}
+.why-text b{color:var(--ink);font-weight:800}
+.why-text .gp{color:#047857;font-weight:900}
+.crossover{margin-top:13px;background:#faf9ff;border:1px dashed var(--line2);border-radius:var(--radius-sm);
+  padding:13px 15px;font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.55}
+.crossover b{color:var(--violet);font-weight:900}
+
+/* ===== Progressive disclosure: expert surface ===== */
+.expert-toggle{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border:1.5px solid var(--line2);
+  background:linear-gradient(135deg,#faf9ff,#fff)}
+.expert-toggle .et-ic{width:34px;height:34px;border-radius:10px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:16px;color:#fff;background:linear-gradient(135deg,var(--ink-faint),var(--violet))}
+.expert-toggle .et-t{flex:1;min-width:200px}
+.expert-toggle .et-t h3{font-size:14.5px;font-weight:800;color:var(--ink)}
+.expert-toggle .et-t p{font-size:12px;font-weight:600;color:var(--ink-faint);margin-top:1px}
+.et-btn{border:0;cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,var(--violet),var(--indigo));padding:11px 20px;border-radius:999px;
+  box-shadow:0 8px 18px rgba(156,123,240,.28);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.et-btn .ec{transition:transform .22s}
+.expert-panel{display:none;margin-top:14px}
+.expert-panel.show{display:block}
+
+/* expert lever-map table (R1 style) */
+.levercard{padding:20px 20px 8px;overflow:hidden;margin-bottom:16px}
+.lc-head{display:flex;align-items:center;gap:10px;margin-bottom:5px;flex-wrap:wrap}
+.lc-head .chip{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--pink),var(--violet));
+  display:grid;place-items:center;color:#fff;font-size:14px}
+.lc-head h3{font-size:15px;font-weight:800}
+.lc-head .lc-legend{margin-left:auto;display:flex;gap:14px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink-soft)}
+.lc-head .lc-legend .lg{display:inline-flex;align-items:center;gap:6px}
+.tick{color:var(--emerald);font-weight:900}
+.cross{color:var(--ink-faint);font-weight:900}
+.tag-both{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.3px;
+  background:#fef3c7;color:#b45309;padding:3px 9px;border-radius:999px;border:1px solid #f6e0a8}
+.tag-old{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;letter-spacing:.2px;
+  background:#f1eefb;color:var(--ink-soft);padding:3px 10px;border-radius:999px}
+.tag-applies{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;color:#047857}
+.lc-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:6px 0 14px}
+.table-scroll{overflow-x:auto;margin:0 -6px;padding:0 6px}
+table.lm{width:100%;border-collapse:collapse;min-width:720px}
+table.lm thead th{text-align:right;padding:11px 14px;font-size:11.5px;font-weight:800;color:var(--ink);
+  border-bottom:2px solid var(--line2);white-space:nowrap}
+table.lm thead th:first-child{text-align:left;color:var(--ink-faint)}
+table.lm thead th .colpill{font-size:10px;font-weight:900;letter-spacing:.3px;padding:3px 10px;border-radius:999px}
+table.lm thead th .colpill.new{background:#e0f2fe;color:#0369a1}
+table.lm thead th .colpill.old{background:#f3eefe;color:#6d28d9}
+table.lm thead th .colwin{display:block;font-size:9.5px;font-weight:900;color:#047857;margin-top:3px;letter-spacing:.3px}
+table.lm tbody td{text-align:right;padding:12px 14px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);
+  white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+table.lm tbody td:first-child{text-align:left}
+table.lm tbody tr:hover td{background:#faf9ff}
+.lname{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lsec{display:block;color:var(--ink-faint);font-size:11px;font-weight:600;margin-top:2px;letter-spacing:0}
+.lstar{color:var(--amber);font-size:15px}
+.cell-muted{color:var(--ink-faint);font-weight:600}
+.colnew{background:#fbfdff}
+.save-c{color:var(--emerald);font-weight:900}
+.row-inactive td{opacity:.62}
+.row-inactive .lname{color:var(--ink-soft)}
+.row-star{background:linear-gradient(180deg,#fffdf5,#fff)}
+.row-star:hover td{background:#fffaf0!important}
+table.lm tbody tr.subtotal td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:14px;padding-bottom:8px}
+table.lm tbody tr.subtotal td:first-child{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--ink)}
+.win-cell{color:var(--emerald)}
+
+/* detailed old-vs-new regime table */
+.cmpcard{padding:20px 20px 10px}
+.cmpcard h3{font-size:15px;font-weight:800;margin-bottom:3px;display:flex;align-items:center;gap:9px}
+.cmpcard h3 .chip{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--indigo),var(--sky));display:grid;place-items:center;color:#fff;font-size:14px}
+.cmpcard .lc-sub{margin:6px 0 12px}
+table.cmp{width:100%;border-collapse:collapse;min-width:560px}
+table.cmp thead th{text-align:right;padding:11px 14px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+table.cmp thead th:first-child{text-align:left;color:var(--ink-faint)}
+table.cmp tbody td{text-align:right;padding:11px 14px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);
+  font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+table.cmp tbody td:first-child{text-align:left;color:var(--ink-soft);font-weight:700}
+table.cmp tbody td:first-child small{display:block;color:var(--ink-faint);font-size:11px;font-weight:500}
+table.cmp tbody tr:hover td{background:#faf9ff}
+table.cmp td.wincol{background:#f0fdf8}
+table.cmp tbody tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-size:15px;font-weight:900;padding-top:14px}
+table.cmp tbody tr.total td.wincol{color:var(--emerald);background:#e7fbf2}
+
+footer{text-align:center;font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:8px;padding:16px}
+footer b{color:var(--ink-soft);font-weight:700}
+
+@media(max-width:620px){
+  body{padding:14px}
+  .topbar{padding:16px 18px}
+  .brand h1{font-size:20px}
+  .headline{padding:18px}
+  .hl-item .hl-v{font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== car-calc chrome: nav + date ===== -->
+  <div class="cknav">
+    <div class="brand-mini">
+      <span class="mk">Calculate<b>Karo</b></span>
+      <span class="navlink">&middot; Calculators <span class="car">&#9662;</span></span>
+    </div>
+    <span class="date">India &middot; FY 2025-26 &middot; 20 Jun 2026</span>
+  </div>
+  <div class="crumb">Calculators <span class="sep">&rsaquo;</span> <b>Salary Optimizer</b></div>
+
+  <!-- ===== brand header ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">&#8377;</div>
+      <div>
+        <h1>Salary &amp; Tax Optimizer</h1>
+        <p>Tax, explained simply &middot; built for your first job &middot; India FY 2025-26</p>
+      </div>
+    </div>
+    <div class="head-pills">
+      <span class="ctx-pill">&#128075; New here? You're in the right place</span>
+      <span class="ctx-pill">No jargon</span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </header>
+
+  <!-- ============ A — "What's a regime?" explainer (OPEN by default) ============ -->
+  <section class="section">
+    <details class="card explainer" open>
+      <summary>
+        <span class="qmk">?</span>
+        What&rsquo;s a &ldquo;tax regime&rdquo;? (start here &mdash; 20 seconds)
+        <span class="caret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="ex-body">
+        <p class="ex-lead">India has <b>two tax systems</b> &mdash; you pay tax under one of them. <b>New</b> = lower rates, no paperwork. <b>Old</b> = higher rates, but you can subtract rent, investments and insurance first. <b>We auto-pick the cheaper one for you &mdash; you don&rsquo;t have to choose.</b></p>
+
+        <!-- simple inline visual: two doors, the cheaper one lit -->
+        <div class="regviz" aria-hidden="true">
+          <div class="door lit">
+            <span class="pick">&#10003; we picked this</span>
+            <div class="dn">New regime</div>
+            <div class="dd">lower rates &middot; nothing to prove</div>
+          </div>
+          <div class="vs">vs</div>
+          <div class="door">
+            <div class="dn">Old regime</div>
+            <div class="dd">higher rates &middot; needs rent/invest proofs</div>
+          </div>
+        </div>
+
+        <div class="regduo">
+          <div class="regbox new">
+            <div class="rh"><span class="rpill">NEW</span> Lower rates, zero paperwork</div>
+            <ul>
+              <li><span class="tk">&#10003;</span> Lower tax rates on every slab</li>
+              <li><span class="tk">&#10003;</span> No need to save receipts or invest to qualify</li>
+              <li><span class="tk">&#10003;</span> Best when you&rsquo;re early in your career</li>
+            </ul>
+          </div>
+          <div class="regbox old">
+            <div class="rh"><span class="rpill">OLD</span> Higher rates, but you can subtract things</div>
+            <ul>
+              <li><span class="tk">&#8211;</span> You subtract rent, investments, insurance first&hellip;</li>
+              <li><span class="tk">&#8211;</span> &hellip;then pay the higher rates on what&rsquo;s left</li>
+              <li><span class="tk">&#8211;</span> Wins only once those subtractions get big</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="autopick">
+          <span class="ap-ic">&#129518;</span>
+          <span class="ap-t">This tool calculates your tax <b>both ways</b> and shows you the cheaper one. You never have to pick &mdash; just read the answer below.</span>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ B — HEADLINE ANSWER (plain English, first, big) ============ -->
+  <section class="section">
+    <div class="card headline">
+      <div class="hl-kicker">Your answer, in plain English</div>
+      <div class="hl-grid">
+        <div class="hl-item take">
+          <div class="hl-l">Your take-home</div>
+          <div class="hl-v num" id="hlTake">&#8377;1,03,022<span class="u">/mo</span></div>
+          <div class="hl-s">money that actually reaches your bank each month, after tax</div>
+        </div>
+        <div class="hl-item best">
+          <div class="hl-l">Best tax system</div>
+          <div class="hl-v small" id="hlBest">New regime</div>
+          <div class="hl-s">auto-picked &mdash; it&rsquo;s cheaper for you. You pay <b id="hlBestTax">&#8377;0</b> tax.</div>
+        </div>
+        <div class="hl-item move">
+          <div class="hl-l">One thing to do</div>
+          <div class="hl-v small">Ask HR about NPS</div>
+          <div class="hl-s">a retirement contribution your employer can route &mdash; it cuts your tax by <b id="hlMoveSave">&#8377;32,099/yr</b></div>
+        </div>
+      </div>
+      <p class="hl-plain" id="hlPlain">
+        In short: you take home about <b>&#8377;1,03,022 a month</b>. The <b>New regime</b> is cheaper for you, so we&rsquo;ve picked it &mdash; and at this salary the rebate means you owe <span class="gp">&#8377;0 income tax</span>. The single move worth making is asking HR to set up an <span class="term" tabindex="0">NPS contribution<span class="tt"><b>Company NPS (retirement)</b> &mdash; your employer puts up to 14% of your Basic pay into a pension account. It lowers your taxable income in <b>both</b> tax systems.</span></span>, which would save you about <span class="gp">&#8377;32,099 a year</span>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ C — QUESTION-DRIVEN INTAKE ============ -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">1</span>
+      <div>
+        <h2>A few quick questions</h2>
+        <p>Answer honestly &mdash; we only show you the tax breaks that actually apply to your life. No wrong answers.</p>
+      </div>
+    </div>
+    <div class="card intake-card">
+      <div class="ctc-field">
+        <label for="ctc">What&rsquo;s your annual salary? <span class="hint">your CTC / offer letter number</span></label>
+        <div class="input-wrap">
+          <span class="sym">&#8377;</span>
+          <input id="ctc" type="text" value="14,00,000" inputmode="numeric" />
+          <span class="suffix">/ yr</span>
+        </div>
+      </div>
+
+      <p class="intake-lead">Now four yes/no questions. <b>If you&rsquo;re fresh out of college, &ldquo;No&rdquo; to all of them is completely normal</b> &mdash; it just means your result is nice and simple.</p>
+
+      <!-- Q1 rent -->
+      <div class="qrow">
+        <div class="qtext">Do you pay rent?
+          <small>i.e. you live in a rented flat / PG and pay rent every month</small>
+        </div>
+        <div class="yn" data-q="rent">
+          <button data-v="yes">Yes</button>
+          <button class="on" data-v="no">No</button>
+        </div>
+        <div class="qextra" id="extraRent">
+          <span class="qel">Roughly how much rent per year?</span>
+          <span class="miniwrap"><span class="sym">&#8377;</span><input id="rentAmt" class="num" value="2,40,000" inputmode="numeric"></span>
+        </div>
+      </div>
+
+      <!-- Q2 home loan -->
+      <div class="qrow">
+        <div class="qtext">Do you have a home loan?
+          <small>paying EMIs on a house you bought with a bank loan</small>
+        </div>
+        <div class="yn" data-q="loan">
+          <button data-v="yes">Yes</button>
+          <button class="on" data-v="no">No</button>
+        </div>
+      </div>
+
+      <!-- Q3 invest -->
+      <div class="qrow">
+        <div class="qtext">Do you invest in PPF, insurance, or ELSS?
+          <small>tax-saving savings &mdash; e.g. a PPF account, a life-insurance premium, or ELSS mutual funds</small>
+        </div>
+        <div class="yn" data-q="invest">
+          <button data-v="yes">Yes</button>
+          <button class="on" data-v="no">No</button>
+        </div>
+      </div>
+
+      <!-- Q4 nps -->
+      <div class="qrow">
+        <div class="qtext">Does your company offer NPS?
+          <small>a retirement contribution your employer can add &mdash; check your offer letter or ask HR if unsure</small>
+        </div>
+        <div class="yn" data-q="nps">
+          <button class="on" data-v="yes">Yes</button>
+          <button data-v="no">No</button>
+          <button data-v="unsure">Not sure</button>
+        </div>
+      </div>
+
+      <!-- Reassurance / normalize -->
+      <div class="reassure" id="reassureBox">
+        <span class="ri">&#127881;</span>
+        <span class="rt" id="reassureText"><b>You&rsquo;re early in your career &mdash; no rent, loan, or investments yet &mdash; so New is best and there&rsquo;s just one move (NPS).</b> That&rsquo;s completely normal; most tax breaks only start to matter once you rent, invest, or take a home loan. Nothing is hidden from you &mdash; the rest simply doesn&rsquo;t apply to you yet.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ D — YOUR TAX BREAKS, EXPLAINED (teaching cards, never red) ============ -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <div>
+        <h2>Your tax breaks, explained</h2>
+        <p>Every &ldquo;break&rdquo; you could use &mdash; on or off &mdash; in plain words. Off doesn&rsquo;t mean hidden; it means it doesn&rsquo;t apply to your situation right now.</p>
+      </div>
+    </div>
+    <div class="levers-grid" id="leversGrid">
+
+      <!-- NPS — the star, applies in both -->
+      <div class="tcard star" id="lvNps">
+        <div class="tc-h">&#11088; Company NPS
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Company NPS (retirement)</b> &mdash; Section 80CCD(2). Your employer routes up to 14% of Basic pay into a pension account. Example: on &#8377;5.6L Basic that&rsquo;s &#8377;78,400/yr, lowering your taxable income.</span></span>
+          <span class="tc-state both" id="npsState">works in both</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>A retirement contribution your <b>employer</b> adds on top of salary &mdash; it lowers your taxable income.</span></div>
+        <div class="tc-line"><span class="k">Why</span><span id="npsWhy">This is the <b>one break that works in the New regime too</b> &mdash; so it&rsquo;s the best move available to you.</span></div>
+        <div class="tc-line"><span class="k">You</span><span id="npsYou">Ask HR to route <b>14% of Basic (&#8377;78,400/yr)</b> into NPS. Saves about <b>&#8377;32,099/yr</b>.</span></div>
+      </div>
+
+      <!-- HRA / Rent -->
+      <div class="tcard" id="lvHra">
+        <div class="tc-h">Rent (HRA)
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Rent benefit (HRA)</b> &mdash; Section 10(13A). A tax break on rent you pay. Example: pay &#8377;2.4L rent in a metro and a big chunk becomes tax-free &mdash; but only in the Old regime.</span></span>
+          <span class="tc-state off" id="hraState">off for you</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>A tax break on the rent you pay your landlord.</span></div>
+        <div class="tc-line"><span class="k">Why</span><span id="hraWhy">Off because you don&rsquo;t pay rent &mdash; and it only counts in the Old regime anyway, while New saves you more.</span></div>
+        <div class="tc-line"><span class="k">You</span><span id="hraYou">Nothing &mdash; unless you start renting. Then switch &ldquo;Do you pay rent?&rdquo; to Yes above.</span></div>
+      </div>
+
+      <!-- 80C investments -->
+      <div class="tcard" id="lvC80">
+        <div class="tc-h">Investments (80C)
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Investments (PPF, insurance, ELSS)</b> &mdash; Section 80C. Save up to &#8377;1.5L/yr in these and subtract it from income. Example: &#8377;1.5L invested &asymp; &#8377;46,800 tax saved &mdash; but only in the Old regime.</span></span>
+          <span class="tc-state off" id="c80State">off for you</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>A break for money you put into PPF, insurance or ELSS funds (up to &#8377;1.5L/yr).</span></div>
+        <div class="tc-line"><span class="k">Why</span><span id="c80Why">Off because you don&rsquo;t invest in these yet &mdash; and it only counts in the Old regime, which is costlier for you.</span></div>
+        <div class="tc-line"><span class="k">You</span><span>Nothing needed. Worth revisiting later if you ever switch to the Old regime.</span></div>
+      </div>
+
+      <!-- 80CCD(1B) -->
+      <div class="tcard" id="lvC1b">
+        <div class="tc-h">Your own NPS top-up (80CCD-1B)
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Your own NPS top-up</b> &mdash; Section 80CCD(1B). An extra &#8377;50,000 you put into NPS yourself. Example: &#8377;50,000 &asymp; &#8377;15,600 tax saved &mdash; but Old regime only (different from the company NPS above).</span></span>
+          <span class="tc-state off" id="c1bState">off for you</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>An extra &#8377;50,000 you can add to NPS <b>yourself</b> (separate from the company one).</span></div>
+        <div class="tc-line"><span class="k">Why</span><span>Off because it only counts in the Old regime &mdash; and New is cheaper for you.</span></div>
+        <div class="tc-line"><span class="k">You</span><span>Nothing for now. The <b>company</b> NPS above is the one that helps you in New.</span></div>
+      </div>
+
+      <!-- 80D health insurance -->
+      <div class="tcard" id="lvC80d">
+        <div class="tc-h">Health insurance (80D)
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Health insurance</b> &mdash; Section 80D. Premium you pay for medical cover (self + parents), up to &#8377;50,000/yr. Example: &#8377;25,000 premium &asymp; &#8377;7,800 saved &mdash; Old regime only.</span></span>
+          <span class="tc-state off" id="c80dState">off for you</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>A break on health-insurance premiums you pay (yourself or for parents).</span></div>
+        <div class="tc-line"><span class="k">Why</span><span>Off because it only counts in the Old regime, which costs you more here.</span></div>
+        <div class="tc-line"><span class="k">You</span><span>Nothing for tax reasons &mdash; but having health cover is still a good idea.</span></div>
+      </div>
+
+      <!-- 24b home loan interest -->
+      <div class="tcard" id="lvS24b">
+        <div class="tc-h">Home-loan interest (&sect;24b)
+          <span class="term" tabindex="0"><span class="qhint">?</span><span class="tt"><b>Home-loan interest</b> &mdash; Section 24(b). The interest part of your home-loan EMIs, up to &#8377;2L/yr. Example: &#8377;2L interest &asymp; &#8377;62,400 saved &mdash; Old regime only.</span></span>
+          <span class="tc-state off" id="s24bState">off for you</span>
+        </div>
+        <div class="tc-line"><span class="k">What</span><span>A break on the interest part of your home-loan EMIs (up to &#8377;2L/yr).</span></div>
+        <div class="tc-line"><span class="k">Why</span><span id="s24bWhy">Off because you don&rsquo;t have a home loan &mdash; and it only counts in the Old regime anyway.</span></div>
+        <div class="tc-line"><span class="k">You</span><span>Nothing unless you take a home loan one day.</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ E — WHY THIS REGIME WON (plain words) ============ -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <div>
+        <h2>Why is New the cheaper choice for you?</h2>
+        <p>The honest comparison, in plain numbers &mdash; and exactly when that would flip.</p>
+      </div>
+    </div>
+    <div class="card why-card">
+      <div class="why-bars">
+        <div class="wbar-row">
+          <span class="wl"><span class="dt" style="background:var(--coral)"></span>Old regime</span>
+          <div class="wbar-track"><div class="wbar old" id="barOld" style="width:100%">&#8377;1,72,369</div></div>
+        </div>
+        <div class="wbar-row">
+          <span class="wl"><span class="dt" style="background:var(--indigo)"></span>New regime</span>
+          <div class="wbar-track"><div class="wbar new" id="barNew" style="width:8%">&#8377;0 <span class="wintag">CHEAPER &#10003;</span></div></div>
+        </div>
+      </div>
+      <p class="why-text" id="whyText">
+        Old would tax you <b>&#8377;1,72,369</b>, New just <span class="gp">&#8377;0</span>. New wins because your deductions (your only one is company NPS, worth <b>&#8377;78,400</b>) aren&rsquo;t big enough to beat its lower rates &mdash; and at this salary New&rsquo;s rebate wipes the tax out entirely. Old only starts winning once your rent <i>and</i> investments together get large enough to out-subtract New&rsquo;s lower rates.
+      </p>
+      <div class="crossover">
+        <b>Rule of thumb:</b> stay on New until you&rsquo;re claiming a lot of rent <i>and</i> investments together. Add a home loan or a big rented flat, change your answers above, and this tool will flip the recommendation the moment Old becomes cheaper.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ F — PROGRESSIVE DISCLOSURE: expert surface ============ -->
+  <section class="section">
+    <div class="card expert-toggle">
+      <span class="et-ic">&#9783;</span>
+      <div class="et-t">
+        <h3>Show full breakdown</h3>
+        <p>I know my taxes &mdash; show me every lever, both regimes, with caps and tax saved.</p>
+      </div>
+      <button class="et-btn" id="expertBtn" aria-expanded="false">
+        Show full breakdown <span class="ec"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </button>
+    </div>
+
+    <div class="expert-panel" id="expertPanel">
+
+      <!-- R1-style full lever map -->
+      <div class="card levercard">
+        <div class="lc-head">
+          <span class="chip">&#127898;</span>
+          <h3>The Lever Map &mdash; all levers &times; both regimes</h3>
+          <div class="lc-legend">
+            <span class="lg"><span class="tick">&#10003;</span> applies</span>
+            <span class="lg"><span class="cross">&#10007;</span> not available</span>
+            <span class="lg"><span class="tag-both">&#9733; both</span> works in New too</span>
+          </div>
+        </div>
+        <div class="lc-sub">Nothing hidden. The <b>New regime</b> column shows a muted &ldquo;Old-regime only&rdquo; where a lever doesn&rsquo;t apply &mdash; that&rsquo;s normal, not a problem. Tax-saved reflects the <b id="winLabelInline">New</b> regime (the one we recommend). Figures shown for a &#8377;14,00,000 CTC.</div>
+        <div class="table-scroll">
+          <table class="lm">
+            <thead>
+              <tr>
+                <th>Lever</th>
+                <th>Your input</th>
+                <th><span class="colpill old">OLD</span><span class="colwin">if old regime</span></th>
+                <th class="colnew"><span class="colpill new">NEW</span><span class="colwin">&#10003; recommended</span></th>
+                <th>Tax saved</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="lname">Standard deduction</span><span class="lsec">flat &mdash; every salaried person</span></td>
+                <td class="cell-muted">Auto</td>
+                <td>&#8377;50,000 <span class="tag-applies">&#10003;</span></td>
+                <td class="colnew">&#8377;75,000 <span class="tag-applies">&#10003;</span></td>
+                <td class="save-c">built in</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">HRA exemption</span><span class="lsec">rent benefit &middot; &sect;10(13A)</span></td>
+                <td class="cell-muted">No rent</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">Section 80C</span><span class="lsec">PPF, ELSS, insurance &mdash; cap &#8377;1.5L</span></td>
+                <td class="cell-muted">No investments</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">Section 80CCD(1B)</span><span class="lsec">your own NPS top-up &mdash; cap &#8377;50k</span></td>
+                <td class="cell-muted">&#8377;0</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="row-star">
+                <td><span class="lname"><span class="lstar">&#9733;</span> NPS employer 80CCD(2)</span><span class="lsec">company NPS &mdash; 14% of Basic</span></td>
+                <td>&#8377;78,400</td>
+                <td>&#8377;78,400 <span class="tag-applies">&#10003;</span></td>
+                <td class="colnew">&#8377;78,400 <span class="tag-both">&#9733; BOTH</span></td>
+                <td class="save-c">&#8377;32,099</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">Section 80D</span><span class="lsec">health insurance &mdash; self + parents</span></td>
+                <td class="cell-muted">&#8377;0</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">Meal coupons</span><span class="lsec">&#8377;50/meal &middot; cap &#8377;26,400/yr</span></td>
+                <td class="cell-muted">&#8377;0</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="row-inactive">
+                <td><span class="lname">Home-loan interest &sect;24b</span><span class="lsec">self-occupied &mdash; cap &#8377;2L</span></td>
+                <td class="cell-muted">No home loan</td>
+                <td class="cell-muted">&#8377;0 <span class="cross">&#10007;</span></td>
+                <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+                <td class="cell-muted">&mdash;</td>
+              </tr>
+              <tr class="subtotal">
+                <td>Tax payable (your answers)</td>
+                <td></td>
+                <td>&#8377;1,72,369</td>
+                <td class="colnew win-cell">&#8377;0 &#10003;</td>
+                <td class="save-c">&#8377;32,099</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detailed old-vs-new regime table -->
+      <div class="card cmpcard">
+        <h3><span class="chip">&#8644;</span> Old vs New &mdash; line-by-line tax build-up</h3>
+        <div class="lc-sub">How each regime arrives at its number, from gross salary down to tax payable. The cheaper column is highlighted.</div>
+        <div class="table-scroll">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th><span class="colpill old">OLD</span></th>
+                <th class="wincol"><span class="colpill new">NEW &#10003;</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gross salary <small>CTC &minus; employer EPF &amp; gratuity</small></td>
+                <td>&#8377;13,05,864</td>
+                <td class="wincol">&#8377;13,05,864</td>
+              </tr>
+              <tr>
+                <td>Standard deduction <small>flat, every salaried person</small></td>
+                <td>&minus;&#8377;50,000</td>
+                <td class="wincol">&minus;&#8377;75,000</td>
+              </tr>
+              <tr>
+                <td>Company NPS 80CCD(2) <small>14% of Basic &mdash; the only break in New</small></td>
+                <td>&minus;&#8377;78,400</td>
+                <td class="wincol">&minus;&#8377;78,400</td>
+              </tr>
+              <tr>
+                <td>Old-only breaks <small>HRA, 80C, 80D&hellip; &mdash; none apply to you</small></td>
+                <td>&minus;&#8377;0</td>
+                <td class="wincol">&mdash;</td>
+              </tr>
+              <tr>
+                <td>Taxable income</td>
+                <td>&#8377;11,77,464</td>
+                <td class="wincol">&#8377;11,52,464</td>
+              </tr>
+              <tr>
+                <td>Tax before rebate <small>at each regime&rsquo;s slabs</small></td>
+                <td>&#8377;1,65,739</td>
+                <td class="wincol">&#8377;55,246</td>
+              </tr>
+              <tr>
+                <td>Section 87A rebate <small>New: full rebate up to &#8377;12L taxable</small></td>
+                <td>&minus;&#8377;0</td>
+                <td class="wincol">&minus;&#8377;55,246</td>
+              </tr>
+              <tr>
+                <td>+ 4% health &amp; education cess</td>
+                <td>+&#8377;6,630</td>
+                <td class="wincol">+&#8377;0</td>
+              </tr>
+              <tr class="total">
+                <td>Tax payable</td>
+                <td>&#8377;1,72,369</td>
+                <td class="wincol">&#8377;0 &#10003; cheaper</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <b>Planning-grade estimates, India FY2025-26. Not tax advice.</b>
+  </footer>
+
+</div>
+
+<script>
+// ===== Representative engine model (mirrors src/lib/ctc-tax.ts; FY25-26) =====
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000}, REB={new:{a:60000,c:1200000},old:{a:12500,c:500000}};
+const slab=(t,s)=>{let x=0,lo=0;for(const[u,r]of s){if(t<=lo)break;x+=(Math.min(t,u)-lo)*r;lo=u;}return x;};
+function tax(income,reg,sal=true){
+  const sd=sal?SD[reg]:0, taxable=Math.max(0,income-sd);
+  let base=slab(taxable,reg==='new'?NEW_SLABS:OLD_SLABS);
+  const {a,c}=REB[reg]; const reb=taxable<=c?Math.min(a,base):0; let after=base-reb;
+  if(reg==='new'&&taxable>c){const ex=taxable-c; if(after>ex) after=ex;}
+  return Math.round(after*1.04);
+}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const parseNum=s=>parseInt(String(s).replace(/[^0-9]/g,''),10)||0;
+
+// ===== state from the intake answers =====
+const state={ctc:1400000, rent:false, rentAmt:240000, loan:false, invest:false, nps:true, metro:true};
+
+function compute(){
+  const ctc=state.ctc, basic=ctc*0.40, hra=basic*0.50;
+  const phantom=basic*0.12+basic*0.0481, gross=ctc-phantom;
+  const npsAmt=state.nps?basic*0.14:0;
+  let hraEx=0;
+  if(state.rent){
+    const limbRent=Math.max(0,state.rentAmt-0.1*basic);
+    const limbBasic=basic*(state.metro?0.5:0.4);
+    hraEx=Math.max(0,Math.min(hra,limbRent,limbBasic));
+  }
+  const c80  = state.invest?150000:0;
+  const c1b  = state.invest?50000:0;   // own NPS top-up bundled with "invests"
+  const c80d = state.invest?25000:0;   // representative health premium when investing
+  const s24b = state.loan?200000:0;
+  // New regime: only NPS reduces taxable income
+  const taxNew=tax(Math.max(0,gross-npsAmt),'new');
+  const taxNewBase=tax(gross,'new');
+  // Old regime: NPS + all applicable old-only levers
+  const oldDed=npsAmt+hraEx+c80+c1b+c80d+s24b;
+  const taxOld=tax(Math.max(0,gross-oldDed),'old');
+  const win=taxNew<=taxOld?'new':'old';
+  const winTax=Math.min(taxNew,taxOld);
+  const monthlyTH=(gross-2400-basic*0.12-winTax)/12;
+  const npsSave=state.nps?(taxNewBase-taxNew):0;
+  return {basic,hra,gross,npsAmt,hraEx,c80,c1b,c80d,s24b,taxNew,taxOld,win,winTax,monthlyTH,npsSave,
+          hasOldLevers:(hraEx+c80+c1b+c80d+s24b)>0};
+}
+
+function render(){
+  const r=compute();
+  const winName=r.win==='new'?'New regime':'Old regime';
+
+  // ---- B: headline ----
+  document.getElementById('hlTake').innerHTML=inr(r.monthlyTH)+'<span class="u">/mo</span>';
+  document.getElementById('hlBest').textContent=winName;
+  document.getElementById('hlBestTax').textContent=inr(r.winTax);
+  if(state.nps && r.npsSave>0){
+    document.getElementById('hlMoveSave').textContent=inr(r.npsSave)+'/yr';
+  } else {
+    document.getElementById('hlMoveSave').textContent='ask HR to set it up';
+  }
+  // plain-English sentence
+  let plain='In short: you take home about <b>'+inr(r.monthlyTH)+' a month</b>. The <b>'+winName+'</b> is cheaper for you, so we’ve picked it';
+  plain += r.winTax===0 ? ' — and at this salary the rebate means you owe <span class="gp">₹0 income tax</span>.'
+                        : ', and you pay <b>'+inr(r.winTax)+'</b> tax for the year.';
+  if(state.nps && r.npsSave>0){
+    plain += ' The single move worth making is asking HR to set up an <span class="term" tabindex="0">NPS contribution<span class="tt"><b>Company NPS (retirement)</b> — your employer puts up to 14% of your Basic pay into a pension account. It lowers your taxable income in <b>both</b> tax systems.</span></span>, which would save you about <span class="gp">'+inr(r.npsSave)+' a year</span>.';
+  } else if(!state.nps){
+    plain += ' Worth doing: <b>ask HR whether they offer a company NPS contribution</b> — it’s the one break that helps in the New regime.';
+  } else {
+    plain += ' At this salary your tax is already nil, so there’s nothing urgent to change.';
+  }
+  document.getElementById('hlPlain').innerHTML=plain;
+
+  // ---- C: reassurance text (normalize) ----
+  const rt=document.getElementById('reassureText');
+  if(!state.rent && !state.loan && !state.invest){
+    rt.innerHTML='<b>You’re early in your career — no rent, loan, or investments yet — so New is best and there’s just one move (NPS).</b> That’s completely normal; most tax breaks only start to matter once you rent, invest, or take a home loan. Nothing is hidden from you — the rest simply doesn’t apply to you yet.';
+    document.getElementById('reassureBox').style.display='flex';
+  } else {
+    rt.innerHTML='Good — you’ve got a few things going on, so we’ve switched on the breaks that apply to you below. We still <b>auto-pick the cheaper regime</b>: right now that’s <b>'+winName+'</b>.';
+  }
+
+  // ---- D: teaching cards react to answers ----
+  // NPS
+  setCard('lvNps', state.nps?'star':'tcard', 'npsState', state.nps?'both':'off', 'works in both','off for now');
+  if(state.nps){
+    document.getElementById('npsWhy').innerHTML='This is the <b>one break that works in the New regime too</b> — so it’s the best move available to you.';
+    document.getElementById('npsYou').innerHTML='Ask HR to route <b>14% of Basic ('+inr(r.npsAmt)+'/yr)</b> into NPS. Saves about <b>'+inr(r.npsSave)+'/yr</b>.';
+  } else {
+    document.getElementById('npsWhy').innerHTML='Off because your employer doesn’t offer it (or you’re unsure). It’s the <b>only</b> break that would help in the New regime.';
+    document.getElementById('npsYou').innerHTML='<b>Ask HR if a company NPS contribution is possible</b> — if yes, it’s your single biggest tax move.';
+  }
+  // HRA
+  setCard('lvHra', state.rent?'on':'tcard', 'hraState', state.rent?'onp':'off', 'on for you','off for you');
+  document.getElementById('hraWhy').innerHTML = state.rent
+    ? 'On because you pay rent — but it only counts in the <b>Old</b> regime. We’ll claim it there when Old is cheaper.'
+    : 'Off because you don’t pay rent — and it only counts in the Old regime anyway, while New saves you more.';
+  document.getElementById('hraYou').innerHTML = state.rent
+    ? 'Nothing to do — we’ve already used your rent (<b>'+inr(r.hraEx)+'</b> tax-free) in the Old-regime comparison.'
+    : 'Nothing — unless you start renting. Then switch “Do you pay rent?” to Yes above.';
+  // 80C
+  setCard('lvC80', state.invest?'on':'tcard', 'c80State', state.invest?'onp':'off', 'on for you','off for you');
+  document.getElementById('c80Why').innerHTML = state.invest
+    ? 'On because you invest — it counts in the <b>Old</b> regime (up to ₹1.5L). We use it when Old is cheaper.'
+    : 'Off because you don’t invest in these yet — and it only counts in the Old regime, which is costlier for you.';
+  // 1B
+  setCard('lvC1b', state.invest?'on':'tcard', 'c1bState', state.invest?'onp':'off', 'on for you','off for you');
+  // 80D
+  setCard('lvC80d', state.invest?'on':'tcard', 'c80dState', state.invest?'onp':'off', 'on for you','off for you');
+  // 24b
+  setCard('lvS24b', state.loan?'on':'tcard', 's24bState', state.loan?'onp':'off', 'on for you','off for you');
+  document.getElementById('s24bWhy').innerHTML = state.loan
+    ? 'On because you have a home loan — the interest counts in the <b>Old</b> regime (up to ₹2L).'
+    : 'Off because you don’t have a home loan — and it only counts in the Old regime anyway.';
+
+  // ---- E: why-this-regime bars + text ----
+  const maxTax=Math.max(r.taxOld,r.taxNew,1);
+  document.getElementById('barOld').style.width=Math.max(8,Math.round(r.taxOld/maxTax*100))+'%';
+  document.getElementById('barOld').textContent=inr(r.taxOld);
+  const bn=document.getElementById('barNew');
+  bn.style.width=Math.max(8,Math.round(r.taxNew/maxTax*100))+'%';
+  bn.innerHTML = inr(r.taxNew)+(r.win==='new'?' <span class="wintag">CHEAPER ✓</span>':'');
+  document.getElementById('barOld').parentElement.parentElement.querySelector('.wbar.old').classList.toggle('new', false);
+  // swap winner highlight on the bars
+  document.querySelectorAll('.wbar').forEach(b=>b.querySelector('.wintag')&&!b.classList.contains(r.win==='new'?'new':'old')&&b.querySelector('.wintag').remove&&0);
+  const loserTax = r.win==='new'?r.taxOld:r.taxNew;
+  const winTaxV = r.winTax;
+  let why='';
+  if(r.win==='new'){
+    why='Old would tax you <b>'+inr(r.taxOld)+'</b>, New just <span class="gp">'+inr(r.taxNew)+'</span>. New wins because your deductions';
+    why += r.hasOldLevers ? ' aren’t big enough to beat its lower rates' : ' (your only one is company NPS, worth <b>'+inr(r.npsAmt)+'</b>) aren’t big enough to beat its lower rates';
+    why += r.taxNew===0 ? ' — and at this salary New’s rebate wipes the tax out entirely.' : '.';
+    why += ' Old only starts winning once your rent <i>and</i> investments together get large enough to out-subtract New’s lower rates.';
+  } else {
+    why='New would tax you <b>'+inr(r.taxNew)+'</b>, Old just <span class="gp">'+inr(r.taxOld)+'</span>. Old wins now because your deductions (rent, investments, loan) add up to more than New’s lower rates save — so subtracting them first is worth more to you.';
+  }
+  document.getElementById('whyText').innerHTML=why;
+}
+
+function setCard(id,cls,stateId,stateCls,onTxt,offTxt){
+  const card=document.getElementById(id);
+  card.className='tcard'+(cls==='star'?' star':cls==='on'?' on':'');
+  const st=document.getElementById(stateId);
+  st.className='tc-state '+stateCls;
+  st.textContent = stateCls==='both'?'works in both':(stateCls==='onp'?onTxt:offTxt);
+}
+
+// ===== wire intake =====
+function wireYN(group){
+  document.querySelectorAll('.yn[data-q="'+group+'"] button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.yn[data-q="'+group+'"] button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const v=b.dataset.v;
+      if(group==='rent'){ state.rent=(v==='yes'); document.getElementById('extraRent').classList.toggle('show',state.rent); }
+      if(group==='loan'){ state.loan=(v==='yes'); }
+      if(group==='invest'){ state.invest=(v==='yes'); }
+      if(group==='nps'){ state.nps=(v==='yes'); }
+      render();
+    });
+  });
+}
+['rent','loan','invest','nps'].forEach(wireYN);
+
+document.getElementById('ctc').addEventListener('input',e=>{
+  const v=parseNum(e.target.value); state.ctc=v;
+  e.target.value=v?v.toLocaleString('en-IN'):'';
+  render();
+});
+document.getElementById('rentAmt').addEventListener('input',e=>{
+  state.rentAmt=parseNum(e.target.value); render();
+});
+
+// ===== progressive disclosure toggle =====
+const expertBtn=document.getElementById('expertBtn');
+const expertPanel=document.getElementById('expertPanel');
+expertBtn.addEventListener('click',()=>{
+  const open=expertPanel.classList.toggle('show');
+  expertBtn.setAttribute('aria-expanded',open?'true':'false');
+  expertBtn.querySelector('.ec').style.transform=open?'rotate(180deg)':'';
+  expertBtn.firstChild.textContent = open ? 'Hide full breakdown ' : 'Show full breakdown ';
+});
+
+render();
+</script>
+</body>
+</html>
