@@ -5,6 +5,7 @@ import {
   optimize,
   explainLevers,
   DEFAULT_INPUTS,
+  STANDARD_DEDUCTION,
   type Inputs,
   type IntakeAnswers,
   type LeverCard,
@@ -75,6 +76,12 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
   const npsAmt = result.allocation.nps80CCD2;
   const npsSave = Math.max(0, result.taxNewBaseline - result.taxNew);
 
+  // The "Ask HR about NPS" tile is only shown when the lever is actually actionable,
+  // matching its own state: either the employer NPS is OFF (so the move is to ask HR
+  // to enable it) OR it is ON and still yields a real saving. When NPS is already on
+  // and saves nothing (e.g. tax is already nil), there is nothing to do — hide it.
+  const npsActionable = !emptyCtc && (!answers.employerNps || npsSave > 0);
+
   const setAnswer = <K extends keyof IntakeAnswers>(key: K, value: IntakeAnswers[K]) =>
     setAnswers((prev) => ({ ...prev, [key]: value }));
 
@@ -86,7 +93,7 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
   // same bottom line the table prints. No parallel old-tax reconstruction here.
   const expert = useMemo(() => {
     const base = decomp.grossSalary;
-    const sd = { old: 50_000, new: 75_000 };
+    const sd = STANDARD_DEDUCTION;
     const a = result.allocation;
 
     const hra = a.hraExempt ?? 0;
@@ -259,14 +266,16 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
                   auto-picked — it&rsquo;s cheaper for you. You pay <b>{inr(winTax)}</b> tax.
                 </div>
               </div>
-              <div className="hl-item move">
-                <div className="hl-l">One thing to do</div>
-                <div className="hl-v small">Ask HR about NPS</div>
-                <div className="hl-s">
-                  a retirement contribution your employer can route — it cuts your tax by{" "}
-                  <b>{answers.employerNps && npsSave > 0 ? `${inr(npsSave)}/yr` : "ask HR to set it up"}</b>
+              {npsActionable && (
+                <div className="hl-item move" data-testid="nps-tile">
+                  <div className="hl-l">One thing to do</div>
+                  <div className="hl-v small">Ask HR about NPS</div>
+                  <div className="hl-s">
+                    a retirement contribution your employer can route — it cuts your tax by{" "}
+                    <b>{answers.employerNps && npsSave > 0 ? `${inr(npsSave)}/yr` : "ask HR to set it up"}</b>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             <p className="hl-plain" data-testid="hl-plain">
               {emptyCtc ? (

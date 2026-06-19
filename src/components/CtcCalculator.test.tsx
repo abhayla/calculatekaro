@@ -100,6 +100,29 @@ describe("CtcCalculator — R4 novice-first view", () => {
     expect(nps.className).not.toContain("star");
   });
 
+  it("shows the 'Ask HR about NPS' tile when the lever is actionable (default ₹14L, NPS saves tax)", () => {
+    render(<CtcCalculator onNavigate={noop} />);
+    // Default novice at ₹14L with employer NPS on: NPS saves real tax → tile shown.
+    expect(screen.getByTestId("nps-tile").textContent ?? "").toMatch(/Ask HR about NPS/i);
+  });
+
+  it("hides the NPS tile when employer NPS is on but it saves nothing (tax already nil)", () => {
+    render(<CtcCalculator onNavigate={noop} />);
+    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
+    // At ₹8L the rebate already zeroes the tax, so NPS saves nothing → not actionable.
+    fireEvent.change(ctcInput, { target: { value: "800000" } });
+    expect(screen.queryByTestId("nps-tile")).toBeNull();
+  });
+
+  it("shows the NPS tile (ask HR to set it up) whenever the employer does NOT offer NPS", () => {
+    render(<CtcCalculator onNavigate={noop} />);
+    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
+    fireEvent.change(ctcInput, { target: { value: "800000" } });
+    // Even at a nil-tax salary, turning employer NPS off makes "ask HR" actionable.
+    fireEvent.click(ynButton("nps", "No"));
+    expect(screen.getByTestId("nps-tile").textContent ?? "").toMatch(/ask hr to set it up/i);
+  });
+
   it("shows the planning-grade footer disclaimer", () => {
     render(<CtcCalculator onNavigate={noop} />);
     expect(screen.getByText(/Planning-grade estimates, India FY2025-26\. Not tax advice\./i)).toBeInTheDocument();

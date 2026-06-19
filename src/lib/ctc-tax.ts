@@ -68,8 +68,12 @@ export interface TaxResult {
   rebate: number;
   /** Section 87A marginal relief applied (new regime only, ₹) — caps tax at income over ₹12L. */
   marginalRelief: number;
-  /** Surcharge on high incomes (₹). */
+  /** Surcharge on high incomes (₹), AFTER surcharge marginal relief. */
   surcharge: number;
+  /** Surcharge marginal relief applied (₹) — caps the surcharge jump at each
+   *  threshold (₹50L/1Cr/2Cr/5Cr) so income just over a band floor is not taxed
+   *  more than the income above the floor. Applies to BOTH regimes. */
+  surchargeMarginalRelief: number;
   /** 4% health & education cess on (tax + surcharge) (₹). */
   cess: number;
   /** Final tax payable (₹). */
@@ -116,7 +120,9 @@ const OLD_SLABS: Array<[number, number]> = [
   [Infinity, 0.3],
 ];
 
-const STANDARD_DEDUCTION: Record<Regime, number> = { new: 75_000, old: 50_000 };
+/** Standard deduction by regime (₹). Exported so UI surfaces derive the figure
+ *  from the engine instead of re-declaring the literal. */
+export const STANDARD_DEDUCTION: Record<Regime, number> = { new: 75_000, old: 50_000 };
 
 /** Section 87A: rebate amount and the taxable-income ceiling it applies up to. */
 const REBATE: Record<Regime, { amount: number; ceiling: number }> = {
@@ -164,6 +170,16 @@ function surchargeRate(taxable: number, regime: Regime): number {
   return rate;
 }
 
+/** Floor of the highest surcharge band reached (the threshold T that marginal
+ *  relief is measured from), or 0 when no band applies. */
+function surchargeFloor(taxable: number, regime: Regime): number {
+  let floorReached = 0;
+  for (const [floor] of SURCHARGE_BANDS[regime]) {
+    if (taxable > floor) floorReached = floor;
+  }
+  return floorReached;
+}
+
 /**
  * Income tax on a TAXABLE income (already net of deductions) under one regime.
  * When `opts.salaried` is set, the regime's standard deduction is subtracted
@@ -175,6 +191,12 @@ function surchargeRate(taxable: number, regime: Regime): number {
  * is capped at the income in excess of ₹12L, so ₹1 over the line costs ~₹1 of
  * tax (not the full slab amount). The old regime's 87A has no marginal relief.
  * Surcharge and the 4% cess apply only to income past the rebate ceiling.
+ *
+ * SURCHARGE marginal relief is applied separately at each surcharge band floor
+ * (₹50L/1Cr/2Cr/5Cr, both regimes): income just over a floor is never taxed
+ * (tax+surcharge, pre-cess) more than the tax at the floor plus the income above
+ * it, so the surcharge cannot jump by more than the extra income. It reduces only
+ * the surcharge and composes with — does not replace — the §87A relief above.
  */
 export function computeTax(
   income: number,
@@ -199,11 +221,39 @@ export function computeTax(
     }
   }
 
-  const surcharge = afterRebate * surchargeRate(taxable, regime);
+  let surcharge = afterRebate * surchargeRate(taxable, regime);
+
+  // Surcharge marginal relief: at each band floor T (₹50L/1Cr/2Cr/5Cr) the total
+  // (tax + surcharge, pre-cess) on income just over T may not exceed the tax at T
+  // plus the income above T. taxAtThreshold is the slab tax at T — by which point
+  // the §87A rebate is fully gone and there is no §87A marginal relief, so it is
+  // exactly the pre-surcharge tax at the floor. Relief reduces ONLY the surcharge,
+  // never below 0, and composes with the §87A relief already folded into afterRebate.
+  let surchargeMarginalRelief = 0;
+  if (surcharge > 0) {
+    const threshold = surchargeFloor(taxable, regime);
+    const taxAtThreshold = slabTax(threshold, slabs);
+    const cap = taxAtThreshold + (taxable - threshold);
+    const relief = afterRebate + surcharge - cap;
+    if (relief > 0) {
+      surchargeMarginalRelief = Math.min(relief, surcharge);
+      surcharge -= surchargeMarginalRelief;
+    }
+  }
+
   const cess = (afterRebate + surcharge) * CESS_RATE;
   const totalTax = afterRebate + surcharge + cess;
 
-  return { taxable, baseTax, rebate, marginalRelief, surcharge, cess, totalTax };
+  return {
+    taxable,
+    baseTax,
+    rebate,
+    marginalRelief,
+    surcharge,
+    surchargeMarginalRelief,
+    cess,
+    totalTax,
+  };
 }
 
 /** True only inside the narrow band just past the new-regime ₹12L rebate ceiling,

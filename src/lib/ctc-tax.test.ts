@@ -173,6 +173,64 @@ describe("computeTax — surcharge thresholds", () => {
 });
 
 // ----------------------------------------------------------------------------
+// computeTax — SURCHARGE marginal relief at each band threshold (₹50L/1Cr/2Cr/5Cr)
+//
+// Indian law caps the surcharge jump at a threshold: the incremental (tax+surcharge,
+// pre-cess) on income just above a threshold T must not exceed the income above T.
+// Without relief, ₹1,000 of income over ₹50L triggers ~₹1.08L of surcharge — the bug.
+// With relief, the pre-cess increment over the ₹50L tax is capped at the ₹1,000 excess.
+// ----------------------------------------------------------------------------
+describe("computeTax — surcharge marginal relief at thresholds", () => {
+  it("no surcharge and no relief at exactly ₹50,00,000 (threshold not crossed)", () => {
+    const r = computeTax(5_000_000, "new");
+    expect(r.surcharge).toBe(0);
+    expect(r.surchargeMarginalRelief).toBe(0);
+    // 4L@0 + 4L@5% + 4L@10% + 4L@15% + 4L@20% + 4L@25% + 26L@30% = ₹10,80,000 base.
+    expect(r.baseTax).toBeCloseTo(1_080_000, 0);
+    expect(r.totalTax).toBeCloseTo(1_080_000 * 1.04, 0); // no surcharge → just cess
+  });
+
+  it("₹50,01,000: surcharge marginal relief caps the pre-cess increment over ₹50L at ₹1,000", () => {
+    const at50L = computeTax(5_000_000, "new");
+    const just = computeTax(5_001_000, "new");
+
+    // Relief MUST fire (a large positive relief, not zero).
+    expect(just.surchargeMarginalRelief).toBeGreaterThan(100_000);
+    // Surcharge is slashed from ~₹1.08L (band rate × baseTax) to a tiny residue.
+    expect(just.surcharge).toBeLessThan(1_000);
+
+    // Pre-cess (afterRebate + surcharge) increment over the ₹50L figure ≤ the ₹1,000 excess.
+    const preCessAt50L = at50L.totalTax / 1.04;
+    const preCessJust = just.surcharge + (just.totalTax - just.cess - just.surcharge); // == afterRebate + surcharge
+    expect(preCessJust - preCessAt50L).toBeLessThanOrEqual(1_000 + 1);
+
+    // Total (incl. 4% cess) increment ≤ ₹1,000 × 1.04.
+    expect(just.totalTax - at50L.totalTax).toBeLessThanOrEqual(1_000 * 1.04 + 1);
+  });
+
+  it("₹60,00,000: relief is exhausted — full 10% band surcharge applies", () => {
+    const r = computeTax(6_000_000, "new");
+    expect(r.surchargeMarginalRelief).toBe(0);
+    expect(r.surcharge).toBeCloseTo(r.baseTax * 0.1, 0); // full band rate, no relief
+  });
+
+  it("relief composes with the existing band tests (relief is 0 well above each floor)", () => {
+    // The pre-existing surcharge tests sit well above their band floors, so relief
+    // must be 0 there — a regression guard that marginal relief did not alter them.
+    expect(computeTax(7_500_000, "new").surchargeMarginalRelief).toBe(0);
+    expect(computeTax(15_000_000, "new").surchargeMarginalRelief).toBe(0);
+    expect(computeTax(30_000_000, "new").surchargeMarginalRelief).toBe(0);
+    expect(computeTax(60_000_000, "old").surchargeMarginalRelief).toBe(0);
+  });
+
+  it("surcharge relief applies in the OLD regime too (₹1Cr+ band) — just over ₹1Cr", () => {
+    const r = computeTax(10_001_000, "old");
+    // Without relief the 15% band on ~₹28L base tax would jump surcharge by ~₹4L.
+    expect(r.surchargeMarginalRelief).toBeGreaterThan(0);
+  });
+});
+
+// ----------------------------------------------------------------------------
 // decomposeCTC — phantom CTC: employer-EPF + gratuity are NOT take-home
 // ----------------------------------------------------------------------------
 describe("decomposeCTC — phantom CTC + take-home", () => {
