@@ -1,479 +1,220 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Calculator v2 — Behind the Scenes (Build Provenance)</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Behind the Scenes — Salary &amp; Tax Optimizer | CalculateKaro</title>
 <style>
-  :root {
-    --bg: #f6f8fb;
-    --panel: #ffffff;
-    --ink: #1c2433;
-    --muted: #5d6b82;
-    --line: #e3e9f2;
-    --brand: #2f5bea;
-    --brand-soft: #eaf0ff;
-    --green: #1f9d57;
-    --green-soft: #e6f6ee;
-    --amber: #b9791a;
-    --amber-soft: #fdf2dd;
-    --red: #cc3b3b;
-    --red-soft: #fcebeb;
-    --shadow: 0 1px 2px rgba(20,30,55,.05), 0 8px 24px rgba(20,30,55,.06);
+  :root{
+    --ink:#1c1830; --ink-soft:#5b5676; --muted:#8c87a6; --line:#e9e6f4;
+    --violet:#7c5cff; --violet-d:#5b3ff0; --indigo:#4f46e5; --emerald:#10b981;
+    --amber:#f59e0b; --coral:#fb7185; --bg:#f7f6fc; --card:#ffffff;
+    --shadow:0 1px 2px rgba(28,24,48,.04),0 8px 24px rgba(28,24,48,.06);
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.55; font-size: 15px;
-  }
-  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 22px 80px; }
-
-  header.hero {
-    background: linear-gradient(135deg, #2f5bea 0%, #5a44d6 100%);
-    color: #fff; border-radius: 18px; padding: 34px 32px;
-    box-shadow: var(--shadow); position: relative; overflow: hidden;
-  }
-  header.hero::after {
-    content: ""; position: absolute; right: -60px; top: -60px;
-    width: 220px; height: 220px;
-    background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);
-    border-radius: 50%;
-  }
-  .hero .eyebrow { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; font-weight: 700; opacity: .82; margin-bottom: 8px; }
-  .hero h1 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; }
-  .hero p { margin: 0; max-width: 760px; opacity: .94; font-size: 15px; }
-  .hero .meta { margin-top: 16px; font-size: 12.5px; opacity: .85; }
-
-  section { margin-top: 30px; }
-  h2 { font-size: 19px; margin: 0 0 4px; display: flex; align-items: center; gap: 9px; }
-  h2 .ic { width: 22px; height: 22px; flex: 0 0 22px; color: var(--brand); }
-  .sub { color: var(--muted); font-size: 13.5px; margin: 0 0 16px; }
-
-  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; }
-  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; box-shadow: var(--shadow); }
-  .kpi .n { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
-  .kpi .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
-  .kpi .x { font-size: 11.5px; color: var(--muted); margin-top: 6px; }
-  .kpi.good .n { color: var(--green); }
-  .kpi.warn .n { color: var(--amber); }
-
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: var(--shadow); }
-
-  .flowcard { padding: 14px 14px 6px; overflow-x: auto; }
-  svg.flow { display: block; width: 100%; min-width: 880px; height: auto; }
-  .node-g { cursor: pointer; }
-  .node-g rect { transition: filter .12s, stroke .12s; }
-  .node-g:hover rect { filter: brightness(.97); stroke: var(--brand); stroke-width: 2.2; }
-  .node-g.active rect { stroke: var(--brand); stroke-width: 2.6; }
-  .node-t { font: 600 12.5px -apple-system, "Segoe UI", sans-serif; fill: var(--ink); pointer-events: none; }
-  .node-s { font: 500 10px -apple-system, "Segoe UI", sans-serif; fill: var(--muted); pointer-events: none; }
-  .gate-t { font: 700 10px -apple-system, "Segoe UI", sans-serif; pointer-events: none; }
-  .loop-t { font: italic 600 10.5px -apple-system, "Segoe UI", sans-serif; fill: #8a5a18; pointer-events: none; }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); padding: 10px 6px 4px; }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
-
-  #detail { margin-top: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); padding: 18px 20px; box-shadow: var(--shadow); }
-  #detail.empty { color: var(--muted); font-size: 13.5px; }
-  #detail h3 { margin: 0 0 4px; font-size: 16px; }
-  #detail .stagekind { font-size: 12px; color: var(--brand); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-  .drow { display: grid; grid-template-columns: 130px 1fr; gap: 8px 14px; margin-top: 12px; font-size: 13.5px; }
-  .drow dt { color: var(--muted); font-weight: 600; }
-  .drow dd { margin: 0; }
-  .pill { display: inline-block; background: var(--brand-soft); color: var(--brand); border-radius: 20px; padding: 2px 10px; font-size: 11.5px; font-weight: 600; margin: 2px 4px 2px 0; }
-  .pill.role { background: #eef7f0; color: var(--green); }
-  .pill.hook { background: #f3eefc; color: #6b3fb5; }
-  .pill.rule { background: #fff3e6; color: var(--amber); }
-  .pill.out  { background: #eef2f8; color: #46556e; }
-
-  ol.tl { list-style: none; margin: 0; padding: 0; }
-  ol.tl li { position: relative; padding: 0 0 16px 30px; border-left: 2px solid var(--line); margin-left: 8px; }
-  ol.tl li:last-child { border-left: 2px solid transparent; }
-  ol.tl li::before { content: ""; position: absolute; left: -8px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--brand); border: 3px solid #fff; box-shadow: 0 0 0 1px var(--line); }
-  ol.tl li.gate::before { background: var(--green); }
-  ol.tl li.loop::before { background: var(--amber); }
-  ol.tl .t { font-weight: 700; font-size: 14px; }
-  ol.tl .c { font-size: 11px; color: var(--muted); font-family: ui-monospace, Menlo, Consolas, monospace; }
-  ol.tl .d { font-size: 13.5px; color: var(--muted); margin-top: 2px; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-  td.c { font-family: ui-monospace, Menlo, Consolas, monospace; white-space: nowrap; }
-
-  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 720px){ .two { grid-template-columns: 1fr; } .drow { grid-template-columns: 1fr; } }
-  .col h3 { margin: 0 0 10px; font-size: 14px; }
-  ul.list { margin: 0; padding-left: 0; list-style: none; }
-  ul.list li { padding: 7px 0 7px 26px; border-bottom: 1px solid var(--line); font-size: 13.5px; position: relative; }
-  ul.list li:last-child { border-bottom: none; }
-  ul.list li .chip { position: absolute; left: 0; top: 8px; font-size: 13px; }
-
-  .chipstat { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
-  .s-done { background: var(--green-soft); color: var(--green); }
-  .s-fixed { background: var(--brand-soft); color: var(--brand); }
-  .s-open { background: var(--amber-soft); color: var(--amber); }
-  .s-block { background: var(--red-soft); color: var(--red); }
-
-  .note { font-size: 12.5px; color: var(--muted); background: var(--amber-soft); border: 1px solid #f0dcb0; border-radius: 10px; padding: 10px 14px; margin-top: 10px; }
-  footer { margin-top: 40px; text-align: center; font-size: 12px; color: var(--muted); }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 20% -10%,#efeaff 0,transparent 60%),var(--bg);
+    color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 80px}
+  header.top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .logo{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--violet),var(--indigo));
+    display:grid;place-items:center;font-size:24px;box-shadow:var(--shadow)}
+  h1{font-size:26px;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--ink-soft);font-size:14px;margin-top:2px}
+  .pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;
+    background:#efeaff;color:var(--violet-d);margin-left:6px}
+  .pill.live{background:#e7f9f1;color:#0a7d54}
+  h2{font-size:18px;letter-spacing:-.01em;margin:38px 0 14px;display:flex;align-items:center;gap:8px}
+  h2 .n{width:24px;height:24px;border-radius:7px;background:var(--ink);color:#fff;font-size:13px;
+    display:grid;place-items:center;font-weight:700}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+  .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
+  .stage{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-radius:14px;padding:12px 13px;
+    background:#fff;cursor:pointer;transition:.15s;position:relative}
+  .stage:hover{border-color:var(--violet);transform:translateY(-2px);box-shadow:var(--shadow)}
+  .stage.active{border-color:var(--violet);box-shadow:0 0 0 3px #efeaff}
+  .stage .st-n{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+  .stage .st-t{font-weight:700;font-size:14px;margin-top:3px}
+  .stage .st-g{font-size:11px;margin-top:6px;font-weight:600}
+  .g1{color:var(--violet-d)} .g2{color:var(--indigo)} .g3{color:#0a7d54}
+  .gate-tag{display:inline-block;background:#fff4e0;color:#b45309;border-radius:6px;padding:1px 6px;font-size:11px;font-weight:700}
+  .detail{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;display:none}
+  .detail.show{display:block}
+  .detail h4{margin:0 0 10px;font-size:15px}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:13.5px}
+  .kv .k{color:var(--muted);font-weight:600}
+  .chip{display:inline-block;background:#f3f0fd;border:1px solid #e7e2fb;border-radius:7px;padding:2px 8px;
+    font-size:12px;margin:2px 4px 2px 0;color:#4a3fb0;font-weight:600}
+  .chip.agent{background:#eef6ff;border-color:#dbe9ff;color:#2257b8}
+  .chip.hook{background:#fff3f5;border-color:#ffe0e6;color:#b83358}
+  .chip.rule{background:#f0fbf6;border-color:#d6f3e6;color:#0a7d54}
+  .chip.mcp{background:#fdf6e3;border-color:#f6e7bd;color:#9a6b00}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .done li{color:#0a7d54} .open li{color:#b45309}
+  ul.tl{list-style:none;padding:0;margin:0}
+  ul.tl li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--line);margin-left:6px}
+  ul.tl li:last-child{border-left-color:transparent}
+  ul.tl li::before{content:"";position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;
+    background:var(--violet);border:2px solid #fff;box-shadow:0 0 0 2px #efeaff}
+  ul.tl b{font-size:13.5px}
+  ul.tl .m{color:var(--ink-soft);font-size:13px}
+  .status{display:inline-block;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700}
+  .s-fixed{background:#e7f9f1;color:#0a7d54}
+  .s-handled{background:#eef6ff;color:#2257b8}
+  .s-open{background:#fff4e0;color:#b45309}
+  .foot{margin-top:36px;color:var(--muted);font-size:12px;text-align:center}
+  code{background:#f3f0fd;border-radius:5px;padding:1px 5px;font-size:12.5px}
+  @media(max-width:780px){.kpis{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
-<header class="hero">
-  <div class="eyebrow">Behind the Scenes · per-project artifact</div>
-  <h1>Calculator v2 — How this was actually built</h1>
-  <p>A net-after-tax <strong>Total-Cost-of-Ownership</strong> comparator for buying a car in India (FY2025-26):
-     tick any subset of <strong>10 buyer types × financing modes</strong> → live ranking, KPIs, scenario cards,
-     a cumulative-cost-vs-years chart and a full TCO breakdown. This report traces the real end-to-end journey —
-     discovery, an independent BA audit, the G1 mockup, a TDD finance engine, a supervised UI build, an independent
-     code review with a fix-first loop — straight from on-disk evidence (git history, docs, tests, the project's <code>.claude/</code> patterns).</p>
-  <div class="meta">Project: <code>D:\Abhay\VibeCoding\calculator</code> · branch <code>master</code> · India FY2025-26 · Generated 2026-06-18</div>
-</header>
-
-<!-- 1. SUMMARY + KPIs -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l3-3 3 3 5-6"/></svg>Summary</h2>
-  <p class="sub">Built, tested, independently reviewed, fix-looped, and merged to <code>master</code>. <strong>G1 (UI)</strong> approved; <strong>G2 (acceptance)</strong> and <strong>G3 (deploy)</strong> remain open.</p>
-  <div class="kpis">
-    <div class="kpi good"><div class="n">29 ✓</div><div class="l">Tests passing</div><div class="x">23 engine + 6 UI · <code>vitest run</code></div></div>
-    <div class="kpi good"><div class="n">clean</div><div class="l">Build</div><div class="x">tsc --noEmit + vite build · 212.5 kB js (66.8 kB gz)</div></div>
-    <div class="kpi"><div class="n">26</div><div class="l">Commits</div><div class="x">v1 cycle + v2 TCO cycle</div></div>
-    <div class="kpi"><div class="n">5</div><div class="l">Agents dispatched</div><div class="x">2 research · 1 UI build · 1 BA audit · 1 code review</div></div>
-    <div class="kpi"><div class="n">10</div><div class="l">Buyer actors modelled</div><div class="x">× loan / cash / lease / 44AD / employer / stock</div></div>
-    <div class="kpi warn"><div class="n">G2·G3</div><div class="l">Gates still open</div><div class="x">acceptance pending · deploy blocked on VPS creds</div></div>
-  </div>
-</section>
-
-<!-- 2. PROCESS FLOW — INTERACTIVE -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M5 8.5v3a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-3"/><path d="M12 14.5v1"/></svg>Process flow — what ran behind the scenes</h2>
-  <p class="sub">The <strong>actual</strong> lifecycle this project took, with its real loops drawn as labelled loop-backs and gate markers (G1 / G2 / G3). <strong>Click any stage</strong> to see the roles, skills, agents, hooks, rules, gate and outputs that ran there.</p>
-
-  <div class="card flowcard">
-    <svg class="flow" viewBox="0 0 980 320" role="img" aria-label="Interactive process-flow diagram">
-      <defs>
-        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="#9aa7bd"/>
-        </marker>
-        <marker id="arrL" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0L10 5L0 10z" fill="#cf9a3e"/>
-        </marker>
-      </defs>
-
-      <!-- forward connectors (row 1) -->
-      <g stroke="#9aa7bd" stroke-width="2" fill="none" marker-end="url(#arr)">
-        <line x1="150" y1="80" x2="180" y2="80"/>
-        <line x1="320" y1="80" x2="350" y2="80"/>
-        <line x1="490" y1="80" x2="520" y2="80"/>
-        <line x1="660" y1="80" x2="690" y2="80"/>
-        <path d="M775 104 L775 150 L150 150 L150 196"/>
-      </g>
-      <!-- forward connectors (row 2) -->
-      <g stroke="#9aa7bd" stroke-width="2" fill="none" marker-end="url(#arr)">
-        <line x1="150" y1="248" x2="180" y2="248"/>
-        <line x1="320" y1="248" x2="350" y2="248"/>
-        <line x1="490" y1="248" x2="520" y2="248"/>
-        <line x1="660" y1="248" x2="690" y2="248"/>
-      </g>
-
-      <!-- LOOP-BACK arrows (dashed amber) -->
-      <g stroke="#cf9a3e" stroke-width="2" fill="none" marker-end="url(#arrL)" stroke-dasharray="5 4">
-        <path d="M605 56 C520 22, 320 22, 235 56"/>
-        <path d="M745 224 C660 192, 490 192, 405 224"/>
-        <path d="M62 58 C36 36, 60 30, 78 56"/>
-      </g>
-      <text class="loop-t" x="410" y="14" text-anchor="middle">loop: audit found gaps → back to research</text>
-      <text class="loop-t" x="565" y="186" text-anchor="middle">fix-first loop: review → fix test-first → re-verify</text>
-      <text class="loop-t" x="92" y="34" text-anchor="start">clarify ↻ one Q/turn</text>
-
-      <!-- ROW 1 -->
-      <g class="node-g" data-k="s1" onclick="pick('s1',this)">
-        <rect x="10" y="56" width="140" height="48" rx="11" fill="#eef2f8" stroke="#cdd7e6"/>
-        <text class="node-t" x="80" y="78" text-anchor="middle">Clarify intent</text>
-        <text class="node-s" x="80" y="94" text-anchor="middle">one Q / turn · gate</text>
-      </g>
-      <g class="node-g" data-k="s2" onclick="pick('s2',this)">
-        <rect x="180" y="56" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="250" y="78" text-anchor="middle">BA discovery</text>
-        <text class="node-s" x="250" y="94" text-anchor="middle">2 web-research passes</text>
-      </g>
-      <g class="node-g" data-k="s3" onclick="pick('s3',this)">
-        <rect x="350" y="56" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="420" y="78" text-anchor="middle">BA audit</text>
-        <text class="node-s" x="420" y="94" text-anchor="middle">fresh-context · gaps</text>
-      </g>
-      <g class="node-g" data-k="s4" onclick="pick('s4',this)">
-        <rect x="520" y="56" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="590" y="78" text-anchor="middle">UI mockups</text>
-        <text class="node-s" x="590" y="94" text-anchor="middle">8 options → Combo B</text>
-      </g>
-      <g class="node-g" data-k="s5" onclick="pick('s5',this)">
-        <rect x="690" y="56" width="170" height="48" rx="11" fill="#e6f6ee" stroke="#9fd3b4"/>
-        <text class="node-t" x="775" y="76" text-anchor="middle">G1 — UI approved</text>
-        <text class="gate-t" x="775" y="94" text-anchor="middle" fill="#1f9d57">✓ APPROVED 2026-06-17</text>
-      </g>
-
-      <!-- ROW 2 -->
-      <g class="node-g" data-k="s6" onclick="pick('s6',this)">
-        <rect x="10" y="224" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="80" y="246" text-anchor="middle">TDD engine</text>
-        <text class="node-s" x="80" y="262" text-anchor="middle">23 finance tests</text>
-      </g>
-      <g class="node-g" data-k="s7" onclick="pick('s7',this)">
-        <rect x="180" y="224" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="250" y="246" text-anchor="middle">UI build</text>
-        <text class="node-s" x="250" y="262" text-anchor="middle">worker + supervisor</text>
-      </g>
-      <g class="node-g" data-k="s8" onclick="pick('s8',this)">
-        <rect x="350" y="224" width="140" height="48" rx="11" fill="#eaf0ff" stroke="#cdd7e6"/>
-        <text class="node-t" x="420" y="246" text-anchor="middle">Code review</text>
-        <text class="node-s" x="420" y="262" text-anchor="middle">2 HIGH + minors fixed</text>
-      </g>
-      <g class="node-g" data-k="s9" onclick="pick('s9',this)">
-        <rect x="520" y="224" width="140" height="48" rx="11" fill="#e6f6ee" stroke="#9fd3b4"/>
-        <text class="node-t" x="590" y="246" text-anchor="middle">Merge → master</text>
-        <text class="node-s" x="590" y="262" text-anchor="middle">29 green · clean build</text>
-      </g>
-      <g class="node-g" data-k="s10" onclick="pick('s10',this)">
-        <rect x="690" y="224" width="170" height="48" rx="11" fill="#fdf2dd" stroke="#f0dcb0"/>
-        <text class="node-t" x="775" y="246" text-anchor="middle">G2 / G3 — open</text>
-        <text class="gate-t" x="775" y="262" text-anchor="middle" fill="#b9791a">accept pending · deploy blocked</text>
-      </g>
-    </svg>
-
-    <div class="legend">
-      <span><i class="sw" style="background:#eaf0ff;border:1px solid #cdd7e6"></i> process stage</span>
-      <span><i class="sw" style="background:#e6f6ee;border:1px solid #9fd3b4"></i> gate passed</span>
-      <span><i class="sw" style="background:#fdf2dd;border:1px solid #f0dcb0"></i> gate open</span>
-      <span><i class="sw" style="background:#cf9a3e"></i> loop-back (dashed)</span>
+  <header class="top">
+    <div class="logo">🧾</div>
+    <div>
+      <h1>Behind the Scenes <span class="pill">CalculateKaro</span><span class="pill live">● calc-2 live</span></h1>
+      <div class="sub">Salary &amp; Tax Optimizer — how it was built, by which Claude Code resources, in what sequence. Generated 2026-06-19.</div>
     </div>
+  </header>
+
+  <div class="kpis" style="margin-top:18px">
+    <div class="kpi"><div class="v">150</div><div class="l">tests (engine 56 + view 7 + existing)</div></div>
+    <div class="kpi"><div class="v">9</div><div class="l">subagents dispatched</div></div>
+    <div class="kpi"><div class="v">2</div><div class="l">HIGH tax bugs caught by review</div></div>
+    <div class="kpi"><div class="v">6 + 3</div><div class="l">design mockups across 2 G1 rounds</div></div>
   </div>
 
-  <div id="detail" class="empty">Click a stage above to see its roles, skills/workflows, agents, hooks, rules, gate and outputs.</div>
-</section>
-
-<!-- 3. TIMELINE -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Timeline / sequence</h2>
-  <p class="sub">Ordered from on-disk commits, with what was caught or corrected at each step.</p>
+  <h2><span class="n">1</span> Process flow — click any stage</h2>
   <div class="card">
-    <ol class="tl">
-      <li><div class="t">BA discovery + design SSOT</div><div class="c">b1b292d · 368e838</div><div class="d">Domain researched first (ClearTax / BankBazaar / Taxmann / IT Act); input model + UI/UX decisions captured in CONTEXT.md — research-before-asking, one question per turn.</div></li>
-      <li><div class="t">UI mockups — 6 options, then 2 combinations</div><div class="c">2f8e302 · 5a8a6c3 · abac99c</div><div class="d">A sample mockup, then v1–v6, then comboA / comboB from user feedback — each with screenshots for selection.</div></li>
-      <li class="gate"><div class="t">G1 — Combo B approved (visual contract)</div><div class="c">17a89ec</div><div class="d">User picked Combo B (Light Dashboard) as the binding visual contract before any build.</div></li>
-      <li><div class="t">v1 finance engine (TDD, 11 tests)</div><div class="c">af71a69</div><div class="d">EMI, WDV depreciation, tax shields, opportunity cost, net cost — tests first, money math owned by the orchestrator.</div></li>
-      <li><div class="t">v1 live app (Vite+React+Tailwind), 13 tests</div><div class="c">803b4af</div><div class="d">Combo B wired to the engine; build + tests green, responsive, verified against the design.</div></li>
-      <li><div class="t">Deploy artifacts · depreciation-over-time · retrospective · value/use-cases</div><div class="c">7ba90f7 · 1189f4f · 9dd93b7 · 6e5d5f5</div><div class="d">Dockerfile/nginx prepared; Y1–6 view added (24 tests); retrospective + the value/use-case space documented (the BA research that should have led).</div></li>
-      <li class="loop"><div class="t">v2 discovery — full BA checklist + independent audit</div><div class="c">8ec93d5</div><div class="d">Ran the hub <code>ba-discovery-checklist.md</code>: 9-actor + lifecycle-TCO + component×actor matrix via two web-research passes; an independent fresh-context audit found gaps (lease mode, 44AE, TCS, Sec 50, GST-2025) → addressed before the v2 G1 mockup.</div></li>
-      <li><div class="t">v2 TCO engine + UI (net-after-tax, 10 actors × modes)</div><div class="c">5e247c2 · 9b3eeec</div><div class="d">Engine rewritten to a checkbox-driven TCO comparator; UI rebuilt (cumulative chart, rank list, scenario cards). Supervised build: orchestrator reproduced the gate + screenshot + inspected the running app.</div></li>
-      <li class="loop"><div class="t">Independent code review → fix-first loop</div><div class="c">in v2 branch</div><div class="d">Separate reviewer returned FIX-FIRST; 2 HIGH bugs (zero-tenure NaN, loan&gt;price phantom gain) + minors fixed test-first, then re-verified green.</div></li>
-      <li class="gate"><div class="t">Merged to master · v2 build summary</div><div class="c">9b3eeec · 8523ae8</div><div class="d">29 tests green, clean build, output matches the approved mockup. G2/G3 documented as open.</div></li>
-    </ol>
+    <div class="flow" id="flow"></div>
+    <div class="detail" id="detail"></div>
   </div>
-</section>
 
-<!-- 4. ROLES -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17.5" cy="9" r="2.6"/><path d="M15 20a5.5 5.5 0 0 1 6.5-5.4"/></svg>Roles engaged</h2>
-  <p class="sub">Per <code>engineering-roles.md</code> — one line each on what the role actually did here.</p>
+  <h2><span class="n">2</span> Timeline &amp; what was caught</h2>
   <div class="card">
-    <table>
-      <tr><th>Role</th><th>What it did on this project</th></tr>
-      <tr><td><strong>PM / BA</strong></td><td>Researched the India car-tax domain first, ran the full BA discovery checklist (9 actors, lifecycle TCO, component×actor matrix), and gated questions one-per-turn with recommendations.</td></tr>
-      <tr><td><strong>BA auditor</strong></td><td>Independent fresh-context completeness review of the discovery — found and forced closure of lease mode, 44AE owner-driver, TCS, Sec 50 resale clawback and the GST-2025 regime change before G1.</td></tr>
-      <tr><td><strong>UX</strong></td><td>Produced 6 design options + 2 combinations with screenshots; drove the G1 visual contract (Combo B, light dashboard) on user preference.</td></tr>
-      <tr><td><strong>Full-Stack</strong></td><td>TDD finance engine (money math owned by the orchestrator) then the React / Vite / Tailwind UI wired to it; v2 rebuilt to a checkbox-driven TCO comparator.</td></tr>
-      <tr><td><strong>QA</strong></td><td>Supervisor verification — reproduced build + 29 tests, drove the running app, screenshotted, and ran an independent code review with a fix-first loop.</td></tr>
-      <tr><td><strong>DevOps</strong></td><td>Prepared reversible deploy artifacts (Dockerfile, nginx, DEPLOY.md); held G3 — actual deploy gated on VPS credentials.</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 5. PATTERNS -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Patterns used (how &amp; when)</h2>
-  <p class="sub">Skills, rules, hooks and workflows that actually shaped this build.</p>
-  <div class="card">
-    <table>
-      <tr><th>Type</th><th>Pattern</th><th>When it was used</th></tr>
-      <tr><td>Skill / checklist</td><td class="c">ba-discovery-checklist.md</td><td>v2 discovery — actors, lifecycle TCO, component×actor matrix</td></tr>
-      <tr><td>Rule</td><td class="c">engineering-roles.md (v1.1.0)</td><td>Role-per-stage; PM mandate to research domain before asking</td></tr>
-      <tr><td>Rule</td><td class="c">human-approval-gates.md</td><td>G1 / G2 / G3 gating; UI approval before build, deploy held</td></tr>
-      <tr><td>Rule</td><td class="c">tdd-rule.md · testing.md</td><td>Engine money-math written test-first (23 tests)</td></tr>
-      <tr><td>Rule</td><td class="c">supervisor-verification.md</td><td>Orchestrator reproduced gate + screenshot + inspected app</td></tr>
-      <tr><td>Rule</td><td class="c">independent-test-verification.md</td><td>Independent code review separate from the builder</td></tr>
-      <tr><td>Rule</td><td class="c">bug-triage-discipline.md · plan-before-coding.md</td><td>Fix-first loop; visible plan before edits</td></tr>
-      <tr><td>Rule</td><td class="c">learnings-routing.md · design-ssot.md</td><td>5 dogfood learnings logged; CONTEXT.md as design SSOT</td></tr>
-      <tr><td>Hook</td><td class="c">secret-scanner.sh · prompt-enhance-reminder.sh</td><td>Pre-commit secret scan; per-prompt enhancement gating</td></tr>
-      <tr><td>Workflow</td><td class="c">development-loop / debugging-loop</td><td>Build → test → fix-loop → verify cycle for engine + UI</td></tr>
-    </table>
-    <div class="note"><strong>Honest note:</strong> the project carries the full hub pattern set (31 rules, ~99 skills, 23 agents, 8 hooks under <code>.claude/</code>). This table lists the patterns whose use is evidenced by commits, docs and the session sequence; the rest are present but were not load-bearing for this build.</div>
-  </div>
-</section>
-
-<!-- 6. AGENTS -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 8V5"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="9" cy="13" r="1.2"/><circle cx="15" cy="13" r="1.2"/></svg>Agents dispatched</h2>
-  <p class="sub">Sub-agents run with isolated context during the build.</p>
-  <div class="card">
-    <table>
-      <tr><th>Agent</th><th>Count</th><th>Purpose</th></tr>
-      <tr><td>Web-research agent</td><td class="c">2</td><td>Two web-research passes for BA discovery — India car-tax rules, GST-2025 regime, depreciation, actor-by-actor treatment.</td></tr>
-      <tr><td>BA-audit agent</td><td class="c">1</td><td>Independent fresh-context completeness audit of the discovery; surfaced lease / 44AE / TCS / Sec 50 / GST-2025 gaps before G1.</td></tr>
-      <tr><td>UI-build worker</td><td class="c">1</td><td>Built the React UI to the Combo-B contract; orchestrator supervised (reproduced gate + screenshot + inspection).</td></tr>
-      <tr><td>Code-reviewer agent</td><td class="c">1</td><td>Independent review of the v2 engine + UI; returned FIX-FIRST with 2 HIGH bugs + minors.</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 7. GATES & DECISIONS -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Gates &amp; decisions</h2>
-  <div class="card">
-    <table>
-      <tr><th>Gate / decision</th><th>Status</th><th>Detail &amp; assumptions</th></tr>
-      <tr><td><strong>G1 — UI approval</strong></td><td><span class="chipstat s-done">APPROVED</span></td><td>Combo B (light dashboard) chosen as the binding visual contract on 2026-06-17 before any build.</td></tr>
-      <tr><td><strong>G2 — feature acceptance</strong></td><td><span class="chipstat s-open">OPEN</span></td><td>Built / tested / merged; awaiting the owner's sign-off on the running app.</td></tr>
-      <tr><td><strong>G3 — production deploy</strong></td><td><span class="chipstat s-block">BLOCKED</span></td><td>Static build → nginx ready (DEPLOY.md); blocked on Hostinger VPS credentials / approved deploy target.</td></tr>
-      <tr><td>Stack choice</td><td><span class="chipstat s-done">DECIDED</span></td><td>Vite + React + Tailwind over Next.js — KISS for a single client-side tool (no server needed).</td></tr>
-      <tr><td>Engine ownership</td><td><span class="chipstat s-done">DECIDED</span></td><td>Money math TDD'd and owned by the orchestrator, not delegated to the UI worker.</td></tr>
-      <tr><td>Scope cut (v2)</td><td><span class="chipstat s-done">ASSUMED</span></td><td>Govt/PSU, co-op, AOP/BOI, NRI actors and regime-toggle gating scoped OUT and documented — planning-grade figures, each rule cited.</td></tr>
-    </table>
-  </div>
-</section>
-
-<!-- 8. DONE vs OPEN -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Done vs open (honest)</h2>
-  <div class="two">
-    <div class="col card">
-      <h3 style="color:var(--green)">Done</h3>
-      <ul class="list">
-        <li><span class="chip">✅</span>BA discovery: 9 actors, lifecycle TCO, component×actor matrix (2 research passes)</li>
-        <li><span class="chip">✅</span>Independent BA completeness audit — gaps found and closed pre-G1</li>
-        <li><span class="chip">✅</span>G1 mockup approved (Combo B visual contract)</li>
-        <li><span class="chip">✅</span>TDD finance engine — 23 tests, money math orchestrator-owned</li>
-        <li><span class="chip">✅</span>Supervised UI build — gate reproduced + screenshot + inspection</li>
-        <li><span class="chip">✅</span>Independent code review → fix-first loop (2 HIGH + minors)</li>
-        <li><span class="chip">✅</span>29 tests green, clean tsc + vite build, merged to master</li>
-        <li><span class="chip">✅</span>Deploy artifacts prepared (Dockerfile / nginx / DEPLOY.md)</li>
-      </ul>
-    </div>
-    <div class="col card">
-      <h3 style="color:var(--amber)">Open</h3>
-      <ul class="list">
-        <li><span class="chip">🟠</span><strong>G2 acceptance</strong> — owner sign-off on the running app pending</li>
-        <li><span class="chip">🔴</span><strong>G3 deploy</strong> — blocked on Hostinger VPS credentials</li>
-        <li><span class="chip">🟠</span>Dogfood feedback loop NOT wired — no GitHub remote / <code>repos.yml</code> enrollment, so patterns + telemetry don't flow back to the hub (3/5 bootstrap-dogfood preconditions blocked)</li>
-        <li><span class="chip">🟠</span>Rigorous NPV opportunity-cost mode not built (simplified model only)</li>
-        <li><span class="chip">🟠</span>Branch protection / required checks not enforced (a red PR could still merge)</li>
-        <li><span class="chip">🟠</span>New IT Act 2025 renumbering + draft-2026 perquisite hike noted, not modelled</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 9. LOOPHOLE / EDGE-CASE AUDIT -->
-<section>
-  <h2><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M11 8v3l2 1"/></svg>Loophole / edge-case audit</h2>
-  <p class="sub">The process self-review — what was caught, fixed, or remains open.</p>
-  <div class="card">
-    <ul class="list">
-      <li><span class="chip">🛠️</span>Zero-tenure → ₹NaN EMI — <span class="chipstat s-fixed">FIXED</span> floored, test-first (code-review finding)</li>
-      <li><span class="chip">🛠️</span>Loan &gt; price → phantom negative opportunity cost (fake gain) — <span class="chipstat s-fixed">FIXED</span> clamped</li>
-      <li><span class="chip">🛠️</span>Year-label vs computed-horizon mismatch — <span class="chipstat s-fixed">FIXED</span> floored</li>
-      <li><span class="chip">🛠️</span>Dead code / wrong title / TCS-for-exempt-trust — <span class="chipstat s-fixed">FIXED</span> removed / corrected / documented</li>
-      <li><span class="chip">✅</span>GST ITC blocked (Sec 17(5)) for all but hire/transport + dealer — <span class="chipstat s-done">HANDLED</span> per-actor in engine</li>
-      <li><span class="chip">✅</span>Half-year-year-1 depreciation rule — <span class="chipstat s-done">HANDLED</span> unit-tested</li>
-      <li><span class="chip">✅</span>GST-2025 regime change (cess abolished, 18/40/5%) — <span class="chipstat s-done">HANDLED</span> as inputs / documented</li>
-      <li><span class="chip">⚠️</span>Dogfood feedback loop not wired (no remote / repos.yml) — <span class="chipstat s-open">OPEN</span> patterns + telemetry don't reach the hub</li>
-      <li><span class="chip">⚠️</span>Production deploy — <span class="chipstat s-block">BLOCKED</span> on VPS credentials (G3)</li>
-      <li><span class="chip">⚠️</span>Planning-grade figures only; New IT Act 2025 + draft-2026 perquisite not modelled — <span class="chipstat s-open">OPEN</span> flagged in-app + docs</li>
+    <ul class="tl">
+      <li><b>BA discovery (research-first)</b><div class="m">/brainstorm + web research enumerated FY25-26 tax facts &amp; the lever space → <code>VALUE-AND-USE-CASES.md</code>. BA-gate hook offered full discovery first.</div></li>
+      <li><b>Engine concept locked via grilling</b><div class="m">Owner grilled one question at a time (B vs C vs hybrid) → dual-mode "Optimize + Explore" with a greedy lever optimizer.</div></li>
+      <li><b>G1 design — 2 rounds</b><div class="m">3 mockups → owner picked "C→B hybrid" → 3 hybrid mockups → owner approved <b>H2 single-page progressive</b>.</div></li>
+      <li><b>Build (TDD)</b><div class="m">Pure engine <code>ctc-tax.ts</code> first (tests red→green), then the H2 view + an App view-router; CarCalculator extracted behaviour-preserved.</div></li>
+      <li><b>Independent review caught 2 HIGH bugs</b><div class="m">Green tests had masked them: (1) "tax saved" baselined vs the <i>worst</i> regime (≈8× inflated); (2) missing §87A marginal relief (full ₹62k cliff). Both fixed + re-verified.</div></li>
+      <li><b>Deploy</b><div class="m">tar-over-ssh to <code>/var/www/calculatekaro</code> (git-bash had no rsync) → origin-smoke bypassing Cloudflare → browser-verified live on calculatekaro.in.</div></li>
+      <li><b>Owner UI feedback → redesign</b><div class="m">10-point punch-list (transparency, live updates, SEO, memo demotion) → competitor research → 3 redesigned mockups (G1 pending).</div></li>
     </ul>
   </div>
-</section>
 
-<footer>
-  Generated by <code>/provenance-report</code> — per-project artifact. Authored at session end from real on-disk data
-  (git history, docs, 29-test run, clean build) + the session's known sequence. Self-contained: inline CSS + inline SVG, no network.
-</footer>
+  <h2><span class="n">3</span> Roles engaged</h2>
+  <div class="card">
+    <div class="kv">
+      <div class="k">PM / BA</div><div>Domain research, lever space, value proposition, the punch-list — research before asking.</div>
+      <div class="k">UI/UX Design</div><div>Two G1 mockup rounds + the competitor-informed redesign directions.</div>
+      <div class="k">Lead / Full-Stack</div><div>TDD engine, H2 view, App view-router refactor.</div>
+      <div class="k">Code-Quality Reviewer</div><div>Independent pass that caught the 2 HIGH tax bugs (author never sole verifier).</div>
+      <div class="k">DevOps</div><div>VPS deploy with backup + nginx-test + smoke + live browser verify.</div>
+    </div>
+  </div>
 
+  <h2><span class="n">4</span> Patterns used — skills · agents · hooks · rules</h2>
+  <div class="card">
+    <p style="margin:0 0 8px;font-size:13px;color:var(--ink-soft)">Skills</p>
+    <span class="chip">/brainstorm (domain-research-first)</span><span class="chip">provenance-report (this report)</span><span class="chip">vps-deploy (procedure)</span>
+    <p style="margin:14px 0 8px;font-size:13px;color:var(--ink-soft)">Agents dispatched</p>
+    <span class="chip agent">web-research-specialist-agent ×2 (tax facts, competitor UX)</span>
+    <span class="chip agent">code-reviewer-agent ×1 (caught 2 bugs)</span>
+    <span class="chip agent">general-purpose ×6 (engine, UI, mockups, fixes)</span>
+    <span class="chip agent">blind reviewers (prompt-enhance, per turn)</span>
+    <p style="margin:14px 0 8px;font-size:13px;color:var(--ink-soft)">MCP tools</p>
+    <span class="chip mcp">Playwright (live UI drive + screenshots)</span>
+    <p style="margin:14px 0 8px;font-size:13px;color:var(--ink-soft)">Hooks (governance, every turn)</p>
+    <span class="chip hook">prompt-enhance-reminder</span><span class="chip hook">no-overask-guard (over-ask + narrate-stop + enhance-substance)</span>
+    <span class="chip hook">ba-usecase-discovery-reminder (BA-gate)</span><span class="chip hook">verifier-edge-guard</span>
+    <p style="margin:14px 0 8px;font-size:13px;color:var(--ink-soft)">Rules applied</p>
+    <span class="chip rule">ba-discovery-checklist</span><span class="chip rule">full-space-first</span><span class="chip rule">tdd-rule</span>
+    <span class="chip rule">plan-before-coding</span><span class="chip rule">supervisor-verification</span><span class="chip rule">independent-test-verification</span>
+    <span class="chip rule">output-plausibility-verification</span><span class="chip rule">human-approval-gates (G1/G2/G3)</span><span class="chip rule">decision-authority</span>
+  </div>
+
+  <h2><span class="n">5</span> Gates &amp; decisions</h2>
+  <div class="card">
+    <table>
+      <tr><th>Gate</th><th>Status</th><th>What was decided</th></tr>
+      <tr><td><span class="gate-tag">G1</span> Design (calc-2)</td><td><span class="status s-fixed">APPROVED</span></td><td>Owner approved H2 single-page progressive after 2 mockup rounds.</td></tr>
+      <tr><td><span class="gate-tag">G2</span> Acceptance</td><td><span class="status s-handled">REVIEWED</span></td><td>Owner reviewed the live calc — accepted function, rejected the UI (drove this redesign).</td></tr>
+      <tr><td><span class="gate-tag">G3</span> Deploy</td><td><span class="status s-fixed">DONE</span></td><td>Autonomous per the owner's gating rule (design = only human gate); safe VPS deploy + rollback ready.</td></tr>
+      <tr><td><span class="gate-tag">G1</span> Redesign</td><td><span class="status s-open">PENDING</span></td><td>3 redesigned mockups presented; awaiting owner's pick.</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--ink-soft);margin:12px 0 0"><b>Key decision (saved to memory):</b> owner gates ONLY design; build, verify &amp; deploy are autonomous.</p>
+  </div>
+
+  <h2><span class="n">6</span> Done vs Open</h2>
+  <div class="two">
+    <div class="card"><b>Done</b><ul class="done">
+      <li>BA discovery + engine (150 tests, §87A marginal relief)</li>
+      <li>H2 build + App view-router (car calc preserved)</li>
+      <li>Independent review fixes (honest tax-saved, marginal relief)</li>
+      <li>Deployed + browser-verified live on calculatekaro.in</li>
+      <li>Redesign research + 3 G1 mockups</li>
+    </ul></div>
+    <div class="card"><b>Open</b><ul class="open">
+      <li>G1 redesign approval (owner)</li>
+      <li>Build redesign: all-levers visibility, live regime/savings, demoted memo</li>
+      <li>Real URL + SEO (route + title/meta/JSON-LD/sitemap)</li>
+      <li>Dogfood feedback loop — needs a GitHub remote (owner-gated publish)</li>
+    </ul></div>
+  </div>
+
+  <h2><span class="n">7</span> Loophole / edge-case audit</h2>
+  <div class="card">
+    <table>
+      <tr><th>Item</th><th>Status</th><th>Note</th></tr>
+      <tr><td>HRA when you own a home</td><td><span class="status s-handled">VERIFIED</span></td><td>Engine zeroes HRA when rent=0 &amp; New wins anyway — math correct; UX clarity in redesign.</td></tr>
+      <tr><td>"Tax saved" inflated (worst-baseline)</td><td><span class="status s-fixed">FIXED</span></td><td>Now vs the cheaper unstructured regime (₹2.7L → ₹34,944 at ₹24L).</td></tr>
+      <tr><td>§87A marginal relief missing</td><td><span class="status s-fixed">FIXED</span></td><td>₹12L–₹12.7L band now relieved (was a full ₹62k cliff).</td></tr>
+      <tr><td>Explore exposed only 4 of 7 levers</td><td><span class="status s-open">OPEN</span></td><td>Redesign exposes the full lever set in both modes.</td></tr>
+      <tr><td>HR memo over-prominent</td><td><span class="status s-open">OPEN</span></td><td>Redesign demotes it to an optional collapsed tip.</td></tr>
+      <tr><td>No direct URL / not searchable</td><td><span class="status s-open">OPEN</span></td><td>Redesign adds a real route + per-page SEO.</td></tr>
+      <tr><td>Dogfood loop unwired</td><td><span class="status s-open">OPEN</span></td><td>Needs a GitHub remote — owner-gated external publish.</td></tr>
+    </table>
+  </div>
+
+  <div class="foot">Generated by /provenance-report — per-project artifact. Honest scope: sequence reconstructed from on-disk git/docs + the session's known order.</div>
 </div>
 
 <script>
-  var STAGES = {
-    s1: { kind:"Stage · gate", title:"Clarify intent", roles:["PM/BA"], skills:["prompt-auto-enhance","grill-me"],
-          agents:["—"], hooks:["prompt-enhance-reminder.sh"], rules:["prompt-auto-enhance-rule.md","decision-authority.md"],
-          gate:"Clarification gate — one question per turn, each with a recommended option + why; sequenced on prior answers.",
-          outputs:["Resolved product intent","UI/UX decisions in CONTEXT.md"] },
-    s2: { kind:"Stage", title:"BA discovery (2 research passes)", roles:["PM/BA"], skills:["ba-discovery-checklist.md","research-mode","web-quality"],
-          agents:["Web-research agent ×2"], hooks:["—"], rules:["engineering-roles.md (research-before-asking)","design-ssot.md"],
-          gate:"—",
-          outputs:["9 actors + value-per-actor","Lifecycle TCO model","component×actor benefit matrix","VALUE-AND-USE-CASES.md"] },
-    s3: { kind:"Stage · loop source", title:"Independent BA completeness audit", roles:["BA auditor (fresh context)"], skills:["adversarial-review","ssot-audit"],
-          agents:["BA-audit agent ×1"], hooks:["—"], rules:["independent-test-verification.md","engineering-roles.md"],
-          gate:"Completeness audit before G1 — gaps loop back to research.",
-          outputs:["Gaps found: lease mode, 44AE, TCS, Sec 50 resale clawback, GST-2025","All closed before G1"] },
-    s4: { kind:"Stage", title:"UI mockups", roles:["UX"], skills:["ui-ux-pro-max","html-prototype","verify-screenshots"],
-          agents:["—"], hooks:["—"], rules:["design-principles.md","design-ssot.md"],
-          gate:"—",
-          outputs:["6 options (v1–v6) + 2 combinations","Screenshot per option","Combo B selected"] },
-    s5: { kind:"GATE — passed", title:"G1 — UI approved", roles:["PM/BA","UX"], skills:["review-gate"],
-          agents:["—"], hooks:["—"], rules:["human-approval-gates.md"],
-          gate:"G1 APPROVED 2026-06-17 — Combo B (Light Dashboard) is the binding visual contract.",
-          outputs:["Approved visual contract = comboB.html / mockup-v2.html"] },
-    s6: { kind:"Stage", title:"TDD finance engine", roles:["Full-Stack (orchestrator-owned math)"], skills:["tdd","tdd-failing-test-generator","fix-loop"],
-          agents:["—"], hooks:["auto-format.sh"], rules:["tdd-rule.md","testing.md","plan-before-coding.md"],
-          gate:"Tests must fail first, then go green.",
-          outputs:["src/lib/car-finance.ts","23 engine tests","EMI · WDV depr · tax shields · opportunity cost · net TCO"] },
-    s7: { kind:"Stage", title:"Supervised UI build", roles:["Full-Stack","QA (supervisor)"], skills:["development-loop","verify-screenshots"],
-          agents:["UI-build worker ×1"], hooks:["auto-format.sh"], rules:["supervisor-verification.md","output-plausibility-verification.md"],
-          gate:"Supervisor reproduced the build+test gate, drove the running app, screenshotted, inspected — did not trust the worker.",
-          outputs:["React + Vite + Tailwind UI","6 UI tests","built-v2-final-desktop.png matches mockup"] },
-    s8: { kind:"Stage · loop source", title:"Independent code review → fix-first", roles:["QA / reviewer (separate agent)"], skills:["code-review-workflow","receive-code-review","fix-loop","systematic-debugging"],
-          agents:["Code-reviewer agent ×1"], hooks:["—"], rules:["bug-triage-discipline.md","independent-test-verification.md"],
-          gate:"Review returned FIX-FIRST — fix loops until re-verified green.",
-          outputs:["2 HIGH fixed (zero-tenure NaN, loan>price phantom gain)","minors fixed test-first","re-verified 29 green"] },
-    s9: { kind:"GATE — passed", title:"Merge → master", roles:["Full-Stack","DevOps"], skills:["merge-strategy","branching","git-worktrees"],
-          agents:["—"], hooks:["secret-scanner.sh"], rules:["git-collaboration.md","configuration-ssot.md"],
-          gate:"Merge gate — 29 tests green, clean tsc + vite build, output matches approved mockup.",
-          outputs:["Merge commit 9b3eeec","V2-BUILD-SUMMARY.md"] },
-    s10:{ kind:"GATE — open", title:"G2 acceptance / G3 deploy", roles:["PM/BA (G2)","DevOps (G3)"], skills:["deploy-strategy","escalation-report"],
-          agents:["—"], hooks:["—"], rules:["human-approval-gates.md","e2e-readiness-signal.md"],
-          gate:"G2 awaiting owner sign-off; G3 deploy BLOCKED on VPS credentials.",
-          outputs:["Dockerfile / nginx.conf / DEPLOY.md ready","deploy NOT executed","dogfood loop NOT wired"] }
-  };
-
-  function pill(arr, cls){
-    if(!arr || !arr.length) return '<span class="pill '+(cls||'')+'">—</span>';
-    return arr.map(function(x){ return '<span class="pill '+(cls||'')+'">'+x+'</span>'; }).join('');
+  var STAGES=[
+    {n:"Stage 1",t:"BA Discovery",g:"g1",gate:"",d:{Role:"PM / BA",Skills:"/brainstorm (research-first)",Agents:"web-research-specialist-agent (FY25-26 tax facts)",Rules:"ba-discovery-checklist · full-space-first",Hooks:"ba-usecase-discovery-reminder",Outputs:"VALUE-AND-USE-CASES.md, lever rule-table"}},
+    {n:"Stage 2",t:"Clarify / Grill",g:"g1",gate:"",d:{Role:"PM",Skills:"clarification gate (one Q/turn)",Agents:"blind reviewers (prompt-enhance)",Rules:"decision-authority (confidence gate)",Hooks:"no-overask-guard (Sync-check exempt)",Outputs:"locked dual-mode concept (Optimize + Explore)"}},
+    {n:"Gate G1",t:"Design (2 rounds)",g:"g1",gate:"G1",d:{Role:"UI/UX Design",Skills:"mockup authoring",Agents:"general-purpose x6 (3 base + 3 hybrid mockups)",MCP:"Playwright (screenshots)",Gate:"G1 — owner approved H2 single-page progressive",Outputs:"6 mockups + screenshots"}},
+    {n:"Stage 4",t:"Build (TDD)",g:"g2",gate:"",d:{Role:"Lead / Full-Stack",Skills:"TDD red→green",Agents:"general-purpose (engine), general-purpose (UI + router)",Rules:"tdd-rule · plan-before-coding",Outputs:"ctc-tax.ts (56 tests) + CtcCalculator.tsx + App router; 150 tests"}},
+    {n:"Stage 5",t:"Verify",g:"g2",gate:"G2",d:{Role:"Code-Quality Reviewer",Agents:"code-reviewer-agent (independent)",Rules:"supervisor-verification · independent-test-verification · output-plausibility",MCP:"Playwright (live UI drive)",Caught:"2 HIGH tax bugs — inflated tax-saved + missing §87A relief (both fixed)",Outputs:"green build + live screenshot"}},
+    {n:"Gate G3",t:"Deploy",g:"g3",gate:"G3",d:{Role:"DevOps",Skills:"vps-deploy procedure",Tools:"SSH + tar-over-ssh + nginx -t + smoke",Gate:"G3 — autonomous (owner gating)",Outputs:"LIVE on calculatekaro.in (browser-verified through Cloudflare)"}},
+    {n:"Stage 7",t:"Redesign (now)",g:"g1",gate:"G1?",d:{Role:"PM/BA → UI/UX",Skills:"/brainstorm punch-list",Agents:"web-research-specialist-agent (competitor UX) + general-purpose x3 (redesign mockups)",MCP:"Playwright",Gate:"G1 redesign — PENDING owner pick",Outputs:"REDESIGN-PLAN.md + 3 redesigned mockups"}}
+  ];
+  var flow=document.getElementById('flow'), detail=document.getElementById('detail');
+  STAGES.forEach(function(s,i){
+    var el=document.createElement('div'); el.className='stage'; el.tabIndex=0;
+    el.innerHTML='<div class="st-n">'+s.n+'</div><div class="st-t">'+s.t+'</div>'+
+      (s.gate?'<div class="st-g"><span class="gate-tag">'+s.gate+'</span></div>':'<div class="st-g '+s.g+'">stage</div>');
+    el.onclick=function(){show(i,el)};
+    el.onkeypress=function(e){if(e.key==='Enter')show(i,el)};
+    flow.appendChild(el);
+  });
+  function show(i,el){
+    [].forEach.call(document.querySelectorAll('.stage'),function(x){x.classList.remove('active')});
+    el.classList.add('active');
+    var s=STAGES[i], rows='';
+    for(var k in s.d){rows+='<div class="k">'+k+'</div><div>'+s.d[k]+'</div>';}
+    detail.innerHTML='<h4>'+s.n+' · '+s.t+'</h4><div class="kv">'+rows+'</div>';
+    detail.classList.add('show');
   }
-  function pick(key, el){
-    var d = STAGES[key]; if(!d) return;
-    var nodes = document.querySelectorAll('.node-g');
-    for (var i=0;i<nodes.length;i++) nodes[i].classList.remove('active');
-    if (el) el.classList.add('active');
-    var panel = document.getElementById('detail');
-    panel.classList.remove('empty');
-    panel.innerHTML =
-      '<div class="stagekind">'+d.kind+'</div>'+
-      '<h3>'+d.title+'</h3>'+
-      '<dl class="drow">'+
-        '<dt>Roles</dt><dd>'+pill(d.roles,'role')+'</dd>'+
-        '<dt>Skills / Workflows</dt><dd>'+pill(d.skills,'')+'</dd>'+
-        '<dt>Agents</dt><dd>'+pill(d.agents,'')+'</dd>'+
-        '<dt>Hooks</dt><dd>'+pill(d.hooks,'hook')+'</dd>'+
-        '<dt>Rules</dt><dd>'+pill(d.rules,'rule')+'</dd>'+
-        '<dt>Gate</dt><dd>'+d.gate+'</dd>'+
-        '<dt>Outputs</dt><dd>'+pill(d.outputs,'out')+'</dd>'+
-      '</dl>';
-    panel.scrollIntoView({behavior:'smooth', block:'nearest'});
-  }
+  show(0,document.querySelector('.stage'));
 </script>
 </body>
 </html>

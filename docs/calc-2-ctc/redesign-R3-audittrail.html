@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salary &amp; Tax Optimizer — Old vs New Regime Calculator (FY 2025-26) | CalculateKaro</title>
+<meta name="description" content="See instantly whether the old or new tax regime saves you more on your CTC. Full audit of every deduction lever — HRA, 80C, NPS 80CCD(2), 80D, §24b — with live what-if. India FY 2025-26 planning-grade estimates." />
+<meta name="keywords" content="salary tax optimizer, old vs new regime calculator, CTC tax calculator India, HRA exemption, NPS 80CCD(2), section 80C, FY 2025-26 income tax" />
+<link rel="canonical" href="https://calculatekaro.in/salary-tax-optimizer" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which tax regime is better for a ₹45 lakh CTC in FY 2025-26?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For a ₹45 lakh CTC with rent of ₹3 lakh, the new regime is cheaper — ₹7,70,771 versus ₹8,34,294 in the fully-optimised old regime, because the standard deduction plus the wider new-regime slabs outweigh the old-regime deductions you would lose." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does NPS 80CCD(2) work in the new tax regime?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. The employer NPS contribution under Section 80CCD(2) — up to 14% of Basic — is the one deduction lever that survives into the new regime. It reduces taxable income in BOTH regimes, so it is the first thing to set up after switching." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I claim HRA exemption if I own my home?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. HRA exemption requires rent actually paid. If you own your home and pay no rent, the HRA exemption is ₹0 — the exemption is the minimum of (HRA received, rent minus 10% of Basic, 40/50% of Basic), and with zero rent that minimum is zero." }
+    }
+  ]
+}
+</script>
+<style>
+:root{
+  --bg:#f3f6ff; --ink:#1a1442; --ink-soft:#5c5980; --ink-faint:#9c98bd;
+  --card:#ffffff; --line:#ece9fb; --line2:#ddd8f5;
+  --violet:#9c7bf0; --indigo:#7b78e8; --pink:#ef9bc8; --coral:#fda4b0;
+  --teal:#5fc9bd; --emerald:#54c79f; --amber:#f6c267; --sky:#8fd4f5;
+  --winner:#54c79f;
+  --shadow-sm:0 2px 10px rgba(124,110,200,.05);
+  --shadow-md:0 12px 32px rgba(124,110,200,.09);
+  --shadow-lg:0 22px 55px rgba(124,110,200,.12);
+  --radius:20px; --radius-sm:14px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--sans); color:var(--ink);
+  background:
+    radial-gradient(1100px 600px at 8% -8%,#fbeef5 0%,rgba(251,238,245,0) 55%),
+    radial-gradient(1000px 620px at 100% 0%,#eaf5fd 0%,rgba(234,245,253,0) 55%),
+    radial-gradient(900px 700px at 50% 115%,#eefbf5 0%,rgba(238,251,245,0) 55%),
+    var(--bg);
+  min-height:100vh; padding:26px; line-height:1.45;
+}
+.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;letter-spacing:-.01em;}
+.shell{max-width:1120px;margin:0 auto;}
+
+/* ---------- HEADER (car-calc chrome) ---------- */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.9);border-radius:var(--radius);
+  padding:18px 26px;box-shadow:var(--shadow-md);margin-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:16px;}
+.logo{
+  width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--violet),var(--pink) 55%,var(--coral));
+  display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 24px rgba(239,155,200,.32);
+}
+.logo svg{width:28px;height:28px;}
+.brand h1{font-size:25px;font-weight:800;letter-spacing:-.5px;}
+.brand p{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px;}
+.head-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.ctx-pill{
+  display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  color:var(--ink-soft);border:1px solid var(--line2);border-radius:999px;
+  padding:7px 13px;background:rgba(255,255,255,.7);
+}
+.live{
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,#ecfdf5,#d1fae5);color:#047857;
+  font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;border:1px solid #a7f3d0;
+}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:pulse 1.8s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55);}70%{box-shadow:0 0 0 9px rgba(16,185,129,0);}100%{box-shadow:0 0 0 0 rgba(16,185,129,0);}}
+
+/* breadcrumb */
+.crumbs{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin:0 4px 18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.crumbs a{color:var(--ink-soft);text-decoration:none;}
+.crumbs a:hover{color:var(--violet);}
+.crumbs .sep{color:var(--line2);}
+.crumbs b{color:var(--ink);font-weight:800;}
+
+/* generic cards & section titles */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);}
+.section{margin-bottom:22px;}
+.sec-head{display:flex;align-items:center;gap:13px;margin:0 4px 14px;}
+.sec-num{
+  width:30px;height:30px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  font-size:13px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--indigo),var(--sky));
+}
+.sec-head h2{font-size:18px;font-weight:800;letter-spacing:-.4px;}
+.sec-head p{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:1px;}
+.sec-head .grow{flex:1;}
+
+/* ---------- SECTION 1: INPUT + ANSWER ---------- */
+.fold{padding:24px 26px;}
+.fold-top{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:start;}
+@media(max-width:820px){.fold-top{grid-template-columns:1fr;}}
+.input-col .section-label{font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink-faint);}
+.field{margin-bottom:14px;}
+.field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:7px;}
+.field>label .hint{font-weight:600;color:var(--ink-faint);font-size:11px;}
+.input-wrap{display:flex;align-items:center;gap:8px;background:#f8f8ff;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:13px 16px;transition:border-color .18s,box-shadow .18s,background .18s;}
+.input-wrap:focus-within{border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.12);}
+.input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:15px;}
+.input-wrap input{border:0;background:transparent;outline:none;width:100%;font-variant-numeric:tabular-nums;letter-spacing:-.01em;font-size:18px;font-weight:700;color:var(--ink);font-family:var(--sans);}
+.input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:13px;white-space:nowrap;}
+.seg{display:inline-flex;background:#f1eefb;border-radius:999px;padding:3px;gap:2px;}
+.seg button{border:0;background:transparent;font-family:var(--sans);font-size:12px;font-weight:800;color:var(--ink-soft);padding:7px 14px;border-radius:999px;cursor:pointer;transition:.15s;}
+.seg button.on{background:#fff;color:var(--violet);box-shadow:var(--shadow-sm);}
+.seg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.seg-row .sl{font-size:12.5px;font-weight:700;color:var(--ink-soft);}
+
+/* answer cards */
+.answer{display:flex;flex-direction:column;gap:14px;}
+.ans-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+@media(max-width:560px){.ans-pair{grid-template-columns:1fr;}}
+.ans-card{
+  position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
+  padding:20px 22px;overflow:hidden;transition:.2s;
+}
+.ans-card .bartop{position:absolute;top:0;left:0;right:0;height:5px;}
+.ans-card.old .bartop{background:linear-gradient(90deg,var(--coral),var(--pink));}
+.ans-card.new .bartop{background:linear-gradient(90deg,var(--sky),var(--indigo));}
+.ans-card.win{border:2px solid var(--winner);background:linear-gradient(180deg,#fff,#f5fdf9);box-shadow:0 18px 44px rgba(84,199,159,.16);}
+.ans-card .rlabel{font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-faint);}
+.ans-card .rtax{font-size:34px;font-weight:800;letter-spacing:-1.5px;margin-top:10px;line-height:1;}
+.ans-card .rtax .u{font-size:16px;color:var(--ink-faint);font-weight:700;margin-left:2px;}
+.ans-card.win .rtax .u{color:var(--emerald);}
+.ans-card .rsub{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:8px;}
+.rec-badge{position:absolute;top:13px;right:14px;background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;font-size:10px;font-weight:900;letter-spacing:.5px;padding:5px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(84,199,159,.32);}
+.verdict{
+  background:linear-gradient(135deg,#f5fdf9,#ecfdf5);border:1px solid #bbf3da;border-radius:var(--radius-sm);
+  padding:15px 18px;display:flex;align-items:center;gap:14px;
+}
+.verdict .vk{font-size:30px;line-height:1;}
+.verdict .vt{font-size:13.5px;color:var(--ink-soft);font-weight:600;}
+.verdict .vt b{color:#047857;font-weight:800;}
+.flip-cue{display:none;align-items:center;gap:8px;font-size:12px;font-weight:800;color:#b45309;background:#fef6e3;border:1px solid #f6e0a8;border-radius:10px;padding:9px 13px;margin-top:2px;}
+.flip-cue.show{display:flex;}
+
+/* ---------- SECTION 2: LEVER AUDIT ---------- */
+.audit-card{padding:8px 10px 12px;}
+.lever{
+  display:grid;grid-template-columns:26px 1fr auto;gap:14px;align-items:center;
+  padding:15px 16px;border-bottom:1px solid var(--line);
+}
+.lever:last-child{border-bottom:0;}
+.lever .lic{
+  width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;
+}
+.lever.active .lic{background:#d1fae5;color:#047857;}
+.lever.muted .lic{background:#f1eefb;color:var(--ink-faint);}
+.lever.both .lic{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#b45309;}
+.lever .lname{font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.lever.muted .lname{color:var(--ink-soft);}
+.lever .lcode{font-size:11px;font-weight:700;color:var(--ink-faint);background:#f6f4ff;border:1px solid var(--line);border-radius:6px;padding:1px 7px;}
+.lever .lwhy{font-size:12px;color:var(--ink-soft);font-weight:600;margin-top:4px;}
+.lever.muted .lwhy{color:var(--ink-faint);}
+.lever .lwhy b{color:var(--ink-soft);font-weight:800;}
+.star{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.3px;color:#b45309;background:#fef3c7;border:1px solid #fcd34d;border-radius:999px;padding:3px 9px;}
+.lstatus{text-align:right;white-space:nowrap;}
+.lstatus .amt{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;}
+.lstatus .amt.pos{color:var(--emerald);}
+.lstatus .amt.zero{color:var(--ink-faint);}
+.lstatus .tag{display:inline-block;margin-top:4px;font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;letter-spacing:.2px;}
+.tag.old-only{background:#f1eefb;color:var(--ink-soft);}
+.tag.applies{background:#d1fae5;color:#047857;}
+.tag.both-tag{background:#fef3c7;color:#b45309;}
+.nps-callout{
+  margin:8px 12px 4px;background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:1px solid #fcd34d;border-radius:var(--radius-sm);padding:14px 16px;
+  display:flex;gap:13px;align-items:flex-start;
+}
+.nps-callout .ci{font-size:22px;line-height:1;flex:0 0 auto;}
+.nps-callout .ct{font-size:12.5px;color:#92722a;font-weight:600;}
+.nps-callout .ct b{color:#b45309;font-weight:800;}
+
+/* ---------- SECTION 3: ACTION LIST ---------- */
+.actions-card{padding:18px 20px;}
+.action{display:flex;gap:14px;align-items:flex-start;padding:14px 4px;border-bottom:1px dashed var(--line);}
+.action:last-child{border-bottom:0;}
+.action .anum{width:28px;height:28px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--emerald),var(--teal));}
+.action.std .anum{background:linear-gradient(135deg,var(--indigo),var(--sky));}
+.action .atxt{flex:1;}
+.action .atitle{font-size:14px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.action .adesc{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:3px;}
+.action .asave{font-size:14px;font-weight:800;color:var(--emerald);white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right;}
+.action .asave small{display:block;font-size:10.5px;color:var(--ink-faint);font-weight:700;}
+
+/* ---------- collapsible (sections 4 & 5) ---------- */
+details.fold-sec{border:0;}
+details.fold-sec>summary{
+  list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:13px;
+  padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+}
+details.fold-sec[open]>summary{border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;}
+details.fold-sec>summary::-webkit-details-marker{display:none;}
+details.fold-sec>summary .sec-num{margin:0;}
+details.fold-sec>summary h2{font-size:17px;font-weight:800;letter-spacing:-.3px;}
+details.fold-sec>summary p{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:1px;}
+details.fold-sec>summary .caret{margin-left:auto;color:var(--violet);transition:transform .22s ease;display:flex;}
+details.fold-sec[open]>summary .caret{transform:rotate(180deg);}
+.fold-body{background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow-sm);padding:20px 22px;}
+
+/* what-if levers */
+.whatif-grid{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start;}
+@media(max-width:860px){.whatif-grid{grid-template-columns:1fr;}}
+.wlever{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);}
+.wlever:last-child{border-bottom:0;}
+.wlever .wn{font-size:13px;font-weight:800;color:var(--ink);}
+.wlever .wn small{display:block;font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:1px;}
+.wlever.dis .wn{color:var(--ink-faint);}
+.winput{display:flex;align-items:center;gap:5px;background:#f8f8ff;border:1.5px solid var(--line);border-radius:10px;padding:6px 11px;}
+.winput:focus-within{border-color:var(--violet);background:#fff;}
+.winput .sym{color:var(--ink-faint);font-weight:700;font-size:12px;}
+.winput input{border:0;background:transparent;outline:none;width:84px;text-align:right;font-size:13px;font-weight:800;color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;}
+.winput input:disabled{color:var(--ink-faint);cursor:not-allowed;}
+.wsave{font-size:12.5px;font-weight:800;color:var(--emerald);white-space:nowrap;font-variant-numeric:tabular-nums;}
+.wsave.zero{color:var(--ink-faint);}
+.wmode{display:inline-flex;background:#f1eefb;border-radius:999px;padding:3px;gap:2px;margin-left:auto;}
+.wmode button{border:0;background:transparent;font-family:var(--sans);font-size:11.5px;font-weight:800;color:var(--ink-soft);padding:6px 13px;border-radius:999px;cursor:pointer;}
+.wmode button.on{background:#fff;color:var(--violet);box-shadow:var(--shadow-sm);}
+.wmode-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.wmode-row .wl{font-size:12px;font-weight:700;color:var(--ink-soft);}
+.live-totals{position:sticky;top:26px;background:#faf9ff;border:1px solid var(--line);border-radius:var(--radius-sm);padding:18px;}
+.live-totals h4{font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px;}
+.lt-row{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);}
+.lt-row:last-of-type{border-bottom:0;}
+.lt-row .lk{font-size:13px;font-weight:700;color:var(--ink-soft);}
+.lt-row .lv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;}
+.lt-row.winrow .lv{color:var(--emerald);}
+.lt-rec{margin-top:12px;background:linear-gradient(135deg,#f5fdf9,#ecfdf5);border:1px solid #bbf3da;border-radius:10px;padding:11px 13px;font-size:12.5px;font-weight:700;color:#047857;}
+.lt-rec b{font-weight:900;}
+
+/* restructuring tip */
+.tip-body{font-size:13px;color:var(--ink-soft);font-weight:500;line-height:1.7;}
+.tip-body p{margin-bottom:10px;}
+.tip-body code{background:#f6f4ff;border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;color:var(--violet);font-weight:700;font-family:var(--sans);}
+.tip-memo{background:#f8f8ff;border:1px dashed var(--line2);border-radius:var(--radius-sm);padding:15px 17px;font-size:12.5px;color:var(--ink-soft);line-height:1.65;white-space:pre-line;margin-top:6px;}
+
+/* SEO content block */
+.seo-card{padding:24px 26px;}
+.seo-card h3{font-size:15px;font-weight:800;margin:18px 0 8px;color:var(--ink);}
+.seo-card h3:first-child{margin-top:0;}
+.seo-card p{font-size:13px;color:var(--ink-soft);font-weight:500;line-height:1.7;margin-bottom:10px;}
+.seo-card p b{color:var(--ink);font-weight:800;}
+.faq{border-top:1px solid var(--line);padding:14px 0;}
+.faq:last-child{border-bottom:0;}
+.faq .q{font-size:13.5px;font-weight:800;color:var(--ink);}
+.faq .a{font-size:12.5px;color:var(--ink-soft);font-weight:500;line-height:1.65;margin-top:5px;}
+
+/* footer */
+.foot{margin-top:8px;text-align:center;font-size:12px;color:var(--ink-faint);font-weight:600;padding:18px;}
+.foot b{color:var(--ink-soft);font-weight:700;}
+
+@media(max-width:620px){
+  body{padding:14px;}
+  .topbar{padding:16px 18px;}
+  .brand h1{font-size:21px;}
+  .fold{padding:18px;}
+  .ans-card .rtax{font-size:30px;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===== CHROME: brand header + pills + Live ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </div>
+      <div>
+        <h1>CalculateKaro</h1>
+        <p>Salary &amp; Tax Optimizer &middot; India FY 2025-26</p>
+      </div>
+    </div>
+    <div class="head-pills">
+      <span class="ctx-pill">Date · 19 Jun 2026</span>
+      <span class="ctx-pill">Old vs New regime</span>
+      <span class="ctx-pill">7 levers audited</span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </header>
+
+  <!-- breadcrumb -->
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="/">CalculateKaro</a><span class="sep">›</span>
+    <a href="/calculators">Calculators</a><span class="sep">›</span>
+    <b>Salary Optimizer</b>
+  </nav>
+
+  <!-- ============ SECTION 1 — INPUT + THE ANSWER (above the fold) ============ -->
+  <section class="section">
+    <div class="card fold">
+      <div class="fold-top">
+        <!-- input -->
+        <div class="input-col">
+          <div class="section-label">Your salary</div>
+          <div class="field" style="margin-top:12px">
+            <label for="ctc">Annual CTC <span class="hint">cost to company</span></label>
+            <div class="input-wrap">
+              <span class="sym">₹</span>
+              <input id="ctc" class="num" type="text" inputmode="numeric" value="45,00,000" />
+              <span class="suffix">/ yr</span>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="sl">Do you pay rent?</span>
+            <div class="seg" id="rentSeg">
+              <button class="on" data-rent="yes">Renting</button>
+              <button data-rent="no">Own home</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="sl">City</span>
+            <div class="seg" id="metroSeg">
+              <button class="on" data-metro="yes">Metro</button>
+              <button data-metro="no">Non-metro</button>
+            </div>
+          </div>
+          <div class="seg-row">
+            <span class="sl">Employer NPS?</span>
+            <div class="seg" id="npsSeg">
+              <button class="on" data-nps="yes">Offered</button>
+              <button data-nps="no">Not offered</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rent">Annual rent paid <span class="hint">drives HRA</span></label>
+            <div class="input-wrap">
+              <span class="sym">₹</span>
+              <input id="rent" class="num" type="text" inputmode="numeric" value="3,00,000" />
+              <span class="suffix">/ yr</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- the answer -->
+        <div class="answer">
+          <div class="section-label">The answer — in 5 seconds</div>
+          <div class="ans-pair">
+            <div class="ans-card old" id="cardOld">
+              <span class="bartop"></span>
+              <div class="rlabel">Old regime</div>
+              <div class="rtax num">₹8,34,294</div>
+              <div class="rsub">tax payable, fully optimised (all old-only levers filled)</div>
+            </div>
+            <div class="ans-card new win" id="cardNew">
+              <span class="bartop"></span>
+              <span class="rec-badge" id="recBadge">★ RECOMMENDED</span>
+              <div class="rlabel">New regime</div>
+              <div class="rtax num">₹7,70,771<span class="u">/yr</span></div>
+              <div class="rsub">with NPS 80CCD(2) — the one lever that still applies</div>
+            </div>
+          </div>
+          <div class="verdict">
+            <span class="vk">🏆</span>
+            <span class="vt">The <b id="vWin">New regime</b> wins for you by <b id="vGap">₹63,523/yr</b>. Even after filling <i>every</i> old-regime deduction, the wider new slabs + ₹75k standard deduction come out ahead at this CTC.</span>
+          </div>
+          <div class="flip-cue" id="flipCue">↺ Heads up — your tweak just flipped the recommendation. Re-check the regime below.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 — WHY DOES NEW WIN? (lever audit) ============ -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">2</span>
+      <div>
+        <h2>Why does the New regime win for you?</h2>
+        <p>A line-by-line audit of all 7 levers — what each is worth, and exactly why it counts (or doesn't) in the new regime.</p>
+      </div>
+    </div>
+    <div class="card audit-card">
+      <div class="nps-callout">
+        <span class="ci">⭐</span>
+        <span class="ct"><b>NPS 80CCD(2) is special — it works in BOTH regimes.</b> Every other lever below is switched off the moment you move to the new regime. This one survives, so it's the first thing to set up after switching (see Section 3).</span>
+      </div>
+
+      <!-- NPS — the both-regime star -->
+      <div class="lever both">
+        <span class="lic">★</span>
+        <div>
+          <div class="lname">NPS — employer contribution <span class="lcode">80CCD(2)</span> <span class="star">★ BOTH REGIMES</span></div>
+          <div class="lwhy">Up to <b>14% of Basic</b> (₹18,00,000 → ₹2,52,000) routed by your employer. The only deduction the new regime keeps — it shrinks taxable income whichever regime you pick.</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt pos">−₹78,624</div>
+          <span class="tag both-tag">applies in new</span>
+        </div>
+      </div>
+
+      <!-- HRA — depends on renting -->
+      <div class="lever muted" id="leverHRA">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">HRA exemption <span class="lcode">10(13A)</span></div>
+          <div class="lwhy" id="hraWhy">HRA component ₹9,00,000, but exemption is rent-limited to <b>₹1,20,000</b> (min of: HRA received · rent − 10% of Basic · 50% of Basic). <b>Not counted in new regime.</b></div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero" id="hraAmt">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+
+      <!-- 80C -->
+      <div class="lever muted">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">Section 80C <span class="lcode">80C</span></div>
+          <div class="lwhy">EPF + ELSS + insurance + PPF up to <b>₹1,50,000</b>. Worth ₹46,800 in old — but <b>switched off in new regime</b>, because the new regime trades all deductions for lower slabs.</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+
+      <!-- 24b home loan -->
+      <div class="lever muted">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">Home-loan interest <span class="lcode">§24(b)</span></div>
+          <div class="lwhy">Up to <b>₹2,00,000</b> interest on a self-occupied home loan. Worth ₹62,400 in old — <b>not available in new regime</b>.</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+
+      <!-- 80CCD1B -->
+      <div class="lever muted">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">NPS — self contribution <span class="lcode">80CCD(1B)</span></div>
+          <div class="lwhy">Your own ₹50,000 into NPS (over and above 80C). Worth ₹15,600 in old — <b>not counted in new regime</b> (distinct from the employer 80CCD(2) above, which is).</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+
+      <!-- 80D -->
+      <div class="lever muted">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">Health insurance <span class="lcode">80D</span></div>
+          <div class="lwhy">Medical premium, self + parents, up to <b>₹50,000</b>. Worth ₹15,600 in old — <b>not deductible in new regime</b>.</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+
+      <!-- Meal coupons -->
+      <div class="lever muted">
+        <span class="lic">✗</span>
+        <div>
+          <div class="lname">Meal coupons <span class="lcode">perq</span></div>
+          <div class="lwhy">Tax-free meal benefit up to <b>₹26,400/yr</b>. Worth ₹8,237 in old — <b>treated as taxable in new regime</b>.</div>
+        </div>
+        <div class="lstatus">
+          <div class="amt zero">₹0 in new</div>
+          <span class="tag old-only">old-regime only</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 — WHAT CAN YOU STILL DO? (action list) ============ -->
+  <section class="section">
+    <div class="sec-head">
+      <span class="sec-num">3</span>
+      <div>
+        <h2>What can you still do in the New regime?</h2>
+        <p>Short list — only the levers that actually move your tax once you've switched. Led by the starred one.</p>
+      </div>
+    </div>
+    <div class="card actions-card">
+      <div class="action">
+        <span class="anum">1</span>
+        <div class="atxt">
+          <div class="atitle">Set up NPS 80CCD(2) with your employer <span class="star">★ biggest lever</span></div>
+          <div class="adesc">Ask payroll to route 14% of Basic (₹2,52,000/yr) into NPS as an employer contribution. This is the <b>only</b> structural lever that survives in the new regime.</div>
+        </div>
+        <div class="asave num">−₹78,624<small>per year</small></div>
+      </div>
+      <div class="action std">
+        <span class="anum">2</span>
+        <div class="atxt">
+          <div class="atitle">Standard deduction — already applied</div>
+          <div class="adesc">Every salaried taxpayer gets a flat <b>₹75,000</b> standard deduction in the new regime (₹50,000 in old). No action needed — it's baked into the ₹7,70,771 above.</div>
+        </div>
+        <div class="asave num">−₹23,400<small>built in</small></div>
+      </div>
+      <div class="action std">
+        <span class="anum">3</span>
+        <div class="atxt">
+          <div class="atitle">Watch the ₹12L rebate cliff</div>
+          <div class="adesc">If your taxable income lands just over ₹12,00,000, Section 87A marginal relief caps the jump — but restructuring back under the line can recover the full ₹60,000 rebate. Not your case at ₹45L, but worth knowing.</div>
+        </div>
+        <div class="asave num" style="color:var(--ink-faint)">info<small>&nbsp;</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 4 — MANUAL WHAT-IF (collapsed) ============ -->
+  <section class="section">
+    <details class="fold-sec" id="whatifSec">
+      <summary>
+        <span class="sec-num">4</span>
+        <div>
+          <h2>Manual What-If — tweak every lever, live</h2>
+          <p>Switch from auto-optimal to manual and override any lever. Savings, the Old-vs-New totals and the recommendation update as you type.</p>
+        </div>
+        <span class="caret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="fold-body">
+        <div class="wmode-row">
+          <span class="wl">Mode</span>
+          <div class="wmode" id="wmode">
+            <button class="on" data-mode="auto">Auto-Optimal</button>
+            <button data-mode="manual">Manual What-If</button>
+          </div>
+          <span id="modeHint" style="font-size:11.5px;color:var(--ink-faint);font-weight:700;">Levers filled to statutory cap.</span>
+        </div>
+
+        <div class="whatif-grid">
+          <!-- editable full lever set (same 7 as the audit) -->
+          <div>
+            <div class="wlever both-w" data-cap="252000" data-key="nps">
+              <div class="wn">NPS 80CCD(2) <span class="star">★ both regimes</span><small>employer contribution · cap 14% of Basic = ₹2,52,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="nps" value="2,52,000"></span>
+                <span class="wsave" data-save="nps">−₹78,624</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="120000" data-key="hra">
+              <div class="wn">HRA exemption<small>old-regime only · rent-limited cap ₹1,20,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="hra" value="1,20,000" disabled></span>
+                <span class="wsave zero" data-save="hra">₹0 in new</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="150000" data-key="c80">
+              <div class="wn">Section 80C<small>old-regime only · cap ₹1,50,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="c80" value="1,50,000" disabled></span>
+                <span class="wsave zero" data-save="c80">₹0 in new</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="200000" data-key="s24b">
+              <div class="wn">Home-loan interest §24(b)<small>old-regime only · cap ₹2,00,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="s24b" value="2,00,000" disabled></span>
+                <span class="wsave zero" data-save="s24b">₹0 in new</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="50000" data-key="c1b">
+              <div class="wn">NPS self 80CCD(1B)<small>old-regime only · cap ₹50,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="c1b" value="50,000" disabled></span>
+                <span class="wsave zero" data-save="c1b">₹0 in new</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="50000" data-key="c80d">
+              <div class="wn">Health insurance 80D<small>old-regime only · cap ₹50,000</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="c80d" value="50,000" disabled></span>
+                <span class="wsave zero" data-save="c80d">₹0 in new</span>
+              </div>
+            </div>
+            <div class="wlever dis" data-cap="26400" data-key="meal">
+              <div class="wn">Meal coupons<small>old-regime only · cap ₹26,400</small></div>
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="winput"><span class="sym">₹</span><input class="num wval" data-key="meal" value="26,400" disabled></span>
+                <span class="wsave zero" data-save="meal">₹0 in new</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- live totals -->
+          <div class="live-totals">
+            <h4>Live result</h4>
+            <div class="lt-row">
+              <span class="lk">Old regime tax</span>
+              <span class="lv num" id="ltOld">₹8,34,294</span>
+            </div>
+            <div class="lt-row winrow">
+              <span class="lk">New regime tax</span>
+              <span class="lv num" id="ltNew">₹7,70,771</span>
+            </div>
+            <div class="lt-row">
+              <span class="lk">You save vs baseline</span>
+              <span class="lv num" style="color:var(--emerald)" id="ltSave">₹78,624</span>
+            </div>
+            <div class="lt-rec" id="ltRec">✓ <b>New regime</b> recommended — cheaper by ₹63,523/yr.</div>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ SECTION 5 — RESTRUCTURING TIP (low-profile, collapsed) ============ -->
+  <section class="section">
+    <details class="fold-sec" id="tipSec">
+      <summary>
+        <span class="sec-num" style="background:linear-gradient(135deg,var(--ink-faint),var(--line2))">✎</span>
+        <div>
+          <h2 style="font-size:15px">Restructuring tip — HR memo (optional)</h2>
+          <p>A ready-to-send note for payroll. Most people don't need it — only useful if you want to formally request the NPS structure.</p>
+        </div>
+        <span class="caret"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span>
+      </summary>
+      <div class="fold-body">
+        <div class="tip-body">
+          <p>At your ₹45L CTC the new regime already wins with almost no restructuring — the only thing worth raising with HR is the <code>NPS 80CCD(2)</code> employer contribution. Copy the note below into an email to payroll.</p>
+          <div class="tip-memo">Subject: NPS 80CCD(2) employer contribution — salary structuring request
+
+Recommended tax regime: New regime.
+Estimated annual tax saving from this structure: ₹78,624 (new-regime tax ₹7,70,771 vs old-regime tax ₹8,34,294).
+
+Please structure my NPS employer contribution under Section 80CCD(2) at ₹2,52,000/yr (14% of Basic) — this lever applies in BOTH regimes.
+
+Old-regime-only levers (HRA, 80C, 80CCD(1B), 80D, §24b, meal coupons) are NOT applied — the new regime is cheaper for me at this income.</div>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ SEO content block ============ -->
+  <section class="section">
+    <div class="card seo-card">
+      <h3>How the Salary &amp; Tax Optimizer works</h3>
+      <p>This calculator decomposes your <b>annual CTC</b> into Basic, HRA and the phantom employer components (employer EPF and gratuity, which are part of CTC but never reach your bank account), then computes your income tax under <b>both the old and new regimes for FY 2025-26</b>. For each regime it fills every legal deduction lever to its statutory cap — the provably tax-minimising structure — and recommends the cheaper one.</p>
+
+      <h3>Old regime vs New regime — FY 2025-26</h3>
+      <p>The <b>new regime</b> offers wider slabs (0% up to ₹4L, then 5/10/15/20/25/30%) and a ₹75,000 standard deduction, but disallows nearly every deduction. The <b>old regime</b> has narrower slabs (0/5/20/30%) but lets you claim HRA, 80C, 80CCD(1B), 80D, §24(b) home-loan interest and meal coupons. At higher CTCs the new regime usually wins because the slab advantage outweighs the deductions you forfeit — but the only way to be sure is to compute both, which is exactly what this tool does.</p>
+
+      <h3>The one lever that works in both regimes: NPS 80CCD(2)</h3>
+      <p>The employer NPS contribution under <b>Section 80CCD(2)</b> — up to 14% of Basic for salaried taxpayers — is the single deduction that survives into the new regime. It is distinct from the 80CCD(1B) self-contribution (₹50,000), which is old-regime-only. If your employer offers it, setting it up is the highest-leverage move available to anyone on the new regime.</p>
+
+      <h3>Frequently asked questions</h3>
+      <div class="faq">
+        <div class="q">Which tax regime is better for a ₹45 lakh CTC?</div>
+        <div class="a">For a ₹45 lakh CTC with ₹3 lakh rent, the new regime is cheaper — ₹7,70,771 versus ₹8,34,294 in the fully-optimised old regime. The standard deduction plus the wider new-regime slabs outweigh the old-regime deductions you would lose.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Does NPS 80CCD(2) work in the new tax regime?</div>
+        <div class="a">Yes. The employer NPS contribution under Section 80CCD(2) — up to 14% of Basic — is the one deduction lever that survives into the new regime and reduces taxable income in BOTH regimes.</div>
+      </div>
+      <div class="faq">
+        <div class="q">Can I claim HRA exemption if I own my home?</div>
+        <div class="a">No. HRA exemption requires rent actually paid. If you own your home and pay no rent, the exemption is ₹0 — it's the minimum of (HRA received, rent − 10% of Basic, 40/50% of Basic), and with zero rent that minimum is zero.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <b>Planning-grade estimates, India FY2025-26. Not tax advice.</b>
+  </footer>
+
+</div>
+
+<script>
+// ---- FY2025-26 engine (mirrors src/lib/ctc-tax.ts) ----
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000};
+const REB={new:{amount:60000,ceiling:1200000},old:{amount:12500,ceiling:500000}};
+const SUR={new:[[5000000,.1],[10000000,.15],[20000000,.25]],old:[[5000000,.1],[10000000,.15],[20000000,.25],[50000000,.37]]};
+function slab(t,s){let tax=0,l=0;for(const[u,r]of s){if(t<=l)break;tax+=(Math.min(t,u)-l)*r;l=u;}return tax;}
+function surR(t,r){let x=0;for(const[f,v]of SUR[r])if(t>f)x=v;return x;}
+function computeTax(income,regime,salaried){
+  const sd=salaried?SD[regime]:0, t=Math.max(0,income-sd);
+  const base=slab(t,regime==='new'?NEW_SLABS:OLD_SLABS);
+  const{amount,ceiling}=REB[regime];
+  const reb=t<=ceiling?Math.min(amount,base):0; let ar=base-reb;
+  if(regime==='new'&&t>ceiling){const ex=t-ceiling; if(ar>ex)ar=ex;}
+  const sur=ar*surR(t,regime), cess=(ar+sur)*.04;
+  return ar+sur+cess;
+}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const parseN=v=>Number(String(v).replace(/[^0-9]/g,''))||0;
+
+// ---- input state ----
+const state={ctc:4500000,rent:300000,renting:true,metro:true,employerNps:true};
+const BASIC_PCT=0.40, HRA_PCT=0.50;
+
+function decompose(){
+  const basic=state.ctc*BASIC_PCT;
+  const hra=basic*HRA_PCT;
+  const phantom=basic*0.12+basic*0.0481;
+  const gross=state.ctc-phantom;
+  return {basic,hra,gross};
+}
+// HRA exemption (min-of-three), 0 if not renting
+function hraExempt(basic,hra){
+  if(!state.renting) return 0;
+  const limbRent=Math.max(0,state.rent-0.1*basic);
+  const limbBasic=basic*(state.metro?0.5:0.4);
+  return Math.max(0,Math.min(hra,limbRent,limbBasic));
+}
+
+// caps for the manual what-if (old-only levers + nps)
+const CAPS={hra:0,c80:150000,s24b:200000,c1b:50000,c80d:50000,meal:26400};
+let manualMode=false;
+// manual override values keyed by lever (₹). nps + old-only levers.
+const manual={nps:null,hra:null,c80:null,s24b:null,c1b:null,c80d:null,meal:null};
+
+function recompute(){
+  const {basic,hra,gross}=decompose();
+  const npsCap=basic*0.14;
+  const hraExCap=hraExempt(basic,hra);
+
+  // effective lever values: manual override (if manual mode & set) else cap
+  const val=(k,cap)=> (manualMode && manual[k]!=null) ? Math.min(manual[k],cap) : cap;
+  const nps   = state.employerNps ? val('nps',npsCap) : 0;
+  const hraEx = val('hra',hraExCap);
+  const c80   = val('c80',CAPS.c80);
+  const s24b  = val('s24b',CAPS.s24b);
+  const c1b   = val('c1b',CAPS.c1b);
+  const c80d  = val('c80d',CAPS.c80d);
+  const meal  = val('meal',CAPS.meal);
+
+  // NEW: only NPS applies
+  const taxNew=computeTax(Math.max(0,gross-nps),'new',true);
+  const taxNewBase=computeTax(gross,'new',true);
+  // OLD: nps + all old-only levers
+  const oldDed=nps+hraEx+c80+s24b+c1b+c80d+meal;
+  const taxOld=computeTax(Math.max(0,gross-oldDed),'old',true);
+  const taxOldBase=computeTax(gross,'old',true);
+
+  const win = taxNew<=taxOld ? 'new':'old';
+  const baseline=Math.min(taxNewBase,taxOldBase);
+  const winTax=win==='new'?taxNew:taxOld;
+  const saved=Math.max(0,baseline-winTax);
+  const gap=Math.abs(taxNew-taxOld);
+
+  return {basic,hra,gross,npsCap,hraExCap,nps,hraEx,c80,s24b,c1b,c80d,meal,
+          taxNew,taxOld,win,saved,gap,npsApplies:state.employerNps};
+}
+
+// marginal save of a lever at the regime's top applicable rate (incl 4% cess)
+function leverSave(amount,regime){
+  if(amount<=0) return 0;
+  return amount*0.30*1.04; // gross ~38-42L sits in the 30% band in both regimes here
+}
+
+function render(){
+  const r=recompute();
+
+  // ---- Section 1: answer cards + verdict + flip cue ----
+  document.querySelector('#cardOld .rtax').textContent=inr(r.taxOld);
+  document.querySelector('#cardNew .rtax').innerHTML=inr(r.taxNew)+'<span class="u">/yr</span>';
+  const cardOld=document.getElementById('cardOld'), cardNew=document.getElementById('cardNew');
+  const badge=document.getElementById('recBadge');
+  cardOld.classList.toggle('win',r.win==='old');
+  cardNew.classList.toggle('win',r.win==='new');
+  // move recommended badge to winner
+  badge.remove();
+  (r.win==='new'?cardNew:cardOld).appendChild(badge);
+  document.getElementById('vWin').textContent=r.win==='new'?'New regime':'Old regime';
+  document.getElementById('vGap').textContent=inr(r.gap)+'/yr';
+
+  // ---- Section 2: HRA row reacts to renting/own ----
+  const hraLever=document.getElementById('leverHRA');
+  const hraWhy=document.getElementById('hraWhy');
+  const hraAmt=document.getElementById('hraAmt');
+  if(!state.renting){
+    hraWhy.innerHTML='You own your home and pay no rent, so HRA exemption is <b>₹0</b> — the exemption needs rent actually paid (min of: HRA received · rent − 10% of Basic · 40/50% of Basic). <b>Also not counted in new regime.</b>';
+    hraAmt.textContent='₹0 — no rent';
+  } else {
+    hraWhy.innerHTML='HRA component '+inr(r.hra)+', but exemption is rent-limited to <b>'+inr(r.hraExCap)+'</b> (min of: HRA received · rent − 10% of Basic · '+(state.metro?'50':'40')+'% of Basic). <b>Not counted in new regime.</b>';
+    hraAmt.textContent='₹0 in new';
+  }
+
+  // ---- Section 4: per-lever live save + totals ----
+  document.querySelector('[data-save="nps"]').textContent = r.npsApplies?('−'+inr(leverSave(r.nps,'new'))):'not offered';
+  document.querySelector('[data-save="nps"]').classList.toggle('zero',!r.npsApplies);
+  // old-only levers: in new regime they save ₹0; show their OLD-regime worth as context
+  [['hra',r.hraEx],['c80',r.c80],['s24b',r.s24b],['c1b',r.c1b],['c80d',r.c80d],['meal',r.meal]].forEach(([k,amt])=>{
+    const el=document.querySelector('[data-save="'+k+'"]');
+    el.textContent = '₹0 new · '+inr(leverSave(amt,'old'))+' old';
+  });
+  document.getElementById('ltOld').textContent=inr(r.taxOld);
+  document.getElementById('ltNew').textContent=inr(r.taxNew);
+  document.getElementById('ltSave').textContent=inr(r.saved);
+  const rec=document.getElementById('ltRec');
+  rec.innerHTML = '✓ <b>'+(r.win==='new'?'New':'Old')+' regime</b> recommended — cheaper by '+inr(r.gap)+'/yr.';
+
+  // flip cue: show only after the user has actually changed something away from default win
+  // (default win is "new"; if it flips to old, cue it)
+  document.getElementById('flipCue').classList.toggle('show', flippedFromDefault && r.win!=='new');
+}
+
+let flippedFromDefault=false;
+
+// ---- wire inputs ----
+function seg(id,attr,key,bool){
+  document.querySelectorAll('#'+id+' button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));
+      b.classList.add('on');
+      const v=b.getAttribute('data-'+attr);
+      state[key]= bool ? (v==='yes') : v;
+      flippedFromDefault=true; render();
+    });
+  });
+}
+seg('rentSeg','rent','renting',true);
+seg('metroSeg','metro','metro',true);
+seg('npsSeg','nps','employerNps',true);
+
+document.getElementById('ctc').addEventListener('input',e=>{
+  state.ctc=parseN(e.target.value); flippedFromDefault=true; render();
+});
+document.getElementById('rent').addEventListener('input',e=>{
+  state.rent=parseN(e.target.value); flippedFromDefault=true; render();
+});
+
+// mode toggle
+document.querySelectorAll('#wmode button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#wmode button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    manualMode = b.getAttribute('data-mode')==='manual';
+    document.getElementById('modeHint').textContent = manualMode
+      ? 'Edit any lever — totals update live.' : 'Levers filled to statutory cap.';
+    // enable/disable the lever inputs (old-only stay disabled in new-regime win, but editable to show old impact)
+    document.querySelectorAll('.wval').forEach(inp=>{ inp.disabled = !manualMode; });
+    if(!manualMode){for(const k in manual)manual[k]=null;}
+    render();
+  });
+});
+// manual lever edits
+document.querySelectorAll('.wval').forEach(inp=>{
+  inp.addEventListener('input',e=>{
+    if(!manualMode)return;
+    manual[e.target.getAttribute('data-key')]=parseN(e.target.value);
+    flippedFromDefault=true; render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>

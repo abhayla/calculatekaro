@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Salary &amp; Tax Optimizer — CalculateKaro (R2 Two-Panel)</title>
+<style>
+:root{
+  --bg:#f3f6ff; --ink:#1a1442; --ink-soft:#5c5980; --ink-faint:#9c98bd;
+  --card:#ffffff; --line:#ece9fb; --line2:#ddd8f5;
+  --violet:#9c7bf0; --indigo:#7b78e8; --pink:#ef9bc8; --coral:#fda4b0;
+  --teal:#5fc9bd; --emerald:#54c79f; --amber:#f6c267; --sky:#8fd4f5;
+  --winner:#54c79f;
+  --shadow-sm:0 2px 10px rgba(124,110,200,.05);
+  --shadow-md:0 12px 32px rgba(124,110,200,.09);
+  --shadow-lg:0 22px 55px rgba(124,110,200,.12);
+  --radius:20px; --radius-sm:14px;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:
+    radial-gradient(1100px 600px at 8% -8%,#fbeef5 0%,rgba(251,238,245,0) 55%),
+    radial-gradient(1000px 620px at 100% 0%,#eaf5fd 0%,rgba(234,245,253,0) 55%),
+    radial-gradient(900px 700px at 50% 115%,#eefbf5 0%,rgba(238,251,245,0) 55%),
+    var(--bg);
+  min-height:100vh;padding:26px;line-height:1.45;
+}
+.num{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.shell{max-width:1320px;margin:0 auto}
+
+/* ---------- breadcrumb ---------- */
+.crumb{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;
+  color:var(--ink-faint);margin:0 4px 14px;flex-wrap:wrap}
+.crumb a{color:var(--ink-soft);text-decoration:none;font-weight:700}
+.crumb a:hover{color:var(--violet)}
+.crumb .sep{color:var(--line2)}
+.crumb .here{color:var(--ink);font-weight:800}
+
+/* ---------- HEADER ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  background:rgba(255,255,255,.74);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.9);
+  border-radius:var(--radius);padding:18px 26px;box-shadow:var(--shadow-md);margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:16px}
+.logo{width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(135deg,var(--violet),var(--pink) 55%,var(--coral));
+  display:grid;place-items:center;flex-shrink:0;box-shadow:0 10px 24px rgba(239,155,200,.32)}
+.logo svg{width:28px;height:28px}
+.brand h1{font-size:25px;font-weight:800;letter-spacing:-.5px}
+.brand p{font-size:13.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+.head-pills{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ctx-pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;
+  color:var(--ink-soft);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;background:rgba(255,255,255,.7)}
+.brandmark{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:-.2px}
+.brandmark span{color:var(--violet)}
+.live{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#ecfdf5,#d1fae5);
+  color:#047857;font-weight:700;font-size:12.5px;padding:8px 15px;border-radius:999px;border:1px solid #a7f3d0}
+.live .dot{width:9px;height:9px;border-radius:50%;background:var(--emerald);
+  box-shadow:0 0 0 0 rgba(16,185,129,.55);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.55)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+
+/* ---------- intro band ---------- */
+.intro{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:0 2px 18px}
+.intro h2{font-size:18px;font-weight:800;letter-spacing:-.4px}
+.intro p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:3px}
+/* Optimal vs What-if mode toggle */
+.modebar{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
+  background:#f5f3ff;border:1px solid #efe9ff;border-radius:999px}
+.modebar button{border:0;cursor:pointer;font-family:var(--sans);font-weight:800;font-size:12.5px;padding:9px 18px;
+  border-radius:999px;color:var(--ink-soft);background:transparent;transition:.16s;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.modebar button.on{background:linear-gradient(135deg,var(--violet),var(--indigo));color:#fff;box-shadow:0 6px 14px rgba(156,123,240,.28)}
+
+/* ---------- TWO-PANEL GRID ---------- */
+.optimizer{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+
+/* ===== LEFT — CONTROLS ===== */
+.controls{padding:22px}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel-head .chip{width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--indigo),var(--sky));display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 18px rgba(123,120,232,.28)}
+.panel-head .chip svg{width:18px;height:18px}
+.panel-head h3{font-size:16px;font-weight:800}
+.panel-head small{margin-left:auto;font-size:11px;color:var(--ink-faint);font-weight:700}
+
+.sub-label{font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);
+  margin:18px 2px 9px;display:flex;align-items:center;gap:8px}
+.sub-label .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+
+.field{margin-bottom:14px}
+.field>label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;
+  font-weight:700;color:var(--ink-soft);margin-bottom:7px}
+.field>label b{color:var(--ink);font-weight:800}
+.field>label .hint{font-weight:600;color:var(--ink-faint);font-size:11px}
+.input-wrap{display:flex;align-items:center;gap:8px;background:#f8f8ff;border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);padding:12px 15px;transition:border-color .18s,box-shadow .18s,background .18s}
+.input-wrap:focus-within{border-color:var(--violet);background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+.input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:15px}
+.input-wrap input{border:0;background:transparent;outline:none;width:100%;font-variant-numeric:tabular-nums;
+  letter-spacing:-.01em;font-size:18px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+.input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:12.5px;white-space:nowrap}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.choice-grid{display:flex;flex-wrap:wrap;gap:8px}
+.choice{text-align:center;border:1.5px solid var(--line2);border-radius:var(--radius-sm);padding:9px 14px;
+  font-size:12.5px;font-weight:700;color:var(--ink-soft);background:#fff;cursor:pointer;user-select:none;transition:.15s;font-family:var(--sans)}
+.choice:hover{border-color:var(--violet)}
+.choice.on{border-color:var(--violet);background:#f5f3ff;color:var(--violet);box-shadow:0 6px 16px rgba(156,123,240,.16)}
+
+/* ----- lever rows (full lever set, each with regime-applicability badge) ----- */
+.lever-row{padding:14px 0;border-bottom:1px solid var(--line)}
+.lever-row:last-child{border-bottom:0}
+.lr-top{display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.lr-name{font-size:13px;font-weight:800;color:var(--ink)}
+.lr-val{margin-left:auto;font-size:13px;font-weight:800;color:var(--indigo);font-variant-numeric:tabular-nums}
+.lever-row.muted .lr-name,.lever-row.muted .lr-cap{color:var(--ink-faint)}
+.lever-row.muted .lr-val{color:var(--ink-faint)}
+.lever-row.muted input[type=range]{filter:grayscale(.7);opacity:.85}
+.lr-cap{font-size:10.5px;color:var(--ink-faint);font-weight:600;margin-bottom:9px}
+.lr-cap b{color:var(--coral)}
+/* applicability badges */
+.abadge{font-size:9.5px;font-weight:900;letter-spacing:.2px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.abadge.both{background:#d1fae5;color:#047857}
+.abadge.old{background:#fef3c7;color:#b45309}
+.abadge.nps{background:linear-gradient(135deg,#fde68a,#fbbf24);color:#7c4a03}
+.lr-reason{font-size:10.5px;font-weight:700;color:var(--ink-faint);margin-top:6px;display:none}
+.lever-row.muted .lr-reason{display:block}
+
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+  background:var(--line);outline:none;cursor:pointer;margin:2px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;
+  border-radius:50%;background:#fff;border:3px solid var(--violet);box-shadow:0 3px 9px rgba(156,123,240,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;
+  border:3px solid var(--violet);box-shadow:0 3px 9px rgba(156,123,240,.4);cursor:pointer}
+.lever-row.muted input[type=range]::-webkit-slider-thumb{border-color:var(--ink-faint)}
+.lever-row.muted input[type=range]::-moz-range-thumb{border-color:var(--ink-faint)}
+input[type=range]:disabled{cursor:not-allowed}
+
+.nps-callout{background:linear-gradient(180deg,#fffaf0,#fff);border:1px solid #fbe3a8;
+  border-radius:var(--radius-sm);padding:12px 14px;margin:14px 0 4px;font-size:11.5px;
+  color:#7c4a03;font-weight:600;line-height:1.5;display:flex;gap:9px;align-items:flex-start}
+.nps-callout .star{font-size:15px;line-height:1.1}
+.nps-callout b{font-weight:800}
+
+/* ===== RIGHT — LIVE RESULTS ===== */
+.results{display:flex;flex-direction:column;gap:18px}
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:20px}
+
+/* big take-home hero */
+.hero{background:linear-gradient(180deg,#f5fdf9,#fff);border:1.5px solid #cdeede;text-align:center}
+.hero .h-label{font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--ink-faint)}
+.hero .h-big{font-size:42px;font-weight:800;letter-spacing:-2px;margin:6px 0 2px}
+.hero .h-big .u{font-size:20px;color:var(--ink-faint);font-weight:700;margin-left:2px}
+.hero .h-sub{font-size:12.5px;color:var(--ink-soft);font-weight:600}
+.hero .h-sub b{color:var(--ink)}
+.hero .h-row{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.h-chip{font-size:11.5px;font-weight:800;padding:6px 13px;border-radius:999px;background:#f5f3ff;color:var(--indigo)}
+.h-chip.save{background:#d1fae5;color:#047857}
+
+/* per-lever impact list */
+.res-card h3{font-size:15px;font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.res-card .csub{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-bottom:14px}
+.imp{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.imp:last-child{border-bottom:0}
+.imp .icheck{width:24px;height:24px;flex-shrink:0;border-radius:7px;display:grid;place-items:center;
+  font-size:13px;font-weight:900;color:#fff}
+.imp.on .icheck{background:linear-gradient(135deg,var(--emerald),var(--teal));box-shadow:0 4px 10px rgba(84,199,159,.3)}
+.imp.off .icheck{background:#e7e3f6;color:var(--ink-faint)}
+.imp .itext{flex:1;min-width:0}
+.imp .iname{font-size:13px;font-weight:800;color:var(--ink)}
+.imp.off .iname{color:var(--ink-soft)}
+.imp .iwhy{font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+.imp .ising{font-size:13px;font-weight:800;white-space:nowrap;text-align:right}
+.imp.on .ising{color:var(--emerald)}
+.imp.off .ising{color:var(--ink-faint)}
+.imp .ising small{display:block;font-size:10px;font-weight:700;color:var(--ink-faint)}
+
+/* mid row: donut + regime card */
+.midrow{display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+.donut-wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.donut-center text{fill:var(--ink)}
+.legend-v{display:flex;flex-direction:column;gap:8px;flex:1;min-width:120px}
+.legend-v .li{display:flex;align-items:center;gap:8px;font-size:12px}
+.legend-v .li .sw{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.legend-v .li .ln{color:var(--ink-soft);flex:1;font-weight:600}
+.legend-v .li b{font-variant-numeric:tabular-nums;font-weight:800;font-size:12.5px}
+
+/* regime recommendation card */
+.regwrap{display:flex;flex-direction:column;gap:10px}
+.regime{position:relative;border:1.5px solid var(--line);border-radius:var(--radius-sm);padding:13px 15px;
+  background:#faf9ff;transition:.2s}
+.regime.win{border:2px solid var(--winner);background:linear-gradient(180deg,#fff,#f5fdf9);
+  box-shadow:0 12px 30px rgba(84,199,159,.14)}
+.regime .r-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.regime .r-name{font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+.regime.win .r-name{color:var(--ink)}
+.regime .r-tax{font-size:24px;font-weight:800;letter-spacing:-1px;margin-top:5px;font-variant-numeric:tabular-nums}
+.regime .r-foot{font-size:10.5px;color:var(--ink-faint);font-weight:700;margin-top:2px}
+.winbadge{font-size:9.5px;font-weight:900;letter-spacing:.4px;
+  background:linear-gradient(135deg,var(--emerald),var(--teal));color:#fff;padding:4px 10px;border-radius:999px;
+  box-shadow:0 6px 14px rgba(84,199,159,.3)}
+.flipcue{font-size:11px;font-weight:800;color:#b45309;background:#fef3c7;border:1px solid #f6e0a8;
+  border-radius:10px;padding:8px 11px;display:none;align-items:center;gap:7px}
+.flipcue.show{display:flex;animation:flipflash .9s ease}
+@keyframes flipflash{0%{transform:scale(.96);background:#fde9b0}100%{transform:scale(1);background:#fef3c7}}
+
+/* restructuring tip (collapsed, low-profile) */
+.tip{margin-top:4px}
+details.tip>summary{list-style:none;cursor:pointer;user-select:none;display:flex;align-items:center;gap:10px;
+  padding:13px 16px;background:rgba(255,255,255,.7);border:1px solid var(--line);border-radius:var(--radius-sm);
+  font-weight:700;font-size:12.5px;color:var(--ink-soft)}
+details.tip>summary::-webkit-details-marker{display:none}
+details.tip>summary .ti{width:26px;height:26px;border-radius:8px;background:#f1eefb;display:grid;place-items:center;
+  color:var(--violet);flex-shrink:0}
+details.tip>summary .caret{margin-left:auto;transition:transform .22s;color:var(--ink-faint)}
+details.tip[open]>summary .caret{transform:rotate(180deg)}
+.tip-body{padding:16px 18px;background:#faf9ff;border:1px dashed var(--line2);border-top:0;
+  border-radius:0 0 var(--radius-sm) var(--radius-sm);margin-top:-2px}
+.tip-body .tt{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.tip-body .tt b{font-size:12.5px;color:var(--ink)}
+.copy-btn{font-size:11px;font-weight:800;color:var(--violet);background:#f5f3ff;border:1px solid #efe9ff;
+  border-radius:999px;padding:6px 13px;cursor:pointer;font-family:var(--sans)}
+.copy-btn.copied{color:#047857;background:#d1fae5;border-color:#a7f3d0}
+.memo-body{font-size:12px;color:var(--ink-soft);line-height:1.65;white-space:pre-line;font-variant-numeric:tabular-nums}
+.memo-body b{color:var(--ink);font-weight:800}
+
+/* footer */
+.foot{text-align:center;font-size:11.5px;color:var(--ink-faint);font-weight:500;margin:26px 4px 6px}
+
+/* floating mobile jump tab */
+.jump{display:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:980px){
+  .optimizer{grid-template-columns:1fr}
+  .midrow{grid-template-columns:1fr}
+  .jump{display:inline-flex;position:fixed;right:16px;bottom:18px;z-index:40;align-items:center;gap:8px;
+    background:linear-gradient(135deg,var(--violet),var(--indigo));color:#fff;font-weight:800;font-size:13px;
+    padding:13px 18px;border-radius:999px;border:0;cursor:pointer;font-family:var(--sans);
+    box-shadow:0 14px 30px rgba(123,120,232,.4);text-decoration:none}
+  .jump .jdot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.8s infinite}
+}
+@media (max-width:560px){
+  body{padding:14px}
+  .row2{grid-template-columns:1fr}
+  .brand h1{font-size:21px}
+  .topbar{padding:16px 18px}
+  .controls,.res-card{padding:18px}
+  .hero .h-big{font-size:34px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- breadcrumb (car-calc chrome sibling) -->
+  <nav class="crumb">
+    <a href="#">Home</a><span class="sep">›</span>
+    <a href="#">Calculators</a><span class="sep">›</span>
+    <span class="here">Salary Optimizer</span>
+  </nav>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Salary &amp; Tax Optimizer</h1>
+        <p>Every lever, both regimes — live as you tune.</p>
+      </div>
+    </div>
+    <div class="head-pills">
+      <span class="ctx-pill">🇮🇳 FY 2025-26</span>
+      <span class="ctx-pill brandmark">Calculate<span>Karo</span></span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </header>
+
+  <!-- intro + mode toggle -->
+  <div class="intro">
+    <div>
+      <h2>Your tax-optimal pay structure</h2>
+      <p>The right panel recomputes the moment you change anything on the left.</p>
+    </div>
+    <div class="modebar" role="tablist" aria-label="Optimizer mode">
+      <button id="mode-auto" class="on" onclick="setMode('auto')">★ Auto-Optimal</button>
+      <button id="mode-whatif" onclick="setMode('whatif')">⚙ Manual What-If</button>
+    </div>
+  </div>
+
+  <!-- ===================== TWO-PANEL ===================== -->
+  <div class="optimizer">
+
+    <!-- ---------- LEFT : CONTROLS ---------- -->
+    <section class="card controls">
+      <div class="panel-head">
+        <div class="chip" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/>
+            <line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/>
+            <line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/>
+            <line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>
+          </svg>
+        </div>
+        <h3>Controls</h3>
+        <small id="modeflag">Auto-Optimal · levers filled to cap</small>
+      </div>
+
+      <!-- base inputs -->
+      <div class="field">
+        <label>Annual CTC <span class="hint">cost to company</span></label>
+        <div class="input-wrap">
+          <span class="sym">₹</span>
+          <input id="ctc" type="number" value="2400000" step="50000" inputmode="numeric" oninput="recompute()" />
+          <span class="suffix" id="ctcLakh">24.0 L</span>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="field">
+          <label>Basic <b id="basicLbl">40%</b></label>
+          <input id="basicPct" type="range" min="30" max="60" value="40" oninput="recompute()" />
+          <div class="lr-cap" style="margin:6px 0 0">Drives EPF, gratuity, HRA &amp; NPS caps</div>
+        </div>
+        <div class="field">
+          <label>HRA <b id="hraLbl">50%</b> <span class="hint">of basic</span></label>
+          <input id="hraPct" type="range" min="0" max="60" value="50" oninput="recompute()" />
+          <div class="lr-cap" style="margin:6px 0 0">Component on the payslip</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Do you pay rent?</label>
+        <div class="choice-grid">
+          <div class="choice on" id="rent-yes" onclick="setRent(true)">🏠 Renting</div>
+          <div class="choice" id="rent-no" onclick="setRent(false)">🔑 Own home</div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field" id="rentRow">
+          <label>Annual rent</label>
+          <div class="input-wrap">
+            <span class="sym">₹</span>
+            <input id="rent" type="number" value="300000" step="10000" inputmode="numeric" oninput="recompute()" />
+            <span class="suffix">/yr</span>
+          </div>
+        </div>
+        <div class="field">
+          <label>City</label>
+          <div class="choice-grid">
+            <div class="choice on" id="metro-yes" onclick="setMetro(true)">Metro</div>
+            <div class="choice" id="metro-no" onclick="setMetro(false)">Non-metro</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" style="margin-bottom:4px">
+        <label>Employer offers NPS 80CCD(2)?</label>
+        <div class="choice-grid">
+          <div class="choice on" id="nps-yes" onclick="setNps(true)">★ Yes</div>
+          <div class="choice" id="nps-no" onclick="setNps(false)">No</div>
+        </div>
+      </div>
+
+      <!-- NPS proactive callout -->
+      <div class="nps-callout">
+        <span class="star">★</span>
+        <div><b>NPS 80CCD(2) is your only lever that works in BOTH regimes.</b>
+        Routing 14% of Basic here cuts tax even when the New regime wins — ask HR to enable it if they haven't.</div>
+      </div>
+
+      <!-- FULL LEVER SET -->
+      <div class="sub-label">Restructuring levers <span class="ln"></span></div>
+
+      <div class="lever-row" data-lever="nps">
+        <div class="lr-top">
+          <span class="lr-name">NPS 80CCD(2)</span>
+          <span class="abadge nps">★ BOTH</span>
+          <span class="lr-val" id="v-nps">₹1,34,400</span>
+        </div>
+        <div class="lr-cap">Employer NPS · cap <b id="cap-nps">₹1,34,400</b> (14% of Basic)</div>
+        <input id="s-nps" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="hra">
+        <div class="lr-top">
+          <span class="lr-name">HRA exemption</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-hra">₹2,04,000</span>
+        </div>
+        <div class="lr-cap">min(HRA, rent−10% basic, 50% basic) · cap <b id="cap-hra">₹2,04,000</b></div>
+        <input id="s-hra" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="c80">
+        <div class="lr-top">
+          <span class="lr-name">Section 80C</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-c80">₹1,50,000</span>
+        </div>
+        <div class="lr-cap">EPF, ELSS, PPF, insurance · cap <b>₹1,50,000</b></div>
+        <input id="s-c80" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="c1b">
+        <div class="lr-top">
+          <span class="lr-name">Section 80CCD(1B)</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-c1b">₹50,000</span>
+        </div>
+        <div class="lr-cap">Self NPS top-up · cap <b>₹50,000</b></div>
+        <input id="s-c1b" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="d80">
+        <div class="lr-top">
+          <span class="lr-name">Section 80D</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-d80">₹50,000</span>
+        </div>
+        <div class="lr-cap">Health premium (self+parents) · cap <b>₹50,000</b></div>
+        <input id="s-d80" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="s24">
+        <div class="lr-top">
+          <span class="lr-name">§24b home-loan interest</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-s24">₹2,00,000</span>
+        </div>
+        <div class="lr-cap">Self-occupied property · cap <b>₹2,00,000</b></div>
+        <input id="s-s24" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+
+      <div class="lever-row" data-lever="meal">
+        <div class="lr-top">
+          <span class="lr-name">Meal coupons</span>
+          <span class="abadge old">✓ OLD-ONLY</span>
+          <span class="lr-val" id="v-meal">₹26,400</span>
+        </div>
+        <div class="lr-cap">₹2,200/mo perquisite · cap <b>₹26,400</b></div>
+        <input id="s-meal" type="range" min="0" max="100" value="100" oninput="recompute()" />
+        <div class="lr-reason"></div>
+      </div>
+    </section>
+
+    <!-- ---------- RIGHT : LIVE RESULTS ---------- -->
+    <section class="results" id="results">
+
+      <!-- take-home hero -->
+      <div class="res-card hero">
+        <div class="h-label">Annual take-home · <span id="heroRegime">New</span> regime</div>
+        <div class="h-big"><span id="takehome">₹19.05</span><span class="u" id="takehomeU">L</span></div>
+        <div class="h-sub">after income tax of <b id="heroTax">₹2.16L</b> · <span id="heroMonthly">₹1.59L</span>/mo in hand</div>
+        <div class="h-row">
+          <span class="h-chip save">↓ saves <b id="heroSaved">₹34,944</b> vs no structuring</span>
+          <span class="h-chip" id="heroLevers">1 lever active in New</span>
+        </div>
+      </div>
+
+      <!-- per-lever impact -->
+      <div class="res-card">
+        <h3>Where the savings come from</h3>
+        <div class="csub" id="impSub">Live attribution for the current structure — recomputes on every change.</div>
+        <div id="impList"><!-- injected --></div>
+      </div>
+
+      <!-- donut + regime recommendation -->
+      <div class="midrow">
+        <div class="res-card">
+          <h3>CTC breakdown</h3>
+          <div class="csub">Where your ₹<span id="donutCtc">24.0L</span> goes</div>
+          <div class="donut-wrap">
+            <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
+              <circle cx="66" cy="66" r="52" fill="none" stroke="#f1eefb" stroke-width="20"/>
+              <circle id="arcTake" cx="66" cy="66" r="52" fill="none" stroke="#54c79f" stroke-width="20"
+                stroke-dasharray="0 327" stroke-dashoffset="0" transform="rotate(-90 66 66)" stroke-linecap="butt"/>
+              <circle id="arcTax" cx="66" cy="66" r="52" fill="none" stroke="#fda4b0" stroke-width="20"
+                stroke-dasharray="0 327" stroke-dashoffset="0" transform="rotate(-90 66 66)" stroke-linecap="butt"/>
+              <circle id="arcEpf" cx="66" cy="66" r="52" fill="none" stroke="#8fd4f5" stroke-width="20"
+                stroke-dasharray="0 327" stroke-dashoffset="0" transform="rotate(-90 66 66)" stroke-linecap="butt"/>
+              <circle id="arcOther" cx="66" cy="66" r="52" fill="none" stroke="#f6c267" stroke-width="20"
+                stroke-dasharray="0 327" stroke-dashoffset="0" transform="rotate(-90 66 66)" stroke-linecap="butt"/>
+              <g class="donut-center" text-anchor="middle">
+                <text x="66" y="62" font-size="11" font-weight="700" fill="#9c98bd">In hand</text>
+                <text x="66" y="82" font-size="19" font-weight="800" id="donutCenter">79%</text>
+              </g>
+            </svg>
+            <div class="legend-v">
+              <div class="li"><span class="sw" style="background:#54c79f"></span><span class="ln">Take-home</span><b id="lgTake">₹19.05L</b></div>
+              <div class="li"><span class="sw" style="background:#fda4b0"></span><span class="ln">Income tax</span><b id="lgTax">₹2.16L</b></div>
+              <div class="li"><span class="sw" style="background:#8fd4f5"></span><span class="ln">EPF (you+employer)</span><b id="lgEpf">₹2.30L</b></div>
+              <div class="li"><span class="sw" style="background:#f6c267"></span><span class="ln">Gratuity + prof. tax</span><b id="lgOther">₹0.49L</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="res-card">
+          <h3>Regime recommendation</h3>
+          <div class="csub">Final tax under each regime at the current structure.</div>
+          <div class="flipcue" id="flipcue">⚡ Winner flipped — <span id="flipText">Old now wins</span></div>
+          <div class="regwrap">
+            <div class="regime win" id="reg-new">
+              <div class="r-top">
+                <span class="r-name">New regime</span>
+                <span class="winbadge" id="badge-new">★ RECOMMENDED</span>
+              </div>
+              <div class="r-tax" id="tax-new">₹2.16L</div>
+              <div class="r-foot" id="foot-new">Only NPS 80CCD(2) applies here</div>
+            </div>
+            <div class="regime" id="reg-old">
+              <div class="r-top">
+                <span class="r-name">Old regime</span>
+                <span class="winbadge" id="badge-old" style="display:none">★ RECOMMENDED</span>
+              </div>
+              <div class="r-tax" id="tax-old">₹2.34L</div>
+              <div class="r-foot" id="foot-old">All 7 levers available</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- collapsed restructuring tip -->
+      <details class="tip">
+        <summary>
+          <span class="ti" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1 2.1h6c0-.8.4-1.6 1-2.1A7 7 0 0 0 12 2z"/></svg>
+          </span>
+          Restructuring tip — copy-ready HR memo
+          <span class="caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="tip-body">
+          <div class="tt"><b>Send this to HR</b>
+            <button class="copy-btn" id="copyBtn" onclick="copyMemo()">Copy memo</button></div>
+          <div class="memo-body" id="memoBody"></div>
+        </div>
+      </details>
+    </section>
+  </div>
+
+  <p class="foot">Planning-grade estimates, India FY2025-26. Not tax advice.</p>
+</div>
+
+<a href="#results" class="jump"><span class="jdot"></span> Results</a>
+
+<script>
+// ---- FY2025-26 engine, mirrored from src/lib/ctc-tax.ts ----
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000};
+const REB={new:{amount:60000,ceiling:1200000},old:{amount:12500,ceiling:500000}};
+function slabTax(t,s){let tax=0,lo=0;for(const[u,r]of s){if(t<=lo)break;tax+=(Math.min(t,u)-lo)*r;lo=u;}return tax;}
+function computeTax(income,regime){const sd=SD[regime];const taxable=Math.max(0,income-sd);
+  const slabs=regime==='new'?NEW_SLABS:OLD_SLABS;const base=slabTax(taxable,slabs);
+  const{amount,ceiling}=REB[regime];const rebate=taxable<=ceiling?Math.min(amount,base):0;
+  let after=base-rebate;
+  if(regime==='new'&&taxable>ceiling){const ex=taxable-ceiling;if(after>ex)after=ex;}
+  const cess=after*0.04;return after+cess;}
+
+// ---- formatting ----
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const lakh=n=>'₹'+(n/100000).toFixed(2)+'L';
+const lakh1=n=>(n/100000).toFixed(1);
+
+// ---- state ----
+let mode='auto'; // 'auto' | 'whatif'
+let renting=true, metro=true, employerNps=true;
+let prevWinner='new';
+const PT=2400;
+
+const $=id=>document.getElementById(id);
+function setMode(m){mode=m;
+  $('mode-auto').classList.toggle('on',m==='auto');
+  $('mode-whatif').classList.toggle('on',m==='whatif');
+  $('modeflag').textContent = m==='auto' ? 'Auto-Optimal · levers filled to cap' : 'Manual What-If · drag any lever';
+  // In auto mode levers snap to cap and lock; what-if unlocks them.
+  ['nps','hra','c80','c1b','d80','s24','meal'].forEach(k=>{
+    const sl=$('s-'+k);
+    if(m==='auto'){sl.value=100;sl.disabled=true;}else{sl.disabled=false;}
+  });
+  recompute();}
+function setRent(v){renting=v;$('rent-yes').classList.toggle('on',v);$('rent-no').classList.toggle('on',!v);
+  $('rentRow').style.opacity=v?'1':'.45';recompute();}
+function setMetro(v){metro=v;$('metro-yes').classList.toggle('on',v);$('metro-no').classList.toggle('on',!v);recompute();}
+function setNps(v){employerNps=v;$('nps-yes').classList.toggle('on',v);$('nps-no').classList.toggle('on',!v);recompute();}
+
+function recompute(){
+  const ctc=+$('ctc').value||0;
+  const basicPct=+$('basicPct').value, hraPct=+$('hraPct').value;
+  $('basicLbl').textContent=basicPct+'%';
+  $('hraLbl').textContent=hraPct+'%';
+  $('ctcLakh').textContent=(ctc/100000).toFixed(1)+' L';
+
+  const basic=ctc*basicPct/100;
+  const hraComp=basic*hraPct/100;
+  const empEPF=basic*0.12, gratuity=basic*0.0481, eeEPF=basic*0.12;
+  const phantom=empEPF+gratuity;
+  const gross=ctc-phantom;
+  const takeBasePreTax=gross-eeEPF-PT;
+
+  const rent=renting?(+$('rent').value||0):0;
+
+  // ---- statutory caps ----
+  const capNps=employerNps?basic*0.14:0;
+  const hraExemptCap=renting?Math.max(0,Math.min(hraComp, rent-0.1*basic, basic*(metro?0.5:0.4))):0;
+  const caps={nps:capNps,hra:hraExemptCap,c80:150000,c1b:50000,d80:50000,s24:200000,meal:26400};
+
+  // ---- chosen allocation (auto = cap; what-if = slider fraction of cap) ----
+  const frac=k=> mode==='auto'?1:(+$('s-'+k).value/100);
+  const alloc={};
+  for(const k in caps) alloc[k]=caps[k]*frac(k);
+
+  // ---- update lever rows (values, caps, muted state, reasons) ----
+  $('cap-nps').textContent=inr(capNps);
+  $('cap-hra').textContent=inr(hraExemptCap);
+  const leverNames={nps:'NPS 80CCD(2)',hra:'HRA exemption',c80:'Section 80C',c1b:'Section 80CCD(1B)',d80:'Section 80D',s24:'§24b interest',meal:'Meal coupons'};
+  for(const k in caps){
+    $('v-'+k).textContent=inr(alloc[k]);
+    const row=document.querySelector('[data-lever="'+k+'"]');
+    const reasonEl=row.querySelector('.lr-reason');
+    let muted=false, reason='';
+    if(k==='nps'){
+      if(!employerNps){muted=true;reason='Inactive — employer does not offer an NPS 80CCD(2) contribution.';}
+    } else {
+      // all others are OLD-only
+      if(winnerCache==='new'){muted=true;reason='Old-regime-only — inactive because New regime wins. Does not reduce your tax here.';}
+      if(k==='hra' && !renting){muted=true;reason='✗ Needs rent paid — you selected "Own home", so HRA exemption is 0.';}
+      if(k==='hra' && renting && winnerCache==='new'){muted=true;reason='Old-regime-only — New wins, so this HRA exemption isn\'t applied.';}
+    }
+    row.classList.toggle('muted',muted);
+    reasonEl.textContent=reason;
+    $('s-'+k).disabled = muted || mode==='auto';
+  }
+
+  // ---- regime tax ----
+  const npsBoth=alloc.nps; // applies in BOTH regimes
+  const taxableNew=Math.max(0,gross-npsBoth);
+  const taxNew=computeTax(taxableNew,'new');
+  const taxNewBaseline=computeTax(gross,'new');
+
+  const oldDeductions=alloc.nps+alloc.hra+alloc.c80+alloc.c1b+alloc.d80+alloc.s24+alloc.meal;
+  const taxableOld=Math.max(0,gross-oldDeductions);
+  const taxOld=computeTax(taxableOld,'old');
+  const taxOldBaseline=computeTax(gross,'old');
+
+  const winner = taxNew<=taxOld ? 'new':'old';
+  const winTax = winner==='new'?taxNew:taxOld;
+  const baseline=Math.min(taxNewBaseline,taxOldBaseline);
+  const taxSaved=Math.max(0,baseline-winTax);
+  const takeHome=takeBasePreTax-winTax;
+
+  // ---- hero ----
+  $('heroRegime').textContent=winner==='new'?'New':'Old';
+  $('takehome').textContent=lakh(takeHome);
+  $('takehomeU').textContent='';
+  $('heroTax').textContent=lakh(winTax);
+  $('heroMonthly').textContent=lakh(takeHome/12);
+  $('heroSaved').textContent=inr(taxSaved);
+  const activeCount = winner==='new' ? (npsBoth>0?1:0)
+    : ['nps','hra','c80','c1b','d80','s24','meal'].filter(k=>alloc[k]>0).length;
+  $('heroLevers').textContent = winner==='new'
+    ? activeCount+' lever active in New' : activeCount+' levers active in Old';
+
+  // ---- donut ----
+  const tax=winTax, epf=empEPF+eeEPF, other=gratuity+PT;
+  const total=ctc;
+  const C=2*Math.PI*52; // ~326.7
+  const seg=(val)=>val/total*C;
+  let off=0;
+  function setArc(id,val){const el=$(id);const len=seg(val);el.setAttribute('stroke-dasharray',len.toFixed(1)+' '+(C-len).toFixed(1));el.setAttribute('stroke-dashoffset',(-off).toFixed(1));off+=len;}
+  off=0;
+  setArc('arcTake',takeHome);setArc('arcTax',tax);setArc('arcEpf',epf);setArc('arcOther',other);
+  $('donutCenter').textContent=Math.round(takeHome/total*100)+'%';
+  $('donutCtc').textContent=(ctc/100000).toFixed(1)+'L';
+  $('lgTake').textContent=lakh(takeHome);
+  $('lgTax').textContent=lakh(tax);
+  $('lgEpf').textContent=lakh(epf);
+  $('lgOther').textContent=lakh(other);
+
+  // ---- per-lever impact (live attribution) ----
+  // Each old lever's value = marginal tax it removes IF old regime is in play; if new wins, show "✗ new".
+  const oldMarginal=(deduction,otherDeductions)=>{
+    const withL=computeTax(Math.max(0,gross-otherDeductions-deduction),'old');
+    const without=computeTax(Math.max(0,gross-otherDeductions),'old');
+    return Math.max(0,without-withL);
+  };
+  const impSpec=[
+    {k:'nps',name:'NPS 80CCD(2)',both:true},
+    {k:'hra',name:'HRA exemption',both:false},
+    {k:'c80',name:'Section 80C',both:false},
+    {k:'c1b',name:'Section 80CCD(1B)',both:false},
+    {k:'d80',name:'Section 80D',both:false},
+    {k:'s24',name:'§24b home interest',both:false},
+    {k:'meal',name:'Meal coupons',both:false},
+  ];
+  let html='';
+  for(const it of impSpec){
+    let on,sing,why;
+    if(it.both){
+      const nw=computeTax(gross,'new'); const ww=computeTax(Math.max(0,gross-alloc.nps),'new');
+      const save=Math.max(0,nw-ww);
+      on = alloc.nps>0;
+      sing = on ? '+'+inr(save)+'<small>tax saved · '+(winner==='new'?'New':'Old')+'</small>' : '<small>off</small>';
+      why = alloc.nps>0 ? 'Applies in BOTH regimes — your only universal lever' : (employerNps?'Set to ₹0':'Employer doesn\'t offer it');
+    } else {
+      const others=oldDeductions-alloc[it.k];
+      const save=oldMarginal(alloc[it.k],others);
+      if(winner==='new'){
+        on=false;
+        sing = alloc[it.k]>0 ? '✗ new <small>saves '+inr(save)+' in Old</small>' : '✗ new <small>—</small>';
+        if(it.k==='hra'&&!renting){ why='Needs rent — you own your home (✗ / ₹0)'; }
+        else { why='Old-regime-only — inactive, New wins'; }
+      } else {
+        on = alloc[it.k]>0;
+        sing = on ? '+'+inr(save)+'<small>tax saved · Old</small>' : '<small>off</small>';
+        if(it.k==='hra'&&!renting){ on=false; sing='✗ <small>own home — ₹0</small>'; why='Needs rent — you own your home'; }
+        else { why = on?'Filled to cap '+inr(alloc[it.k]):'Set to ₹0'; }
+      }
+    }
+    html+='<div class="imp '+(on?'on':'off')+'">'
+      +'<div class="icheck">'+(on?'✓':'•')+'</div>'
+      +'<div class="itext"><div class="iname">'+it.name+'</div><div class="iwhy">'+why+'</div></div>'
+      +'<div class="ising">'+sing+'</div></div>';
+  }
+  $('impList').innerHTML=html;
+  $('impSub').textContent = winner==='new'
+    ? 'New regime wins — only NPS 80CCD(2) reduces tax. Old-only levers show what they’d save in Old.'
+    : 'Old regime wins — every filled lever below is reducing your tax live.';
+
+  // ---- regime cards + winner badge + flip cue ----
+  $('tax-new').textContent=lakh(taxNew);
+  $('tax-old').textContent=lakh(taxOld);
+  $('reg-new').classList.toggle('win',winner==='new');
+  $('reg-old').classList.toggle('win',winner==='old');
+  $('badge-new').style.display=winner==='new'?'inline-block':'none';
+  $('badge-old').style.display=winner==='old'?'inline-block':'none';
+  $('foot-new').textContent = employerNps?'Only NPS 80CCD(2) applies here':'No levers apply (NPS not offered)';
+  $('foot-old').textContent = 'All '+(employerNps?7:6)+' levers available · '+inr(taxNewBaseline>taxOldBaseline?(taxNewBaseline-taxNew):(taxNew-taxOld));
+
+  if(winner!==prevWinner){
+    const fc=$('flipcue');
+    $('flipText').textContent = winner==='old'?'Old now wins — old-only levers are live':'New now wins — old-only levers go muted';
+    fc.classList.remove('show'); void fc.offsetWidth; fc.classList.add('show');
+    setTimeout(()=>fc.classList.remove('show'),3200);
+  }
+  prevWinner=winner; winnerCache=winner;
+
+  // ---- HR memo ----
+  buildMemo(winner,taxNew,taxOld,taxSaved,alloc,employerNps);
+}
+
+let winnerCache='new';
+function buildMemo(winner,taxNew,taxOld,saved,alloc,empNps){
+  const L=[];
+  L.push('Recommended tax regime: <b>'+(winner==='new'?'New':'Old')+' regime</b>.');
+  L.push('Estimated annual tax saving from this structure: <b>'+inr(saved)+'</b> (New ₹'+Math.round(taxNew).toLocaleString('en-IN')+' vs Old ₹'+Math.round(taxOld).toLocaleString('en-IN')+').');
+  if(alloc.nps>0) L.push('Please structure my NPS employer contribution under Section 80CCD(2) at <b>'+inr(alloc.nps)+'/yr</b> (14% of Basic) — applies in BOTH regimes.');
+  else if(!empNps) L.push('Ask HR whether an NPS 80CCD(2) employer contribution is available — if yes, route 14% of Basic there to save more.');
+  if(winner==='old'){
+    if(alloc.hra>0) L.push('Claim HRA exemption of <b>'+inr(alloc.hra)+'/yr</b> against rent paid.');
+    if(alloc.c80>0) L.push('Fill Section 80C to '+inr(alloc.c80)+' and 80CCD(1B) to '+inr(alloc.c1b)+'.');
+    if(alloc.s24>0) L.push('Declare home-loan interest under §24b up to '+inr(alloc.s24)+'.');
+    if(alloc.meal>0) L.push('Add meal coupons up to '+inr(alloc.meal)+'/yr.');
+  } else {
+    L.push('Old-regime-only levers (HRA, 80C, 80CCD(1B), 80D, §24b, meal coupons) are NOT applied — the New regime is cheaper at this income.');
+  }
+  $('memoBody').innerHTML=L.join('\n');
+}
+function copyMemo(){
+  const txt=$('memoBody').innerText;
+  const b=$('copyBtn');
+  navigator.clipboard?.writeText(txt).then(()=>{b.textContent='Copied ✓';b.classList.add('copied');setTimeout(()=>{b.textContent='Copy memo';b.classList.remove('copied');},1800);})
+    .catch(()=>{b.textContent='Select & copy';});
+}
+
+// init
+setMode('auto');
+</script>
+</body>
+</html>
