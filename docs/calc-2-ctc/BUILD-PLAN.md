@@ -1,5 +1,12 @@
 # Build Plan — Calc-2 Salary & Tax Optimizer (G1: H2 single-page progressive)
 
+> **STATUS: SHIPPED 2026-06-19.** All phases done. Engine + UI built (150 tests, tsc clean,
+> build green), independent review fixes applied (honest tax-saved vs cheaper baseline; §87A
+> marginal relief; employerNps wired; honest lever count), deployed to `/var/www/calculatekaro`
+> on the Hostinger VPS (tar-over-ssh), and browser-verified LIVE on https://calculatekaro.in
+> through Cloudflare (₹34,944 saved, 1 of 7 levers, New-regime winner). Open (owner-gated):
+> wire the dogfood feedback loop (needs a GitHub remote — external publish, owner's call).
+
 G1 design APPROVED 2026-06-19: **H2 — single-page progressive** (mockup
 `docs/calc-2-ctc/hybrid-2-progressive.html`). Spec: `VALUE-AND-USE-CASES.md`.
 Gating: design was the owner's gate; **build → verify → deploy are autonomous.**
