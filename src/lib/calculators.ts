@@ -1,7 +1,7 @@
 /**
  * Catalogue of CalculateKaro calculators — drives the home-grid landing and the
- * "Calculators" mega-dropdown. Only "car" is live today; the rest are seeded as
- * "soon" so the shell is ready as each calculator ships. Adding a calculator =
+ * "Calculators" mega-dropdown. "car" and "salary" are live; the rest are seeded
+ * as "soon" so the shell is ready as each calculator ships. Adding a calculator =
  * one entry here (plus its view).
  */
 
@@ -21,7 +21,7 @@ export const CALCULATORS: CalcEntry[] = [
   { id: "home-loan", name: "Home Loan", icon: "🏠", category: "Loans", blurb: "EMI, prepayment & tax-benefit planner.", live: false },
   { id: "rent-vs-buy", name: "Rent vs Buy", icon: "🔁", category: "Loans", blurb: "Should you rent or buy a home?", live: false },
   { id: "sip", name: "SIP", icon: "📈", category: "Investing", blurb: "Mutual-fund SIP growth & goal planner.", live: false },
-  { id: "income-tax", name: "Income Tax", icon: "🧾", category: "Tax", blurb: "Old vs new regime, FY 2025-26.", live: false },
+  { id: "salary", name: "Salary & Tax Optimizer", icon: "🧾", category: "Tax", blurb: "Tax-optimal CTC structure + HR memo, old vs new regime, FY 2025-26.", live: true },
   { id: "credit-card", name: "Credit Card", icon: "💳", category: "Loans", blurb: "Interest & minimum-due trap calculator.", live: false },
 ];
 

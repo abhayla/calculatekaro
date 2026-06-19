@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#9c7bf0" />
+<title>Salary & Tax Optimizer — Mockup A (Result-First) | CalculateKaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ===========================================================================
+   Mockup A — "Result-First / Hero" for Calc-2 Salary & Tax Optimizer.
+   Tokens, radial-gradient bg, card aesthetic and accents are lifted from the
+   live CalculateKaro app (src/styles/dashboard.css + round2.css) so this
+   mockup reads as native to the product. Static / hardcoded demo numbers.
+   =========================================================================== */
+:root {
+  --bg: #f3f6ff;
+  --ink: #1a1442;
+  --ink-soft: #5c5980;
+  --ink-faint: #9c98bd;
+  --card: #ffffff;
+  --line: #ece9fb;
+  --line2: #ddd8f5;
+
+  --violet: #9c7bf0;
+  --indigo: #7b78e8;
+  --pink: #ef9bc8;
+  --coral: #fda4b0;
+  --teal: #5fc9bd;
+  --emerald: #54c79f;
+  --amber: #f6c267;
+  --sky: #8fd4f5;
+  --winner: #54c79f;
+
+  --shadow-sm: 0 2px 10px rgba(124, 110, 200, 0.05);
+  --shadow-md: 0 12px 32px rgba(124, 110, 200, 0.09);
+  --shadow-lg: 0 22px 55px rgba(124, 110, 200, 0.12);
+  --radius: 20px;
+  --radius-sm: 14px;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background:
+    radial-gradient(1100px 600px at 8% -8%, #fbeef5 0%, rgba(251, 238, 245, 0) 55%),
+    radial-gradient(1000px 620px at 100% 0%, #eaf5fd 0%, rgba(234, 245, 253, 0) 55%),
+    radial-gradient(900px 700px at 50% 115%, #eefbf5 0%, rgba(238, 251, 245, 0) 55%),
+    var(--bg);
+  min-height: 100vh;
+  padding: 26px;
+  line-height: 1.45;
+}
+.num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "tnum" 1, "lnum" 1; letter-spacing: -0.01em; }
+.shell { max-width: 1080px; margin: 0 auto; }
+
+/* ---------- top nav (CalculateKaro shell) ---------- */
+.cknav {
+  display: flex; align-items: center; gap: 16px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius);
+  padding: 14px 22px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+.cklogo { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+.cklogo b { color: var(--violet); }
+.live {
+  margin-left: auto;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+  color: #047857; font-weight: 700; font-size: 12.5px;
+  padding: 8px 15px; border-radius: 999px; border: 1px solid #a7f3d0;
+}
+.live .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--emerald); animation: pulse 1.8s infinite; }
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+.crumb { font-size: 12.5px; color: var(--ink-faint); font-weight: 700; margin: 2px 4px 14px; }
+.crumb b { color: var(--ink-soft); }
+
+/* ---------- page intro ---------- */
+.intro h1 { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; margin: 0 2px 4px; }
+.intro p { color: var(--ink-soft); font-weight: 500; margin: 0 2px 18px; font-size: 14px; }
+
+/* ---------- input row ---------- */
+.input-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm);
+  padding: 18px 20px; margin-bottom: 18px;
+}
+.input-row { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: 14px; align-items: end; }
+.fld > label { display: block; font-size: 11.5px; font-weight: 700; color: var(--ink-soft); margin-bottom: 7px; }
+.input-wrap {
+  display: flex; align-items: center; gap: 8px;
+  background: #f8f8ff; border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.input-wrap:focus-within { border-color: var(--violet); background: #fff; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.12); }
+.input-wrap .sym { color: var(--ink-faint); font-weight: 700; font-size: 15px; }
+.input-wrap input, .input-wrap select {
+  border: 0; background: transparent; outline: none; width: 100%;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.01em;
+  font-size: 17px; font-weight: 700; color: var(--ink); font-family: var(--sans);
+}
+.input-wrap select { cursor: pointer; font-size: 15px; }
+/* NPS toggle */
+.nps-toggle { display: flex; flex-direction: column; gap: 7px; }
+.switch { display: inline-flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; }
+.switch input { display: none; }
+.track-sw { width: 44px; height: 25px; border-radius: 999px; background: var(--line2); position: relative; transition: background .2s; flex: none; }
+.track-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,.18); transition: transform .2s; }
+.switch input:checked + .track-sw { background: linear-gradient(135deg, var(--violet), var(--indigo)); }
+.switch input:checked + .track-sw::after { transform: translateX(19px); }
+.switch .lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- HERO result ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  border-radius: var(--radius); padding: 30px 32px; margin-bottom: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f7f4ff 55%, #f0fdf8 100%);
+  border: 2px solid var(--winner);
+  box-shadow: 0 22px 55px rgba(84, 199, 159, 0.16);
+}
+.hero::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--violet), var(--emerald)); }
+.hero-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.regime-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: .3px; padding: 6px 13px; border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(84, 199, 159, 0.32);
+}
+.hero-eyebrow { font-size: 11.5px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink-faint); }
+.hero-amount { font-size: 52px; font-weight: 900; letter-spacing: -2px; margin: 6px 0 2px; line-height: 1; }
+.hero-amount .cur { color: var(--emerald); }
+.hero-amount .yr { font-size: 18px; color: var(--ink-faint); font-weight: 700; margin-left: 6px; letter-spacing: 0; }
+.hero-sub { color: var(--ink-soft); font-weight: 600; font-size: 14px; }
+.hero-sub b { color: var(--ink); }
+.hero-stats { display: flex; gap: 26px; flex-wrap: wrap; margin: 18px 0 4px; }
+.hstat .hk { font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--ink-faint); font-weight: 800; }
+.hstat .hv { font-size: 19px; font-weight: 800; margin-top: 3px; letter-spacing: -.4px; }
+.hstat .hv.g { color: var(--emerald); }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer;
+  border-radius: var(--radius-sm); font-weight: 800; font-size: 14.5px; padding: 14px 24px;
+  font-family: var(--sans); letter-spacing: .2px; transition: transform .14s, box-shadow .14s;
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: linear-gradient(135deg, var(--violet), var(--indigo)); color: #fff; box-shadow: 0 10px 24px rgba(156, 123, 240, 0.32); }
+.btn-primary.on { background: linear-gradient(135deg, var(--emerald), var(--teal)); box-shadow: 0 10px 24px rgba(84, 199, 159, 0.32); }
+.btn-secondary { background: #f5f3ff; color: var(--violet); border: 1px solid #efe9ff; }
+.btn-secondary.on { background: var(--violet); color: #fff; }
+
+/* allocation chips under hero */
+.alloc { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--line2); }
+.achip { font-size: 12px; font-weight: 700; background: #f5f7ff; border: 1px solid #e6ebff; border-radius: 10px; padding: 8px 12px; color: var(--ink-soft); }
+.achip b { color: var(--violet); }
+.achip.g { background: #ecfdf5; border-color: #bbf3da; } .achip.g b { color: #047857; }
+
+/* ---------- section title ---------- */
+.sec-title { display: flex; align-items: center; gap: 12px; margin: 4px 2px 14px; }
+.sec-title h3 { font-size: 16px; font-weight: 800; letter-spacing: -.3px; }
+.sec-title small { color: var(--ink-faint); font-size: 11.5px; font-weight: 600; }
+.sec-title .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line2), transparent); }
+
+/* ---------- rebate-cliff callout ---------- */
+.cliff {
+  display: flex; gap: 14px; align-items: flex-start;
+  background: #fef6e3; border: 1px solid #f6e0a8; border-radius: var(--radius);
+  padding: 16px 18px; margin-bottom: 18px;
+}
+.cliff .ic { font-size: 24px; line-height: 1; flex: none; }
+.cliff h4 { font-size: 14px; font-weight: 800; color: #92722a; margin-bottom: 3px; }
+.cliff p { font-size: 12.5px; color: #7a6328; font-weight: 600; }
+.cliff p b { color: #92722a; }
+
+/* ---------- regime compare cards ---------- */
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 22px; }
+.rcard {
+  position: relative; overflow: hidden; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow-sm); transition: transform .18s, box-shadow .18s;
+}
+.rcard:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.rcard.win { border: 2px solid var(--winner); background: linear-gradient(180deg, #fff, #f5fdf9); box-shadow: 0 18px 44px rgba(84, 199, 159, 0.16); }
+.rcard .bar { position: absolute; top: 0; left: 0; right: 0; height: 5px; }
+.rcard.r-old .bar { background: linear-gradient(90deg, var(--sky), var(--indigo)); }
+.rcard.r-new .bar { background: linear-gradient(90deg, #87dcbf, var(--emerald)); }
+.rcard .rtag { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .3px; padding: 5px 11px; border-radius: 999px; }
+.r-old .rtag { background: #e0f2fe; color: #0369a1; }
+.r-new .rtag { background: #d1fae5; color: #047857; }
+.rcard h4 { margin: 13px 0 1px; font-size: 13px; font-weight: 800; color: var(--ink-soft); }
+.rcard .sml { font-size: 11.5px; color: var(--ink-faint); font-weight: 600; }
+.rcard .big { font-size: 30px; font-weight: 800; margin-top: 12px; letter-spacing: -1px; }
+.rcard .big .u { font-size: 15px; color: var(--ink-faint); font-weight: 700; }
+.rcard .delta { margin-top: 7px; font-size: 12px; font-weight: 800; }
+.delta.best { color: var(--emerald); } .delta.up { color: var(--coral); }
+.best-badge {
+  position: absolute; top: 16px; right: 16px;
+  background: linear-gradient(135deg, var(--emerald), var(--teal)); color: #fff;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .5px; padding: 5px 11px; border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(84, 199, 159, 0.32);
+}
+
+/* ---------- EXPLORE / what-if levers ---------- */
+.explore { margin-bottom: 22px; }
+.explore.hidden { display: none; }
+.lever-card {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 20px; margin-bottom: 14px;
+}
+.lever {
+  display: grid; grid-template-columns: 1fr 220px 130px; gap: 16px; align-items: center;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.lever:last-child { border-bottom: 0; }
+.lever .lname { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.lever .lcap { font-size: 11px; font-weight: 600; color: var(--ink-faint); margin-top: 2px; }
+.lever .lcap .reg { display: inline-block; margin-left: 6px; font-size: 9.5px; font-weight: 800; letter-spacing: .3px; padding: 2px 7px; border-radius: 999px; vertical-align: middle; }
+.reg.both { background: #f5f3ff; color: var(--violet); }
+.reg.old { background: #e0f2fe; color: #0369a1; }
+.slider-wrap { display: flex; flex-direction: column; gap: 6px; }
+input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px;
+  background: var(--line2); outline: none; cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--violet); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(124, 110, 200, 0.4); cursor: pointer;
+}
+input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--violet); border: 3px solid #fff; box-shadow: 0 2px 8px rgba(124, 110, 200, 0.4); cursor: pointer; }
+.slider-meta { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; color: var(--ink-faint); }
+.slider-meta .cur-val { color: var(--ink); }
+.lresult { text-align: right; }
+.lresult .saved { font-size: 16px; font-weight: 800; color: var(--emerald); font-variant-numeric: tabular-nums; }
+.lresult .vsopt { font-size: 11px; font-weight: 700; margin-top: 3px; }
+.vsopt.gap { color: var(--coral); } .vsopt.maxed { color: var(--emerald); }
+.explore-foot { font-size: 12px; color: var(--ink-soft); font-weight: 600; background: #faf9ff; border-radius: 12px; padding: 12px 14px; margin-top: 4px; }
+.explore-foot b { color: var(--violet); }
+
+/* ---------- HR memo card ---------- */
+.memo {
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 22px;
+}
+.memo-head { display: flex; align-items: center; gap: 11px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.memo-head .chip { width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, var(--pink), var(--violet)); display: grid; place-items: center; color: #fff; font-size: 17px; }
+.memo-head h3 { font-size: 15px; font-weight: 800; }
+.memo-head .copy { margin-left: auto; }
+.memo-body { padding: 20px; }
+.memo-body pre {
+  font-family: var(--sans); white-space: pre-wrap; font-size: 13px; line-height: 1.7;
+  color: var(--ink); background: #faf9ff; border: 1px dashed var(--line2);
+  border-radius: var(--radius-sm); padding: 18px 20px; font-variant-numeric: tabular-nums;
+}
+.memo-body pre b { font-weight: 800; color: var(--ink); }
+.btn-copy { background: #f5f3ff; color: var(--violet); border: 1px solid #efe9ff; border-radius: 10px; font-weight: 800; font-size: 12.5px; padding: 8px 14px; cursor: pointer; font-family: var(--sans); }
+.btn-copy.copied { background: #d1fae5; color: #047857; border-color: #a7f3d0; }
+
+/* ---------- footer ---------- */
+.foot { text-align: center; font-size: 11.5px; color: var(--ink-faint); font-weight: 500; padding: 14px 8px 4px; line-height: 1.6; }
+.foot b { color: var(--ink-soft); font-weight: 700; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 820px) {
+  .input-row { grid-template-columns: 1fr 1fr; }
+  .input-row .nps-toggle { grid-column: 1 / -1; }
+  .input-row .fld-cta { grid-column: 1 / -1; }
+  .compare { grid-template-columns: 1fr; }
+  .lever { grid-template-columns: 1fr 130px; grid-template-areas: "name result" "slider slider"; row-gap: 12px; }
+  .lever .lmeta { grid-area: name; } .lever .slider-wrap { grid-area: slider; } .lever .lresult { grid-area: result; }
+}
+@media (max-width: 560px) {
+  body { padding: 14px; }
+  .input-row { grid-template-columns: 1fr; }
+  .hero { padding: 24px 20px; }
+  .hero-amount { font-size: 40px; }
+  .hero-actions .btn { flex: 1; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- top nav -->
+  <nav class="cknav">
+    <span class="cklogo">Calculate<b>Karo</b></span>
+    <span class="live"><span class="dot"></span> FY2025-26 engine</span>
+  </nav>
+
+  <div class="crumb"><b>Calculators</b> &nbsp;›&nbsp; Salary &amp; Tax Optimizer</div>
+
+  <!-- intro -->
+  <div class="intro">
+    <h1>Salary &amp; Tax Optimizer</h1>
+    <p>Enter your CTC and a couple of details — we compute the tax-optimal salary structure, the winning regime, and a memo you can hand to HR.</p>
+  </div>
+
+  <!-- input row -->
+  <div class="input-card">
+    <div class="input-row">
+      <div class="fld">
+        <label>Gross CTC (annual)</label>
+        <div class="input-wrap"><span class="sym">₹</span><input type="text" value="24,00,000" inputmode="numeric" /><span class="sym" style="font-size:12px">/yr</span></div>
+      </div>
+      <div class="fld">
+        <label>City</label>
+        <div class="input-wrap">
+          <select>
+            <option>Bengaluru (Metro)</option>
+            <option>Mumbai (Metro)</option>
+            <option>Delhi (Metro)</option>
+            <option>Pune (Non-metro)</option>
+            <option>Other (Non-metro)</option>
+          </select>
+        </div>
+      </div>
+      <div class="fld">
+        <label>Monthly rent</label>
+        <div class="input-wrap"><span class="sym">₹</span><input type="text" value="45,000" inputmode="numeric" /><span class="sym" style="font-size:12px">/mo</span></div>
+      </div>
+      <div class="fld nps-toggle">
+        <label>Employer supports NPS?</label>
+        <label class="switch">
+          <input type="checkbox" checked />
+          <span class="track-sw"></span>
+          <span class="lbl">Yes — 80CCD(2)</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO result -->
+  <div class="hero">
+    <div class="hero-top">
+      <span class="regime-badge">★ Old regime wins</span>
+      <span class="hero-eyebrow">Your maximum legal tax saving</span>
+    </div>
+    <div class="hero-amount num">You can save <span class="cur">₹2,18,400</span><span class="yr">in FY2025-26</span></div>
+    <div class="hero-sub">vs an unstructured CTC on the <b>New regime</b> default. We filled every eligible lever to its statutory cap.</div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="hk">Take-home / yr</div><div class="hv num">₹18,46,200</div></div>
+      <div class="hstat"><div class="hk">Tax after optimize</div><div class="hv g num">₹3,11,500</div></div>
+      <div class="hstat"><div class="hk">Effective rate</div><div class="hv num">12.98%</div></div>
+      <div class="hstat"><div class="hk">Phantom CTC</div><div class="hv num">₹1,42,000</div></div>
+    </div>
+
+    <div class="alloc">
+      <span class="achip g">Basic <b>₹9,60,000</b></span>
+      <span class="achip">HRA <b>₹4,80,000</b></span>
+      <span class="achip g">NPS 80CCD(2) <b>₹1,34,400</b></span>
+      <span class="achip">Car-lease <b>₹2,40,000</b></span>
+      <span class="achip">80C <b>₹1,50,000</b></span>
+      <span class="achip">80D <b>₹50,000</b></span>
+      <span class="achip">LTA + meal <b>₹52,400</b></span>
+    </div>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary on" id="optimizeBtn">⚡ Optimized — max saving applied</button>
+      <button class="btn btn-secondary" id="exploreBtn">🔬 Explore / what-if</button>
+    </div>
+  </div>
+
+  <!-- rebate cliff aha -->
+  <div class="cliff">
+    <span class="ic">⚠️</span>
+    <div>
+      <h4>The ₹12.75L rebate cliff</h4>
+      <p>On the New regime, a salaried taxpayer pays <b>zero tax up to ₹12.75L</b> (₹60k 87A rebate + ₹75k standard deduction). Cross it by even ₹1 and you can owe <b>~₹60,000</b>. If your taxable income lands just above, restructuring to duck under the line is often the single biggest win.</p>
+    </div>
+  </div>
+
+  <!-- regime compare -->
+  <div class="sec-title">
+    <h3>Old vs New regime</h3><small>at your optimized structure</small>
+    <span class="line"></span>
+  </div>
+  <div class="compare">
+    <div class="rcard r-old win">
+      <span class="bar"></span>
+      <span class="best-badge">WINNER</span>
+      <span class="rtag">Old regime</span>
+      <h4>Total tax payable</h4>
+      <div class="sml">all old-only levers in play</div>
+      <div class="big num">₹3,11,500<span class="u"></span></div>
+      <div class="delta best">▼ ₹2,18,400 less tax than new</div>
+    </div>
+    <div class="rcard r-new">
+      <span class="bar"></span>
+      <span class="rtag">New regime</span>
+      <h4>Total tax payable</h4>
+      <div class="sml">only 80CCD(2) survives here</div>
+      <div class="big num">₹5,29,900<span class="u"></span></div>
+      <div class="delta up">▲ ₹2,18,400 more tax</div>
+    </div>
+  </div>
+
+  <!-- EXPLORE / what-if (hidden until toggled) -->
+  <div class="explore hidden" id="explorePanel">
+    <div class="sec-title">
+      <h3>🔬 Explore — tune each lever</h3><small>caps enforced · live ₹ saved · delta vs optimal</small>
+      <span class="line"></span>
+    </div>
+    <div class="lever-card">
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">NPS — employer 80CCD(2)</div>
+          <div class="lcap">Cap: 14% of Basic = ₹1,34,400<span class="reg both">BOTH</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="134400" value="134400" data-cap="134400" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹1,34,400</span><span>₹1.34L</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹40,320</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">Car-lease perquisite</div>
+          <div class="lcap">Perq ₹2,400/mo taxable vs ₹20k real rental<span class="reg both">BOTH</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="240000" value="240000" data-cap="240000" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹2,40,000</span><span>₹2.4L</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹63,360</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">HRA exemption (rent route)</div>
+          <div class="lcap">min(HRA, rent−10% Basic, 50% Basic)<span class="reg old">OLD</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="480000" value="384000" data-cap="480000" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹3,84,000</span><span>₹4.8L</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹1,15,200</div><div class="vsopt gap">−₹28,800 vs optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">80D — medical insurance</div>
+          <div class="lcap">Cap: ₹25k self + ₹25k parents<span class="reg old">OLD</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="50000" value="50000" data-cap="50000" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹50,000</span><span>₹50k</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹15,000</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">80C — EPF / PPF / ELSS</div>
+          <div class="lcap">Cap: ₹1,50,000<span class="reg old">OLD</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="150000" value="150000" data-cap="150000" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹1,50,000</span><span>₹1.5L</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹45,000</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">LTA — leave travel</div>
+          <div class="lcap">Economy fare, 2 trips / 4-yr block<span class="reg old">OLD</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="26000" value="26000" data-cap="26000" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹26,000</span><span>₹26k</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹7,800</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+      <div class="lever">
+        <div class="lmeta">
+          <div class="lname">Meal coupons</div>
+          <div class="lcap">Cap: ₹26,400/yr (₹50/meal)<span class="reg old">OLD</span></div>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="26400" value="26400" data-cap="26400" data-rate="0.30" />
+          <div class="slider-meta"><span>₹0</span><span class="cur-val num">₹26,400</span><span>₹26.4k</span></div>
+        </div>
+        <div class="lresult"><div class="saved num">+₹7,920</div><div class="vsopt maxed">✓ at optimal</div></div>
+      </div>
+
+    </div>
+    <div class="explore-foot">Every slider is capped at its statutory limit — you can't enter an illegal value. <b>Drag HRA back to the cap</b> to recover the ₹28,800 gap and return to the provably-optimal structure.</div>
+  </div>
+
+  <!-- HR memo -->
+  <div class="memo">
+    <div class="memo-head">
+      <span class="chip">✉</span>
+      <h3>HR restructuring memo</h3>
+      <span class="copy"><button class="btn-copy" id="copyMemo">Copy memo</button></span>
+    </div>
+    <div class="memo-body">
+<pre id="memoText">Subject: Salary restructuring request — FY2025-26
+
+Hi <b>[HR]</b>,
+
+I'd like to restructure my CTC of <b>₹24,00,000</b> to the following tax-optimal
+components for FY2025-26. This keeps total CTC unchanged:
+
+  • Basic                       ₹9,60,000   (40% of CTC)
+  • HRA                         ₹4,80,000   (50% of Basic)
+  • Employer NPS 80CCD(2)       ₹1,34,400   (14% of Basic)
+  • Car-lease perquisite        ₹2,40,000   (₹2,400/mo perq value)
+  • LTA                            ₹26,000
+  • Meal coupons                   ₹26,400
+  • Balance as special allowance
+
+With my own 80C (₹1,50,000) and 80D (₹50,000), this puts me on the
+<b>Old regime</b>, saving <b>₹2,18,400</b> in tax vs an unstructured CTC.
+
+Happy to share the full working. Thank you!</pre>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <div class="foot">
+    <b>Planning-grade estimates, India FY2025-26. Not tax advice.</b><br />
+    Figures are illustrative. Confirm eligibility and caps with a qualified advisor before acting.
+  </div>
+
+</div>
+
+<script>
+  // Explore / what-if reveal toggle
+  var exploreBtn = document.getElementById('exploreBtn');
+  var explorePanel = document.getElementById('explorePanel');
+  exploreBtn.addEventListener('click', function () {
+    var open = explorePanel.classList.toggle('hidden') === false;
+    exploreBtn.classList.toggle('on', open);
+    if (open) explorePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Indian-format helper
+  function inr(n) {
+    n = Math.round(n);
+    var s = String(n), last3 = s.slice(-3), rest = s.slice(0, -3);
+    if (rest) last3 = ',' + last3;
+    rest = rest.replace(/\B(?=(\d{2})+(?!\d))/g, ',');
+    return '₹' + rest + last3;
+  }
+
+  // Live lever demo: dragging a slider updates its current value + ₹ saved + vs-optimal delta
+  document.querySelectorAll('.lever input[type=range]').forEach(function (sl) {
+    var lever = sl.closest('.lever');
+    var curEl = lever.querySelector('.cur-val');
+    var savedEl = lever.querySelector('.saved');
+    var vsEl = lever.querySelector('.vsopt');
+    var cap = +sl.dataset.cap, rate = +sl.dataset.rate;
+    sl.addEventListener('input', function () {
+      var v = +sl.value;
+      curEl.textContent = inr(v);
+      savedEl.textContent = '+' + inr(v * rate);
+      var gap = cap - v;
+      if (gap <= 0) { vsEl.textContent = '✓ at optimal'; vsEl.className = 'vsopt maxed'; }
+      else { vsEl.textContent = '−' + inr(gap * rate) + ' vs optimal'; vsEl.className = 'vsopt gap'; }
+    });
+  });
+
+  // Copy memo
+  var copyBtn = document.getElementById('copyMemo');
+  copyBtn.addEventListener('click', function () {
+    var txt = document.getElementById('memoText').innerText;
+    navigator.clipboard && navigator.clipboard.writeText(txt);
+    copyBtn.textContent = '✓ Copied'; copyBtn.classList.add('copied');
+    setTimeout(function () { copyBtn.textContent = 'Copy memo'; copyBtn.classList.remove('copied'); }, 1800);
+  });
+</script>
+</body>
+</html>
