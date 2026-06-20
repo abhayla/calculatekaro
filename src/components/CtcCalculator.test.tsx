@@ -1,174 +1,138 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, screen, cleanup, fireEvent, within } from "@testing-library/react";
 import { CtcCalculator } from "./CtcCalculator";
+import {
+  computeTax,
+  decomposeCTC,
+  optimize,
+  slabBreakdown,
+  leverCaps,
+  STANDARD_DEDUCTION,
+  DEFAULT_INPUTS,
+  type Inputs,
+  type IntakeAnswers,
+} from "../lib/ctc-tax";
 
 afterEach(cleanup);
 
 const noop = () => {};
 
-/** A button inside a given yes/no group (data-q). */
-const ynButton = (group: string, label: "Yes" | "No") => {
-  const row = document.querySelector(`.yn[data-q="${group}"]`) as HTMLElement;
-  return within(row).getByRole("button", { name: label });
-};
+/** Parse a grouped INR string ("₹2,20,000") back to a number. */
+const parseInr = (s: string) => Number((s ?? "").replace(/[^0-9]/g, ""));
 
-describe("CtcCalculator — R4 novice-first view", () => {
-  it("renders the optimizer title and the plain-English headline answer first", () => {
+/** A profile chip toggle button by its data-q group. */
+const chip = (q: string) =>
+  document.querySelector(`.choice[data-q="${q}"]`) as HTMLButtonElement;
+
+describe("CtcCalculator — R8 professional view", () => {
+  it("renders the optimizer title, a monthly take-home figure, and the cheaper-regime name", () => {
     render(<CtcCalculator onNavigate={noop} />);
     expect(screen.getByText("Salary & Tax Optimizer")).toBeInTheDocument();
-    const headline = screen.getByTestId("headline");
-    expect(headline.textContent).toMatch(/take-home/i);
-    expect(screen.getByTestId("hl-take").textContent ?? "").toMatch(/₹/);
-    expect(screen.getByTestId("hl-best").textContent ?? "").toMatch(/regime/i);
+    // KPI: monthly take-home shows a real ₹ figure.
+    expect(screen.getByTestId("kpi-take").textContent ?? "").toMatch(/₹[\d,]/);
+    // KPI: the cheaper regime is named.
+    expect(screen.getByTestId("kpi-regime").textContent ?? "").toMatch(/regime/i);
   });
 
-  it("opens with the regime explainer expanded by default", () => {
+  it("renders all 8 sections (profile → FAQ)", () => {
     const { container } = render(<CtcCalculator onNavigate={noop} />);
-    const explainer = container.querySelector("details.explainer") as HTMLDetailsElement;
-    expect(explainer).not.toBeNull();
-    expect(explainer.open).toBe(true);
-    expect(explainer.textContent).toMatch(/two tax systems/i);
-  });
-
-  it("renders one teaching card per lever — none of them red/blocked", () => {
-    const { container } = render(<CtcCalculator onNavigate={noop} />);
-    const grid = screen.getByTestId("levers-grid");
-    const cards = grid.querySelectorAll(".tcard");
-    expect(cards.length).toBeGreaterThanOrEqual(6);
-    // EXPLAIN-DON'T-BLOCK: every card spells out What / Why / You.
-    for (const card of Array.from(cards)) {
-      expect(card.textContent).toMatch(/What/);
-      expect(card.textContent).toMatch(/Why/);
+    const ids = ["profile", "results", "breakup", "tax", "regime", "improve", "deductions", "faq"];
+    for (const id of ids) {
+      expect(container.querySelector(`#${id}`)).not.toBeNull();
     }
-    // No card uses an error/danger styling class.
-    expect(container.querySelector(".tcard.error, .tcard.danger, .tcard.red")).toBeNull();
   });
 
-  it("for the default fresh-grad profile, shows the 'completely normal' reassurance", () => {
+  it("the slab table per-row tax sums to the engine's slab base tax (reconciliation)", () => {
     render(<CtcCalculator onNavigate={noop} />);
-    expect(screen.getByTestId("reassure").textContent ?? "").toMatch(/completely normal/i);
+    const table = screen.getByTestId("slab-table");
+    // Sum every per-row Tax cell.
+    const rowTaxCells = within(table).getAllByTestId("slab-tax");
+    const rowSum = rowTaxCells.reduce((a, el) => a + parseInr(el.textContent ?? "0"), 0);
+    // The engine's authoritative base tax printed in the total row.
+    const baseTax = parseInr(screen.getByTestId("slab-base-tax").textContent ?? "0");
+    expect(rowSum).toBe(baseTax);
+    expect(baseTax).toBeGreaterThan(0); // default ₹22L CTC is taxable
+
+    // Cross-check against the engine directly for the default profile.
+    const inputs: Inputs = {
+      ...DEFAULT_INPUTS,
+      basicPct: 40,
+      hraPct: 50,
+      annualRent: 0,
+      metro: true,
+      professionalTax: 2_400,
+      employerNps: true,
+    };
+    const answers: IntakeAnswers = { payRent: false, homeLoan: false, invests: false, employerNps: true };
+    const decomp = decomposeCTC(2_200_000, inputs);
+    const result = optimize(2_200_000, inputs, answers);
+    const npsAmt = leverCaps(decomp.basic, "new").nps80CCD2;
+    const taxable = Math.max(0, decomp.grossSalary - npsAmt - STANDARD_DEDUCTION[result.winningRegime]);
+    const engineBase = computeTax(taxable, result.winningRegime, { salaried: false }).baseTax;
+    const slabSum = slabBreakdown(taxable, result.winningRegime).reduce((a, r) => a + r.taxForSlab, 0);
+    expect(slabSum).toBe(engineBase);
+    expect(baseTax).toBe(Math.round(engineBase));
   });
 
-  it("answering 'Yes' to rent turns the HRA teaching card on (was off)", () => {
-    const { container } = render(<CtcCalculator onNavigate={noop} />);
-
-    const hraOff = screen.getByTestId("tcard-hra");
-    expect(hraOff.className).toContain("tcard");
-    expect(hraOff.className).not.toContain("on");
-
-    fireEvent.click(ynButton("rent", "Yes"));
-
-    expect(screen.getByTestId("tcard-hra").className).toContain("on");
-    // A rent-amount field appears once they say Yes.
-    expect(container.querySelector('input[aria-label="Annual rent"]')).not.toBeNull();
-  });
-
-  it("the 'Show full breakdown' toggle reveals the expert lever-map + build-up tables", () => {
+  it("the CTC breakup total equals the entered CTC", () => {
     render(<CtcCalculator onNavigate={noop} />);
-    expect(screen.queryByTestId("expert-panel")).toBeNull();
+    expect(parseInr(screen.getByTestId("breakup-total").textContent ?? "")).toBe(2_200_000);
 
-    fireEvent.click(screen.getByTestId("expert-toggle"));
-    const panel = screen.getByTestId("expert-panel");
-    expect(panel).toBeInTheDocument();
-    expect(panel.querySelector("table.lm")).not.toBeNull(); // lever map
-    expect(panel.querySelector("table.cmp")).not.toBeNull(); // old-vs-new build-up
-
-    fireEvent.click(screen.getByTestId("expert-toggle"));
-    expect(screen.queryByTestId("expert-panel")).toBeNull();
-  });
-
-  it("recomputes the winning regime from the live engine when answers change", () => {
-    render(<CtcCalculator onNavigate={noop} />);
-    // Fresh grad at ₹14L: New wins.
-    expect(screen.getByTestId("hl-best").textContent ?? "").toMatch(/New regime/i);
-
-    // Push CTC up and turn on rent + investments → old-regime levers can win.
+    // Change the CTC and re-check the breakup still sums exactly.
     const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    fireEvent.change(ctcInput, { target: { value: "2500000" } });
-    fireEvent.click(ynButton("rent", "Yes"));
-    fireEvent.click(ynButton("invest", "Yes"));
-    fireEvent.click(ynButton("loan", "Yes"));
-    // The headline still names a regime (engine-driven), proving recompute.
-    expect(screen.getByTestId("hl-best").textContent ?? "").toMatch(/regime/i);
+    fireEvent.change(ctcInput, { target: { value: "1500000" } });
+    expect(parseInr(screen.getByTestId("breakup-total").textContent ?? "")).toBe(1_500_000);
   });
 
-  it("when the employer offers no NPS, the NPS card tells the user to ask HR", () => {
+  it("toggling the rent profile chip recomputes (engine-driven) without error", () => {
     render(<CtcCalculator onNavigate={noop} />);
-    fireEvent.click(ynButton("nps", "No"));
-    const nps = screen.getByTestId("tcard-nps");
-    expect(nps.textContent ?? "").toMatch(/ask hr/i);
-    expect(nps.className).not.toContain("star");
+    const regimeBefore = screen.getByTestId("kpi-regime").textContent ?? "";
+    expect(regimeBefore).toMatch(/regime/i);
+
+    fireEvent.click(chip("rent"));
+    // Rent amount field appears once rent is on.
+    expect(document.querySelector('input[aria-label="Annual rent"]')).not.toBeNull();
+    // Still renders a regime name + a valid breakup total after recompute.
+    expect(screen.getByTestId("kpi-regime").textContent ?? "").toMatch(/regime/i);
+    expect(parseInr(screen.getByTestId("breakup-total").textContent ?? "")).toBe(2_200_000);
+
+    // Toggle invests + loan too — engine must keep recomputing cleanly.
+    fireEvent.click(chip("invest"));
+    fireEvent.click(chip("loan"));
+    expect(screen.getByTestId("why-text").textContent ?? "").toMatch(/save/i);
   });
 
-  it("shows the 'Ask HR about NPS' tile when the lever is actionable (default ₹14L, NPS saves tax)", () => {
+  it("the deduction matrix Old/New bottom line equals the engine taxOld / taxNew", () => {
     render(<CtcCalculator onNavigate={noop} />);
-    // Default novice at ₹14L with employer NPS on: NPS saves real tax → tile shown.
-    expect(screen.getByTestId("nps-tile").textContent ?? "").toMatch(/Ask HR about NPS/i);
+    const inputs: Inputs = {
+      ...DEFAULT_INPUTS,
+      basicPct: 40,
+      hraPct: 50,
+      annualRent: 0,
+      metro: true,
+      professionalTax: 2_400,
+      employerNps: true,
+    };
+    const answers: IntakeAnswers = { payRent: false, homeLoan: false, invests: false, employerNps: true };
+    const result = optimize(2_200_000, inputs, answers);
+    const subtotal = screen.getByTestId("lever-map").querySelector("tr.subtotal") as HTMLElement;
+    const cells = subtotal.querySelectorAll("td");
+    expect(parseInr(cells[2].textContent ?? "")).toBe(Math.round(result.taxOld));
+    expect(parseInr(cells[3].textContent ?? "")).toBe(Math.round(result.taxNew));
   });
 
-  it("hides the NPS tile when employer NPS is on but it saves nothing (tax already nil)", () => {
+  it("a zero CTC shows a neutral ₹0 take-home, never a negative figure", () => {
     render(<CtcCalculator onNavigate={noop} />);
     const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    // At ₹8L the rebate already zeroes the tax, so NPS saves nothing → not actionable.
-    fireEvent.change(ctcInput, { target: { value: "800000" } });
-    expect(screen.queryByTestId("nps-tile")).toBeNull();
-  });
-
-  it("shows the NPS tile (ask HR to set it up) whenever the employer does NOT offer NPS", () => {
-    render(<CtcCalculator onNavigate={noop} />);
-    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    fireEvent.change(ctcInput, { target: { value: "800000" } });
-    // Even at a nil-tax salary, turning employer NPS off makes "ask HR" actionable.
-    fireEvent.click(ynButton("nps", "No"));
-    expect(screen.getByTestId("nps-tile").textContent ?? "").toMatch(/ask hr to set it up/i);
+    fireEvent.change(ctcInput, { target: { value: "0" } });
+    const take = screen.getByTestId("kpi-take").textContent ?? "";
+    expect(take).toMatch(/₹0/);
+    expect(take).not.toMatch(/-|−/);
   });
 
   it("shows the planning-grade footer disclaimer", () => {
     render(<CtcCalculator onNavigate={noop} />);
-    expect(screen.getByText(/Planning-grade estimates, India FY2025-26\. Not tax advice\./i)).toBeInTheDocument();
-  });
-
-  it("a no-deductions novice at ₹25L sees the HONEST Old tax (~₹4.7L), not the maxed ₹3.25L figure", () => {
-    render(<CtcCalculator onNavigate={noop} />);
-    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    fireEvent.change(ctcInput, { target: { value: "2500000" } });
-    // Novice default: no rent/loan/invest, employer NPS on. New must still win.
-    expect(screen.getByTestId("hl-best").textContent ?? "").toMatch(/New regime/i);
-    // The "why" comparison prints the answer-aware Old tax — ~₹4.7L, NOT ~₹3.25L.
-    const why = screen.getByTestId("why-text").textContent ?? "";
-    expect(why).toMatch(/4,7[0-9],[0-9]{3}/); // ₹4,7x,xxx — the honest Old figure
-    expect(why).not.toMatch(/3,2[0-9],[0-9]{3}/); // not the understated maxed figure
-  });
-
-  it("expert build-up rows reconcile to the printed Old bottom line (single engine source)", () => {
-    render(<CtcCalculator onNavigate={noop} />);
-    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    fireEvent.change(ctcInput, { target: { value: "2500000" } });
-    fireEvent.click(screen.getByTestId("expert-toggle"));
-
-    const panel = screen.getByTestId("expert-panel");
-    const parseInr = (s: string) => Number(s.replace(/[^0-9]/g, ""));
-
-    // Old build-up table: taxable × slabs − rebate + cess must equal the printed total.
-    const cmp = panel.querySelector("table.cmp") as HTMLElement;
-    const rowAfterRebate = within(cmp)
-      .getByText(/§87A rebate/i)
-      .closest("tr") as HTMLElement;
-    const beforeRebate = within(cmp).getByText(/Tax before rebate/i).closest("tr") as HTMLElement;
-    const cessRow = within(cmp).getByText(/health & education cess/i).closest("tr") as HTMLElement;
-    const totalRow = within(cmp).getByText(/^Tax payable$/i).closest("tr") as HTMLElement;
-
-    const oldCol = (tr: HTMLElement) => parseInr((tr.children[1] as HTMLElement).textContent ?? "0");
-    const reconstructed = oldCol(beforeRebate) - oldCol(rowAfterRebate) + oldCol(cessRow);
-    expect(reconstructed).toBeCloseTo(oldCol(totalRow), -1); // rows sum to the bottom line
-  });
-
-  it("an empty / zero CTC shows a neutral ₹0 take-home, never a negative figure", () => {
-    render(<CtcCalculator onNavigate={noop} />);
-    const ctcInput = screen.getByLabelText("Annual salary (CTC)") as HTMLInputElement;
-    fireEvent.change(ctcInput, { target: { value: "0" } });
-    const take = screen.getByTestId("hl-take").textContent ?? "";
-    expect(take).toMatch(/₹0/);
-    expect(take).not.toMatch(/-|−/); // no negative sign
+    expect(screen.getByTestId("ctc-foot").textContent ?? "").toMatch(/Not tax advice/i);
+    expect(screen.getByText(/Planning-grade estimates for India FY 2025-26/i)).toBeInTheDocument();
   });
 });
