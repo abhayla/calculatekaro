@@ -118,3 +118,14 @@ The `.claude/` directory contains 97 skills, 23 agents, and 29 rules for Claude 
 <!-- These are auto-filled by bootstrap: -->
 Synced from: abhayla/claude-best-practices (none)
 Last sync: 2026-06-17T10:33:03.790892+00:00
+
+
+## Learnings routing — dogfood → hub feedback loop
+
+This app is enrolled in the claude-best-practices hub feedback loop (`config/repos.yml`,
+`share_synthesized: true` + this repo .claude/synthesis-config.yml `allow_hub_sharing: true`).
+Route every learning per the hub learnings-routing.md split: **GENERIC** learnings
+(process/tooling/craft, true for any project) flow **hub-ward** via committed
+`.claude/learnings.json` + `/contribute-practice` + `/synthesize-hub`; **PRODUCT-SPECIFIC**
+learnings (CTC/tax domain, this app schema/UI) **stay local**. Telemetry flows hub-ward via
+the hub aggregate_telemetry.py reading the committed learnings file.
