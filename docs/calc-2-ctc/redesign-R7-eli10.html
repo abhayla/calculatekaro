@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salary Optimizer — R7 "explain like I'm 10"</title>
+<style>
+  /* R7 (round 2) — rebuilt from a real 10-year-old's feedback:
+     define "tax" first · show "out of every ₹100" with a 100-coin picture +
+     a happy face so the kid knows it's GOOD · hide the scary number-grid behind
+     a button · no "lakh / CTC / regime / deduct" in the kid screen. */
+  :root{
+    --ink:#0f172a;--ink-soft:#475569;--ink-faint:#94a3b8;--line:#e9ecf2;--line2:#dfe3ec;
+    --keep:#10b981;--tax:#f43f5e;--save:#6366f1;
+    --s0:#cbd5e1;--s5:#34d399;--s10:#38bdf8;--s15:#818cf8;--s20:#fbbf24;--s25:#fb7185;--s30:#ef4444;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;padding:24px 24px 70px;line-height:1.5}
+  .shell{max-width:740px;margin:0 auto}
+  .crumb{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-bottom:14px}.crumb b{color:var(--ink-soft)}
+  .topbar{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:16px}
+  .logo{width:46px;height:46px;border-radius:13px;background:#eef2ff;color:var(--save);display:grid;place-items:center;font-size:24px}
+  .topbar h1{font-size:20px;font-weight:800;letter-spacing:-.3px}
+  .topbar p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:14px}
+
+  /* what is tax — define first */
+  .whatis{background:linear-gradient(135deg,#fff7ed,#fffbeb);border:1px solid #fde2b8;display:flex;gap:14px;align-items:center}
+  .whatis .e{font-size:34px;line-height:1;flex:0 0 auto}
+  .whatis .t{font-size:14.5px;font-weight:700;color:#7c4a03;line-height:1.55}
+  .whatis .t b{color:#5a3702}
+
+  /* salary input */
+  .ask label{font-size:15px;font-weight:800;color:var(--ink);display:block;margin-bottom:3px}
+  .ask .sublabel{font-size:13px;font-weight:600;color:var(--ink-faint);display:block;margin-bottom:11px}
+  .input-wrap{display:flex;align-items:center;gap:10px;background:#f8fafc;border:2px solid var(--line2);border-radius:14px;padding:13px 17px;max-width:430px}
+  .input-wrap:focus-within{border-color:var(--save);background:#fff;box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+  .input-wrap .sym{color:var(--ink-faint);font-weight:800;font-size:21px}
+  .input-wrap input{border:0;background:transparent;outline:none;width:100%;font-size:22px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+  .input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:13px;white-space:nowrap}
+
+  .inote{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-top:9px}
+  .paychip{display:inline-block;margin-top:10px;background:#eef2ff;border:1px solid #c7d2fe;color:#4338ca;font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px}
+  .paychip b{font-weight:900}
+
+  /* THE 100-COIN ANSWER */
+  .answer{background:linear-gradient(180deg,#f3fdf8,#fff);border:2px solid #bbf3da}
+  .answer .lead{font-size:17px;font-weight:800;margin-bottom:13px}
+  .answer .lead b{color:var(--ink)}
+  /* big bold coin-count trio (the hero — read the number, don't count dots) */
+  .bigstats{display:flex;gap:11px}
+  .bs{flex:1;border-radius:14px;padding:14px 8px;text-align:center;border:1.5px solid}
+  .bs .ic{font-size:22px;line-height:1}
+  .bs b{display:block;font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1;margin-top:5px}
+  .bs span{display:block;font-size:12px;font-weight:800;margin-top:4px;letter-spacing:.2px}
+  .bs.keep{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+  .bs.save{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
+  .bs.tax{background:#fff1f2;border-color:#fecdd3;color:#be123c}
+  .coins{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin:16px 0 0}
+  .coin{aspect-ratio:1;border-radius:50%}
+  .coin.keep{background:var(--keep)}.coin.save{background:var(--save)}.coin.tax{background:var(--tax)}
+  .happy{display:flex;align-items:center;gap:10px;background:#dcfce7;border:1px solid #a7f3d0;border-radius:12px;padding:11px 14px;margin-top:14px}
+  .happy .hf{font-size:26px;line-height:1}
+  .happy .ht{font-size:14px;font-weight:800;color:#065f46}
+
+  .h2{font-size:18px;font-weight:800;margin-bottom:3px;display:flex;align-items:center;gap:9px}
+  .h2 .e{font-size:21px}
+  .hsub{font-size:13.5px;color:var(--ink-soft);font-weight:600;margin-bottom:15px}
+
+  /* 3 jars */
+  .buckets{display:flex;flex-direction:column;gap:11px}
+  .bk{display:flex;align-items:center;gap:13px}
+  .bk .face{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;flex:0 0 auto}
+  .bk.keep .face{background:#dcfce7}.bk.tax .face{background:#ffe4e6}.bk.save .face{background:#e0e7ff}
+  .bk .barwrap{flex:1}
+  .bk .toprow{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:5px}
+  .bk .nm{font-size:14px;font-weight:800}.bk .nm small{display:block;font-size:12px;font-weight:600;color:var(--ink-faint)}
+  .bk .amt{text-align:right;white-space:nowrap}
+  .bk .amt .big{font-size:17px;font-weight:900}
+  .bk .amt small{display:block;font-size:11.5px;font-weight:700;color:var(--ink-faint)}
+  .bk.keep .amt{color:var(--keep)}.bk.tax .amt{color:var(--tax)}.bk.save .amt{color:var(--save)}
+  .bk .track{height:15px;background:#f1f5f9;border-radius:8px;overflow:hidden}
+  .bk .fill{height:100%;border-radius:8px;transition:width .4s}
+  .bk.keep .fill{background:var(--keep)}.bk.tax .fill{background:var(--tax)}.bk.save .fill{background:var(--save)}
+
+  /* why this much tax — BIG short answer + a picture; numbers hidden behind a button */
+  .whybig{font-size:16.5px;color:var(--ink);font-weight:700;line-height:1.6;margin-bottom:14px}
+  .whybig b{font-weight:900}
+  .choco{display:flex;height:54px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .choco .seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14.5px;font-weight:900;min-width:0;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+  .chocokey{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;font-weight:800;color:var(--ink-soft);margin-top:9px}
+  details.math{margin-top:14px;border:1.5px solid var(--line2);border-radius:13px;overflow:hidden}
+  details.math>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 16px;font-weight:800;font-size:13.5px;color:var(--save);background:#f5f6ff}
+  details.math>summary::-webkit-details-marker{display:none}
+  details.math>summary .cr{margin-left:auto;color:var(--ink-faint);transition:transform .2s}
+  details.math[open]>summary .cr{transform:rotate(180deg)}
+  .math-body{padding:14px 16px}
+  .stairs{display:flex;flex-direction:column;gap:7px}
+  .step{display:flex;align-items:center;gap:11px}
+  .step .layer{flex:0 0 auto;width:176px;display:flex;align-items:center;gap:8px}
+  .step .sw{width:16px;height:16px;border-radius:5px;flex:0 0 auto}
+  .step .lr{font-size:12.5px;font-weight:800}.step .lr small{display:block;font-size:11px;font-weight:600;color:var(--ink-faint)}
+  .step .tag{flex:1;display:flex;align-items:center;gap:9px;justify-content:space-between}
+  .step .ratepill{font-size:11.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#f1f5f9;color:var(--ink-soft);white-space:nowrap}
+  .step .ratepill.free{background:#dcfce7;color:#047857}
+  .step .tx{font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}.step .tx.free{color:var(--keep)}
+  .total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:11px;border-top:2px solid var(--ink)}
+  .total .l{font-size:13px;font-weight:800}.total .v{font-size:18px;font-weight:900;color:var(--tax);font-variant-numeric:tabular-nums}
+
+  /* one tip — short */
+  .tip{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(135deg,#f0fdf8,#ecfdf5);border:1px solid #a7f3d0;border-radius:14px;padding:15px 17px}
+  .tip .ic{font-size:28px;line-height:1;flex:0 0 auto}
+  .tip .tt{font-size:14.5px;font-weight:800;color:#065f46;margin-bottom:3px}
+  .tip .tb{font-size:13.5px;font-weight:600;color:#047857;line-height:1.6}.tip .tb b{color:#065f46}
+
+  /* grown-up details */
+  details.grown{border:1px solid var(--line2);border-radius:14px;background:#fafbff;overflow:hidden;margin-bottom:14px}
+  details.grown>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:11px;padding:15px 18px;font-weight:800;font-size:14px;color:var(--ink)}
+  details.grown>summary::-webkit-details-marker{display:none}
+  details.grown>summary .gi{width:30px;height:30px;border-radius:9px;background:#e0e7ff;color:var(--save);display:grid;place-items:center;font-size:15px}
+  details.grown>summary .cr{margin-left:auto;color:var(--ink-faint);transition:transform .2s}
+  details.grown[open]>summary .cr{transform:rotate(180deg)}
+  .grown-body{padding:2px 18px 18px;font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.65}
+  .grown-body p{margin-bottom:9px}.grown-body b{color:var(--ink)}
+  .mini-note{font-size:11.5px;color:var(--ink-faint);margin-top:6px}
+  .foot{text-align:center;padding:14px;font-size:12px;color:var(--ink-faint);font-weight:600}
+  @media(max-width:560px){.step .layer{width:140px}.coins{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumb"><b>Calculators</b> › My Salary, Explained</div>
+
+  <header class="topbar">
+    <div class="logo">🧮</div>
+    <div><h1>My Pay, Explained Simply</h1>
+      <p>Type how much your job pays. See where every rupee goes — in plain words.</p></div>
+  </header>
+
+  <!-- WHAT IS TAX (define first) -->
+  <section class="card whatis">
+    <span class="e">🏫</span>
+    <div class="t">First, what is <b>tax</b>? Tax is a small part of everyone's money that goes to the <b>government</b> — the people who run our country. They use it to build <b>roads, schools, hospitals</b> and to keep everyone safe. 🛣️🏥</div>
+  </section>
+
+  <!-- salary input -->
+  <section class="card ask">
+    <label for="ctc">How much will your job pay you in one year? 💼</label>
+    <span class="sublabel">It's the big number on your job offer letter.</span>
+    <div class="input-wrap"><span class="sym">₹</span>
+      <input id="ctc" inputmode="numeric" value="22,00,000" aria-label="Yearly pay"/>
+      <span class="suffix">in a year</span></div>
+    <div class="paychip">≈ <b id="payChip">22 lakh</b> a year 🪙</div>
+    <div class="inote">💰 <b>₹</b> means <b>rupees</b> (the money we use in India). <span id="payWords"></span> You don't need to understand this big number — just look at the <b>100 coins</b> below 👇</div>
+  </section>
+
+  <!-- 100-COIN ANSWER -->
+  <section class="card answer">
+    <div class="lead">Imagine your pay as <b>100 gold coins</b>. Out of those 100 coins:</div>
+    <div class="bigstats">
+      <div class="bs keep"><span class="ic">😀</span><b id="cKeep">78</b><span>COINS YOU KEEP</span></div>
+      <div class="bs save"><span class="ic">🐷</span><b id="cSave">14</b><span>COINS SAVED</span></div>
+      <div class="bs tax"><span class="ic">🏛️</span><b id="cTax">8</b><span>COINS TAX</span></div>
+    </div>
+    <div class="coins" id="coins"></div>
+    <div class="happy"><span class="hf">😀</span><span class="ht" id="happyText">Good news — you keep almost all your coins! Only a few go to tax.</span></div>
+  </section>
+
+  <!-- 3 JARS -->
+  <section class="card">
+    <div class="h2"><span class="e">🪙</span> The three jars (in rupees)</div>
+    <div class="hsub">The same three parts, now shown as real money for the whole year.</div>
+    <div class="buckets">
+      <div class="bk keep"><div class="face">😀</div>
+        <div class="barwrap"><div class="toprow"><span class="nm">Money you keep<small>lands in your bank — to spend &amp; save</small></span><span class="amt"><span class="big" id="bKeepC">78 coins</span><small id="bKeep">₹17,66,000</small></span></div>
+          <div class="track"><div class="fill" id="fKeep"></div></div></div></div>
+      <div class="bk save"><div class="face">🐷</div>
+        <div class="barwrap"><div class="toprow"><span class="nm">Money saved for later<small>your office + you keep this for when you're old</small></span><span class="amt"><span class="big" id="bSaveC">14 coins</span><small id="bSave">₹3,77,000</small></span></div>
+          <div class="track"><div class="fill" id="fSave"></div></div></div></div>
+      <div class="bk tax"><div class="face">🏛️</div>
+        <div class="barwrap"><div class="toprow"><span class="nm">Tax — money for the country<small>roads, schools, hospitals, safety</small></span><span class="amt"><span class="big" id="bTaxC">8 coins</span><small id="bTax">₹1,77,000</small></span></div>
+          <div class="track"><div class="fill" id="fTax"></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- WHY THIS MUCH TAX -->
+  <section class="card">
+    <div class="h2"><span class="e">🍫</span> Why is the tax this much?</div>
+    <div class="hsub">Here's the simple idea — the grown-up numbers are hidden until you want them.</div>
+    <div class="whybig">Your pay is like a <b>chocolate bar</b> 🍫. The <b>first part is FREE</b> — no tax! Only the <b>top parts</b> pay a little tax. That's why the tax stays small.</div>
+    <div class="choco" id="choco"></div>
+    <div class="chocokey"><span>👈 the big start is free or cheap</span><span>only the top pays more 👉</span></div>
+    <details class="math">
+      <summary>🔢 Tap to see the grown-up math (the layers and their numbers) <span class="cr">▾</span></summary>
+      <div class="math-body">
+        <div class="stairs" id="stairs"></div>
+        <div class="total"><span class="l">Add up all the layers → your tax for the year</span><span class="v" id="stairTotal">₹1,77,605</span></div>
+        <div class="mini-note" id="stairNote"></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ONE TIP -->
+  <section class="card" style="border-color:#a7f3d0">
+    <div class="tip"><span class="ic">🎁</span>
+      <div><div class="tt">One smart move</div>
+        <div class="tb">Ask your office to put a little of your pay into a <b>savings box for when you're old</b> (a piggy bank 🐷). It does two good things: your <b>tax gets smaller</b>, and you <b>save more money for later</b>. <span id="tipSave"></span></div></div>
+    </div>
+  </section>
+
+  <!-- GROWN-UP DETAILS -->
+  <details class="grown">
+    <summary><span class="gi">🤓</span> Grown-up details (the real tax rules &amp; words) <span class="cr">▾</span></summary>
+    <div class="grown-body">
+      <p><b>The two tax plans.</b> India lets you pick one of two rule-sets — the <b>New plan</b> (lower rates, nothing to prove) or the <b>Old plan</b> (higher rates, but you can subtract rent, savings and insurance first). This tool checks both and keeps the cheaper one. Right now the <b id="gWin">New</b> plan is cheaper: <b id="gWinTax">₹1,77,605</b> vs <b id="gLoseTax">₹3,91,208</b> the other way.</p>
+      <p><b>The exact steps (called “slabs”).</b> New plan: ₹0–4 lakh nil · ₹4–8 lakh 5% · ₹8–12 lakh 10% · ₹12–16 lakh 15% · ₹16–20 lakh 20% · ₹20–24 lakh 25% · above ₹24 lakh 30%. A ₹75,000 “standard deduction” comes off first; a ₹60,000 rebate (Section 87A) makes tax zero up to ₹12 lakh; a 4% “cess” is added; very high pay also pays a “surcharge”.</p>
+      <p><b>The piggy bank (NPS, Section 80CCD(2)).</b> Your employer can route up to 14% of your Basic pay into NPS — it lowers taxable income in <b>both</b> plans. Other breaks (rent/HRA, 80C investments, 80D health insurance, home-loan interest §24b) only count in the Old plan.</p>
+      <p class="mini-note">The full slab table, the lever map and the manual what-if explorer live in the expert view. This page keeps the first screen simple on purpose.</p>
+    </div>
+  </details>
+
+  <div class="foot">🔒 Friendly estimates for India, this year. Not official tax advice.</div>
+</div>
+
+<script>
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000},REB={new:{a:60000,c:1200000},old:{a:12500,c:500000}};
+const RATE_COLOR={'0':'var(--s0)','0.05':'var(--s5)','0.1':'var(--s10)','0.15':'var(--s15)','0.2':'var(--s20)','0.25':'var(--s25)','0.3':'var(--s30)'};
+const colorFor=r=>RATE_COLOR[String(r)]||'var(--s0)';
+const slab=(t,s)=>{let x=0,lo=0;for(const[u,r]of s){if(t<=lo)break;x+=(Math.min(t,u)-lo)*r;lo=u;}return x;};
+function slabRows(t,reg){const s=reg==='new'?NEW_SLABS:OLD_SLABS;const o=[];let lo=0;for(const[u,r]of s){if(t<=lo)break;const inc=Math.min(t,u)-lo;o.push({lo,hi:u,r,inc,tax:inc*r});lo=u;}return o;}
+function computeTax(income,reg,sal=true){const sd=sal?SD[reg]:0,taxable=Math.max(0,income-sd),base=slab(taxable,reg==='new'?NEW_SLABS:OLD_SLABS);const{a,c}=REB[reg];const reb=taxable<=c?Math.min(a,base):0;let after=base-reb;if(reg==='new'&&taxable>c){const ex=taxable-c;if(after>ex)after=ex;}const cess=after*.04;return{taxable,base,rebate:reb,cess,total:after+cess};}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+// kid-friendly money: NO "lakh" — plain grouped rupees, rounded to a friendly thousand
+const inrK=n=>'₹'+(Math.round(n/1000)*1000).toLocaleString('en-IN');
+const lakhWord=n=>{const a=Math.abs(n);if(a>=1e7)return '₹'+(n/1e7).toFixed(2)+' crore';if(a>=1e5)return '₹'+(n/1e5).toFixed(2)+' lakh';return inr(n);};
+function parseNum(s){return parseInt(String(s).replace(/[^0-9]/g,''),10)||0;}
+// say a big pay in kid words, teaching "lakh/crore" instead of assuming it
+function payInWords(n){if(n>=1e7){const c=n/1e7;return (Number.isInteger(c)?c:c.toFixed(1))+' crore';}if(n>=1e5)return Math.round(n/1e5)+' lakh';return Math.round(n).toLocaleString('en-IN');}
+
+const st={ctc:2200000,basicPct:40,pt:2400,nps:true};
+function model(){
+  const ctc=st.ctc,basic=ctc*st.basicPct/100,phantom=basic*.12+basic*.0481,gross=ctc-phantom;
+  const nps=st.nps?basic*.14:0;
+  const tNew=computeTax(Math.max(0,gross-nps),'new'),tNewBase=computeTax(gross,'new');
+  const tOld=computeTax(Math.max(0,gross-nps),'old');
+  const win=tNew.total<=tOld.total?'new':'old',winTax=Math.min(tNew.total,tOld.total);
+  const npsSave=Math.max(0,tNewBase.total-tNew.total);
+  const savings=basic*.12+basic*.12+basic*.0481+nps;     // both EPF + gratuity + NPS
+  const keep=Math.max(0,gross-basic*.12-st.pt-winTax);    // take-home cash
+  const taxableFinal=Math.max(0,gross-nps-SD[win]);
+  return {ctc,gross,nps,tNew,tOld,win,winTax,npsSave,savings,keep,taxableFinal};
+}
+function render(){
+  const r=model();
+  // teach the big pay number in kid words ("lakh" = one hundred thousand)
+  document.getElementById('payChip').textContent = r.ctc>=1e5 ? payInWords(r.ctc) : inr(r.ctc);
+  document.getElementById('payWords').innerHTML = r.ctc>=1e5
+    ? `A “lakh” is just a big amount (one hundred thousand).`
+    : ``;
+  // coins out of 100 (of the whole yearly pay)
+  const whole=Math.max(r.ctc,1);
+  let tc=Math.round(r.winTax/whole*100), sc=Math.round(r.savings/whole*100);
+  if(tc<0)tc=0; if(sc<0)sc=0; if(tc+sc>100){sc=Math.max(0,100-tc);}
+  let kc=100-tc-sc;
+  document.getElementById('cKeep').textContent=kc;
+  document.getElementById('cSave').textContent=sc;
+  document.getElementById('cTax').textContent=tc;
+  // 100 coin dots
+  const coins=document.getElementById('coins'); coins.innerHTML='';
+  for(let i=0;i<100;i++){const cls=i<kc?'keep':i<kc+sc?'save':'tax';coins.insertAdjacentHTML('beforeend',`<span class="coin ${cls}"></span>`);}
+  document.getElementById('happyText').textContent= tc<=10
+    ? `Good news — you keep almost all your coins! Only ${tc} go to tax.`
+    : tc<=20 ? `Nice — you keep most of your coins. ${tc} go to tax.`
+    : `You keep ${kc} coins; ${tc} go to tax because your pay is high.`;
+  // jars — coin count is the BIG number, rupees are small fine print (no "lakh")
+  const jar=(coinBigId,rupeeSmallId,fillId,val,coinCount)=>{
+    document.getElementById(coinBigId).textContent=`${coinCount} coin${coinCount===1?'':'s'}`;
+    document.getElementById(rupeeSmallId).textContent=inrK(val);
+    document.getElementById(fillId).style.width=Math.max(2,val/whole*100)+'%';};
+  jar('bKeepC','bKeep','fKeep',r.keep,kc);
+  jar('bSaveC','bSave','fSave',r.savings,sc);
+  jar('bTaxC','bTax','fTax',r.winTax,tc);
+  // the always-visible "chocolate bar" picture — first part FREE, top parts a little tax
+  const choco=document.getElementById('choco'); choco.innerHTML='';
+  const crows=slabRows(r.taxableFinal,r.win), ctot=Math.max(r.taxableFinal,1);
+  crows.forEach((x)=>{const free=x.r===0;const w=x.inc/ctot*100;
+    const label=free?(w>9?'FREE 🎉':''):(w>16?'a little tax':'');
+    choco.insertAdjacentHTML('beforeend',`<div class="seg" style="width:${w}%;background:${colorFor(x.r)}">${label}</div>`);});
+  // staircase (hidden until tapped)
+  const rows=slabRows(r.taxableFinal,r.win), wrap=document.getElementById('stairs'); wrap.innerHTML='';
+  rows.forEach(x=>{const free=x.r===0;
+    wrap.insertAdjacentHTML('beforeend',`<div class="step">
+      <div class="layer"><span class="sw" style="background:${colorFor(x.r)}"></span>
+        <span class="lr">${inrK(x.lo)} – ${x.hi===Infinity?'higher':inrK(x.hi)}<small>${free?'the free layer 🎉':'a layer of your pay'}</small></span></div>
+      <div class="tag"><span class="ratepill ${free?'free':''}">${free?'No tax':`₹${x.r*100} per ₹100`}</span>
+        <span class="tx ${free?'free':''}">${free?'₹0':inr(x.tax)}</span></div></div>`);});
+  const det=computeTax(r.taxableFinal,r.win,false);
+  document.getElementById('stairTotal').textContent=inr(det.total);
+  document.getElementById('stairNote').textContent=`Add the tax on every layer (₹${Math.round(det.base).toLocaleString('en-IN')}), plus a small 4% extra for schools & hospitals = ${inr(det.total)}.`;
+  // tip
+  document.getElementById('tipSave').innerHTML= r.nps>0 && r.npsSave>0
+    ? `For you, that saves about <b>${inrK(r.npsSave)} every year</b>.` : `Ask if your office offers it — it's the best money move you can make.`;
+  // grown-up
+  document.getElementById('gWin').textContent=r.win==='new'?'New':'Old';
+  document.getElementById('gWinTax').textContent=inr(r.winTax);
+  document.getElementById('gLoseTax').textContent=inr(r.win==='new'?r.tOld.total:r.tNew.total);
+}
+document.getElementById('ctc').addEventListener('input',e=>{const v=parseNum(e.target.value);st.ctc=v;e.target.value=v?v.toLocaleString('en-IN'):'';render();});
+render();
+</script>
+</body>
+</html>

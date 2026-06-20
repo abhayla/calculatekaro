@@ -7,6 +7,7 @@ import {
   detectRebateCliff,
   generateHRMemo,
   explainLevers,
+  slabBreakdown,
   DEFAULT_INPUTS,
   type Inputs,
   type IntakeAnswers,
@@ -622,6 +623,81 @@ describe("optimize — answer-aware old-regime tax (only the user's actual lever
     expect(legacyA.taxOld).toBeCloseTo(legacyB.taxOld, 0);
     // The legacy path still fills meal (max-everything) — proving it's unchanged.
     expect(legacyA.allocation.meal ?? 0).toBeGreaterThan(0);
+  });
+});
+
+// ----------------------------------------------------------------------------
+// slabBreakdown — per-slab "how your tax is calculated" rows (issue #3)
+//
+// THE load-bearing contract: the per-slab taxForSlab values MUST sum to the
+// engine's own slab tax (computeTax(taxable, regime).baseTax === slabTax). The
+// rows are DERIVED FROM THE SAME NEW_SLABS/OLD_SLABS tables computeTax uses —
+// there is no second hardcoded slab copy to drift.
+// ----------------------------------------------------------------------------
+describe("slabBreakdown — per-slab rows reconcile to the engine slab tax", () => {
+  const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
+
+  it("Σ taxForSlab === computeTax(taxable).baseTax across a sweep of NEW-regime incomes", () => {
+    for (const taxable of [0, 250_000, 400_000, 800_000, 1_200_000, 1_550_000, 2_000_000, 2_500_000, 5_000_000]) {
+      const rows = slabBreakdown(taxable, "new");
+      expect(sum(rows.map((r) => r.taxForSlab))).toBeCloseTo(computeTax(taxable, "new").baseTax, 0);
+    }
+  });
+
+  it("Σ taxForSlab === computeTax(taxable).baseTax across a sweep of OLD-regime incomes", () => {
+    for (const taxable of [0, 250_000, 500_000, 750_000, 1_000_000, 1_500_000, 3_000_000]) {
+      const rows = slabBreakdown(taxable, "old");
+      expect(sum(rows.map((r) => r.taxForSlab))).toBeCloseTo(computeTax(taxable, "old").baseTax, 0);
+    }
+  });
+
+  it("Σ incomeInSlab === taxable (every rupee of taxable income is placed in exactly one slab)", () => {
+    for (const taxable of [350_000, 950_000, 1_350_000, 2_300_000, 4_000_000]) {
+      const rows = slabBreakdown(taxable, "new");
+      expect(sum(rows.map((r) => r.incomeInSlab))).toBeCloseTo(taxable, 0);
+    }
+  });
+
+  it("emits the exact NEW-regime rows for a ₹10L taxable income (4L@0 + 4L@5% + 2L@10% = ₹40,000)", () => {
+    const rows = slabBreakdown(1_000_000, "new");
+    expect(rows).toHaveLength(3);
+    expect(rows[0]).toMatchObject({ lower: 0, upper: 400_000, rate: 0, incomeInSlab: 400_000, taxForSlab: 0 });
+    expect(rows[1]).toMatchObject({ lower: 400_000, upper: 800_000, rate: 0.05, incomeInSlab: 400_000, taxForSlab: 20_000 });
+    expect(rows[2]).toMatchObject({ lower: 800_000, upper: 1_200_000, rate: 0.1, incomeInSlab: 200_000, taxForSlab: 20_000 });
+  });
+
+  it("emits the exact OLD-regime rows for a ₹15L taxable income (2.5L@0 + 2.5L@5% + 5L@20% + 5L@30%)", () => {
+    const rows = slabBreakdown(1_500_000, "old");
+    expect(rows.map((r) => r.rate)).toEqual([0, 0.05, 0.2, 0.3]);
+    expect(rows.map((r) => r.taxForSlab)).toEqual([0, 12_500, 100_000, 150_000]);
+    expect(sum(rows.map((r) => r.taxForSlab))).toBeCloseTo(262_500, 0); // matches the old-slab test
+  });
+
+  it("the top slab carries an unbounded (Infinity) upper bound for an income above ₹24L (new)", () => {
+    const rows = slabBreakdown(3_000_000, "new");
+    const top = rows[rows.length - 1];
+    expect(top.upper).toBe(Infinity);
+    expect(top.rate).toBe(0.3);
+    expect(top.lower).toBe(2_400_000);
+  });
+
+  it("a running cumulative tax can be reconstructed and its final value equals baseTax", () => {
+    const rows = slabBreakdown(2_000_000, "new");
+    let running = 0;
+    for (const r of rows) running += r.taxForSlab;
+    expect(running).toBeCloseTo(computeTax(2_000_000, "new").baseTax, 0);
+  });
+
+  it("returns no rows for a zero (or negative) taxable income — nothing to break down", () => {
+    expect(slabBreakdown(0, "new")).toEqual([]);
+    expect(slabBreakdown(-50_000, "old")).toEqual([]);
+  });
+
+  it("only emits slabs the income actually reaches (no empty trailing slabs)", () => {
+    // ₹3L new regime sits entirely in the first (nil) slab → exactly one row.
+    const rows = slabBreakdown(300_000, "new");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ lower: 0, upper: 400_000, incomeInSlab: 300_000, taxForSlab: 0 });
   });
 });
 

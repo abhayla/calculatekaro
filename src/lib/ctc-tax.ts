@@ -161,6 +161,46 @@ function slabTax(taxable: number, slabs: Array<[number, number]>): number {
   return tax;
 }
 
+/** One row of the "How your tax is calculated" slab breakdown. */
+export interface SlabRow {
+  /** Lower bound of the slab (₹) — the floor of the band. */
+  lower: number;
+  /** Upper bound of the slab (₹), or `Infinity` for the open-ended top slab. */
+  upper: number;
+  /** Marginal rate applied to income in this slab (e.g. 0.05 for 5%). */
+  rate: number;
+  /** The slice of the user's taxable income that falls in this slab (₹). */
+  incomeInSlab: number;
+  /** Tax charged on that slice = incomeInSlab × rate (₹). */
+  taxForSlab: number;
+}
+
+/**
+ * Decompose a TAXABLE income into the per-slab rows that make up its slab tax,
+ * for the "How your tax is calculated" transparency table (issue #3).
+ *
+ * Derived from the SAME NEW_SLABS/OLD_SLABS tables `slabTax` (and therefore
+ * `computeTax`) uses — there is no second hardcoded slab copy. By construction
+ * Σ taxForSlab === slabTax(taxable) === computeTax(taxable, regime).baseTax, so
+ * the printed rows always reconcile to the engine's headline tax before the
+ * §87A rebate, 4% cess and any surcharge are applied (which sit outside the
+ * slab table and are noted separately below the table in the UI).
+ *
+ * Only slabs the income actually reaches are emitted (no empty trailing rows).
+ */
+export function slabBreakdown(taxable: number, regime: Regime): SlabRow[] {
+  const slabs = regime === "new" ? NEW_SLABS : OLD_SLABS;
+  const rows: SlabRow[] = [];
+  let lower = 0;
+  for (const [upper, rate] of slabs) {
+    if (taxable <= lower) break;
+    const incomeInSlab = Math.min(taxable, upper) - lower;
+    rows.push({ lower, upper, rate, incomeInSlab, taxForSlab: incomeInSlab * rate });
+    lower = upper;
+  }
+  return rows;
+}
+
 /** Surcharge rate for a taxable income in the given regime (highest band reached). */
 function surchargeRate(taxable: number, regime: Regime): number {
   let rate = 0;

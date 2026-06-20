@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="index,follow" />
+<meta name="theme-color" content="#4f46e5" />
+<title>Salary &amp; Tax Calculator FY 2025-26 India — Old vs New Regime | CalculateKaro</title>
+<meta name="description" content="Free India salary &amp; income-tax calculator for FY 2025-26 (AY 2026-27). See your full CTC-to-take-home breakup, slab-by-slab tax, old vs new regime comparison with pros &amp; cons, surcharge, and which deductions (80C, HRA, NPS 80CCD(2), 80D, §24b) cut your tax." />
+<link rel="canonical" href="https://calculatekaro.in/salary-tax-optimizer" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="CalculateKaro" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="Salary &amp; Tax Calculator FY 2025-26 India — Old vs New Regime &amp; Take-Home" />
+<meta property="og:description" content="Your CTC-to-take-home breakup, slab-by-slab tax, and old vs new regime comparison. Find the deductions that cut your tax." />
+<meta property="og:url" content="https://calculatekaro.in/salary-tax-optimizer" />
+<meta property="og:image" content="https://calculatekaro.in/og/salary-tax-optimizer.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Salary & Tax Optimizer — CTC breakup, slab-by-slab tax and old vs new regime comparison" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@calculatekaro" />
+<meta name="twitter:title" content="Salary &amp; Tax Calculator FY 2025-26 India — Old vs New Regime" />
+<meta name="twitter:description" content="CTC-to-take-home breakup, slab-by-slab tax, old vs new regime pros &amp; cons, and the deductions that cut your tax." />
+<meta name="twitter:image" content="https://calculatekaro.in/og/salary-tax-optimizer.png" />
+<meta name="twitter:image:alt" content="Salary & Tax Optimizer result — take-home, tax and regime comparison" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Salary & Tax Optimizer","url":"https://calculatekaro.in/salary-tax-optimizer","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"featureList":["CTC to take-home salary breakup","Slab-by-slab income tax (FY 2025-26)","Old vs new regime comparison","Surcharge and §87A rebate","Deduction optimisation (80C, HRA, NPS 80CCD(2), 80D, §24b)"],"description":"India salary and income-tax calculator for FY 2025-26: CTC-to-take-home breakup, slab-by-slab tax, old vs new regime comparison, surcharge, and deduction optimisation."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Calculators","item":"https://calculatekaro.in/calculators"},
+{"@type":"ListItem","position":2,"name":"Salary & Tax Optimizer","item":"https://calculatekaro.in/salary-tax-optimizer"}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between the old and new tax regime?","acceptedAnswer":{"@type":"Answer","text":"The new regime (default from FY 2023-24) has lower slab rates and a higher ₹75,000 standard deduction but removes most deductions. The old regime has higher rates but lets you subtract HRA, 80C investments, 80D health insurance, home-loan interest and more. The cheaper one depends on how many deductions you actually claim."}},
+{"@type":"Question","name":"What are the income tax slabs for FY 2025-26 under the new regime?","acceptedAnswer":{"@type":"Answer","text":"New regime FY 2025-26: ₹0-4L nil, ₹4-8L 5%, ₹8-12L 10%, ₹12-16L 15%, ₹16-20L 20%, ₹20-24L 25%, above ₹24L 30%. A ₹60,000 section 87A rebate makes tax zero up to ₹12L taxable, plus a 4% health & education cess. A surcharge applies above ₹50L taxable income."}},
+{"@type":"Question","name":"How can I reduce my income tax legally?","acceptedAnswer":{"@type":"Answer","text":"Ask your employer for an NPS 80CCD(2) contribution (works in both regimes), claim HRA against rent, fill 80C to ₹1.5L, add 80CCD(1B) ₹50,000, 80D health insurance, and home-loan interest under §24b in the old regime. This tool shows how much each saves you."}},
+{"@type":"Question","name":"Why is my take-home less than my CTC?","acceptedAnswer":{"@type":"Answer","text":"CTC includes employer-side costs that never reach your bank: employer EPF (12% of Basic), the gratuity provision (4.81% of Basic), and any employer NPS contribution. Your own EPF (12% of Basic), professional tax and income tax are then deducted. The breakup section shows the full split between in-hand cash, locked retirement savings, and tax."}}
+]}
+</script>
+<style>
+  :root{
+    --ink:#0f172a;--ink-soft:#475569;--ink-faint:#64748b;--line:#e9ecf2;--line2:#dfe3ec;--card:#fff;
+    --s0:#cbd5e1;--s5:#34d399;--s10:#38bdf8;--s15:#818cf8;--s20:#fbbf24;--s25:#fb7185;--s30:#ef4444;
+    --new:#4f46e5;--old:#e11d48;--win:#047857;--star:#b45309;
+    --c-basic:#2563eb;--c-hra:#0ea5e9;--c-special:#14b8a6;--c-epf:#7c3aed;--c-grat:#db2777;--c-nps:#0d9488;--c-tax:#e11d48;--c-take:#059669;--c-pt:#64748b;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;padding:0 24px 70px;line-height:1.5}
+  .shell{max-width:1000px;margin:0 auto}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:-999px;top:0;background:var(--new);color:#fff;padding:10px 16px;border-radius:0 0 10px 0;font-weight:800;z-index:50}
+  .skip:focus{left:0}
+  a{color:var(--new)}
+  :focus-visible{outline:3px solid var(--new);outline-offset:2px;border-radius:6px}
+
+  /* sticky anchor nav */
+  .anav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:9px 0;margin-bottom:16px;
+    -webkit-overflow-scrolling:touch;
+    background-image:linear-gradient(90deg,#fff,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,0),#fff) 100% 0,radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.28),transparent) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(15,23,42,.28),transparent);
+    background-repeat:no-repeat;background-size:22px 100%,28px 100%,20px 100%,20px 100%;background-attachment:local,local,scroll,scroll}
+  .anav a{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink-soft);text-decoration:none;padding:6px 11px;border-radius:999px;white-space:nowrap}
+  .anav a:hover,.anav a:focus-visible{background:#eef2ff;color:var(--new)}
+  @media(max-width:560px){.anav a{font-size:11.5px;padding:11px 11px}.slab-legend{gap:7px 8px}.slab-legend i{width:11px;height:11px}}
+
+  .crumb{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin:14px 0}.crumb a{color:var(--ink-soft);text-decoration:none;font-weight:700}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:16px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:13px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:22px;font-weight:800}
+  .brand h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
+  .brand p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+  .live{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#065f46;font-weight:700;font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid #a7f3d0}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:#059669}
+  .intro{font-size:13.5px;color:var(--ink-soft);font-weight:500;line-height:1.65;margin:-4px 2px 14px}.intro b{color:var(--ink)}
+
+  /* what-is callout */
+  .callout{display:flex;gap:13px;align-items:flex-start;background:linear-gradient(135deg,#f7f8ff,#fffaf0);border:1px solid #e6e2ff;border-radius:14px;padding:14px 17px;margin-bottom:16px}
+  .callout .ci{font-size:24px;line-height:1;flex:0 0 auto}
+  .callout .ct{font-size:13px;font-weight:600;color:var(--ink-soft);line-height:1.6}.callout .ct b{color:var(--ink)}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+  .sec-head{display:flex;align-items:center;gap:11px;margin:6px 2px 11px;scroll-margin-top:62px}
+  .sec-num{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;background:var(--new);flex:0 0 auto}
+  .sec-head h2{font-size:17px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+  .pad{padding:20px 22px}
+
+  /* glossary term */
+  .term{border-bottom:1.5px dotted var(--new);cursor:help;position:relative;font-weight:700}
+  .term:focus,.term:hover{outline:none}
+  .term .tt{visibility:hidden;opacity:0;position:absolute;bottom:150%;left:0;width:240px;background:var(--ink);color:#fff;font-size:11.5px;font-weight:500;line-height:1.5;padding:9px 12px;border-radius:10px;box-shadow:0 12px 30px rgba(15,23,42,.25);transition:.15s;z-index:30;text-align:left}
+  .term:hover .tt,.term:focus .tt,.term:focus-within .tt{visibility:visible;opacity:1}
+  .term .tt b{color:#ffe08a}
+
+  /* intake */
+  .intake{padding:18px 20px}
+  .frow{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;margin-bottom:8px}
+  .field label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+  .input-wrap{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1.5px solid #6b7280;border-radius:11px;padding:10px 14px}
+  .input-wrap:focus-within{border-color:var(--new);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.12)}
+  .input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:15px}
+  .input-wrap input{border:0;background:transparent;outline:none;width:150px;font-size:18px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+  .input-wrap input:focus-visible{outline:none}
+  .input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:12px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .choice{border:1.5px solid #6b7280;border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700;color:var(--ink-soft);background:#fff;cursor:pointer;font-family:var(--sans);transition:.15s}
+  .choice:hover{border-color:var(--new)}.choice[aria-pressed="true"]{border-color:var(--new);background:#eef2ff;color:var(--new)}
+  .choice .on-mark{font-weight:900}
+  .miniwrap{display:inline-flex;align-items:center;gap:5px;background:#f8fafc;border:1.5px solid #6b7280;border-radius:9px;padding:5px 10px;margin-top:8px}
+  .miniwrap input{border:0;background:transparent;outline:none;width:90px;font-size:13px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+  .smallnote{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:10px}
+
+  /* KPI tiles — hero hierarchy: take-home dominant */
+  .kpis{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:13px}
+  .kpi{border:1px solid var(--line);border-radius:13px;padding:15px 16px;position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;inset:0 auto 0 0;width:4px}
+  .kpi.take{border-color:#a7f3d0;background:linear-gradient(180deg,#f3fdf8,#fff)}
+  .kpi.take::before{background:var(--c-take)}.kpi.tax::before{background:var(--c-tax)}.kpi.regime::before{background:var(--new)}.kpi.save::before{background:var(--star)}
+  .kpi .kl{font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-faint)}
+  .kpi .kv{font-size:21px;font-weight:900;letter-spacing:-.7px;margin-top:6px;line-height:1.05}
+  .kpi.take .kv{font-size:30px;color:var(--win)}.kpi.tax .kv{color:var(--c-tax)}.kpi.regime .kv{color:var(--new);font-size:17px}.kpi.save .kv{color:var(--star);font-size:18px}
+  .kpi{display:flex;flex-direction:column}
+  .kpi .ks{font-size:11px;color:var(--ink-faint);font-weight:600;margin-top:5px;line-height:1.4;min-height:2.6em}
+  @media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi.take{grid-column:1/-1}}
+
+  /* breakup */
+  .breakbar{display:flex;height:38px;border-radius:10px;overflow:hidden;border:1px solid var(--line);margin-bottom:10px}
+  .breakbar .seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 2px rgba(0,0,0,.3);min-width:0;overflow:hidden}
+  .blegend{display:flex;flex-wrap:wrap;gap:9px 15px;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:14px}
+  .blegend span{display:inline-flex;align-items:center;gap:6px}.blegend i{width:11px;height:11px;border-radius:3px}
+  .table-scroll{overflow-x:auto;margin:0 -6px;padding:0 6px;
+    background:linear-gradient(90deg,#fff 30%,rgba(255,255,255,0)),linear-gradient(90deg,rgba(255,255,255,0),#fff 70%) 100% 0,radial-gradient(farthest-side at 0 50%,rgba(15,23,42,.14),transparent),radial-gradient(farthest-side at 100% 50%,rgba(15,23,42,.14),transparent) 100% 0;
+    background-repeat:no-repeat;background-size:34px 100%,34px 100%,14px 100%,14px 100%;background-attachment:local,local,scroll,scroll}
+  .wseg{min-width:2px}
+  table{border-collapse:collapse}
+  table.brk{width:100%;min-width:300px}
+  table.brk td .goes-sub{display:block;color:var(--ink-faint);font-size:11px;font-weight:600;margin-top:2px;margin-left:18px}
+  table.brk th{text-align:right;padding:9px 12px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.brk th:first-child{text-align:left}
+  table.brk td{text-align:right;padding:10px 12px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table.brk td:first-child{text-align:left}
+  table.brk td .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+  table.brk .goes{text-align:right;color:var(--ink-soft);font-weight:600;font-size:11.5px}
+  table.brk tr.tot td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:12px}
+  table.brk tr.group td{background:#fafbff;font-size:11px;text-transform:uppercase;letter-spacing:.4px;color:var(--ink-faint);font-weight:800;padding:7px 12px;white-space:normal;line-height:1.4}
+
+  /* slab */
+  .slab-title{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .slab-title .chip{width:27px;height:27px;border-radius:8px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:15px}
+  .slab-title h3{font-size:15px;font-weight:800}
+  .slab-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:5px 0 14px}.slab-sub b{color:var(--ink-soft)}
+  .slabbar{display:flex;height:30px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+  .slabbar>span{display:flex;align-items:center;justify-content:center;height:100%;color:#0f172a;font-size:10px;font-weight:800;overflow:hidden;transition:width .35s}
+  .slabbar-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-faint);font-weight:700;margin:7px 2px 14px}
+  table.slab{width:100%;min-width:520px}
+  table.slab th{text-align:right;padding:9px 11px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.slab th:first-child{text-align:left}
+  table.slab td{text-align:right;padding:9px 11px;font-size:12.5px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table.slab td:first-child{text-align:left}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:middle}
+  .rate-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}
+  table.slab tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-size:13px;font-weight:900;padding-top:11px}
+  .muted{color:var(--ink-faint);font-weight:600}
+  .afterslab{background:#f8fafc;border:1px solid var(--line2);border-radius:11px;padding:11px 13px;font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.6;margin-top:12px}
+  .afterslab b{color:var(--ink)}.afterslab .gp{color:var(--win);font-weight:900}
+
+  /* regime compare */
+  .wbar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .wl{width:104px;flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+  .wtrack{flex:1;height:30px;background:#f1f5f9;border-radius:9px;overflow:hidden}
+  .wstack{height:100%;display:flex;border-radius:9px;overflow:hidden}
+  .wseg{height:100%}
+  .wval{width:130px;flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+  .wintag{font-size:9px;font-weight:900;background:#dcfce7;color:#065f46;padding:2px 7px;border-radius:999px}
+  .slab-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:var(--ink-soft);margin:2px 0 14px}
+  .slab-legend span{display:inline-flex;align-items:center}.slab-legend i{width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .slab-legend .note{color:var(--ink-faint);font-weight:600}
+  .breakeven{margin-top:6px;background:#fffaf0;border:1px solid #fde68a;border-radius:11px;padding:11px 13px;font-size:12px;color:#7c4a03;font-weight:600;line-height:1.55}.breakeven b{color:#5a3702}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+  @media(max-width:680px){.proscons{grid-template-columns:1fr}}
+  .pc{border:1.5px solid var(--line2);border-radius:13px;padding:15px 17px}
+  .pc.new{border-color:#c7d2fe;background:#f7f8ff}.pc.old{border-color:#fecdd3;background:#fff7f8}
+  .pc.win{box-shadow:0 0 0 2px #a7f3d0}
+  .pc h3{font-size:14px;font-weight:900;display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .pc.new h3{color:var(--new)}.pc.old h3{color:var(--old)}
+  .pc .pill{font-size:10px;font-weight:900;padding:2px 9px;border-radius:999px}
+  .pc.new .pill{background:#e0e7ff;color:#3730a3}.pc.old .pill{background:#ffe4e6;color:#9f1239}
+  .pc ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+  .pc li{font-size:12.5px;font-weight:600;color:var(--ink-soft);line-height:1.45;display:flex;gap:8px}
+  .pc li .m{flex:0 0 auto;font-weight:900}
+  .pc li.pro .m{color:var(--win)}.pc li.con .m{color:var(--old)}
+  .pc .verdict{margin-top:11px;font-size:12px;font-weight:800;padding:8px 11px;border-radius:9px;background:#fff;border:1px solid var(--line2)}
+  .pc.win .verdict{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
+
+  /* improve */
+  .moves{display:flex;flex-direction:column;gap:11px}
+  .move{display:flex;gap:13px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:13px 15px}
+  .move.hot{border-color:#a7f3d0;background:#f3fdf8}.move.done{border-color:#bfdbfe;background:#f5f9ff}
+  .move .mi{width:34px;height:34px;border-radius:10px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:17px;flex:0 0 auto}
+  .move.hot .mi{background:#dcfce7;color:#065f46}.move.done .mi{background:#dbeafe;color:#1d4ed8}
+  .move .mt{font-size:13.5px;font-weight:800;margin-bottom:2px}
+  .move .mb{font-size:12.5px;font-weight:600;color:var(--ink-soft);line-height:1.5}.move .mb b{color:var(--ink)}
+  .move .save{margin-left:auto;flex:0 0 auto;font-size:13px;font-weight:900;color:var(--win);white-space:nowrap;text-align:right}
+  .move .save small{display:block;font-size:10px;font-weight:700;color:var(--ink-faint)}
+  .move.done .save{color:#1d4ed8}
+
+  /* lever map */
+  .lc-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .lc-head .chip{width:27px;height:27px;border-radius:8px;background:#fdf2f8;color:#9d174d;display:grid;place-items:center;font-size:14px}
+  .lc-head h3{font-size:15px;font-weight:800}
+  .lc-legend{margin-left:auto;display:flex;gap:13px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .lc-legend .lg{display:inline-flex;align-items:center;gap:5px}.tick{color:var(--win);font-weight:900}.cross{color:var(--ink-faint);font-weight:900}
+  .lc-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:5px 0 13px}.lc-sub b{color:var(--ink-soft)}
+  table.lm{width:100%;min-width:720px}
+  table.lm th{text-align:right;padding:10px 13px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.lm th:first-child{text-align:left;color:var(--ink-soft)}
+  table.lm th .colpill{font-size:10px;font-weight:900;padding:3px 10px;border-radius:999px}
+  table.lm th .colpill.new{background:#e0e7ff;color:#3730a3}table.lm th .colpill.old{background:#ffe4e6;color:#9f1239}
+  table.lm th .colwin{display:block;font-size:9.5px;font-weight:900;color:var(--win);margin-top:3px}
+  table.lm td{text-align:right;padding:11px 13px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table.lm td:first-child{text-align:left}
+  table.lm tbody tr:nth-child(even) td{background:#fcfcff}
+  .lname{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .lsec{display:block;color:var(--ink-faint);font-size:11px;font-weight:600;margin-top:2px}
+  .lstar{color:var(--star);font-size:14px}.cell-muted{color:var(--ink-faint);font-weight:600}.colnew{background:#fafaff}
+  .save-c{color:var(--win);font-weight:900}.row-inactive td{background:#fbfcfe}.row-inactive .lname,.row-inactive .lsec{color:var(--ink-faint)}.row-star td{background:#fffdf6!important}
+  /* mobile: pin the deduction label column so scrolling regime columns never orphans it */
+  table.lm td:first-child,table.lm th:first-child{position:sticky;left:0;background:#fff;z-index:1}
+  table.lm tbody tr:nth-child(even) td:first-child{background:#fcfcff}
+  table.lm tr.row-star td:first-child{background:#fffdf6}table.lm tr.row-inactive td:first-child{background:#fbfcfe}table.lm tr.subtotal td:first-child{background:#fff}
+  .tag-both{font-size:10px;font-weight:900;background:#fef3c7;color:#92400e;padding:3px 9px;border-radius:999px;border:1px solid #fde68a}
+  .tag-old{font-size:10.5px;font-weight:800;background:#f1f5f9;color:var(--ink-soft);padding:3px 10px;border-radius:999px}
+  .tag-applies{font-size:11px;font-weight:800;color:var(--win)}
+  table.lm tr.subtotal td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:12px;padding-bottom:7px}
+  table.lm tr.subtotal td:first-child{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}.win-cell{color:var(--win)}
+  .why0{font-size:12px;color:var(--ink-faint);font-weight:600;margin-bottom:11px;background:#fafbff;border:1px dashed var(--line2);border-radius:10px;padding:9px 12px}
+
+  /* FAQ + glossary */
+  details.faq,details.gloss{border:1px solid var(--line);border-radius:12px;margin-bottom:9px;overflow:hidden}
+  details.faq>summary,details.gloss>summary{list-style:none;cursor:pointer;padding:14px 16px;font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:10px}
+  details>summary::-webkit-details-marker{display:none}
+  details.faq>summary .q{color:var(--new);font-weight:900}
+  details>summary .cr{margin-left:auto;color:var(--ink-faint);transition:transform .2s}
+  details[open]>summary .cr{transform:rotate(180deg)}
+  .faq-body,.gloss-body{padding:2px 16px 15px;font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.7}.faq-body b,.gloss-body b{color:var(--ink)}
+  .gloss-body dl{display:grid;grid-template-columns:auto 1fr;gap:7px 14px}
+  .gloss-body dt{font-weight:900;color:var(--ink);white-space:nowrap}
+
+  /* mobile: the CTC breakup fits as a 2-col table — let the component column wrap, keep amounts whole */
+  @media(max-width:560px){
+    table.brk{min-width:0;width:100%}
+    table.brk th:first-child,table.brk td:first-child{white-space:normal;word-break:break-word}
+    table.brk th:nth-child(2),table.brk td:nth-child(2){white-space:nowrap;padding-left:6px}
+    table.brk td .goes-sub{margin-left:0}
+  }
+  /* mobile: stack the wide deduction matrix into one card per deduction (no off-screen columns) */
+  @media(max-width:560px){
+    table.lm{min-width:0}
+    table.lm thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+    table.lm,table.lm tbody,table.lm tr,table.lm td{display:block;width:auto}
+    table.lm tr{border:1px solid var(--line2);border-radius:11px;margin-bottom:9px;padding:5px;background:#fff}
+    table.lm tr.row-star{background:#fffdf6}table.lm tr.row-inactive{background:#fbfcfe}
+    table.lm td{position:static!important;text-align:right;border-bottom:1px dashed var(--line);padding:7px 9px;white-space:normal;background:transparent!important}
+    table.lm td:last-child{border-bottom:0}
+    table.lm td:first-child{text-align:left;border-bottom:1.5px solid var(--line2);padding-bottom:9px}
+    table.lm td[data-l]::before{content:attr(data-l);float:left;font-weight:800;color:var(--ink-faint);font-size:10.5px;text-transform:uppercase;letter-spacing:.3px}
+    table.lm tr.subtotal{border:2px solid var(--ink)}
+    .table-scroll{background:none}
+  }
+  .foot{text-align:center;padding:16px;font-size:12px;color:var(--ink-faint);font-weight:600}
+</style>
+</head>
+<body>
+<a href="#results" class="skip">Skip to results</a>
+<div class="shell">
+  <nav class="anav" aria-label="Section navigation">
+    <a href="#profile">Profile</a><a href="#results">Result</a><a href="#breakup">CTC breakup</a><a href="#tax">Tax slabs</a><a href="#regime">Old vs New</a><a href="#improve">Improve</a><a href="#deductions">Deductions</a><a href="#faq">FAQ</a>
+  </nav>
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="https://calculatekaro.in/calculators">Calculators</a> › Salary &amp; Tax Optimizer</nav>
+
+  <header class="topbar">
+    <div class="brand"><div class="logo" aria-hidden="true">₹</div>
+      <div><h1>Salary &amp; Tax Optimizer</h1>
+        <p>Full salary breakup · old vs new regime · take-home &amp; tax-saving — India FY 2025-26</p></div></div>
+    <span class="live"><span class="dot" aria-hidden="true"></span> Live</span>
+  </header>
+
+  <p class="intro">A complete income-tax &amp; salary calculator for salaried professionals in India (FY 2025-26 / AY 2026-27). Enter your CTC and profile to see your full <b>CTC-to-take-home breakup</b>, slab-by-slab income tax, a side-by-side <b>old vs new regime</b> comparison with pros &amp; cons, surcharge handling, and the exact deductions (80C, HRA, NPS 80CCD(2), 80D, §24b) that cut your tax.</p>
+
+  <div class="callout"><span class="ci" aria-hidden="true">💡</span><div class="ct"><b>CTC vs take-home, in one line:</b> your <b>CTC</b> (cost to company) is the <i>total</i> your employer spends on you — it is <b>not</b> the money in your bank. It includes locked retirement savings (your &amp; employer EPF, gratuity, NPS) and the tax you owe. Your <b>take-home</b> is what's left after those. The breakup below shows every rupee.</div></div>
+
+  <main id="main">
+  <!-- 1. INPUTS -->
+  <div class="sec-head" id="profile"><span class="sec-num" aria-hidden="true">1</span><div><h2 id="h-profile">Your salary &amp; profile</h2><p>We tailor the deductions to what you actually have.</p></div></div>
+  <section class="card intake" aria-labelledby="h-profile">
+    <div class="frow">
+      <div class="field"><label for="ctc">Annual CTC (cost to company), per year</label>
+        <div class="input-wrap"><span class="sym" aria-hidden="true">₹</span><input id="ctc" inputmode="numeric" value="22,00,000" aria-describedby="ctc-d"/><span class="suffix" id="ctc-d">/ yr</span></div></div>
+      <div class="field"><label for="basic">Basic pay, as a percent of CTC</label>
+        <div class="input-wrap"><input id="basic" inputmode="numeric" value="40" style="width:60px" aria-describedby="basic-d"/><span class="suffix" id="basic-d">% of CTC</span></div>
+        <div class="smallnote" style="margin-top:5px">Usually 40–50% — see “Basic” on your payslip. The default is fine to start.</div></div>
+    </div>
+    <div class="chips" role="group" aria-label="Your tax profile">
+      <button class="choice" data-q="metro" aria-pressed="true">🏙️ Metro city</button>
+      <button class="choice" data-q="rent" aria-pressed="false">🏠 I pay rent</button>
+      <button class="choice" data-q="invest" aria-pressed="false">📈 I invest (80C/80D)</button>
+      <button class="choice" data-q="loan" aria-pressed="false">🏦 Home loan</button>
+      <button class="choice" data-q="nps" aria-pressed="true">✓ Employer offers NPS</button>
+    </div>
+    <div id="rentRow" style="display:none">
+      <label class="sr-only" for="rentAmt">Annual rent</label>
+      <span class="miniwrap"><span class="sym" aria-hidden="true">₹</span><input id="rentAmt" inputmode="numeric" value="3,00,000"/><span class="suffix">rent / yr</span></span>
+      <label class="sr-only" for="hraPct">HRA component as percent of Basic</label>
+      <span class="miniwrap"><input id="hraPct" inputmode="numeric" value="50" style="width:46px"/><span class="suffix">HRA % of Basic</span></span></div>
+    <p class="smallnote">Defaults assume a salaried taxpayer. Basic pay drives EPF, gratuity, HRA and NPS limits. <a href="#glossary">See the glossary</a> for any term.</p>
+  </section>
+
+  <!-- 2. RESULT -->
+  <div class="sec-head" id="results"><span class="sec-num" aria-hidden="true">2</span><div><h2 id="h-results">Your result at a glance</h2><p>Recommended regime, take-home and tax — auto-computed.</p></div></div>
+  <section class="card pad" aria-labelledby="h-results">
+    <div class="kpis" aria-live="polite">
+      <div class="kpi take"><div class="kl">Monthly take-home (in-hand)</div><div class="kv" id="kTake">₹1,36,939</div><div class="ks" id="kTakeSub">cash to your bank · plus locked savings into PF &amp; pension</div></div>
+      <div class="kpi regime"><div class="kl">Cheaper regime</div><div class="kv" id="kRegime">New regime</div><div class="ks" id="kRegimeSub">lower rates win</div></div>
+      <div class="kpi tax"><div class="kl">Income tax / year</div><div class="kv" id="kTax">₹1,77,605</div><div class="ks">incl. 4% cess &amp; surcharge</div></div>
+      <div class="kpi save"><div class="kl" id="kSaveL">Tax saved via NPS</div><div class="kv" id="kSave">₹25,626</div><div class="ks" id="kSaveSub">already applied below</div></div>
+    </div>
+    <p class="sr-only" id="liveSummary"></p>
+    <p class="smallnote" style="margin-top:12px">Your income tax is <b>already subtracted</b> from the take-home shown above — it is not a separate bill. <b>Employer NPS</b> is assumed available; turn off the chip in section 1 if your company doesn't offer it.</p>
+  </section>
+
+  <!-- 3. BREAKUP -->
+  <div class="sec-head" id="breakup"><span class="sec-num" aria-hidden="true">3</span><div><h2 id="h-breakup">Where your CTC goes — full breakup</h2><p>Your cost-to-company splits into in-hand cash, locked retirement savings, and tax.</p></div></div>
+  <section class="card pad" aria-labelledby="h-breakup">
+    <div class="breakbar" id="breakbar" role="img" aria-label="CTC split bar"></div>
+    <div class="blegend" id="blegend"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="CTC breakup table (scrollable)">
+      <table class="brk"><thead><tr><th scope="col">Component &amp; where it goes</th><th scope="col">Amount/yr</th></tr></thead><tbody id="brkBody"></tbody></table></div>
+  </section>
+
+  <!-- 4. TAX -->
+  <div class="sec-head" id="tax"><span class="sec-num" aria-hidden="true">4</span><div><h2 id="h-tax">How your tax is calculated</h2><p>Slab-by-slab on your taxable income, in the cheaper regime.</p></div></div>
+  <section class="card pad" aria-labelledby="h-tax">
+    <div class="slab-title"><span class="chip" aria-hidden="true">📊</span><h3 id="slabHead">New-regime slabs</h3></div>
+    <div class="slab-sub" id="slabSub"></div>
+    <div class="slabbar" id="slabBar" role="img" aria-label="Taxable income split by slab"></div><div class="slabbar-scale" id="slabScale"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Slab-by-slab tax table (scrollable)">
+      <table class="slab"><thead><tr><th scope="col">Slab range</th><th scope="col">Income in band</th><th scope="col">Rate</th><th scope="col">Tax</th><th scope="col">Running</th></tr></thead><tbody id="slabBody"></tbody></table></div>
+    <div class="afterslab" id="afterSlab"></div>
+    <noscript>
+      <p style="font-size:12.5px;color:#475569;margin-top:12px">India income-tax slabs, FY 2025-26 (AY 2026-27), new regime: ₹0–4,00,000 nil; ₹4,00,000–8,00,000 at 5%; ₹8,00,000–12,00,000 at 10%; ₹12,00,000–16,00,000 at 15%; ₹16,00,000–20,00,000 at 20%; ₹20,00,000–24,00,000 at 25%; above ₹24,00,000 at 30%. A ₹60,000 Section 87A rebate makes tax nil up to ₹12,00,000 taxable (with marginal relief just above), plus a 4% health &amp; education cess and a surcharge above ₹50,00,000. Old regime: ₹0–2,50,000 nil; ₹2,50,000–5,00,000 at 5%; ₹5,00,000–10,00,000 at 20%; above ₹10,00,000 at 30%; standard deduction ₹50,000 and deductions for HRA, 80C (₹1.5L), 80CCD(1B) (₹50k), 80D and §24b (₹2L). Enable JavaScript to compute your personalised CTC-to-take-home breakup and old-vs-new comparison.</p>
+    </noscript>
+  </section>
+
+  <!-- 5. REGIME -->
+  <div class="sec-head" id="regime"><span class="sec-num" aria-hidden="true">5</span><div><h2 id="h-regime">Old vs New regime — which wins &amp; why</h2><p>Each bar built from the slab colours above; pros &amp; cons of each below.</p></div></div>
+  <section class="card pad" aria-labelledby="h-regime">
+    <div class="slab-legend" id="whyLegend"></div>
+    <div class="wbar-row"><span class="wl">Old regime</span><div class="wtrack"><div class="wstack" id="barOld" role="img" aria-label="Old regime tax bar"></div></div><span class="wval" id="lblOld"></span></div>
+    <div class="wbar-row"><span class="wl">New regime</span><div class="wtrack"><div class="wstack" id="barNew" role="img" aria-label="New regime tax bar"></div></div><span class="wval" id="lblNew"></span></div>
+    <p class="afterslab" id="whyText"></p>
+    <div class="breakeven" id="breakeven"></div>
+    <div class="proscons">
+      <div class="pc new" id="pcNew">
+        <h3><span class="pill">NEW</span> Lower rates, no paperwork</h3>
+        <ul>
+          <li class="pro"><span class="m" aria-hidden="true">✓</span><span class="sr-only">Pro: </span> Lower slab rates on every band (0/5/10/15/20/25/30%)</li>
+          <li class="pro"><span class="m" aria-hidden="true">✓</span><span class="sr-only">Pro: </span> Higher ₹75,000 standard deduction; ₹60,000 §87A rebate makes tax nil up to ₹12L taxable</li>
+          <li class="pro"><span class="m" aria-hidden="true">✓</span><span class="sr-only">Pro: </span> No proofs to keep — simplest to file</li>
+          <li class="con"><span class="m" aria-hidden="true">✗</span><span class="sr-only">Con: </span> No HRA, 80C, 80D, §24b — only employer NPS 80CCD(2) survives</li>
+        </ul>
+        <div class="verdict" id="vNew"></div>
+      </div>
+      <div class="pc old" id="pcOld">
+        <h3><span class="pill">OLD</span> Higher rates, more deductions</h3>
+        <ul>
+          <li class="pro"><span class="m" aria-hidden="true">✓</span><span class="sr-only">Pro: </span> Claim HRA, 80C (₹1.5L), 80CCD(1B) (₹50k), 80D, §24b (₹2L)</li>
+          <li class="pro"><span class="m" aria-hidden="true">✓</span><span class="sr-only">Pro: </span> Wins when your rent + investments + loan interest are large</li>
+          <li class="con"><span class="m" aria-hidden="true">✗</span><span class="sr-only">Con: </span> Higher rates (5/20/30%) and a lower ₹50,000 standard deduction</li>
+          <li class="con"><span class="m" aria-hidden="true">✗</span><span class="sr-only">Con: </span> Needs rent receipts, investment &amp; insurance proofs</li>
+        </ul>
+        <div class="verdict" id="vOld"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. IMPROVE -->
+  <div class="sec-head" id="improve"><span class="sec-num" aria-hidden="true">6</span><div><h2 id="h-improve">How to improve your take-home</h2><p>Concrete, legal moves — what's already applied and what's still available.</p></div></div>
+  <section class="card pad" aria-labelledby="h-improve"><div class="moves" id="moves"></div></section>
+
+  <!-- 7. DEDUCTIONS -->
+  <div class="sec-head" id="deductions"><span class="sec-num" aria-hidden="true">7</span><div><h2 id="h-deductions">Every deduction × both regimes</h2><p>The full lever map — what applies where, and how much it saves.</p></div></div>
+  <section class="card pad" aria-labelledby="h-deductions">
+    <div class="lc-head"><span class="chip" aria-hidden="true">🎚️</span><h3>All deductions · both regimes</h3>
+      <div class="lc-legend"><span class="lg"><span class="tick" aria-hidden="true">✓</span> applies</span><span class="lg"><span class="cross" aria-hidden="true">✗</span> not available</span><span class="lg"><span class="tag-both">★ both</span> works in New too</span></div></div>
+    <div class="lc-sub">Tax-saved reflects the <b id="winInline">New</b> regime (the one we recommend).</div>
+    <div class="why0" id="why0"></div>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="All deductions by regime (scrollable)">
+      <table class="lm"><thead><tr>
+      <th scope="col">Deduction</th><th scope="col">Input</th><th scope="col"><span class="colpill old">OLD</span><span class="colwin">if old</span></th>
+      <th scope="col" class="colnew"><span class="colpill new">NEW</span><span class="colwin" id="newRec">✓ recommended</span></th><th scope="col">Tax saved</th></tr></thead>
+      <tbody id="lmBody"></tbody></table></div>
+  </section>
+
+  <!-- 8. FAQ + GLOSSARY -->
+  <div class="sec-head" id="faq"><span class="sec-num" aria-hidden="true">8</span><div><h2 id="h-faq">FAQ &amp; glossary</h2><p>Old vs new regime, slabs, saving tax — and every term explained.</p></div></div>
+  <section aria-labelledby="h-faq">
+    <details class="faq" open><summary><span class="q">Q.</span> What's the difference between the old and new tax regime? <span class="cr" aria-hidden="true">▾</span></summary>
+      <div class="faq-body">The <b>new regime</b> (default since FY 2023-24) has <b>lower slab rates</b> and a higher <b>₹75,000 standard deduction</b>, but removes most deductions. The <b>old regime</b> has higher rates but lets you subtract <b>HRA, 80C, 80D, home-loan interest (§24b)</b> and more. The cheaper one depends on how many deductions you actually claim — this tool computes both and picks the lower.</div></details>
+    <details class="faq"><summary><span class="q">Q.</span> What are the FY 2025-26 income-tax slabs (new regime)? <span class="cr" aria-hidden="true">▾</span></summary>
+      <div class="faq-body">₹0–4L <b>nil</b> · ₹4–8L <b>5%</b> · ₹8–12L <b>10%</b> · ₹12–16L <b>15%</b> · ₹16–20L <b>20%</b> · ₹20–24L <b>25%</b> · above ₹24L <b>30%</b>. A <b>₹60,000 §87A rebate</b> makes tax zero up to ₹12L taxable (with marginal relief just above ₹12L), then a <b>4% health &amp; education cess</b>. A <b>surcharge</b> (10/15/25%, with marginal relief) applies above ₹50L taxable.</div></details>
+    <details class="faq"><summary><span class="q">Q.</span> How can I legally reduce my income tax? <span class="cr" aria-hidden="true">▾</span></summary>
+      <div class="faq-body">Ask your employer for an <b>NPS 80CCD(2)</b> contribution (the one break that works in <b>both</b> regimes), claim <b>HRA</b> against rent, fill <b>80C</b> to ₹1.5L, add <b>80CCD(1B)</b> ₹50,000, <b>80D</b> health insurance, and <b>§24b</b> home-loan interest in the old regime. Section 6 shows how much each saves <i>you</i>.</div></details>
+    <details class="faq"><summary><span class="q">Q.</span> Why is my take-home less than my CTC? <span class="cr" aria-hidden="true">▾</span></summary>
+      <div class="faq-body">CTC includes employer-side costs that never reach your bank: <b>employer EPF</b> (12% of Basic), the <b>gratuity</b> provision (4.81% of Basic), and any <b>employer NPS</b>. Your own <b>EPF</b> (12% of Basic), <b>professional tax</b> and <b>income tax</b> are then deducted. Section 3 shows the split between in-hand cash, locked savings, and tax.</div></details>
+    <details class="gloss" id="glossary"><summary>📖 Glossary — every term on this page <span class="cr" aria-hidden="true">▾</span></summary>
+      <div class="gloss-body"><dl>
+        <dt>CTC</dt><dd>Cost to company — the total your employer spends on you, including parts you can't spend now.</dd>
+        <dt>Basic pay</dt><dd>The core salary component; EPF, gratuity, HRA and NPS limits are all calculated from it.</dd>
+        <dt>Take-home</dt><dd>The in-hand cash that actually reaches your bank, after EPF, NPS, professional tax and income tax.</dd>
+        <dt>EPF</dt><dd>Employees' Provident Fund — a retirement fund; you contribute 12% of Basic and your employer adds another 12%.</dd>
+        <dt>Gratuity</dt><dd>A lump sum your employer sets aside (4.81% of Basic), paid when you leave after 5+ years.</dd>
+        <dt>NPS 80CCD(2)</dt><dd>National Pension System — your employer can route up to 14% of Basic into your pension; it lowers tax in <b>both</b> regimes.</dd>
+        <dt>HRA</dt><dd>House Rent Allowance — a tax break on rent you pay (old regime only); exemption = least of actual HRA, rent − 10% of Basic, and 50%/40% of Basic.</dd>
+        <dt>Section 80C</dt><dd>Up to ₹1.5L deduction for EPF, ELSS, PPF, life insurance and similar (old regime).</dd>
+        <dt>Section 80CCD(1B)</dt><dd>An extra ₹50,000 you can put into NPS yourself (old regime).</dd>
+        <dt>Section 80D</dt><dd>Deduction for health-insurance premiums, self + parents (old regime).</dd>
+        <dt>Section 24(b)</dt><dd>Up to ₹2L deduction for interest on a self-occupied home loan (old regime).</dd>
+        <dt>Standard deduction</dt><dd>A flat amount every salaried person subtracts — ₹75,000 (new) or ₹50,000 (old).</dd>
+        <dt>Section 87A rebate</dt><dd>A rebate that makes tax zero up to ₹12L taxable (new) / ₹5L (old); the new regime adds marginal relief just above ₹12L.</dd>
+        <dt>Cess</dt><dd>A 4% health &amp; education cess added on top of your income tax.</dd>
+        <dt>Surcharge</dt><dd>An extra charge on very high incomes — 10% above ₹50L, 15% above ₹1Cr, 25% above ₹2Cr (new regime cap), with marginal relief.</dd>
+        <dt>Professional tax</dt><dd>A small state-government levy on salaried income (capped ₹2,500/yr).</dd>
+      </dl></div></details>
+  </section>
+  </main>
+
+  <footer class="foot">🔒 Planning-grade estimates for India FY 2025-26 (AY 2026-27). Not tax advice. Verify with a CA before filing.</footer>
+</div>
+
+<script>
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000},REB={new:{a:60000,c:1200000},old:{a:12500,c:500000}};
+const SUR={new:[[5000000,.1],[10000000,.15],[20000000,.25]],old:[[5000000,.1],[10000000,.15],[20000000,.25],[50000000,.37]]};
+const RATE_COLOR={'0':'var(--s0)','0.05':'var(--s5)','0.1':'var(--s10)','0.15':'var(--s15)','0.2':'var(--s20)','0.25':'var(--s25)','0.3':'var(--s30)'};
+const colorFor=r=>RATE_COLOR[String(r)]||'var(--s0)';
+const slab=(t,s)=>{let x=0,lo=0;for(const[u,r]of s){if(t<=lo)break;x+=(Math.min(t,u)-lo)*r;lo=u;}return x;};
+function slabRows(t,reg){const s=reg==='new'?NEW_SLABS:OLD_SLABS;const o=[];let lo=0;for(const[u,r]of s){if(t<=lo)break;const inc=Math.min(t,u)-lo;o.push({lo,hi:u,r,inc,tax:inc*r});lo=u;}return o;}
+function surRate(t,reg){let x=0;for(const[f,r]of SUR[reg])if(t>f)x=r;return x;}
+function surFloor(t,reg){let f=0;for(const[fl]of SUR[reg])if(t>fl)f=fl;return f;}
+// Full FY25-26 engine ported from src/lib/ctc-tax.ts: slabs + 87A rebate & marginal relief
+// (new) + surcharge with marginal relief + 4% cess.
+function computeTax(income,reg,sal=true){
+  const sd=sal?SD[reg]:0,taxable=Math.max(0,income-sd),slabs=reg==='new'?NEW_SLABS:OLD_SLABS;
+  const base=slab(taxable,slabs);const{a,c}=REB[reg];
+  const rebate=taxable<=c?Math.min(a,base):0;let after=base-rebate;
+  if(reg==='new'&&taxable>c){const ex=taxable-c;if(after>ex)after=ex;}
+  let surcharge=after*surRate(taxable,reg),surRelief=0;
+  if(surcharge>0){const T=surFloor(taxable,reg),taxAtT=slab(T,slabs),cap=taxAtT+(taxable-T),rel=after+surcharge-cap;if(rel>0){surRelief=Math.min(rel,surcharge);surcharge-=surRelief;}}
+  const cess=(after+surcharge)*.04;
+  return{taxable,base,rebate,surcharge,surRelief,cess,total:after+surcharge+cess};
+}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inrL=n=>{const a=Math.abs(n);if(a>=1e7)return '₹'+(n/1e7).toFixed(2)+'Cr';if(a>=1e5)return '₹'+(n/1e5).toFixed(2)+'L';return '₹'+Math.round(n).toLocaleString('en-IN');};
+function parseNum(s){return parseInt(String(s).replace(/[^0-9]/g,''),10)||0;}
+const st={ctc:2200000,basicPct:40,metro:true,rent:false,invest:false,loan:false,nps:true,pt:2400,rentAmt:300000,hraPct:50};
+
+function model(){
+  const ctc=st.ctc,basic=ctc*st.basicPct/100,hra=basic*(st.hraPct/100),employerEPF=basic*.12,gratuity=basic*.0481,employeeEPF=basic*.12;
+  const phantom=employerEPF+gratuity,gross=ctc-phantom;
+  const nps=st.nps?basic*.14:0;          // employer NPS contribution (14% of Basic, new-regime deductible)
+  const npsOldDed=st.nps?basic*.10:0;    // §80CCD(2) is capped at 10% of Basic in the OLD regime
+  let hraEx=0;if(st.rent){const lr=Math.max(0,st.rentAmt-.1*basic),lb=basic*(st.metro?.5:.4);hraEx=Math.max(0,Math.min(hra,lr,lb));}
+  // 80C automatically includes your employee EPF (it is an 80C item), capped at ₹1.5L —
+  // so even a non-investor gets EPF's 80C credit; investing tops it up to the cap.
+  const c80C=Math.min(150000, employeeEPF + (st.invest?150000:0));
+  const c1b=st.invest?50000:0,c80D=st.invest?50000:0,c24b=st.loan?200000:0;
+  const tNew=computeTax(Math.max(0,gross-nps),'new'),tNewBase=computeTax(gross,'new');
+  // Professional tax is deductible from salary income u/s 16(iii) in the OLD regime (not new).
+  const oldDed=npsOldDed+hraEx+c80C+c1b+c80D+c24b+st.pt,tOld=computeTax(Math.max(0,gross-oldDed),'old'),tOldBase=computeTax(gross,'old');
+  const win=tNew.total<=tOld.total?'new':'old',winTax=Math.min(tNew.total,tOld.total);
+  // NPS saving measured in the WINNING regime (not always new)
+  const npsSave = win==='new' ? Math.max(0,tNewBase.total-tNew.total)
+    : Math.max(0,computeTax(Math.max(0,gross-(oldDed-npsOldDed)),'old').total - tOld.total);
+  // take-home EXCLUDES locked retirement money (your EPF + employer NPS) and tax
+  const take=Math.max(0,gross-employeeEPF-nps-st.pt-winTax);
+  const lockedMonthly=(employeeEPF+employerEPF+gratuity+nps)/12;
+  const taxableFinal=Math.max(0,gross-(win==='new'?nps:oldDed)-SD[win]);
+  const oldMargin=a=>computeTax(Math.max(0,gross-(oldDed-a)),'old').total-tOld.total;
+  // regime break-even: extra old-only deductions needed for old to beat new
+  let breakeven=null;
+  if(win==='new'){const oldOnlyNow=hraEx+c80C+c1b+c80D+c24b;let need=null;
+    for(let d=0;d<=2500000;d+=10000){if(computeTax(Math.max(0,gross-nps-oldOnlyNow-d),'old').total<=tNew.total){need=d;break;}}
+    breakeven=need;}
+  return {ctc,basic,hra,employerEPF,gratuity,employeeEPF,phantom,gross,nps,npsOldDed,hraEx,c80C,c1b,c80D,c24b,
+    tNew,tOld,tNewBase,win,winTax,npsSave,take,lockedMonthly,taxableFinal,oldMargin,breakeven};
+}
+function fmtSave(v){return v>0?inr(Math.round(v)):'—';}
+
+function render(){
+  const r=model(),winName=r.win==='new'?'New regime':'Old regime',newWins=r.win==='new';
+  document.getElementById('kTake').textContent=inr(r.take/12);
+  document.getElementById('kTakeSub').innerHTML=`cash to your bank · <b>+ ${inr(r.lockedMonthly)}/mo</b> locked into PF &amp; pension (your wealth)`;
+  document.getElementById('kRegime').textContent=winName;
+  document.getElementById('kRegimeSub').textContent=newWins?'lower rates win':'your deductions win';
+  document.getElementById('kTax').textContent=inr(r.winTax);
+  // KPI4: only show ALREADY-APPLIED NPS saving (no double count). If no NPS, show the opportunity.
+  if(st.nps){document.getElementById('kSaveL').textContent='Tax saved via employer NPS';document.getElementById('kSave').textContent=inr(r.npsSave);document.getElementById('kSaveSub').textContent='structured by your employer · already in your tax';}
+  else{const pot=Math.max(0,r.tNewBase.total-computeTax(Math.max(0,r.gross-r.basic*.14),'new').total);document.getElementById('kSaveL').textContent='You could save with NPS';document.getElementById('kSave').textContent=inr(pot);document.getElementById('kSaveSub').textContent='if your employer adds NPS';}
+  document.getElementById('liveSummary').textContent=`Take-home ${inr(r.take/12)} per month. ${winName} is cheaper. Income tax ${inr(r.winTax)} per year.`;
+
+  // BREAKUP: CTC = take-home + your EPF + employer EPF + gratuity + employer NPS + professional tax + income tax
+  const comps=[
+    {g:'IN YOUR HAND'},
+    {k:'Take-home (in-hand cash)',v:r.take,c:'var(--c-take)',goes:'your bank, monthly'},
+    {g:'LOCKED SAVINGS — yours, grows tax-free, just not cash today 🔒'},
+    {k:'Your EPF (12% of Basic)',v:r.employeeEPF,c:'var(--c-epf)',goes:'PF account — taken from your salary'},
+    {k:'Employer EPF (12% of Basic)',v:r.employerEPF,c:'var(--c-basic)',goes:'PF account — paid by company, extra'},
+    {k:'Gratuity (4.81% of Basic)',v:r.gratuity,c:'var(--c-grat)',goes:'paid on exit (5+ yrs)'},
+  ];
+  if(r.nps>0) comps.push({k:'Employer NPS 80CCD(2)',v:r.nps,c:'var(--c-nps)',goes:'your pension account'});
+  comps.push({g:'DEDUCTED'},{k:'Professional tax',v:st.pt,c:'var(--c-pt)',goes:'state government'},{k:'Income tax',v:r.winTax,c:'var(--c-tax)',goes:'central government'});
+  const items=comps.filter(x=>!x.g);
+  const sumC=items.reduce((a,x)=>a+x.v,0);
+  const bb=document.getElementById('breakbar');bb.innerHTML='';
+  items.forEach(x=>{const w=x.v/sumC*100;bb.insertAdjacentHTML('beforeend',`<div class="seg" style="width:${w}%;background:${x.c}" title="${x.k}: ${inr(x.v)}"></div>`);});
+  bb.setAttribute('aria-label',`CTC of ${inr(sumC)} split: `+items.map(x=>`${x.k} ${inr(x.v)}`).join(', '));
+  document.getElementById('blegend').innerHTML=items.map(x=>{const p=x.v/sumC*100;const pt=p<1?'<1%':Math.round(p)+'%';return `<span><i style="background:${x.c}"></i>${x.k} <b style="color:var(--ink)">${pt}</b></span>`;}).join('')+`<span style="color:var(--ink-faint);font-weight:600">% of CTC, rounded</span>`;
+  const tb=document.getElementById('brkBody');tb.innerHTML='';
+  comps.forEach(x=>{ if(x.g){tb.insertAdjacentHTML('beforeend',`<tr class="group"><td colspan="2">${x.g}</td></tr>`);} else tb.insertAdjacentHTML('beforeend',`<tr><td><span class="sw" style="background:${x.c}"></span>${x.k}<small class="goes-sub">${x.goes}</small></td><td>${inr(x.v)}</td></tr>`);});
+  tb.insertAdjacentHTML('beforeend',`<tr class="tot"><td>Total CTC</td><td>${inr(sumC)}</td></tr>`);
+
+  // SLAB
+  const rows=slabRows(r.taxableFinal,r.win),det=computeTax(r.taxableFinal,r.win,false);
+  document.getElementById('slabHead').textContent=`${winName} slabs on ${inr(r.taxableFinal)} taxable income`;
+  const sdW=SD[r.win],totalDed=Math.max(0,r.gross-sdW-r.taxableFinal);
+  document.getElementById('slabSub').innerHTML=`Taxable = gross ${inr(r.gross)} <span style="color:var(--ink-faint)">(your CTC minus the company's EPF, gratuity &amp; NPS)</span> − standard deduction ${inr(sdW)} − your deductions ${inr(totalDed)} = <b>${inr(r.taxableFinal)}</b> — taxed band-by-band. (${r.win==='new'?`employer NPS ${inr(r.nps)} is already included in “your deductions”`:`HRA, 80C, etc. are included in “your deductions”`}.)`;
+  const bar=document.getElementById('slabBar');bar.innerHTML='';const scale=document.getElementById('slabScale');scale.innerHTML='';const tot=Math.max(r.taxableFinal,1);
+  rows.forEach(x=>{const w=x.inc/tot*100;const sp=document.createElement('span');sp.style.width=w+'%';sp.style.background=colorFor(x.r);if(w>11)sp.textContent=(x.r*100)+'%';bar.appendChild(sp);});
+  bar.setAttribute('aria-label',`Taxable ${inr(r.taxableFinal)} split by slab: `+rows.map(x=>`${x.r*100}% on ${inr(x.inc)}`).join(', '));
+  if(rows.length)[0,...rows.map(x=>x.hi===Infinity?r.taxableFinal:x.hi)].forEach(p=>{const s=document.createElement('span');s.textContent=inrL(p);scale.appendChild(s);});
+  const sb=document.getElementById('slabBody');sb.innerHTML='';let run=0;
+  rows.forEach(x=>{run+=x.tax;sb.insertAdjacentHTML('beforeend',`<tr><td><span class="swatch" style="background:${colorFor(x.r)}"></span>${inr(x.lo)} – ${x.hi===Infinity?'above':inr(x.hi)}</td><td>${inr(x.inc)}</td><td><span class="rate-tag">${x.r*100}%</span></td><td class="${x.tax===0?'muted':''}">${x.tax===0?'₹0':inr(x.tax)}</td><td class="${run===0?'muted':''}">${run===0?'₹0':inr(run)}</td></tr>`);});
+  sb.insertAdjacentHTML('beforeend',`<tr class="total"><td>Slab tax</td><td></td><td></td><td>${inr(det.base)}</td><td>${inr(det.base)}</td></tr>`);
+  const reb=det.rebate>0?`a <b>§87A rebate</b> makes it ₹0 (a rebate for taxable income under ${r.win==='new'?'₹12L':'₹5L'})`:`the <b>§87A rebate</b> (makes tax ₹0 only if taxable ≤ ${r.win==='new'?'₹12L':'₹5L'}; yours is higher, so it doesn't apply — you're not missing out)`;
+  const surTxt=det.surcharge>0?` · <b>surcharge</b> → ${inr(det.surcharge)}${det.surRelief>0?` (after ${inr(det.surRelief)} marginal relief)`:''}`:` · <b>surcharge</b> (only above ₹50L taxable) → ₹0`;
+  // surcharge-cliff advice: warn when taxable sits just inside a surcharge band floor
+  let cliff='';const floors=[5000000,10000000,20000000];
+  for(const f of floors){if(r.taxableFinal>f&&r.taxableFinal<f*1.06){cliff=` <b>You're in the marginal-relief zone</b> just above ₹${(f/1e5).toFixed(0)}L — each extra ₹1 here is taxed at a high effective rate until relief phases out.`;break;}}
+  document.getElementById('afterSlab').innerHTML=`On top of the <b>${inr(det.base)}</b> slab tax: ${reb} · <b>+ 4% cess</b> (a flat health &amp; education top-up on the tax) → ${inr(det.cess)}${surTxt}. <b>Final tax = <span class="gp">${inr(det.total)}</span>.</b>${cliff}<br><span style="color:var(--ink-faint);font-weight:600">Assumptions: EPF taken as 12% of full Basic (no ₹15k wage-ceiling option); HRA as your entered % of Basic (default 50%); professional tax ₹2,400/yr (varies by state); 80D ₹50,000; 80CCD(2) on Basic (14% new / 10% old); surcharge &amp; §87A on salary income only; the ₹7.5L employer EPF+NPS aggregate-perquisite cap (rare, very high Basic) is not modelled. Other income heads can change the result.</span>`;
+
+  // REGIME bars + pros/cons + break-even
+  document.getElementById('whyText').dataset.x='';
+  const mx=Math.max(r.tOld.total,r.tNew.total,1);
+  function stackBar(elId,taxableFinal,reg){const rs=slabRows(taxableFinal,reg),t=computeTax(taxableFinal,reg,false);let h='';
+    rs.forEach(x=>{if(x.tax>0)h+=`<span class="wseg" style="width:${x.tax/mx*100}%;background:${colorFor(x.r)}" title="${x.r*100}% → ${inr(x.tax)}"></span>`;});
+    if(t.surcharge>0)h+=`<span class="wseg" style="width:${t.surcharge/mx*100}%;background:#7c3aed" title="surcharge → ${inr(t.surcharge)}"></span>`;
+    if(t.cess>0)h+=`<span class="wseg" style="width:${t.cess/mx*100}%;background:var(--ink-faint)" title="4% cess → ${inr(t.cess)}"></span>`;
+    const el=document.getElementById(elId);el.innerHTML=h;el.setAttribute('aria-label',`${reg==='new'?'New':'Old'} regime tax ${inr(t.total)}`);}
+  const oldTx=r.tOld.taxable,newTx=r.tNew.taxable;
+  stackBar('barOld',oldTx,'old');
+  stackBar('barNew',newTx,'new');
+  document.getElementById('lblOld').innerHTML=inr(r.tOld.total)+(!newWins?' <span class="wintag">CHEAPER</span>':'');
+  document.getElementById('lblNew').innerHTML=inr(r.tNew.total)+(newWins?' <span class="wintag">CHEAPER</span>':'');
+  // legend shows ONLY the bands present in either regime's bar
+  const usedRates=new Set();
+  [['old',oldTx],['new',newTx]].forEach(([reg,tx])=>slabRows(tx,reg).forEach(x=>{if(x.tax>0)usedRates.add(x.r);}));
+  const rateMap=[[0,'--s0','0%'],[.05,'--s5','5%'],[.1,'--s10','10%'],[.15,'--s15','15%'],[.2,'--s20','20%'],[.25,'--s25','25%'],[.3,'--s30','30%']];
+  const leg=rateMap.filter(([rt])=>usedRates.has(rt)).map(([,c,l])=>[c,l]);
+  if(r.tOld.surcharge>0||r.tNew.surcharge>0)leg.push(['#7c3aed','surcharge']);
+  leg.push(['--ink-faint','+ 4% cess']);
+  document.getElementById('whyLegend').innerHTML=leg.map(([c,l])=>`<span><i style="background:${/^--/.test(c)?'var('+c+')':c}"></i>${l}</span>`).join('')+`<span class="note">same slab colours as section 4</span>`;
+  const oldTaxable=r.tOld.taxable, oldDedTotal=Math.max(0,r.gross-SD.old-oldTaxable);
+  const oldItems=[];
+  if(r.npsOldDed>0)oldItems.push(`NPS ${inr(r.npsOldDed)} (10% of Basic in old)`);
+  if(r.hraEx>0)oldItems.push(`HRA ${inr(r.hraEx)}`);
+  if(r.c80C>0)oldItems.push(`80C ${inr(r.c80C)}`);
+  if(r.c1b>0)oldItems.push(`80CCD(1B) ${inr(r.c1b)}`);
+  if(r.c80D>0)oldItems.push(`80D ${inr(r.c80D)}`);
+  if(r.c24b>0)oldItems.push(`§24b ${inr(r.c24b)}`);
+  oldItems.push(`professional tax ${inr(st.pt)}`);
+  const oldDeriv=` <span style="color:var(--ink-faint)">Old-regime taxable = gross ${inr(r.gross)} − standard deduction ₹50,000 − old-regime deductions ${inr(oldDedTotal)} (= ${oldItems.join(' + ')}) = ${inr(oldTaxable)}, taxed at the old 0/5/20/30% slabs.</span>`;
+  document.getElementById('whyText').innerHTML=(newWins
+    ? `Old would tax you <b>${inr(r.tOld.total)}</b>, New just <b class="gp">${inr(r.tNew.total)}</b> — you save <b>${inr(r.tOld.total-r.tNew.total)}</b> on New. New wins because your deductions don't out-weigh its lower rates.`
+    : `New would tax you <b>${inr(r.tNew.total)}</b>, Old just <b class="gp">${inr(r.tOld.total)}</b> — you save <b>${inr(r.tNew.total-r.tOld.total)}</b> on Old. Old wins because your rent/investments/loan deductions beat New's lower rates.`)+oldDeriv;
+  const be=document.getElementById('breakeven');
+  const curDed=r.hraEx+r.c80C+r.c1b+r.c80D+r.c24b;
+  if(newWins&&r.breakeven!=null&&r.breakeven>0) be.innerHTML=`<b>Break-even:</b> the old regime becomes cheaper once your old-only deductions (HRA + 80C + 80D + 80CCD(1B) + §24b) exceed about <b>${inr(curDed+r.breakeven)}</b>. You claim <b>${inr(curDed)}</b> today, so you'd need about <b>${inr(r.breakeven)}</b> more.`;
+  else if(newWins) be.innerHTML=`<b>Break-even:</b> even with every old-regime deduction maxed, New stays cheaper at this income.`;
+  else be.innerHTML=`<b>Break-even:</b> your deductions already tip the balance to Old. If they shrink, New takes over.`;
+  document.getElementById('pcNew').classList.toggle('win',newWins);
+  document.getElementById('pcOld').classList.toggle('win',!newWins);
+  document.getElementById('vNew').innerHTML=`Your tax here: <b>${inr(r.tNew.total)}</b>${newWins?' — ✓ cheaper for you':''}`;
+  document.getElementById('vOld').innerHTML=`Your tax here: <b>${inr(r.tOld.total)}</b>${!newWins?' — ✓ cheaper for you':''}`;
+
+  // IMPROVE moves — NPS shown as DONE when applied (no double count)
+  const moves=[];
+  if(st.nps) moves.push({done:true,ic:'✅',t:'Employer NPS 80CCD(2) — already applied',b:`14% of Basic (<b>${inr(r.nps)}</b>) is routed to your NPS by your employer (not something you claim yourself). It works in <b>both</b> regimes and is already folded into your tax above.`,save:'−'+inr(r.npsSave)});
+  else moves.push({hot:true,ic:'🎁',t:'Ask HR for an NPS 80CCD(2) contribution',b:'The only deduction that works in <b>both</b> regimes — up to 14% of Basic. Biggest single move available.',save:inr(Math.max(0,r.tNewBase.total-computeTax(Math.max(0,r.gross-r.basic*.14),'new').total))});
+  if(!st.rent) moves.push({ic:'🏠',t:'Claim HRA if you pay rent',b:'HRA exemption (old regime) = least of actual HRA, rent − 10% of Basic, and 50%/40% of Basic. Toggle “I pay rent”.',save:'old only'});
+  if(!st.invest) moves.push({ic:'📈',t:'Use 80C / 80CCD(1B) / 80D (old regime)',b:'Fill 80C to ₹1.5L (EPF, ELSS, PPF), add ₹50k 80CCD(1B) and 80D health cover.',save:'old only'});
+  if(!st.loan) moves.push({ic:'🏦',t:'Home-loan interest §24b (old regime)',b:'Up to ₹2L of self-occupied home-loan interest is deductible in the old regime.',save:'old only'});
+  moves.push({ic:'⚖️',t:'Re-check your regime every year',b:'As rent, investments and loan grow, the old regime can overtake. This tool re-picks the cheaper one automatically.',save:'free'});
+  const mv=document.getElementById('moves');mv.innerHTML='';
+  if(newWins && r.breakeven>0 && (!st.rent||!st.invest||!st.loan))
+    mv.insertAdjacentHTML('beforeend',`<div class="why0" style="margin:0 0 4px">The “old only” moves below help <b>only if the Old regime wins</b> for you — you're about <b>${inr(r.breakeven)}</b> of old-only deductions away from that today.</div>`);
+  moves.forEach(m=>mv.insertAdjacentHTML('beforeend',`<div class="move ${m.hot?'hot':''}${m.done?'done':''}"><div class="mi" aria-hidden="true">${m.ic}</div><div><div class="mt">${m.t}</div><div class="mb">${m.b}</div></div><div class="save">${m.save}<small>${/₹/.test(m.save)?(m.done?'saved/yr':'≈ saved/yr'):''}</small></div></div>`));
+
+  // LEVER MAP
+  document.getElementById('winInline').textContent=newWins?'New':'Old';
+  document.getElementById('newRec').textContent=newWins?'✓ recommended':'';
+  const anyOff=!st.rent||!st.invest||!st.loan;
+  document.getElementById('why0').textContent=anyOff?`Rows showing “₹0 / Old-regime only” simply don't apply to your profile yet — turn on the matching chip in section 1 to activate them. They're opportunities, not errors.`:`All your eligible deductions are switched on.`;
+  const L=document.getElementById('lmBody');L.innerHTML='';
+  L.insertAdjacentHTML('beforeend',`<tr><td><span class="lname">Standard deduction</span><span class="lsec">flat — every salaried person</span></td><td class="cell-muted" data-l="Input">Auto</td><td data-l="Old">${inr(SD.old)} <span class="tag-applies">✓<span class="sr-only"> applies</span></span></td><td class="colnew" data-l="New">${inr(SD.new)} <span class="tag-applies">✓<span class="sr-only"> applies</span></span></td><td class="save-c" data-l="Tax saved">built in</td></tr>`);
+  L.insertAdjacentHTML('beforeend',`<tr class="row-star"><td><span class="lname"><span class="lstar" aria-hidden="true">★</span> Employer NPS 80CCD(2)</span><span class="lsec">14% of Basic (new) · 10% (old) — both regimes</span></td><td data-l="Input">${st.nps?inr(r.nps):'<span class="cell-muted">No NPS</span>'}</td><td data-l="Old">${st.nps?inr(r.npsOldDed)+' <span class="tag-applies">✓</span>':'₹0 <span class="cross" aria-hidden="true">✗</span>'}</td><td class="colnew" data-l="New">${st.nps?inr(r.nps)+' <span class="tag-both">★ BOTH</span>':'<span class="tag-old">Old-regime only</span>'}</td><td class="save-c" data-l="Tax saved">${fmtSave(r.npsSave)}</td></tr>`);
+  function oldRow(n,s,on,val){const sv=on?r.oldMargin(val):0;return`<tr class="${on?'':'row-inactive'}"><td><span class="lname">${n}</span><span class="lsec">${s}</span></td><td class="${on?'':'cell-muted'}" data-l="Input">${on?inr(val):'—'}</td><td class="${on?'':'cell-muted'}" data-l="Old">${on?inr(val)+' <span class="tag-applies">✓</span>':'₹0 <span class="cross" aria-hidden="true">✗</span><span class="sr-only">not available</span>'}</td><td class="colnew" data-l="New"><span class="tag-old">Old-regime only</span></td><td class="${on?'save-c':'cell-muted'}" data-l="Tax saved">${on?fmtSave(sv):'—'}</td></tr>`;}
+  L.insertAdjacentHTML('beforeend',oldRow('HRA exemption','rent benefit · §10(13A)',st.rent,r.hraEx));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80C','your EPF auto-counts + ELSS/PPF/insurance — cap ₹1.5L',r.c80C>0,r.c80C));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80CCD(1B)','your own NPS top-up — cap ₹50k',st.invest,r.c1b));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80D','health insurance — self + parents',st.invest,r.c80D));
+  L.insertAdjacentHTML('beforeend',oldRow('Home-loan interest §24b','self-occupied — cap ₹2L',st.loan,r.c24b));
+  L.insertAdjacentHTML('beforeend',`<tr class="subtotal"><td>Income tax (your answers)</td><td></td><td data-l="Old tax">${inr(r.tOld.total)}</td><td class="colnew ${newWins?'win-cell':''}" data-l="New tax">${inr(r.tNew.total)} ${newWins?'✓':''}</td><td class="save-c" data-l="Tax saved">${fmtSave(r.npsSave)}</td></tr>`);
+}
+document.querySelectorAll('.choice[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.dataset.q;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on?'true':'false');st[q]=on;if(q==='rent')document.getElementById('rentRow').style.display=on?'':'none';render();}));
+document.getElementById('ctc').addEventListener('input',e=>{const v=parseNum(e.target.value);st.ctc=v;e.target.value=v?v.toLocaleString('en-IN'):'';render();});
+document.getElementById('basic').addEventListener('input',e=>{let v=parseNum(e.target.value);if(v>100)v=100;st.basicPct=v;e.target.value=v||'';render();});
+document.getElementById('rentAmt').addEventListener('input',e=>{st.rentAmt=parseNum(e.target.value);e.target.value=st.rentAmt?st.rentAmt.toLocaleString('en-IN'):'';render();});
+document.getElementById('hraPct').addEventListener('input',e=>{let v=parseNum(e.target.value);if(v>100)v=100;st.hraPct=v;e.target.value=v||'';render();});
+render();
+</script>
+</body>
+</html>

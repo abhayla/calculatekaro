@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salary Optimizer — R6 combined (white + intake + slab + lever map + what-if + why-win)</title>
+<style>
+  /* ============================================================
+     R6 — the COMBINED white redesign (issue #3 iteration).
+     Brings back every section the owner wants to choose from:
+       1) question-driven intake (yes/no + rent)        [from R4]
+       2) plain-English headline answer                 [from R4/R5]
+       3) Auto-Optimal | Manual What-If mode toggle     [from R1]
+       4) "How your tax is calculated" slab table+bar   [from R5 — LIVE rows]
+       5) The Lever Map — all levers × both regimes     [from R1]
+       6) Why New regime wins + colourful comparison    [from R4]
+     Flat WHITE theme · distinct-colour graphs · car-calc chrome.
+     Fully interactive: a JS engine mirrors src/lib/ctc-tax.ts so
+     the slab rows + lever map + bars all react live to inputs.
+     ============================================================ */
+  :root{
+    --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+    --line:#e9ecf2; --line2:#dfe3ec; --card:#fff;
+    /* accessible categorical palette — distinct per slab/series */
+    --s0:#cbd5e1; --s5:#34d399; --s10:#38bdf8; --s15:#818cf8;
+    --s20:#fbbf24; --s25:#fb7185; --s30:#ef4444;
+    --new:#4f46e5; --old:#f43f5e; --win:#059669; --star:#d97706;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#fff;padding:24px 24px 96px;line-height:1.45}
+  .shell{max-width:1080px;margin:0 auto}
+
+  /* car-calc chrome */
+  .cknav{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;font-weight:700;
+    color:var(--ink-soft);padding:2px 6px 12px;flex-wrap:wrap}
+  .cknav .mk{font-weight:900;color:var(--ink);font-size:15px;letter-spacing:-.4px}
+  .cknav .mk b{color:var(--new)}
+  .cknav .navlink{color:var(--ink-soft);font-weight:700}
+  .cknav .date{color:var(--ink-faint);font-weight:600;font-size:12.5px}
+  .crumb{font-size:12px;font-weight:600;color:var(--ink-faint);padding:0 6px 14px}
+  .crumb b{color:var(--ink-soft)}
+
+  /* topbar — flat white */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:13px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:22px;font-weight:800}
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:-.4px}
+  .brand p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:11.5px;font-weight:700;color:var(--ink-soft);border:1px solid var(--line2);border-radius:999px;padding:6px 12px;background:#fff}
+  .live{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;font-weight:700;font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid #a7f3d0}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+  .sec-head{display:flex;align-items:center;gap:11px;margin:2px 2px 11px}
+  .sec-num{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;background:var(--new);flex:0 0 auto}
+  .sec-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+  .sec-head p{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+
+  /* ---------- 1. INTAKE (questionnaire + mode toggle) ---------- */
+  .intake{padding:20px 22px}
+  .ctc-field{margin-bottom:16px;max-width:360px}
+  .ctc-field label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-bottom:7px}
+  .ctc-field label .hint{font-weight:600;color:var(--ink-faint);font-size:11px}
+  .input-wrap{display:flex;align-items:center;gap:8px;background:#f8fafc;border:1.5px solid var(--line2);border-radius:12px;padding:12px 15px;transition:.16s}
+  .input-wrap:focus-within{border-color:var(--new);background:#fff;box-shadow:0 0 0 4px rgba(79,70,229,.1)}
+  .input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:16px}
+  .input-wrap input{border:0;background:transparent;outline:none;width:100%;font-size:20px;font-weight:800;color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums}
+  .input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:13px;white-space:nowrap}
+  .intake-lead{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-bottom:8px}
+  .intake-lead b{color:var(--ink)}
+  .qrow{display:flex;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .qrow:last-of-type{border-bottom:0}
+  .qtext{flex:1;min-width:220px;font-size:13.5px;font-weight:700;color:var(--ink)}
+  .qtext small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-faint);margin-top:2px}
+  .yn{display:inline-flex;background:#f1f5f9;border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+  .yn button{border:0;background:transparent;font-family:var(--sans);font-size:12.5px;font-weight:800;color:var(--ink-soft);padding:7px 16px;border-radius:999px;cursor:pointer;transition:.15s}
+  .yn button.on{background:#fff;color:var(--new);box-shadow:0 1px 4px rgba(15,23,42,.1)}
+  .qextra{flex-basis:100%;display:flex;align-items:center;gap:10px;margin-top:4px}
+  .qextra .qel{font-size:12px;font-weight:700;color:var(--ink-soft)}
+  .miniwrap{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1.5px solid var(--line2);border-radius:10px;padding:6px 11px}
+  .miniwrap input{border:0;background:transparent;outline:none;width:96px;font-size:13px;font-weight:800;color:var(--ink);font-family:var(--sans)}
+  .modebar-wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;
+    padding-top:14px;border-top:1px dashed var(--line2)}
+  .modebar{display:inline-flex;background:#f1f5f9;border-radius:999px;padding:4px;gap:3px}
+  .modebtn{border:0;background:transparent;font-family:var(--sans);font-size:12.5px;font-weight:800;color:var(--ink-soft);padding:8px 16px;border-radius:999px;cursor:pointer;transition:.16s}
+  .modebtn.on{background:#fff;color:var(--new);box-shadow:0 1px 4px rgba(15,23,42,.1)}
+  .modehint{font-size:11.5px;color:var(--ink-faint);font-weight:600;max-width:330px}
+  .modehint b{color:var(--ink-soft)}
+
+  /* ---------- 2. HEADLINE ---------- */
+  .headline{padding:20px 22px}
+  .hl-kicker{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:13px}
+  .hl-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:13px}
+  .hl-item{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+  .hl-item.best{border-color:#c7d2fe;background:#f5f6ff}
+  .hl-item.move{border-color:#a7f3d0;background:#f3fdf8}
+  .hl-l{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-faint)}
+  .hl-v{font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:7px;line-height:1.05;color:var(--new)}
+  .hl-v .u{font-size:14px;color:var(--ink-faint);font-weight:700}
+  .hl-v.small{font-size:18px;letter-spacing:-.4px;color:var(--ink)}
+  .hl-s{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:6px;line-height:1.45}
+  .hl-s b{color:var(--ink-soft)}
+
+  /* ---------- 4. slab table + colour bar ---------- */
+  .slab-wrap{padding:20px 22px}
+  .slab-title{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .slab-title .chip{width:27px;height:27px;border-radius:8px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:15px}
+  .slab-title h3{font-size:15px;font-weight:800}
+  .slab-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:5px 0 15px}
+  .slab-sub b{color:var(--ink-soft)}
+  .slabbar{display:flex;height:32px;border-radius:9px;overflow:hidden;border:1px solid var(--line)}
+  .slabbar > span{display:block;height:100%;transition:width .35s cubic-bezier(.2,.8,.2,1)}
+  .slabbar-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-faint);font-weight:700;margin:7px 0 16px}
+  table.slab{width:100%;border-collapse:collapse}
+  table.slab thead th{text-align:right;padding:10px 12px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.slab thead th:first-child{text-align:left}
+  table.slab tbody td{text-align:right;padding:10px 12px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.slab tbody td:first-child{text-align:left}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+  .rate-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:var(--ink-soft)}
+  table.slab tbody tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:12px}
+  table.slab tbody tr.total td:first-child{text-transform:uppercase;font-size:11px;letter-spacing:.4px}
+  .muted{color:var(--ink-faint);font-weight:600}
+  .afterslab{margin-top:13px;background:#f8fafc;border:1px dashed var(--line2);border-radius:12px;padding:11px 14px;font-size:11.5px;color:var(--ink-soft);font-weight:600;line-height:1.6}
+  .afterslab b{color:var(--ink)} .afterslab .gp{color:var(--win);font-weight:900}
+  details.seemath{border-top:1px solid var(--line);margin-top:6px}
+  details.seemath > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:13px 2px 3px;font-weight:800;font-size:12.5px;color:var(--new)}
+  details.seemath > summary::-webkit-details-marker{display:none}
+  details.seemath .sm-body{padding:6px 2px 4px;font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.65}
+  details.seemath .sm-body b{color:var(--ink)}
+
+  /* ---------- 5. LEVER MAP ---------- */
+  .levercard{padding:20px 20px 8px;overflow:hidden}
+  .lc-head{display:flex;align-items:center;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+  .lc-head .chip{width:27px;height:27px;border-radius:8px;background:#fdf2f8;color:#be185d;display:grid;place-items:center;font-size:14px}
+  .lc-head h3{font-size:15px;font-weight:800}
+  .lc-legend{margin-left:auto;display:flex;gap:13px;flex-wrap:wrap;font-size:11px;font-weight:700;color:var(--ink-soft)}
+  .lc-legend .lg{display:inline-flex;align-items:center;gap:5px}
+  .tick{color:var(--win);font-weight:900} .cross{color:var(--ink-faint);font-weight:900}
+  .tag-both{font-size:10px;font-weight:900;letter-spacing:.3px;background:#fef3c7;color:#b45309;padding:3px 9px;border-radius:999px;border:1px solid #fde68a}
+  .tag-old{font-size:10.5px;font-weight:800;background:#f1f5f9;color:var(--ink-soft);padding:3px 10px;border-radius:999px}
+  .tag-applies{font-size:11px;font-weight:800;color:var(--win)}
+  .lc-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:5px 0 14px}
+  .lc-sub b{color:var(--ink-soft)}
+  .table-scroll{overflow-x:auto;margin:0 -6px;padding:0 6px}
+  table.lm{width:100%;border-collapse:collapse;min-width:740px}
+  table.lm thead th{text-align:right;padding:10px 13px;font-size:11.5px;font-weight:800;color:var(--ink);border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.lm thead th:first-child{text-align:left;color:var(--ink-faint)}
+  table.lm thead th .colpill{font-size:10px;font-weight:900;letter-spacing:.3px;padding:3px 10px;border-radius:999px}
+  table.lm thead th .colpill.new{background:#e0e7ff;color:#4338ca}
+  table.lm thead th .colpill.old{background:#ffe4e6;color:#be123c}
+  table.lm thead th .colwin{display:block;font-size:9.5px;font-weight:900;color:var(--win);margin-top:3px}
+  table.lm tbody td{text-align:right;padding:12px 13px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+  table.lm tbody td:first-child{text-align:left}
+  table.lm tbody tr:hover td{background:#fafbff}
+  .lname{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .lsec{display:block;color:var(--ink-faint);font-size:11px;font-weight:600;margin-top:2px}
+  .lstar{color:var(--star);font-size:14px}
+  .cell-muted{color:var(--ink-faint);font-weight:600}
+  .colnew{background:#fafaff}
+  .save-c{color:var(--win);font-weight:900}
+  .row-inactive td{opacity:.6} .row-star{background:#fffdf6}
+  .ed{display:inline-flex;align-items:center;gap:3px;background:#eef2ff;border:1.5px solid #c7d2fe;border-radius:8px;padding:3px 8px}
+  .ed input{border:0;background:transparent;outline:none;width:64px;text-align:right;font-size:13px;font-weight:800;color:var(--new);font-family:var(--sans)}
+  .ed .sym{color:var(--ink-faint);font-weight:700;font-size:12px}
+  table.lm tbody tr.subtotal td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:13px;padding-bottom:8px}
+  table.lm tbody tr.subtotal td:first-child{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px}
+  .win-cell{color:var(--win)}
+
+  /* ---------- 6. why New wins ---------- */
+  .why{padding:20px 22px}
+  .wbar-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .wl{width:96px;flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink-soft)}
+  .wtrack{flex:1;height:30px;background:#f1f5f9;border-radius:9px;overflow:hidden}
+  .wstack{height:100%;display:flex;border-radius:9px;overflow:hidden;transition:width .4s}
+  .wseg{height:100%;transition:width .4s}
+  .wval{width:118px;flex:0 0 auto;text-align:right;font-size:12.5px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:flex-end;gap:6px}
+  .wintag{font-size:9px;font-weight:900;background:#d1fae5;color:#047857;padding:2px 7px;border-radius:999px}
+  .slab-legend{display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;font-weight:700;color:var(--ink-soft);margin:2px 0 14px}
+  .slab-legend span{display:inline-flex;align-items:center}
+  .slab-legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .slab-legend .note{color:var(--ink-faint);font-weight:600}
+  .why-text{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.6;margin-top:12px}
+  .why-text b{color:var(--ink)} .why-text .gp{color:var(--win);font-weight:900}
+
+  .foot{text-align:center;padding:14px;font-size:12px;color:var(--ink-faint);font-weight:600}
+  @media(max-width:720px){.hl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="cknav">
+    <div><span class="mk">Calculate<b>Karo</b></span> <span class="navlink">· Calculators ▾</span></div>
+    <span class="date">India · FY 2025-26</span>
+  </div>
+  <div class="crumb"><b>Calculators</b> › Salary &amp; Tax Optimizer</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">₹</div>
+      <div>
+        <h1>Salary &amp; Tax Optimizer</h1>
+        <p>Tax, explained simply · built for your first job · India FY 2025-26</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">👋 New here? You’re in the right place</span>
+      <span class="pill">No jargon</span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </header>
+
+  <!-- 1. INTAKE -->
+  <div class="sec-head"><span class="sec-num">1</span><div><h2>A few quick questions</h2>
+    <p>Answer honestly — we only show the breaks that apply to you. No wrong answers.</p></div></div>
+  <section class="card intake">
+    <div class="ctc-field">
+      <label>What’s your annual salary? <span class="hint">your CTC / offer-letter number</span></label>
+      <div class="input-wrap"><span class="sym">₹</span>
+        <input id="ctc" type="text" inputmode="numeric" value="22,00,000" aria-label="Annual salary (CTC)"/>
+        <span class="suffix">/ yr</span></div>
+    </div>
+    <p class="intake-lead">Four yes/no questions. <b>If you’re fresh out of college, “No” to all is completely normal.</b></p>
+
+    <div class="qrow">
+      <div class="qtext">Do you pay rent?<small>you live in a rented flat / PG and pay rent monthly</small></div>
+      <div class="yn" data-q="rent"><button data-v="1">Yes</button><button class="on" data-v="0">No</button></div>
+      <div class="qextra" id="rentExtra" style="display:none">
+        <span class="qel">Roughly how much rent per year?</span>
+        <span class="miniwrap"><span class="sym">₹</span><input id="rentAmt" inputmode="numeric" value="2,40,000" aria-label="Annual rent"/></span>
+      </div>
+    </div>
+    <div class="qrow">
+      <div class="qtext">Do you have a home loan?<small>paying EMIs on a house bought with a bank loan</small></div>
+      <div class="yn" data-q="loan"><button data-v="1">Yes</button><button class="on" data-v="0">No</button></div>
+    </div>
+    <div class="qrow">
+      <div class="qtext">Do you invest in PPF, insurance, or ELSS?<small>tax-saving savings — PPF, a life-insurance premium, or ELSS funds</small></div>
+      <div class="yn" data-q="invest"><button data-v="1">Yes</button><button class="on" data-v="0">No</button></div>
+    </div>
+    <div class="qrow">
+      <div class="qtext">Does your company offer NPS?<small>a retirement contribution your employer can add — check your offer letter</small></div>
+      <div class="yn" data-q="nps"><button class="on" data-v="1">Yes</button><button data-v="0">No</button></div>
+    </div>
+
+    <div class="modebar-wrap">
+      <div class="modebar">
+        <button id="modeAuto" class="modebtn on">⚡ Auto-Optimal</button>
+        <button id="modeManual" class="modebtn">✎ Manual What-If</button>
+      </div>
+      <div class="modehint" id="modeHint">Levers are filled to their legal cap automatically. Switch to <b>Manual</b> to edit any lever in the table and run a what-if.</div>
+    </div>
+  </section>
+
+  <!-- 2. HEADLINE -->
+  <section class="card headline">
+    <div class="hl-kicker">Your answer, in plain English</div>
+    <div class="hl-grid">
+      <div class="hl-item"><div class="hl-l">Your take-home</div>
+        <div class="hl-v"><span id="hlTake">₹1,38,200</span><span class="u">/mo</span></div>
+        <div class="hl-s">money that reaches your bank each month, after tax</div></div>
+      <div class="hl-item best"><div class="hl-l">Best tax system</div>
+        <div class="hl-v small" id="hlBest">New regime</div>
+        <div class="hl-s">auto-picked — cheaper for you. You pay <b id="hlTax">₹1,66,400</b> tax.</div></div>
+      <div class="hl-item move"><div class="hl-l">One thing to do</div>
+        <div class="hl-v small">Ask HR about NPS</div>
+        <div class="hl-s">a retirement contribution your employer can route — cuts tax by <b id="hlNps">₹24,500/yr</b></div></div>
+    </div>
+  </section>
+
+  <!-- 4. HOW YOUR TAX IS CALCULATED -->
+  <div class="sec-head"><span class="sec-num">2</span><div><h2>How your tax is calculated</h2>
+    <p>Every rupee of your taxable income, the slab it sits in, and the tax on it — updates as you change your salary.</p></div></div>
+  <section class="card slab-wrap">
+    <div class="slab-title"><span class="chip">📊</span><h3 id="slabHead">New-regime slabs on ₹18,00,000 taxable income</h3></div>
+    <div class="slab-sub" id="slabSub">Your gross salary minus the standard deduction and company NPS leaves
+      <b>₹18,00,000</b> taxable. India taxes it band-by-band — a higher rate applies only to the part inside each band.</div>
+    <div class="slabbar" id="slabBar"></div>
+    <div class="slabbar-scale" id="slabScale"></div>
+    <table class="slab">
+      <thead><tr><th>Slab range</th><th>Your income in it</th><th>Rate</th><th>Tax for slab</th><th>Running total</th></tr></thead>
+      <tbody id="slabBody"></tbody>
+    </table>
+    <div class="afterslab" id="afterSlab"></div>
+    <details class="seemath" open>
+      <summary>🧮 See the math (plain version)</summary>
+      <div class="sm-body" id="seeMath"></div>
+    </details>
+  </section>
+
+  <!-- 5. LEVER MAP -->
+  <div class="sec-head"><span class="sec-num">3</span><div><h2>The Lever Map — every lever, both regimes</h2>
+    <p>Nothing hidden. In <b>Manual What-If</b> mode the blue fields are editable — change one and the totals re-run.</p></div></div>
+  <section class="card levercard">
+    <div class="lc-head"><span class="chip">🎚️</span><h3>All levers · both regimes</h3>
+      <div class="lc-legend">
+        <span class="lg"><span class="tick">✓</span> applies</span>
+        <span class="lg"><span class="cross">✗</span> not available</span>
+        <span class="lg"><span class="tag-both">★ both</span> works in New too</span>
+      </div></div>
+    <div class="lc-sub">The <b>New</b> column shows “Old-regime only” where a lever doesn’t apply — that’s normal. Tax-saved reflects the <b id="winInline">New</b> regime (the one we recommend).</div>
+    <div class="table-scroll">
+      <table class="lm">
+        <thead><tr>
+          <th>Lever</th><th>Your input</th>
+          <th><span class="colpill old">OLD</span><span class="colwin">if old regime</span></th>
+          <th class="colnew"><span class="colpill new">NEW</span><span class="colwin" id="newRec">✓ recommended</span></th>
+          <th>Tax saved</th>
+        </tr></thead>
+        <tbody id="lmBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 6. WHY NEW WINS -->
+  <div class="sec-head"><span class="sec-num">4</span><div><h2 id="whyHead">Why is New regime the cheaper choice for you?</h2>
+    <p>The honest comparison — each bar built from the same slab colours as the breakdown above.</p></div></div>
+  <section class="card why">
+    <div class="slab-legend" id="whyLegend"></div>
+    <div class="wbar-row"><span class="wl">Old regime</span>
+      <div class="wtrack"><div class="wstack" id="barOld"></div></div>
+      <span class="wval" id="lblOld"></span></div>
+    <div class="wbar-row"><span class="wl">New regime</span>
+      <div class="wtrack"><div class="wstack" id="barNew"></div></div>
+      <span class="wval" id="lblNew"></span></div>
+    <p class="why-text" id="whyText"></p>
+  </section>
+
+  <div class="foot">🔒 Planning-grade estimates, India FY2025-26. Not tax advice.</div>
+</div>
+
+<script>
+/* ---- engine model mirroring src/lib/ctc-tax.ts (FY25-26) ---- */
+const NEW_SLABS=[[400000,0],[800000,.05],[1200000,.1],[1600000,.15],[2000000,.2],[2400000,.25],[Infinity,.3]];
+const OLD_SLABS=[[250000,0],[500000,.05],[1000000,.2],[Infinity,.3]];
+const SD={new:75000,old:50000}, REB={new:{a:60000,c:1200000},old:{a:12500,c:500000}};
+const SLAB_COLOR=['var(--s0)','var(--s5)','var(--s10)','var(--s15)','var(--s20)','var(--s25)','var(--s30)'];
+// Colour by RATE (not slab index) so amber is always 20%, red always 30% — keeps the
+// shared legend accurate across BOTH regimes (old slabs are 0/5/20/30, new 0/5/10/15/20/25/30).
+const RATE_COLOR={'0':'var(--s0)','0.05':'var(--s5)','0.1':'var(--s10)','0.15':'var(--s15)','0.2':'var(--s20)','0.25':'var(--s25)','0.3':'var(--s30)'};
+const colorFor=r=>RATE_COLOR[String(r)]||'var(--s0)';
+const slab=(t,s)=>{let x=0,lo=0;for(const[u,r]of s){if(t<=lo)break;x+=(Math.min(t,u)-lo)*r;lo=u;}return x;};
+function slabRows(t,reg){const s=reg==='new'?NEW_SLABS:OLD_SLABS;const out=[];let lo=0;
+  for(const[u,r]of s){if(t<=lo)break;const inc=Math.min(t,u)-lo;out.push({lo,hi:u,r,inc,tax:inc*r});lo=u;}return out;}
+function computeTax(income,reg,sal=true){
+  const sd=sal?SD[reg]:0, taxable=Math.max(0,income-sd), base=slab(taxable,reg==='new'?NEW_SLABS:OLD_SLABS);
+  const {a,c}=REB[reg]; const reb=taxable<=c?Math.min(a,base):0; let after=base-reb, mr=0;
+  if(reg==='new'&&taxable>c){const ex=taxable-c; if(after>ex){mr=after-ex;after=ex;}}
+  const cess=after*.04; return {taxable,base,rebate:reb,mr,cess,total:after+cess};}
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const inrL=n=>'₹'+(n/100000).toFixed(n>=1000000?1:2)+'L';
+
+const st={ctc:2200000,rent:false,loan:false,invest:false,nps:true,mode:'auto',
+  basicPct:40,hraPct:50,pt:2400,rentAmt:240000, man:{}}; // man = manual overrides
+
+function parseNum(s){return parseInt(String(s).replace(/[^0-9]/g,''),10)||0;}
+
+function model(){
+  const ctc=st.ctc, basic=ctc*st.basicPct/100, hra=basic*st.hraPct/100;
+  const phantom=basic*.12+basic*.0481, gross=ctc-phantom;
+  const npsCap=basic*.14, nps=st.nps?(st.mode==='manual'&&'nps'in st.man?st.man.nps:npsCap):0;
+  // HRA min-of-three (only if renting)
+  let hraCap=0;
+  if(st.rent){const limbRent=Math.max(0,st.rentAmt-.1*basic);const limbBasic=basic*.5;hraCap=Math.max(0,Math.min(hra,limbRent,limbBasic));}
+  const v=(k,base,on)=> st.mode==='manual'&&k in st.man ? st.man[k] : (on?base:0);
+  const hraEx=v('hra',hraCap,st.rent);
+  const c80C=v('c80c',150000,st.invest), c1b=v('c1b',50000,st.invest), c80D=v('c80d',50000,st.invest);
+  const c24b=v('c24b',200000,st.loan);
+  // new regime
+  const taxableNew=Math.max(0,gross-nps), tNew=computeTax(taxableNew,'new'), tNewBase=computeTax(gross,'new');
+  // old regime
+  const oldDed=nps+hraEx+c80C+c1b+c80D+c24b, taxableOld=Math.max(0,gross-oldDed);
+  const tOld=computeTax(taxableOld,'old'), tOldBase=computeTax(gross,'old');
+  const win=tNew.total<=tOld.total?'new':'old';
+  const winTax=Math.min(tNew.total,tOld.total), baseline=Math.min(tNewBase.total,tOldBase.total);
+  const saved=Math.max(0,baseline-winTax), npsSave=Math.max(0,tNewBase.total-tNew.total);
+  const take=gross-st.pt-basic*.12-winTax;
+  const oldMargin=a=>computeTax(Math.max(0,gross-(oldDed-a)),'old').total-tOld.total;
+  return {basic,gross,nps,npsCap,hraEx,hraCap,c80C,c1b,c80D,c24b,
+    taxableNew,taxableOld,tNew,tOld,win,winTax,saved,npsSave,take,oldMargin};
+}
+
+function fmtSave(v){return v>0?inr(Math.round(v)):'—';}
+
+function render(){
+  const r=model(), winName=r.win==='new'?'New regime':'Old regime', newWins=r.win==='new';
+  const winTaxable=newWins?r.taxableNew:r.taxableOld;
+  // headline
+  document.getElementById('hlTake').textContent=inr(Math.max(0,r.take)/12);
+  document.getElementById('hlBest').textContent=winName;
+  document.getElementById('hlTax').textContent=inr(r.winTax);
+  document.getElementById('hlNps').textContent=st.nps?(r.npsSave>0?inr(r.npsSave)+'/yr':'already optimal'):'ask HR to set it up';
+
+  // ----- slab table on the WINNING regime's ACTUAL taxable (net of SD) -----
+  // winTaxable above is gross−NPS; the engine taxes (that − standard deduction),
+  // so break down the post-SD figure and pass sal=false (SD already removed) to
+  // keep Σ row tax === the slab tax the headline figure is built from.
+  const winTaxableFinal=Math.max(0,winTaxable-SD[r.win]);
+  const rows=slabRows(winTaxableFinal,r.win), st_=computeTax(winTaxableFinal,r.win,false);
+  document.getElementById('slabHead').textContent=`${winName} slabs on ${inr(winTaxableFinal)} taxable income`;
+  document.getElementById('slabSub').innerHTML=`Your gross salary minus the standard deduction${r.nps>0?' and company NPS':''} leaves <b>${inr(winTaxableFinal)}</b> taxable. India taxes it band-by-band — a higher rate applies only to the part inside each band.`;
+  // colour bar
+  const bar=document.getElementById('slabBar'); bar.innerHTML='';
+  const scale=document.getElementById('slabScale'); scale.innerHTML='';
+  const tot=Math.max(winTaxableFinal,1);
+  rows.forEach((row,i)=>{const sp=document.createElement('span');sp.style.width=(row.inc/tot*100)+'%';
+    sp.style.background=colorFor(row.r);sp.title=`${inr(row.lo)}–${row.hi===Infinity?'∞':inr(row.hi)} · ${row.r*100}%`;bar.appendChild(sp);});
+  if(rows.length){const pts=[0,...rows.map(x=>x.hi===Infinity?winTaxableFinal:x.hi)];
+    pts.forEach(p=>{const s=document.createElement('span');s.textContent=inrL(p);scale.appendChild(s);});}
+  // body
+  const body=document.getElementById('slabBody'); body.innerHTML=''; let run=0;
+  rows.forEach((row,i)=>{run+=row.tax;
+    body.insertAdjacentHTML('beforeend',`<tr>
+      <td><span class="swatch" style="background:${colorFor(row.r)}"></span>${inr(row.lo)} – ${row.hi===Infinity?'above':inr(row.hi)}</td>
+      <td>${inr(row.inc)}</td><td><span class="rate-tag">${row.r*100}%</span></td>
+      <td class="${row.tax===0?'muted':''}">${row.tax===0?'₹0':inr(row.tax)}</td>
+      <td class="${run===0?'muted':''}">${run===0?'₹0':inr(run)}</td></tr>`);});
+  body.insertAdjacentHTML('beforeend',`<tr class="total"><td>Slab tax</td><td></td><td></td><td>${inr(st_.base)}</td><td>${inr(st_.base)}</td></tr>`);
+  // after-slab note
+  const rebTxt=st_.rebate>0?`a <b>§87A rebate</b> wipes it out (you owe ₹0)`:`a <b>§87A rebate</b> (₹${r.win==='new'?'60,000':'12,500'}, only up to ${r.win==='new'?'₹12L':'₹5L'} taxable — not available here)`;
+  document.getElementById('afterSlab').innerHTML=`Then, on top of the <b>${inr(st_.base)}</b> slab tax: ${rebTxt} · <b>+ 4% health &amp; education cess</b> → ${inr(st_.cess)} · <b>surcharge</b> (only above ₹50L) → ${winTaxableFinal>5000000?'applies':'none'}.<br>Final tax payable = <span class="gp">${inr(st_.total)}</span>.`;
+  document.getElementById('seeMath').innerHTML=`India doesn’t tax your whole salary at one rate. It slices your taxable income into bands and charges a higher rate only on the slice inside each higher band. So your first ₹4 lakh is tax-free, the next slice is taxed low, and only the top slice reaches the higher rates. Add a small 4% cess and that’s your tax — <b>${inr(st_.total)}</b> for the year.`;
+
+  // ----- lever map -----
+  document.getElementById('winInline').textContent=newWins?'New':'Old';
+  document.getElementById('newRec').textContent=newWins?'✓ recommended':'';
+  const manual=st.mode==='manual';
+  const editCell=(k,val)=> manual ? `<span class="ed"><span class="sym">₹</span><input data-k="${k}" value="${Math.round(val).toLocaleString('en-IN')}" inputmode="numeric"></span>` : inr(val);
+  const L=document.getElementById('lmBody'); L.innerHTML='';
+  // standard deduction
+  L.insertAdjacentHTML('beforeend',`<tr><td><span class="lname">Standard deduction</span><span class="lsec">flat — every salaried person</span></td>
+    <td class="cell-muted">Auto</td><td>${inr(SD.old)} <span class="tag-applies">✓</span></td><td class="colnew">${inr(SD.new)} <span class="tag-applies">✓</span></td><td class="save-c">built in</td></tr>`);
+  // NPS star
+  L.insertAdjacentHTML('beforeend',`<tr class="row-star"><td><span class="lname"><span class="lstar">★</span> NPS employer 80CCD(2)</span><span class="lsec">14% of Basic — both regimes</span></td>
+    <td>${st.nps?editCell('nps',r.nps):'<span class="cell-muted">No NPS</span>'}</td>
+    <td>${st.nps?inr(r.nps)+' <span class="tag-applies">✓</span>':'₹0 <span class="cross">✗</span>'}</td>
+    <td class="colnew">${st.nps?inr(r.nps)+' <span class="tag-both">★ BOTH</span>':'<span class="tag-old">Old-regime only</span>'}</td>
+    <td class="save-c">${fmtSave(r.npsSave)}</td></tr>`);
+  // helper for old-only rows
+  function oldRow(name,sec,on,val,k){const save=on?r.oldMargin(val):0;
+    return `<tr class="${on?'':'row-inactive'}"><td><span class="lname">${name}</span><span class="lsec">${sec}</span></td>
+      <td class="${on?'':'cell-muted'}">${on?editCell(k,val):'—'}</td>
+      <td class="${on?'':'cell-muted'}">${on?inr(val)+' <span class="tag-applies">✓</span>':'₹0 <span class="cross">✗</span>'}</td>
+      <td class="colnew"><span class="tag-old">Old-regime only</span></td>
+      <td class="${on?'save-c':'cell-muted'}">${on?fmtSave(save):'—'}</td></tr>`;}
+  L.insertAdjacentHTML('beforeend',oldRow('HRA exemption','rent benefit · §10(13A)',st.rent,r.hraEx,'hra'));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80C','PPF, ELSS, insurance — cap ₹1.5L',st.invest,r.c80C,'c80c'));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80CCD(1B)','your own NPS top-up — cap ₹50k',st.invest,r.c1b,'c1b'));
+  L.insertAdjacentHTML('beforeend',oldRow('Section 80D','health insurance — self + parents',st.invest,r.c80D,'c80d'));
+  L.insertAdjacentHTML('beforeend',oldRow('Home-loan interest §24b','self-occupied — cap ₹2L',st.loan,r.c24b,'c24b'));
+  L.insertAdjacentHTML('beforeend',`<tr class="subtotal"><td>Tax payable (your answers)</td><td></td>
+    <td>${inr(r.tOld.total)}</td><td class="colnew ${newWins?'win-cell':''}">${inr(r.tNew.total)} ${newWins?'✓':''}</td>
+    <td class="save-c">${fmtSave(r.npsSave)}</td></tr>`);
+  // wire manual edit inputs
+  if(manual) L.querySelectorAll('input[data-k]').forEach(inp=>inp.addEventListener('input',e=>{
+    st.man[e.target.dataset.k]=parseNum(e.target.value); render();}));
+
+  // ----- why bars: STACKED, reusing the SAME slab palette as the breakdown -----
+  document.getElementById('whyHead').textContent=`Why is ${winName} the cheaper choice for you?`;
+  const mx=Math.max(r.tOld.total,r.tNew.total,1);
+  // each regime's bar = its slab-tax segments (slab colours) + a faint cess sliver,
+  // all widths scaled to the larger regime's total so the cheaper bar is visibly shorter.
+  function stackBar(elId,taxableFinal,reg){
+    const rs=slabRows(taxableFinal,reg), t=computeTax(taxableFinal,reg,false); let h='';
+    rs.forEach((x)=>{ if(x.tax>0) h+=`<span class="wseg" style="width:${x.tax/mx*100}%;background:${colorFor(x.r)}" title="${x.r*100}% slab → ${inr(x.tax)}"></span>`; });
+    if(t.cess>0) h+=`<span class="wseg" style="width:${t.cess/mx*100}%;background:var(--ink-faint)" title="4% cess → ${inr(t.cess)}"></span>`;
+    document.getElementById(elId).innerHTML=h;
+  }
+  stackBar('barOld',Math.max(0,r.taxableOld-SD.old),'old');
+  stackBar('barNew',Math.max(0,r.taxableNew-SD.new),'new');
+  document.getElementById('lblOld').innerHTML=inr(r.tOld.total)+(!newWins?' <span class="wintag">CHEAPER ✓</span>':'');
+  document.getElementById('lblNew').innerHTML=inr(r.tNew.total)+(newWins?' <span class="wintag">CHEAPER ✓</span>':'');
+  document.getElementById('whyLegend').innerHTML=
+    [['--s0','0%'],['--s5','5%'],['--s10','10%'],['--s15','15%'],['--s20','20%'],['--s25','25%'],['--s30','30%'],['--ink-faint','+ 4% cess']]
+      .map(([c,l])=>`<span><i style="background:var(${c})"></i>${l}</span>`).join('')
+      +`<span class="note">same slab colours as the breakdown above</span>`;
+  document.getElementById('whyText').innerHTML= newWins
+    ? `Old would tax you <b>${inr(r.tOld.total)}</b>, New just <span class="gp">${inr(r.tNew.total)}</span>. New wins because your deductions aren’t big enough to beat its lower slab rates. The bars use a distinct colour per regime so the cheaper one reads at a glance.`
+    : `New would tax you <b>${inr(r.tNew.total)}</b>, Old just <span class="gp">${inr(r.tOld.total)}</span>. Old wins because your rent/investments/loan add up to more than New’s lower rates save.`;
+}
+
+/* ---- interactions ---- */
+document.querySelectorAll('.yn').forEach(g=>g.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  g.querySelectorAll('button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+  const q=g.dataset.q, on=b.dataset.v==='1';
+  if(q==='rent'){st.rent=on; document.getElementById('rentExtra').style.display=on?'':'none';}
+  if(q==='loan')st.loan=on; if(q==='invest')st.invest=on; if(q==='nps')st.nps=on;
+  st.man={}; render();
+})));
+document.getElementById('ctc').addEventListener('input',e=>{const v=parseNum(e.target.value);st.ctc=v;
+  e.target.value=v?v.toLocaleString('en-IN'):''; st.man={}; render();});
+document.getElementById('rentAmt').addEventListener('input',e=>{st.rentAmt=parseNum(e.target.value);
+  e.target.value=st.rentAmt?st.rentAmt.toLocaleString('en-IN'):''; render();});
+function setMode(m){st.mode=m; st.man={};
+  document.getElementById('modeAuto').classList.toggle('on',m==='auto');
+  document.getElementById('modeManual').classList.toggle('on',m==='manual');
+  document.getElementById('modeHint').innerHTML = m==='manual'
+    ? 'Edit any blue field in the lever table to run a what-if — totals, slab table and the comparison all re-run live.'
+    : 'Levers are filled to their legal cap automatically. Switch to <b>Manual</b> to edit any lever in the table and run a what-if.';
+  render();}
+document.getElementById('modeAuto').addEventListener('click',()=>setMode('auto'));
+document.getElementById('modeManual').addEventListener('click',()=>setMode('manual'));
+
+render();
+</script>
+</body>
+</html>

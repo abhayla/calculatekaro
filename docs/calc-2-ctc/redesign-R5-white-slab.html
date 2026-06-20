@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Salary Optimizer — R5 white + slab breakdown + colour graph (G1 mockup, issue #3)</title>
+<style>
+  /* R5 — CLEAN WHITE redesign for issue #3. Three asks made concrete:
+     (1) "How your tax is calculated" slab-by-slab table + colour bar,
+     (2) flat WHITE background (no heavy gradients),
+     (3) a COLOURFUL comparison graph (distinct colour per series).
+     Numbers below illustrate a ₹22L-ish CTC → ₹18,00,000 taxable (New regime). */
+  :root{
+    --ink:#0f172a; --ink-soft:#475569; --ink-faint:#94a3b8;
+    --line:#e9ecf2; --line2:#dfe3ec; --card:#ffffff;
+    /* accessible categorical palette — distinct per slab/series */
+    --s0:#cbd5e1; --s5:#34d399; --s10:#38bdf8; --s15:#818cf8;
+    --s20:#fbbf24; --s25:#fb7185; --s30:#ef4444;
+    --new:#4f46e5; --old:#f43f5e; --win:#059669;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--sans);color:var(--ink);background:#ffffff;padding:26px;line-height:1.45}
+  .shell{max-width:980px;margin:0 auto}
+  .crumb{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin-bottom:14px}
+  .crumb b{color:var(--ink-soft)}
+  /* topbar — white, flat, thin border (was a blurred gradient glass panel) */
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 22px;margin-bottom:20px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:46px;height:46px;border-radius:13px;background:#eef2ff;color:var(--new);
+    display:grid;place-items:center;font-size:22px;font-weight:800}
+  .brand h1{font-size:21px;font-weight:800;letter-spacing:-0.4px}
+  .brand p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap}
+  .pill{font-size:11.5px;font-weight:700;color:var(--ink-soft);border:1px solid var(--line2);
+    border-radius:999px;padding:6px 12px;background:#fff}
+  .live{display:inline-flex;align-items:center;gap:7px;background:#ecfdf5;color:#047857;
+    font-weight:700;font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid #a7f3d0}
+  .live .dot{width:8px;height:8px;border-radius:50%;background:#10b981}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:16px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin:0 2px 12px}
+  .sec-num{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;color:#fff;
+    font-size:13px;font-weight:800;background:var(--new)}
+  .sec-head h2{font-size:17px;font-weight:800;letter-spacing:-0.3px}
+  .sec-head p{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+  /* headline — flat white, accent only on the win pill */
+  .headline{padding:22px 24px}
+  .hl-kicker{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin-bottom:14px}
+  .hl-grid{display:grid;grid-template-columns:1.2fr 1fr 1.2fr;gap:14px}
+  .hl-item{border:1px solid var(--line);border-radius:12px;padding:15px 17px;background:#fff}
+  .hl-item.best{border-color:#c7d2fe;background:#f5f6ff}
+  .hl-item.move{border-color:#a7f3d0;background:#f3fdf8}
+  .hl-l{font-size:10.5px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;color:var(--ink-faint)}
+  .hl-v{font-size:28px;font-weight:800;letter-spacing:-1px;margin-top:8px;line-height:1.05;color:var(--new)}
+  .hl-v .u{font-size:14px;color:var(--ink-faint);font-weight:700}
+  .hl-v.small{font-size:19px;letter-spacing:-0.4px;color:var(--ink)}
+  .hl-s{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:6px;line-height:1.45}
+
+  /* ===== ASK 1 — "How your tax is calculated" slab table + colour bar ===== */
+  .slab-wrap{padding:20px 22px}
+  .slab-title{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+  .slab-title .chip{width:28px;height:28px;border-radius:8px;background:#eef2ff;color:var(--new);display:grid;place-items:center;font-size:15px}
+  .slab-title h3{font-size:15.5px;font-weight:800}
+  .slab-sub{font-size:12px;color:var(--ink-faint);font-weight:600;margin:4px 0 16px}
+  .slab-sub b{color:var(--ink-soft)}
+  /* the COLOURFUL stacked slab bar (ask 3 applied here too) */
+  .slabbar{display:flex;height:34px;border-radius:9px;overflow:hidden;border:1px solid var(--line);margin-bottom:8px}
+  .slabbar > span{display:block;height:100%}
+  .slabbar-scale{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-faint);font-weight:700;margin-bottom:18px}
+  table.slab{width:100%;border-collapse:collapse}
+  table.slab thead th{text-align:right;padding:10px 12px;font-size:11.5px;font-weight:800;color:var(--ink);
+    border-bottom:2px solid var(--line2);white-space:nowrap}
+  table.slab thead th:first-child{text-align:left}
+  table.slab tbody td{text-align:right;padding:11px 12px;font-size:13px;font-weight:700;
+    border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+  table.slab tbody td:first-child{text-align:left}
+  .swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:middle}
+  .rate-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:var(--ink-soft)}
+  table.slab tbody tr.total td{border-top:2px solid var(--ink);border-bottom:0;font-size:14px;font-weight:900;padding-top:13px}
+  table.slab tbody tr.total td:first-child{text-transform:uppercase;font-size:11.5px;letter-spacing:0.4px}
+  .muted{color:var(--ink-faint);font-weight:600}
+  .afterslab{margin-top:14px;background:#f8fafc;border:1px dashed var(--line2);border-radius:12px;padding:12px 15px;
+    font-size:12px;color:var(--ink-soft);font-weight:600;line-height:1.6}
+  .afterslab b{color:var(--ink)}
+  .afterslab .gp{color:var(--win);font-weight:900}
+
+  /* beginner "see the math" expander */
+  details.seemath{padding:0;overflow:hidden}
+  details.seemath > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;
+    padding:15px 18px;font-weight:800;font-size:13.5px;color:var(--new)}
+  details.seemath > summary::-webkit-details-marker{display:none}
+  details.seemath .sm-body{padding:0 18px 18px;font-size:12.5px;color:var(--ink-soft);font-weight:600;line-height:1.7}
+
+  /* ===== ASK 3 — colourful Old-vs-New comparison graph ===== */
+  .why{padding:20px 22px}
+  .wbar-row{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+  .wl{width:118px;flex:0 0 auto;font-size:12.5px;font-weight:800;color:var(--ink-soft);display:flex;align-items:center;gap:7px}
+  .wl .dt{width:10px;height:10px;border-radius:3px}
+  .wtrack{flex:1;height:30px;background:#f1f5f9;border-radius:9px;overflow:hidden}
+  .wbar{height:100%;border-radius:9px;display:flex;align-items:center;justify-content:flex-end;
+    padding-right:11px;color:#fff;font-size:12.5px;font-weight:800}
+  .wbar.old{background:var(--old)}
+  .wbar.new{background:var(--new)}
+  .wintag{font-size:9px;font-weight:900;background:rgba(255,255,255,.28);padding:2px 7px;border-radius:999px;margin-left:8px}
+  .why-text{font-size:13px;color:var(--ink-soft);font-weight:600;line-height:1.6;margin-top:8px}
+  .why-text b{color:var(--ink)}
+  .foot{text-align:center;padding:14px;font-size:12px;color:var(--ink-faint);font-weight:600}
+  @media(max-width:720px){.hl-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="crumb"><b>Calculators</b> › Salary &amp; Tax Optimizer</div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">₹</div>
+      <div>
+        <h1>Salary &amp; Tax Optimizer</h1>
+        <p>Tax, explained simply · built for your first job · India FY 2025-26</p>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">👋 New here? You’re in the right place</span>
+      <span class="pill">No jargon</span>
+      <span class="live"><span class="dot"></span> Live</span>
+    </div>
+  </header>
+
+  <!-- HEADLINE (flat white) -->
+  <section class="card headline">
+    <div class="hl-kicker">Your answer, in plain English</div>
+    <div class="hl-grid">
+      <div class="hl-item">
+        <div class="hl-l">Your take-home</div>
+        <div class="hl-v">₹1,38,200<span class="u">/mo</span></div>
+        <div class="hl-s">money that reaches your bank each month, after tax</div>
+      </div>
+      <div class="hl-item best">
+        <div class="hl-l">Best tax system</div>
+        <div class="hl-v small">New regime</div>
+        <div class="hl-s">auto-picked — cheaper for you. You pay <b>₹1,66,400</b> tax.</div>
+      </div>
+      <div class="hl-item move">
+        <div class="hl-l">One thing to do</div>
+        <div class="hl-v small">Ask HR about NPS</div>
+        <div class="hl-s">a retirement contribution your employer can route — cuts tax by <b>₹24,500/yr</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ASK 1 + ASK 3: How your tax is calculated (slab table + colour bar) -->
+  <div class="sec-head"><span class="sec-num">✓</span>
+    <div><h2>How your tax is calculated</h2>
+      <p>Every rupee of your taxable income, the slab it sits in, and the tax on it.</p></div>
+  </div>
+  <section class="card slab-wrap">
+    <div class="slab-title"><span class="chip">📊</span><h3>New-regime slabs on ₹18,00,000 taxable income</h3></div>
+    <div class="slab-sub">Your gross salary minus the standard deduction and company NPS leaves
+      <b>₹18,00,000</b> of taxable income. India taxes it band-by-band — a higher rate applies only to the part inside each band.</div>
+
+    <!-- colourful stacked slab bar: width ∝ income in slab, distinct colour per slab -->
+    <div class="slabbar">
+      <span style="width:22.2%;background:var(--s0)" title="₹0–4L · 0%"></span>
+      <span style="width:22.2%;background:var(--s5)" title="₹4–8L · 5%"></span>
+      <span style="width:22.2%;background:var(--s10)" title="₹8–12L · 10%"></span>
+      <span style="width:22.2%;background:var(--s15)" title="₹12–16L · 15%"></span>
+      <span style="width:11.2%;background:var(--s20)" title="₹16–18L · 20%"></span>
+    </div>
+    <div class="slabbar-scale"><span>₹0</span><span>₹4L</span><span>₹8L</span><span>₹12L</span><span>₹16L</span><span>₹18L</span></div>
+
+    <table class="slab">
+      <thead><tr>
+        <th>Slab range</th><th>Your income in it</th><th>Rate</th><th>Tax for slab</th><th>Running total</th>
+      </tr></thead>
+      <tbody>
+        <tr><td><span class="swatch" style="background:var(--s0)"></span>₹0 – ₹4,00,000</td><td>₹4,00,000</td><td><span class="rate-tag">0%</span></td><td class="muted">₹0</td><td class="muted">₹0</td></tr>
+        <tr><td><span class="swatch" style="background:var(--s5)"></span>₹4,00,000 – ₹8,00,000</td><td>₹4,00,000</td><td><span class="rate-tag">5%</span></td><td>₹20,000</td><td>₹20,000</td></tr>
+        <tr><td><span class="swatch" style="background:var(--s10)"></span>₹8,00,000 – ₹12,00,000</td><td>₹4,00,000</td><td><span class="rate-tag">10%</span></td><td>₹40,000</td><td>₹60,000</td></tr>
+        <tr><td><span class="swatch" style="background:var(--s15)"></span>₹12,00,000 – ₹16,00,000</td><td>₹4,00,000</td><td><span class="rate-tag">15%</span></td><td>₹60,000</td><td>₹1,20,000</td></tr>
+        <tr><td><span class="swatch" style="background:var(--s20)"></span>₹16,00,000 – ₹18,00,000</td><td>₹2,00,000</td><td><span class="rate-tag">20%</span></td><td>₹40,000</td><td>₹1,60,000</td></tr>
+        <tr class="total"><td>Slab tax</td><td></td><td></td><td>₹1,60,000</td><td>₹1,60,000</td></tr>
+      </tbody>
+    </table>
+
+    <div class="afterslab">
+      Then, on top of the <b>₹1,60,000</b> slab tax: a <b>§87A rebate</b> (₹60,000, only up to ₹12L taxable — not available here)
+      · <b>+ 4% health &amp; education cess</b> → ₹6,400 · <b>surcharge</b> (only above ₹50L) → none.
+      <br>Final tax payable = <span class="gp">₹1,66,400</span>.
+    </div>
+  </section>
+
+  <!-- beginner expander -->
+  <section class="card">
+    <details class="seemath" open>
+      <summary>🧮 See the math (plain version)</summary>
+      <div class="sm-body">
+        India doesn’t tax your whole salary at one rate. It slices your taxable income into bands and charges a
+        higher rate only on the slice inside each higher band. So your first ₹4 lakh is tax-free, the next ₹4 lakh
+        is taxed at just 5%, and only the top slice reaches the higher rates. Add a small 4% cess on the total and
+        that’s your tax — <b>₹1,66,400</b> for the year.
+      </div>
+    </details>
+  </section>
+
+  <!-- ASK 3: colourful Old-vs-New comparison -->
+  <div class="sec-head"><span class="sec-num">⇄</span>
+    <div><h2>Why is New regime the cheaper choice for you?</h2>
+      <p>The honest comparison, in plain numbers — distinct colour per regime.</p></div>
+  </div>
+  <section class="card why">
+    <div class="wbar-row">
+      <span class="wl"><span class="dt" style="background:var(--old)"></span>Old regime</span>
+      <div class="wtrack"><div class="wbar old" style="width:100%">₹2,18,400</div></div>
+    </div>
+    <div class="wbar-row">
+      <span class="wl"><span class="dt" style="background:var(--new)"></span>New regime</span>
+      <div class="wtrack"><div class="wbar new" style="width:76%">₹1,66,400<span class="wintag">CHEAPER ✓</span></div></div>
+    </div>
+    <p class="why-text">Old would tax you <b>₹2,18,400</b>, New just <b>₹1,66,400</b>. New wins because your
+      deductions aren’t big enough to beat its lower slab rates. The bars use a distinct colour per regime so the
+      cheaper one reads at a glance.</p>
+  </section>
+
+  <div class="foot">🔒 Planning-grade estimates, India FY2025-26. Not tax advice.</div>
+</div>
+</body>
+</html>
