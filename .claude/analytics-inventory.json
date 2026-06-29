@@ -1,0 +1,10 @@
+{
+  "account": "accounts/399291182",
+  "sites": {
+    "https://calculatekaro.in": {
+      "property": "properties/543287146",
+      "measurement_id": "G-59ZSS91CLL",
+      "stream": "properties/543287146/dataStreams/15152309933"
+    }
+  }
+}
