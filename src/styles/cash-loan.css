@@ -1,0 +1,361 @@
+/* Cash-vs-Loan (calculator #3) — scoped overlay reusing the shared dashboard
+   tokens (--ink, --violet, --radius, --shadow-*). Self-contained like ctc.css;
+   nothing here leaks outside the `.cash-loan` wrapper. */
+
+.cash-loan {
+  font-family: var(--sans);
+  color: var(--ink);
+  max-width: 1080px;
+  margin: 0 auto;
+}
+.cash-loan .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.cash-loan :focus-visible {
+  outline: 2px solid var(--violet);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* breadcrumb + topbar */
+.cash-loan .crumb {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+.cash-loan .crumb button {
+  background: none;
+  border: 0;
+  color: var(--violet);
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 0;
+}
+.cash-loan .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.cash-loan .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.cash-loan .logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border: 1px solid var(--line2);
+}
+.cash-loan .brand h1 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+.cash-loan .brand p {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 2px 0 0;
+}
+.cash-loan .live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--emerald);
+}
+.cash-loan .live .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--emerald);
+}
+.cash-loan .intro {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  margin: 6px 0 20px;
+}
+.cash-loan .intro b {
+  color: var(--ink);
+}
+
+/* section headers */
+.cash-loan .sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 12px;
+}
+.cash-loan .sec-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--indigo));
+  flex: none;
+}
+.cash-loan .sec-head h2 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0;
+}
+.cash-loan .sec-head p {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin: 1px 0 0;
+}
+
+/* cards */
+.cash-loan .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.cash-loan .pad {
+  padding: 20px 22px;
+}
+
+/* inputs */
+.cash-loan .frow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.cash-loan .field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.cash-loan .input-wrap {
+  display: flex;
+  align-items: center;
+  background: #faf9ff;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 44px;
+}
+.cash-loan .input-wrap:focus-within {
+  border-color: var(--violet);
+  background: #fff;
+}
+.cash-loan .input-wrap .sym {
+  color: var(--ink-faint);
+  font-weight: 700;
+  margin-right: 6px;
+}
+.cash-loan .input-wrap input {
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  outline: none;
+}
+.cash-loan .input-wrap .suffix {
+  color: var(--ink-faint);
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+.cash-loan .smallnote {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin-top: 12px;
+  line-height: 1.5;
+}
+
+/* segmented control (asset class) */
+.cash-loan .seg {
+  display: inline-flex;
+  gap: 4px;
+  background: #f3f1fb;
+  border: 1px solid var(--line2);
+  border-radius: 12px;
+  padding: 4px;
+}
+.cash-loan .seg button {
+  border: 0;
+  background: none;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  padding: 8px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.cash-loan .seg button[aria-pressed="true"] {
+  background: #fff;
+  color: var(--violet);
+  box-shadow: var(--shadow-sm);
+}
+
+/* headline verdict + KPIs */
+.cash-loan .verdict {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.cash-loan .vbadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--emerald), var(--teal));
+}
+.cash-loan .vbadge.cash {
+  background: linear-gradient(135deg, var(--indigo), var(--violet));
+}
+.cash-loan .vdelta {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.cash-loan .vsub {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  line-height: 1.55;
+}
+.cash-loan .vsub b {
+  color: var(--ink);
+}
+
+.cash-loan .kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+.cash-loan .kpi {
+  background: #faf9ff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.cash-loan .kpi .kl {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
+}
+.cash-loan .kpi .kv {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 4px;
+}
+.cash-loan .kpi .ks {
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 2px;
+}
+.cash-loan .kpi.win .kv {
+  color: var(--emerald);
+}
+
+/* chart */
+.cash-loan .chart-legend {
+  display: flex;
+  gap: 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 8px;
+}
+.cash-loan .chart-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.cash-loan .line-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* year table */
+.cash-loan .table-scroll {
+  overflow-x: auto;
+}
+.cash-loan table.yt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 440px;
+}
+.cash-loan table.yt th,
+.cash-loan table.yt td {
+  text-align: right;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.cash-loan table.yt th:first-child,
+.cash-loan table.yt td:first-child {
+  text-align: left;
+}
+.cash-loan table.yt thead th {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-faint);
+}
+.cash-loan table.yt td.pos {
+  color: var(--emerald);
+  font-weight: 700;
+}
+.cash-loan table.yt td.neg {
+  color: #e2799a;
+  font-weight: 700;
+}
+.cash-loan table.yt tr:last-child td {
+  border-bottom: 0;
+}
+
+.cash-loan .foot {
+  font-size: 12px;
+  color: var(--ink-faint);
+  margin: 26px 0 10px;
+  line-height: 1.5;
+}
