@@ -2,224 +2,128 @@ import { useMemo, useState } from "react";
 import {
   computeTax,
   decomposeCTC,
-  leverCaps,
   optimize,
-  detectRebateCliff,
-  generateHRMemo,
+  explainLevers,
   DEFAULT_INPUTS,
   type Inputs,
-  type Regime,
+  type IntakeAnswers,
+  type LeverCard,
 } from "../lib/ctc-tax";
-import { inr, inrShort } from "../lib/format";
+import { inr } from "../lib/format";
 
 interface CtcCalculatorProps {
   onNavigate: (view: string) => void;
 }
 
-type Mode = "opt" | "exp";
-
-/** The four Explore sliders the user can dial down from optimal. Each is clamped
- *  to its statutory cap; dialing one down only ever increases taxable income.
- *  `null` means the user has not touched the lever yet → it sits at its cap. */
-interface ExploreLevers {
-  nps: number | null;
-  hra: number | null;
-  sec80C: number | null;
-  sec80D: number | null;
-}
-
-const inrLakh = (n: number): string => {
-  const l = n / 100_000;
-  return `₹${Number.isInteger(l) ? l : l.toFixed(1)} lakh`;
-};
-
-const lakhVal = (n: number): string => (n / 100_000).toFixed(2);
+/** Format an annual ₹ figure as a per-month string for the take-home headline. */
+const inrMonth = (annual: number): string => `${inr(annual / 12)}`;
 
 /**
- * Salary & Tax Optimizer view (H2 progressive design), wired to ctc-tax.ts.
- * No tax math lives here — every figure comes from optimize/computeTax/leverCaps.
+ * Salary & Tax Optimizer — R4 "novice-first" view.
+ *
+ * EXPLAIN-DON'T-BLOCK: built for a fresh-graduate user with zero tax knowledge.
+ * Every inactive lever is a friendly teaching card (never red); the plain-English
+ * answer comes first; the full expert lever-map sits behind a progressive-
+ * disclosure toggle. ALL tax figures come from ctc-tax.ts — no tax math here.
  */
 export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
-  const [ctc, setCtc] = useState(2_400_000);
-  const [rent, setRent] = useState(true);
-  const [metro, setMetro] = useState(true);
-  const [employerNps, setEmployerNps] = useState(true);
-  const [mode, setMode] = useState<Mode>("opt");
+  const [ctc, setCtc] = useState(1_400_000);
+  const [answers, setAnswers] = useState<IntakeAnswers>({
+    payRent: false,
+    homeLoan: false,
+    invests: false,
+    employerNps: true,
+  });
+  const [rentAmt, setRentAmt] = useState(240_000);
+  const [showExpert, setShowExpert] = useState(false);
 
   const inputs: Inputs = useMemo(
     () => ({
       ...DEFAULT_INPUTS,
-      annualRent: rent ? DEFAULT_INPUTS.annualRent : 0,
-      metro,
+      annualRent: answers.payRent ? rentAmt : 0,
       salaried: true,
-      employerNps,
+      employerNps: answers.employerNps,
     }),
-    [rent, metro, employerNps],
+    [answers.payRent, answers.employerNps, rentAmt],
   );
 
   const decomp = useMemo(() => decomposeCTC(ctc, inputs), [ctc, inputs]);
-  const result = useMemo(() => optimize(ctc, inputs), [ctc, inputs]);
+  // Answer-aware: the engine restricts old-regime deductions to the levers the
+  // user actually has, so result.taxOld is the HONEST old tax (not max-everything).
+  // This is the single source of truth for every old-tax figure the view prints.
+  const result = useMemo(() => optimize(ctc, inputs, answers), [ctc, inputs, answers]);
+  const cards = useMemo(
+    () => explainLevers(answers, decomp, result, inputs),
+    [answers, decomp, result, inputs],
+  );
+
   const winRegime = result.winningRegime;
+  const newWins = winRegime === "new";
+  const winName = newWins ? "New regime" : "Old regime";
+  const winTax = newWins ? result.taxNew : result.taxOld;
 
-  const caps = useMemo(
-    () =>
-      leverCaps(decomp.basic, winRegime, {
-        hraComponent: decomp.hra,
-        annualRent: inputs.annualRent,
-        metro: inputs.metro,
-      }),
-    [decomp.basic, decomp.hra, winRegime, inputs.annualRent, inputs.metro],
-  );
+  // An empty / zero CTC has no real take-home; the only "cash flow" left is the
+  // statutory professional-tax deduction, which would render a misleading
+  // negative take-home (−₹200/mo). Treat it as "nothing entered yet" instead.
+  const emptyCtc = ctc <= 0;
 
-  // Gross taxable base (employee EPF is itself an 80C limb in old, non-deductible
-  // in new) — the same base optimize() uses, so derived figures stay consistent.
-  const base = decomp.grossSalary;
-  const winTax = winRegime === "new" ? result.taxNew : result.taxOld;
-  const effRate = base > 0 ? (winTax / base) * 100 : 0;
-  const baselineTax = winRegime === "new" ? result.taxNewBaseline : result.taxOldBaseline;
-  const baselineRate = base > 0 ? (baselineTax / base) * 100 : 0;
+  // Monthly take-home: gross less employee EPF, PT and the winning regime's tax.
+  // Clamped to ₹0 for an empty CTC so the headline never shows a negative figure.
+  const monthlyTakeHome = emptyCtc ? 0 : (decomp.takeHome - winTax) / 12;
 
-  const alloc = result.allocation;
+  // NPS figures (the star move) — straight from the engine allocation, no hardcoding.
+  const npsAmt = result.allocation.nps80CCD2;
+  const npsSave = Math.max(0, result.taxNewBaseline - result.taxNew);
 
-  // Marginal tax attributable to each engaged lever: remove it from the optimal
-  // taxable income, recompute, and diff. Honest per-lever attribution for the
-  // "where the savings come from" ranking.
-  const optimalTaxable = useMemo(() => {
-    const nps = alloc.nps80CCD2;
-    const old =
-      winRegime === "old"
-        ? (alloc.hraExempt ?? 0) +
-          (alloc.meal ?? 0) +
-          (alloc.sec80C ?? 0) +
-          (alloc.sec80CCD1B ?? 0) +
-          (alloc.sec80D ?? 0) +
-          (alloc.sec24b ?? 0)
-        : 0;
-    return Math.max(0, base - nps - old);
-  }, [alloc, base, winRegime]);
+  const setAnswer = <K extends keyof IntakeAnswers>(key: K, value: IntakeAnswers[K]) =>
+    setAnswers((prev) => ({ ...prev, [key]: value }));
 
-  const marginalSaving = (leverAmount: number): number => {
-    if (leverAmount <= 0) return 0;
-    const withLever = computeTax(optimalTaxable, winRegime, { salaried: inputs.salaried }).totalTax;
-    const withoutLever = computeTax(optimalTaxable + leverAmount, winRegime, {
-      salaried: inputs.salaried,
-    }).totalTax;
-    return Math.max(0, withoutLever - withLever);
-  };
+  const cleanResult = !answers.payRent && !answers.homeLoan && !answers.invests;
 
-  const leverRows = useMemo(() => {
-    const rows: Array<{ name: string; why: string; amount: number; saved: number }> = [];
-    rows.push({
-      name: `Route ${inrShort(alloc.nps80CCD2)} to employer-NPS`,
-      why: "80CCD(2) · 14% of Basic · works in both regimes",
-      amount: alloc.nps80CCD2,
-      saved: marginalSaving(alloc.nps80CCD2),
-    });
-    if (winRegime === "old") {
-      if ((alloc.hraExempt ?? 0) > 0)
-        rows.push({
-          name: `Claim HRA exemption of ${inrShort(alloc.hraExempt!)}`,
-          why: `${metro ? "metro" : "non-metro"} · min(HRA, rent−10% Basic, ${metro ? "50%" : "40%"} Basic)`,
-          amount: alloc.hraExempt!,
-          saved: marginalSaving(alloc.hraExempt!),
-        });
-      if ((alloc.sec80C ?? 0) > 0)
-        rows.push({
-          name: `Fill 80C to ${inrShort(alloc.sec80C!)}`,
-          why: "EPF + ELSS + PPF — you're already part way",
-          amount: alloc.sec80C!,
-          saved: marginalSaving(alloc.sec80C!),
-        });
-      if ((alloc.sec80CCD1B ?? 0) > 0)
-        rows.push({
-          name: `Add the extra ${inrShort(alloc.sec80CCD1B!)} NPS — 80CCD(1B)`,
-          why: "over and above your 80C limit",
-          amount: alloc.sec80CCD1B!,
-          saved: marginalSaving(alloc.sec80CCD1B!),
-        });
-      const mealMed = (alloc.meal ?? 0) + (alloc.sec80D ?? 0);
-      if (mealMed > 0)
-        rows.push({
-          name: "Add meal coupons + 80D medical",
-          why: `${inrShort(alloc.meal ?? 0)} meal + ${inrShort(alloc.sec80D ?? 0)} health cover`,
-          amount: mealMed,
-          saved: marginalSaving(mealMed),
-        });
-    }
-    return rows.sort((a, b) => b.saved - a.saved);
-  }, [alloc, winRegime, metro, optimalTaxable, base]);
+  // ---- Expert surface: regime build-up + lever map, ALL from result.allocation.
+  // Every old-regime figure is read from the engine's answer-aware allocation, so
+  // the per-lever rows below provably sum (with SD + NPS) to result.taxOld — the
+  // same bottom line the table prints. No parallel old-tax reconstruction here.
+  const expert = useMemo(() => {
+    const base = decomp.grossSalary;
+    const sd = { old: 50_000, new: 75_000 };
+    const a = result.allocation;
 
-  const leversEngaged = leverRows.filter((r) => r.amount > 0).length;
+    const hra = a.hraExempt ?? 0;
+    const sec80C = a.sec80C ?? 0;
+    const sec80CCD1B = a.sec80CCD1B ?? 0;
+    const sec80D = a.sec80D ?? 0;
+    const sec24b = a.sec24b ?? 0;
+    const oldOnly = hra + sec80C + sec80CCD1B + sec80D + sec24b;
 
-  // ---- Explore mode ----
-  const exploreCaps = useMemo(
-    () => ({
-      nps: caps.nps80CCD2,
-      hra: caps.hraExempt,
-      sec80C: caps.sec80C,
-      sec80D: Math.min(caps.sec80D, inputs.medicalPremiumCap),
-    }),
-    [caps, inputs.medicalPremiumCap],
-  );
+    // Recompute the build-up rows on the SAME taxable the engine taxed, so the
+    // rebate/cess intermediate rows reconcile to result.taxOld / result.taxNew.
+    const oldDetail = computeTax(base - npsAmt - oldOnly, "old", { salaried: true });
+    const newDetail = computeTax(base - npsAmt, "new", { salaried: true });
 
-  const [levers, setLevers] = useState<ExploreLevers>({ nps: null, hra: null, sec80C: null, sec80D: null });
-
-  // Clamp each chosen lever to its current cap (caps move as CTC/regime change);
-  // an untouched lever (null) sits at its cap so Explore opens at the optimum.
-  const resolve = (chosen: number | null, cap: number) =>
-    Math.min(chosen ?? cap, cap);
-  const exp = {
-    nps: resolve(levers.nps, exploreCaps.nps),
-    hra: resolve(levers.hra, exploreCaps.hra),
-    sec80C: resolve(levers.sec80C, exploreCaps.sec80C),
-    sec80D: resolve(levers.sec80D, exploreCaps.sec80D),
-  };
-
-  const exploreTaxable = Math.max(
-    0,
-    base - exp.nps - (winRegime === "old" ? exp.hra + exp.sec80C + exp.sec80D + (alloc.meal ?? 0) + (alloc.sec80CCD1B ?? 0) + (alloc.sec24b ?? 0) : 0),
-  );
-  const exploreTax = computeTax(exploreTaxable, winRegime, { salaried: inputs.salaried }).totalTax;
-  const exploreSaved = Math.max(0, baselineTax - exploreTax);
-  const belowOptimal = Math.max(0, winTax === exploreTax ? 0 : exploreTax - winTax);
-
-  // ---- Regime comparison rows (Section 4) ----
-  const sd = { old: 50_000, new: 75_000 };
-  const oldDeductions =
-    caps.hraExempt + caps.meal + caps.sec80C + caps.sec80CCD1B + Math.min(caps.sec80D, inputs.medicalPremiumCap) + caps.sec24b;
-
-  // ---- Rebate cliff ----
-  const newTaxableOptimal = Math.max(0, base - leverCaps(decomp.basic, "new").nps80CCD2);
-  const cliff = detectRebateCliff(newTaxableOptimal, "new");
-
-  // ---- HR memo ----
-  const memo = useMemo(() => generateHRMemo(result), [result]);
-  const [copied, setCopied] = useState(false);
-  const copyMemo = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(memo).then(
-        () => flashCopied(),
-        () => flashCopied(),
-      );
-    } else {
-      flashCopied();
-    }
-  };
-  const flashCopied = () => {
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
-  };
-
-  const onCtcInput = (raw: string) => {
-    const n = parseInt(raw.replace(/[^0-9]/g, ""), 10);
-    if (!isNaN(n)) setCtc(n);
-    else setCtc(0);
-  };
-
-  const regimeLabel = winRegime === "new" ? "New regime wins for you" : "Old regime wins for you";
+    return {
+      base,
+      sd,
+      npsAmt,
+      hra,
+      sec80C,
+      sec80CCD1B,
+      sec80D,
+      sec24b,
+      oldOnly,
+      oldTaxable: oldDetail.taxable,
+      newTaxable: newDetail.taxable,
+      oldBeforeRebate: oldDetail.baseTax,
+      newBeforeRebate: newDetail.baseTax,
+      oldRebate: oldDetail.rebate + oldDetail.marginalRelief,
+      newRebate: newDetail.rebate + newDetail.marginalRelief,
+      oldCess: oldDetail.cess,
+      newCess: newDetail.cess,
+    };
+  }, [decomp, result, npsAmt]);
 
   return (
-    <>
+    <div className="ctc-r4">
       <div className="crumb">
         <button onClick={() => onNavigate("home")}>Calculators</button> › Salary Optimizer
       </div>
@@ -227,543 +131,731 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
       <header className="topbar">
         <div className="brand">
           <div className="logo" aria-hidden="true">
-            🧾
+            ₹
           </div>
           <div>
-            <h1>Salary &amp; Tax Optimizer (India)</h1>
-            <p>
-              Your <b>tax-optimal CTC structure</b> + an HR-ready memo — India, FY25-26
-            </p>
+            <h1>Salary &amp; Tax Optimizer</h1>
+            <p>Tax, explained simply · built for your first job · India FY 2025-26</p>
           </div>
         </div>
         <div className="head-pills">
-          <span className="ctx-pill">🇮🇳 INR · salaried</span>
-          <span className="ctx-pill" data-testid="pill-regime">
-            {winRegime === "new" ? "New regime · auto-pick" : "Old regime · auto-pick"}
-          </span>
+          <span className="ctx-pill">👋 New here? You&rsquo;re in the right place</span>
+          <span className="ctx-pill">No jargon</span>
           <span className="live">
             <span className="dot"></span> Live
           </span>
         </div>
       </header>
 
-      <main className="main">
-        {/* 1 · Quick start */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            1 · Quick start
-            <span className="sectag">salary + 3 quick questions</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body">
-            <div className="qs-grid">
-              <div className="field">
-                <label htmlFor="ctc">
-                  Your annual gross CTC <span className="hint">offer / appraisal letter</span>
-                </label>
-                <div className="input-wrap">
-                  <span className="sym">₹</span>
-                  <input
-                    id="ctc"
-                    className="num"
-                    type="text"
-                    inputMode="numeric"
-                    aria-label="Annual gross CTC"
-                    value={ctc.toLocaleString("en-IN")}
-                    onChange={(e) => onCtcInput(e.target.value)}
-                  />
-                  <span className="suffix">per year</span>
+      <main>
+        {/* A — "What's a regime?" explainer (open by default) */}
+        <section className="section">
+          <details className="card explainer" open>
+            <summary>
+              <span className="qmk">?</span>
+              What&rsquo;s a &ldquo;tax regime&rdquo;? (start here — 20 seconds)
+              <span className="caret" aria-hidden="true">
+                ▾
+              </span>
+            </summary>
+            <div className="ex-body">
+              <p className="ex-lead">
+                India has <b>two tax systems</b> — you pay tax under one of them. <b>New</b> = lower rates, no
+                paperwork. <b>Old</b> = higher rates, but you can subtract rent, investments and insurance first.{" "}
+                <b>We auto-pick the cheaper one for you — you don&rsquo;t have to choose.</b>
+              </p>
+
+              <div className="regviz" aria-hidden="true">
+                <div className={`door ${newWins ? "lit" : ""}`}>
+                  {newWins ? <span className="pick">✓ we picked this</span> : null}
+                  <div className="dn">New regime</div>
+                  <div className="dd">lower rates · nothing to prove</div>
                 </div>
-                <div className="note">
-                  That's <b>{inrLakh(ctc)}</b> a year. No login, nothing saved.
+                <div className="vs">vs</div>
+                <div className={`door ${!newWins ? "lit" : ""}`}>
+                  {!newWins ? <span className="pick">✓ we picked this</span> : null}
+                  <div className="dn">Old regime</div>
+                  <div className="dd">higher rates · needs rent/invest proofs</div>
                 </div>
               </div>
 
-              <div>
-                <div className="sub-label">Your situation</div>
-                <div className="pill-rows">
-                  <div className="pill-row">
-                    <span className="prl">Do you pay rent?</span>
-                    <div className="choice-grid">
-                      <button
-                        type="button"
-                        className={`choice ${rent ? "on" : ""}`}
-                        aria-pressed={rent}
-                        onClick={() => setRent(true)}
-                      >
-                        🏠 Yes, I rent<span className="csm">unlocks HRA</span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`choice ${!rent ? "on" : ""}`}
-                        aria-pressed={!rent}
-                        onClick={() => setRent(false)}
-                      >
-                        🔑 No / own home<span className="csm">NPS leads</span>
-                      </button>
-                    </div>
+              <div className="regduo">
+                <div className="regbox new">
+                  <div className="rh">
+                    <span className="rpill">NEW</span> Lower rates, zero paperwork
                   </div>
-                  <div className="pill-row">
-                    <span className="prl">Which city?</span>
-                    <div className="choice-grid">
-                      <button
-                        type="button"
-                        className={`choice ${metro ? "on" : ""}`}
-                        aria-pressed={metro}
-                        onClick={() => setMetro(true)}
-                      >
-                        🌆 Metro<span className="csm">50% HRA</span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`choice ${!metro ? "on" : ""}`}
-                        aria-pressed={!metro}
-                        onClick={() => setMetro(false)}
-                      >
-                        🏙️ Non-metro<span className="csm">40% HRA</span>
-                      </button>
-                    </div>
-                  </div>
-                  <div className="pill-row">
-                    <span className="prl">Employer NPS (80CCD-2)?</span>
-                    <div className="choice-grid">
-                      <button
-                        type="button"
-                        className={`choice ${employerNps ? "on" : ""}`}
-                        aria-pressed={employerNps}
-                        onClick={() => setEmployerNps(true)}
-                      >
-                        ✅ Yes<span className="csm">biggest new-regime lever</span>
-                      </button>
-                      <button
-                        type="button"
-                        className={`choice ${!employerNps ? "on" : ""}`}
-                        aria-pressed={!employerNps}
-                        onClick={() => setEmployerNps(false)}
-                      >
-                        ❓ Not sure<span className="csm">we'll suggest asking</span>
-                      </button>
-                    </div>
-                  </div>
+                  <ul>
+                    <li>
+                      <span className="tk">✓</span> Lower tax rates on every slab
+                    </li>
+                    <li>
+                      <span className="tk">✓</span> No need to save receipts or invest to qualify
+                    </li>
+                    <li>
+                      <span className="tk">✓</span> Best when you&rsquo;re early in your career
+                    </li>
+                  </ul>
                 </div>
+                <div className="regbox old">
+                  <div className="rh">
+                    <span className="rpill">OLD</span> Higher rates, but you can subtract things
+                  </div>
+                  <ul>
+                    <li>
+                      <span className="tk">–</span> You subtract rent, investments, insurance first…
+                    </li>
+                    <li>
+                      <span className="tk">–</span> …then pay the higher rates on what&rsquo;s left
+                    </li>
+                    <li>
+                      <span className="tk">–</span> Wins only once those subtractions get big
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="autopick">
+                <span className="ap-ic">🧮</span>
+                <span className="ap-t">
+                  This tool calculates your tax <b>both ways</b> and shows you the cheaper one. You never have to
+                  pick — just read the answer below.
+                </span>
               </div>
             </div>
-          </div>
-        </details>
+          </details>
+        </section>
 
-        {/* 2 · Your optimal structure */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            2 · Your optimal structure
-            <span className="sectag">max legal tax saving</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body">
-            <div className="regime-badge" data-testid="regime-badge">
-              ✓ {regimeLabel}
-            </div>
-
-            <div className="kpis">
-              <div className="kpi k-save">
-                <span className="kbadge win">BEST</span>
-                <div className="klabel">Tax saved / yr</div>
-                <div className="kval num" data-testid="kpi-saved">
-                  {inr(result.taxSaved)}
-                </div>
-                <div className="ksub">vs an unstructured CTC</div>
-              </div>
-              <div className="kpi k-win">
-                <div className="klabel">Take-home / yr</div>
-                <div className="kval num">{inrShort(decomp.takeHome - winTax)}</div>
-                <div className="ksub">after income tax + EPF + PT</div>
-              </div>
-              <div className="kpi k-emi">
-                <div className="klabel">Effective tax rate</div>
-                <div className="kval num">{effRate.toFixed(1)}%</div>
-                <div className="ksub">down from {baselineRate.toFixed(1)}%</div>
-              </div>
-              <div className="kpi k-int">
-                <div className="klabel">Levers engaged</div>
-                <div className="kval num">{leversEngaged} of 7</div>
-                <div className="ksub">each filled to its cap</div>
-              </div>
-            </div>
-
-            <div className="levers-title">Route your CTC like this</div>
-            {leverRows.map((l) => (
-              <div className="lever" key={l.name}>
-                <div className="lcheck">✓</div>
-                <div className="ltext">
-                  <div className="lname">{l.name}</div>
-                  <div className="lwhy">{l.why}</div>
-                </div>
-                <div className="lsave">save {inrShort(l.saved)}</div>
-              </div>
-            ))}
-          </div>
-        </details>
-
-        {/* 3 · Levers & deductions */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            3 · Levers &amp; deductions
-            <span className="sectag v">10 levers · statutory caps enforced</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body">
-            <div className="modebar" role="tablist">
-              <button
-                type="button"
-                className={mode === "opt" ? "on" : ""}
-                aria-pressed={mode === "opt"}
-                onClick={() => setMode("opt")}
-              >
-                ⚡ Optimize
-              </button>
-              <button
-                type="button"
-                className={mode === "exp" ? "on" : ""}
-                aria-pressed={mode === "exp"}
-                onClick={() => setMode("exp")}
-              >
-                🎚️ Explore
-              </button>
-            </div>
-
-            {mode === "opt" ? (
-              <div data-testid="pane-opt">
-                <div className="opt-grid">
-                  <OptLever name="Employer NPS · 80CCD(2)" value={inrShort(caps.nps80CCD2)} cap="filled to cap 14% of Basic · both regimes" />
-                  <OptLever
-                    name="HRA exemption"
-                    value={winRegime === "old" && caps.hraExempt > 0 ? inrShort(caps.hraExempt) : "n/a"}
-                    cap="capped at min(HRA, rent−10%, 50% Basic)"
-                    off={!(winRegime === "old" && caps.hraExempt > 0)}
-                  />
-                  <OptLever name="80C" value={caps.sec80C > 0 ? inrShort(caps.sec80C) : "n/a"} cap="filled to cap ₹1.5L · EPF+ELSS+PPF" off={caps.sec80C === 0} />
-                  <OptLever name="80CCD(1B) extra NPS" value={caps.sec80CCD1B > 0 ? inrShort(caps.sec80CCD1B) : "n/a"} cap="filled to cap ₹50k · over 80C" off={caps.sec80CCD1B === 0} />
-                  <OptLever name="80D medical" value={caps.sec80D > 0 ? inrShort(Math.min(caps.sec80D, inputs.medicalPremiumCap)) : "n/a"} cap="filled to cap ₹50k self+parents" off={caps.sec80D === 0} />
-                  <OptLever name="Meal coupons" value={caps.meal > 0 ? inrShort(caps.meal) : "n/a"} cap="filled to cap ₹26,400/yr · ₹50/meal" off={caps.meal === 0} />
-                  <OptLever name="§24b home-loan interest" value="n/a" cap="cap ₹2L · you don't have a home loan" off />
-                  <OptLever name="Standard deduction" value={inrShort(winRegime === "new" ? sd.new : sd.old)} cap="auto · ₹50k old / ₹75k new" />
-                </div>
-                <div className="chart-note">
-                  ⚡ Optimize fills every eligible lever to its <b>statutory cap</b> — provably the maximum legal saving.
-                  Switch to <b>Explore</b> to dial any lever down and see the live trade-off.
-                </div>
-              </div>
-            ) : (
-              <div data-testid="pane-exp">
-                <div className="live-num">
-                  <div className="ln-label">Tax saved with your tweaks</div>
-                  <div className="ln-big num" data-testid="explore-saved">
-                    {inr(exploreSaved)}
-                  </div>
-                  {belowOptimal < 500 ? (
-                    <div className="below optimal">🎉 You're at the optimum</div>
+        {/* B — HEADLINE ANSWER (plain English, first, big) */}
+        <section className="section">
+          <div className="card headline" data-testid="headline">
+            <div className="hl-kicker">Your answer, in plain English</div>
+            <div className="hl-grid">
+              <div className="hl-item take">
+                <div className="hl-l">Your take-home</div>
+                <div className="hl-v num" data-testid="hl-take">
+                  {emptyCtc ? (
+                    <>
+                      ₹0<span className="u">/mo</span>
+                    </>
                   ) : (
-                    <div className="below">You're {inr(belowOptimal)} below optimal</div>
+                    <>
+                      {inrMonth(monthlyTakeHome)}
+                      <span className="u">/mo</span>
+                    </>
                   )}
                 </div>
-                <div className="slider-grid">
-                  <ExploreSlider
-                    name="Employer NPS · 80CCD(2)"
-                    cap={`Cap: 14% of Basic ≈ ${inrShort(exploreCaps.nps)}`}
-                    valueLabel={`₹${lakhVal(exp.nps)}L`}
-                    value={exp.nps}
-                    max={Math.max(1, Math.round(exploreCaps.nps))}
-                    atCap={exp.nps >= exploreCaps.nps}
-                    onChange={(v) => setLevers((p) => ({ ...p, nps: v }))}
-                  />
-                  <ExploreSlider
-                    name="Rent claimed for HRA"
-                    cap="Exemption capped at min(HRA, rent−10% Basic, 50% Basic)"
-                    valueLabel={`₹${lakhVal(exp.hra)}L`}
-                    value={exp.hra}
-                    max={Math.max(1, Math.round(exploreCaps.hra))}
-                    atCap={exp.hra >= exploreCaps.hra}
-                    disabled={exploreCaps.hra <= 0}
-                    onChange={(v) => setLevers((p) => ({ ...p, hra: v }))}
-                  />
-                  <ExploreSlider
-                    name="80C investments"
-                    cap="Cap: ₹1.50L (EPF + ELSS + PPF + …)"
-                    valueLabel={`₹${lakhVal(exp.sec80C)}L`}
-                    value={exp.sec80C}
-                    max={Math.max(1, Math.round(exploreCaps.sec80C))}
-                    atCap={exp.sec80C >= exploreCaps.sec80C}
-                    disabled={exploreCaps.sec80C <= 0}
-                    onChange={(v) => setLevers((p) => ({ ...p, sec80C: v }))}
-                  />
-                  <ExploreSlider
-                    name="80D health cover"
-                    cap="Cap: ₹25k self + ₹25k parents"
-                    valueLabel={`₹${lakhVal(exp.sec80D)}L`}
-                    value={exp.sec80D}
-                    max={Math.max(1, Math.round(exploreCaps.sec80D))}
-                    atCap={exp.sec80D >= exploreCaps.sec80D}
-                    disabled={exploreCaps.sec80D <= 0}
-                    onChange={(v) => setLevers((p) => ({ ...p, sec80D: v }))}
-                  />
-                </div>
-                <div className="chart-note">
-                  🎚️ Every slider is clamped to its legal cap — you can dial a lever <b>down</b> from optimal, but
-                  never enter an illegal value.
+                <div className="hl-s">
+                  {emptyCtc
+                    ? "enter your annual salary above to see your monthly take-home"
+                    : "money that actually reaches your bank each month, after tax"}
                 </div>
               </div>
-            )}
-          </div>
-        </details>
-
-        {/* 4 · Old vs New regime */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            4 · Old vs New regime
-            <span className="sectag">side-by-side · winner picked</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body table-scroll">
-            <table className="bd">
-              <thead>
-                <tr>
-                  <th>On your {inrShort(ctc)} CTC</th>
-                  <th className="h-old">
-                    <span className="sc-pill">Old regime</span>
-                  </th>
-                  <th className="h-new">
-                    <span className="sc-pill">New regime</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <RegimeRow label="Gross salary income" old={inr(base)} neu={inr(base)} win={winRegime} />
-                <RegimeRow label="Standard deduction" old={inr(sd.old)} neu={inr(sd.new)} win={winRegime} />
-                <RegimeRow
-                  label="HRA + 80C + 80CCD(1B) + 80D + meal"
-                  old={oldDeductions > 0 ? inr(oldDeductions) : <span className="na">— none</span>}
-                  neu={<span className="na">— not available</span>}
-                  win={winRegime}
-                />
-                <RegimeRow
-                  label="Employer NPS · 80CCD(2)"
-                  old={inr(caps.nps80CCD2)}
-                  neu={inr(leverCaps(decomp.basic, "new").nps80CCD2)}
-                  win={winRegime}
-                />
-                <RegimeRow
-                  label="Income tax + 4% cess"
-                  old={inr(result.taxOld)}
-                  neu={inr(result.taxNew)}
-                  win={winRegime}
-                  net
-                  winBadge
-                />
-              </tbody>
-            </table>
-            <div className="chart-note">
-              {winRegime === "old" ? (
+              <div className="hl-item best">
+                <div className="hl-l">Best tax system</div>
+                <div className="hl-v small" data-testid="hl-best">
+                  {winName}
+                </div>
+                <div className="hl-s">
+                  auto-picked — it&rsquo;s cheaper for you. You pay <b>{inr(winTax)}</b> tax.
+                </div>
+              </div>
+              <div className="hl-item move">
+                <div className="hl-l">One thing to do</div>
+                <div className="hl-v small">Ask HR about NPS</div>
+                <div className="hl-s">
+                  a retirement contribution your employer can route — it cuts your tax by{" "}
+                  <b>{answers.employerNps && npsSave > 0 ? `${inr(npsSave)}/yr` : "ask HR to set it up"}</b>
+                </div>
+              </div>
+            </div>
+            <p className="hl-plain" data-testid="hl-plain">
+              {emptyCtc ? (
+                <>Enter your annual salary above and we&rsquo;ll show your take-home, the cheaper tax system, and the one move worth making.</>
+              ) : (
+              <>
+              In short: you take home about <b>{inrMonth(monthlyTakeHome)} a month</b>. The <b>{winName}</b> is
+              cheaper for you, so we&rsquo;ve picked it
+              {winTax === 0 ? (
                 <>
-                  For <b>this profile</b>, the old-regime levers (HRA + 80C + 80D) outweigh the new regime's lower
-                  slabs — Old wins by <b className="save-c">{inr(Math.abs(result.taxNew - result.taxOld))}</b>.
+                  {" "}
+                  — and at this salary the rebate means you owe <span className="gp">₹0 income tax</span>.
                 </>
               ) : (
                 <>
-                  For <b>this profile</b>, the new regime's lower slabs + ₹75k standard deduction beat the
-                  old-regime levers — New wins by{" "}
-                  <b className="save-c">{inr(Math.abs(result.taxNew - result.taxOld))}</b>.
+                  , and you pay <b>{inr(winTax)}</b> tax for the year.
                 </>
               )}{" "}
-              Flip the levers in Section 3 and the crossover can move.
+              {answers.employerNps && npsSave > 0 ? (
+                <>
+                  The single move worth making is asking HR to set up an{" "}
+                  <span className="term" tabIndex={0}>
+                    NPS contribution
+                    <span className="tt">
+                      <b>Company NPS (retirement)</b> — your employer puts up to 14% of your Basic pay into a
+                      pension account. It lowers your taxable income in <b>both</b> tax systems.
+                    </span>
+                  </span>
+                  , which would save you about <span className="gp">{inr(npsSave)} a year</span>.
+                </>
+              ) : !answers.employerNps ? (
+                <>
+                  Worth doing: <b>ask HR whether they offer a company NPS contribution</b> — it&rsquo;s the one break
+                  that helps in the New regime.
+                </>
+              ) : (
+                <>At this salary your tax is already nil, so there&rsquo;s nothing urgent to change.</>
+              )}
+              </>
+              )}
+            </p>
+          </div>
+        </section>
+
+        {/* C — QUESTION-DRIVEN INTAKE */}
+        <section className="section">
+          <div className="sec-head">
+            <span className="sec-num">1</span>
+            <div>
+              <h2>A few quick questions</h2>
+              <p>
+                Answer honestly — we only show you the tax breaks that actually apply to your life. No wrong
+                answers.
+              </p>
             </div>
           </div>
-        </details>
+          <div className="card intake-card">
+            <div className="ctc-field">
+              <label htmlFor="ctc">
+                What&rsquo;s your annual salary? <span className="hint">your CTC / offer letter number</span>
+              </label>
+              <div className="input-wrap">
+                <span className="sym">₹</span>
+                <input
+                  id="ctc"
+                  className="num"
+                  type="text"
+                  inputMode="numeric"
+                  aria-label="Annual salary (CTC)"
+                  value={ctc.toLocaleString("en-IN")}
+                  onChange={(e) => {
+                    const n = parseInt(e.target.value.replace(/[^0-9]/g, ""), 10);
+                    setCtc(Number.isNaN(n) ? 0 : n);
+                  }}
+                />
+                <span className="suffix">/ yr</span>
+              </div>
+            </div>
 
-        {/* 5 · Where the savings come from */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            5 · Where the savings come from
-            <span className="sectag v">ranked by tax saved</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body">
-            {(() => {
-              const ranked = leverRows.filter((r) => r.saved > 0);
-              const top = ranked.length > 0 ? ranked[0].saved : 1;
-              const colors = ["var(--emerald)", "var(--indigo)", "var(--violet)", "var(--coral)", "var(--amber)"];
-              return (
-                <>
-                  {ranked.map((r, i) => {
-                    const w = Math.max(12, (r.saved / top) * 100);
-                    return (
-                      <div className="rankrow" key={r.name}>
-                        <div className="rlabel">
-                          <span className="sw" style={{ background: colors[i % colors.length] }}></span>
-                          {r.name.replace(/^(Route|Claim|Fill|Add) /, "")}
-                        </div>
-                        <div className="rbar-track">
-                          <div
-                            className={`rbar num ${i === 0 ? "win" : ""}`}
-                            style={{ width: `${w}%`, background: colors[i % colors.length] }}
-                          >
-                            {inrShort(r.saved)}
-                            {i === 0 ? <span className="wintag">TOP</span> : null}
-                          </div>
+            <p className="intake-lead">
+              Now four yes/no questions.{" "}
+              <b>If you&rsquo;re fresh out of college, &ldquo;No&rdquo; to all of them is completely normal</b> — it
+              just means your result is nice and simple.
+            </p>
+
+            <YesNo
+              q="Do you pay rent?"
+              sub="i.e. you live in a rented flat / PG and pay rent every month"
+              group="rent"
+              value={answers.payRent}
+              onChange={(v) => setAnswer("payRent", v)}
+            >
+              {answers.payRent ? (
+                <div className="qextra">
+                  <span className="qel">Roughly how much rent per year?</span>
+                  <span className="miniwrap">
+                    <span className="sym">₹</span>
+                    <input
+                      className="num"
+                      aria-label="Annual rent"
+                      inputMode="numeric"
+                      value={rentAmt.toLocaleString("en-IN")}
+                      onChange={(e) => {
+                        const n = parseInt(e.target.value.replace(/[^0-9]/g, ""), 10);
+                        setRentAmt(Number.isNaN(n) ? 0 : n);
+                      }}
+                    />
+                  </span>
+                </div>
+              ) : null}
+            </YesNo>
+
+            <YesNo
+              q="Do you have a home loan?"
+              sub="paying EMIs on a house you bought with a bank loan"
+              group="loan"
+              value={answers.homeLoan}
+              onChange={(v) => setAnswer("homeLoan", v)}
+            />
+
+            <YesNo
+              q="Do you invest in PPF, insurance, or ELSS?"
+              sub="tax-saving savings — e.g. a PPF account, a life-insurance premium, or ELSS mutual funds"
+              group="invest"
+              value={answers.invests}
+              onChange={(v) => setAnswer("invests", v)}
+            />
+
+            <YesNo
+              q="Does your company offer NPS?"
+              sub="a retirement contribution your employer can add — check your offer letter or ask HR if unsure"
+              group="nps"
+              value={answers.employerNps}
+              onChange={(v) => setAnswer("employerNps", v)}
+            />
+
+            <div className="reassure" data-testid="reassure">
+              <span className="ri">🎉</span>
+              <span className="rt">
+                {cleanResult ? (
+                  <>
+                    <b>
+                      You&rsquo;re early in your career — no rent, loan, or investments yet — so {winName} is best
+                      and there&rsquo;s just one move (NPS).
+                    </b>{" "}
+                    That&rsquo;s completely normal; most tax breaks only start to matter once you rent, invest, or
+                    take a home loan. Nothing is hidden from you — the rest simply doesn&rsquo;t apply to you yet.
+                  </>
+                ) : (
+                  <>
+                    Good — you&rsquo;ve got a few things going on, so we&rsquo;ve switched on the breaks that apply
+                    to you below. We still <b>auto-pick the cheaper regime</b>: right now that&rsquo;s{" "}
+                    <b>{winName}</b>.
+                  </>
+                )}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        {/* D — TEACHING CARDS (never red) */}
+        <section className="section">
+          <div className="sec-head">
+            <span className="sec-num">2</span>
+            <div>
+              <h2>Your tax breaks, explained</h2>
+              <p>
+                Every &ldquo;break&rdquo; you could use — on or off — in plain words. Off doesn&rsquo;t mean hidden;
+                it means it doesn&rsquo;t apply to your situation right now.
+              </p>
+            </div>
+          </div>
+          <div className="levers-grid" data-testid="levers-grid">
+            {cards.map((c) => (
+              <TeachingCard key={c.id} card={c} />
+            ))}
+          </div>
+        </section>
+
+        {/* E — WHY THIS REGIME WON */}
+        <section className="section">
+          <div className="sec-head">
+            <span className="sec-num">3</span>
+            <div>
+              <h2>Why is {winName} the cheaper choice for you?</h2>
+              <p>The honest comparison, in plain numbers — and exactly when that would flip.</p>
+            </div>
+          </div>
+          <div className="card why-card">
+            <div className="why-bars">
+              {(() => {
+                const maxTax = Math.max(result.taxOld, result.taxNew, 1);
+                const oldW = Math.max(8, Math.round((result.taxOld / maxTax) * 100));
+                const newW = Math.max(8, Math.round((result.taxNew / maxTax) * 100));
+                return (
+                  <>
+                    <div className="wbar-row">
+                      <span className="wl">
+                        <span className="dt" style={{ background: "var(--coral)" }}></span>Old regime
+                      </span>
+                      <div className="wbar-track">
+                        <div className="wbar old" style={{ width: `${oldW}%` }}>
+                          {inr(result.taxOld)}
+                          {!newWins ? <span className="wintag">CHEAPER ✓</span> : null}
                         </div>
                       </div>
-                    );
-                  })}
-                  <div className="chart-note">
-                    Total annual saving across all levers: <b>{inr(result.taxSaved)}</b>.
-                  </div>
+                    </div>
+                    <div className="wbar-row">
+                      <span className="wl">
+                        <span className="dt" style={{ background: "var(--indigo)" }}></span>New regime
+                      </span>
+                      <div className="wbar-track">
+                        <div className="wbar new" style={{ width: `${newW}%` }}>
+                          {inr(result.taxNew)}
+                          {newWins ? <span className="wintag">CHEAPER ✓</span> : null}
+                        </div>
+                      </div>
+                    </div>
+                  </>
+                );
+              })()}
+            </div>
+            <p className="why-text" data-testid="why-text">
+              {newWins ? (
+                <>
+                  Old would tax you <b>{inr(result.taxOld)}</b>, New just <span className="gp">{inr(result.taxNew)}</span>. New wins
+                  because your deductions{" "}
+                  {cleanResult ? (
+                    <>(your only one is company NPS, worth <b>{inr(npsAmt)}</b>) </>
+                  ) : null}
+                  aren&rsquo;t big enough to beat its lower rates
+                  {result.taxNew === 0 ? <> — and at this salary New&rsquo;s rebate wipes the tax out entirely.</> : <>.</>}{" "}
+                  Old only starts winning once your rent <i>and</i> investments together get large enough to
+                  out-subtract New&rsquo;s lower rates.
                 </>
-              );
-            })()}
-          </div>
-        </details>
-
-        {/* Rebate-cliff callout */}
-        <div className="sec" style={{ padding: "18px 20px" }} data-testid="cliff-callout">
-          <div className="warn">
-            <span className="wico">⚠️</span>
-            <div>
-              <div className="wtitle">
-                Watch the ₹12.75L rebate cliff (New regime){cliff ? " — you're near it" : ""}
-              </div>
-              <div className="wbody">
-                Under the <b>New regime</b>, a salaried taxpayer pays <b>zero tax up to ₹12.75L</b> (₹12L rebate
-                threshold + ₹75k standard deduction). Just past it, <b>§87A marginal relief</b> kicks in: in the
-                <b> ₹12L–₹12.7L taxable band</b> every extra ₹1 of income is taxed at <b>~100%</b> (your tax can't
-                exceed the amount you went over ₹12L by). So structuring taxable income to stay under ₹12L is
-                worth it — above ~₹12.7L the normal slabs resume.
-              </div>
+              ) : (
+                <>
+                  New would tax you <b>{inr(result.taxNew)}</b>, Old just <span className="gp">{inr(result.taxOld)}</span>. Old wins now
+                  because your deductions (rent, investments, loan) add up to more than New&rsquo;s lower rates save —
+                  so subtracting them first is worth more to you.
+                </>
+              )}
+            </p>
+            <div className="crossover">
+              <b>Rule of thumb:</b> stay on New until you&rsquo;re claiming a lot of rent <i>and</i> investments
+              together. Add a home loan or a big rented flat, change your answers above, and this tool will flip
+              the recommendation the moment Old becomes cheaper.
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* 6 · HR memo */}
-        <details className="sec" open>
-          <summary className="sec-sum">
-            6 · HR memo
-            <span className="sectag v">copy &amp; send to payroll</span>
-            <span className="caret">▾</span>
-          </summary>
-          <div className="sec-body">
-            <div className="memo-card">
-              <div className="memo-top">
-                <div className="mt-title">📋 Your HR restructuring memo</div>
-                <button
-                  type="button"
-                  className={`copy-btn ${copied ? "copied" : ""}`}
-                  onClick={copyMemo}
-                >
-                  {copied ? "✓ Copied" : "Copy"}
-                </button>
+        {/* F — PROGRESSIVE DISCLOSURE: expert surface */}
+        <section className="section">
+          <div className="card expert-toggle">
+            <span className="et-ic">☰</span>
+            <div className="et-t">
+              <h3>Show full breakdown</h3>
+              <p>I know my taxes — show me every lever, both regimes, with caps and tax saved.</p>
+            </div>
+            <button
+              className="et-btn"
+              data-testid="expert-toggle"
+              aria-expanded={showExpert}
+              onClick={() => setShowExpert((v) => !v)}
+            >
+              {showExpert ? "Hide full breakdown" : "Show full breakdown"} <span className="ec">▾</span>
+            </button>
+          </div>
+
+          {showExpert ? (
+            <div className="expert-panel" data-testid="expert-panel">
+              {/* Full lever map */}
+              <div className="card levercard">
+                <div className="lc-head">
+                  <span className="chip">🎚</span>
+                  <h3>The Lever Map — all levers × both regimes</h3>
+                  <div className="lc-legend">
+                    <span className="lg">
+                      <span className="tick">✓</span> applies
+                    </span>
+                    <span className="lg">
+                      <span className="cross">✗</span> not available
+                    </span>
+                    <span className="lg">
+                      <span className="tag-both">★ both</span> works in New too
+                    </span>
+                  </div>
+                </div>
+                <div className="lc-sub">
+                  Nothing hidden. The <b>New regime</b> column shows a muted &ldquo;Old-regime only&rdquo; where a
+                  lever doesn&rsquo;t apply — that&rsquo;s normal, not a problem. Figures shown for a {inr(ctc)} CTC.
+                </div>
+                <div className="table-scroll">
+                  <table className="lm">
+                    <thead>
+                      <tr>
+                        <th>Lever</th>
+                        <th>Your input</th>
+                        <th>
+                          <span className="colpill old">OLD</span>
+                          <span className="colwin">if old regime</span>
+                        </th>
+                        <th className="colnew">
+                          <span className="colpill new">NEW</span>
+                          <span className="colwin">{newWins ? "✓ recommended" : ""}</span>
+                        </th>
+                        <th>Tax saved</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <span className="lname">Standard deduction</span>
+                          <span className="lsec">flat — every salaried person</span>
+                        </td>
+                        <td className="cell-muted">Auto</td>
+                        <td>
+                          {inr(expert.sd.old)} <span className="tag-applies">✓</span>
+                        </td>
+                        <td className="colnew">
+                          {inr(expert.sd.new)} <span className="tag-applies">✓</span>
+                        </td>
+                        <td className="save-c">built in</td>
+                      </tr>
+                      <LeverMapRow
+                        name="NPS employer 80CCD(2)"
+                        sec="company NPS — 14% of Basic"
+                        star
+                        active={answers.employerNps}
+                        input={answers.employerNps ? inr(expert.npsAmt) : "No NPS"}
+                        old={answers.employerNps ? `${inr(expert.npsAmt)} ✓` : "—"}
+                        both
+                        saved={npsSave > 0 ? inr(npsSave) : "—"}
+                      />
+                      <LeverMapRow
+                        name="HRA exemption"
+                        sec="rent benefit · §10(13A)"
+                        active={answers.payRent}
+                        input={answers.payRent ? inr(rentAmt) : "No rent"}
+                        old={answers.payRent ? `${inr(expert.hra)} ✓` : "₹0 ✗"}
+                      />
+                      <LeverMapRow
+                        name="Section 80C"
+                        sec="PPF, ELSS, insurance — cap ₹1.5L"
+                        active={answers.invests}
+                        input={answers.invests ? "Investing" : "No investments"}
+                        old={answers.invests ? `${inr(expert.sec80C)} ✓` : "₹0 ✗"}
+                      />
+                      <LeverMapRow
+                        name="Section 80CCD(1B)"
+                        sec="your own NPS top-up — cap ₹50k"
+                        active={answers.invests}
+                        input={answers.invests ? inr(expert.sec80CCD1B) : "₹0"}
+                        old={answers.invests ? `${inr(expert.sec80CCD1B)} ✓` : "₹0 ✗"}
+                      />
+                      <LeverMapRow
+                        name="Section 80D"
+                        sec="health insurance — self + parents"
+                        active={answers.invests}
+                        input={answers.invests ? inr(expert.sec80D) : "₹0"}
+                        old={answers.invests ? `${inr(expert.sec80D)} ✓` : "₹0 ✗"}
+                      />
+                      <LeverMapRow
+                        name="Home-loan interest §24b"
+                        sec="self-occupied — cap ₹2L"
+                        active={answers.homeLoan}
+                        input={answers.homeLoan ? inr(expert.sec24b) : "No home loan"}
+                        old={answers.homeLoan ? `${inr(expert.sec24b)} ✓` : "₹0 ✗"}
+                      />
+                      <tr className="subtotal">
+                        <td>Tax payable (your answers)</td>
+                        <td></td>
+                        <td>{inr(result.taxOld)}</td>
+                        <td className={`colnew ${newWins ? "win-cell" : ""}`}>
+                          {inr(result.taxNew)} {newWins ? "✓" : ""}
+                        </td>
+                        <td className="save-c">{npsSave > 0 ? inr(npsSave) : "—"}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
-              <div className="memo-body" data-testid="memo-body">
-                {memo}
+
+              {/* Old vs New build-up */}
+              <div className="card cmpcard">
+                <h3>
+                  <span className="chip">⇄</span> Old vs New — line-by-line tax build-up
+                </h3>
+                <div className="lc-sub">
+                  How each regime arrives at its number, from gross salary down to tax payable. The cheaper column is
+                  highlighted.
+                </div>
+                <div className="table-scroll">
+                  <table className="cmp">
+                    <thead>
+                      <tr>
+                        <th>Step</th>
+                        <th className={!newWins ? "wincol" : ""}>
+                          <span className="colpill old">OLD{!newWins ? " ✓" : ""}</span>
+                        </th>
+                        <th className={newWins ? "wincol" : ""}>
+                          <span className="colpill new">NEW{newWins ? " ✓" : ""}</span>
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <CmpRow label="Gross salary" sub="CTC − employer EPF & gratuity" newWins={newWins} old={inr(expert.base)} neu={inr(expert.base)} />
+                      <CmpRow label="Standard deduction" sub="flat, every salaried person" newWins={newWins} old={`−${inr(expert.sd.old)}`} neu={`−${inr(expert.sd.new)}`} />
+                      <CmpRow
+                        label="Company NPS 80CCD(2)"
+                        sub="14% of Basic — the only break in New"
+                        newWins={newWins}
+                        old={`−${inr(expert.npsAmt)}`}
+                        neu={`−${inr(expert.npsAmt)}`}
+                      />
+                      <CmpRow
+                        label="Old-only breaks"
+                        sub="HRA, 80C, 80D… "
+                        newWins={newWins}
+                        old={`−${inr(expert.oldOnly)}`}
+                        neu="—"
+                      />
+                      <CmpRow label="Taxable income" newWins={newWins} old={inr(expert.oldTaxable)} neu={inr(expert.newTaxable)} />
+                      <CmpRow label="Tax before rebate" sub="at each regime's slabs" newWins={newWins} old={inr(expert.oldBeforeRebate)} neu={inr(expert.newBeforeRebate)} />
+                      <CmpRow label="§87A rebate / relief" sub="New: full rebate up to ₹12L taxable" newWins={newWins} old={`−${inr(expert.oldRebate)}`} neu={`−${inr(expert.newRebate)}`} />
+                      <CmpRow label="+ 4% health & education cess" newWins={newWins} old={`+${inr(expert.oldCess)}`} neu={`+${inr(expert.newCess)}`} />
+                      <tr className="total">
+                        <td>Tax payable</td>
+                        <td className={!newWins ? "wincol" : ""}>
+                          {inr(result.taxOld)}
+                          {!newWins ? " ✓ cheaper" : ""}
+                        </td>
+                        <td className={newWins ? "wincol" : ""}>
+                          {inr(result.taxNew)}
+                          {newWins ? " ✓ cheaper" : ""}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </div>
-          </div>
-        </details>
+          ) : null}
+        </section>
       </main>
 
-      <div className="foot">
+      <footer className="foot">
         <span className="stamp">🔒 Planning-grade estimates, India FY2025-26. Not tax advice.</span>
-      </div>
-    </>
-  );
-}
-
-function OptLever({
-  name,
-  value,
-  cap,
-  off,
-}: {
-  name: string;
-  value: string;
-  cap: string;
-  off?: boolean;
-}) {
-  return (
-    <div className={`opt-lev ${off ? "off" : ""}`}>
-      <div className="ol-top">
-        <span className="ol-name">{name}</span>
-        <span className="ol-val">{value}</span>
-      </div>
-      <div className="ol-cap">{cap}</div>
+      </footer>
     </div>
   );
 }
 
-function ExploreSlider({
-  name,
-  cap,
-  valueLabel,
+function YesNo({
+  q,
+  sub,
+  group,
   value,
-  max,
-  atCap,
-  disabled,
   onChange,
+  children,
 }: {
-  name: string;
-  cap: string;
-  valueLabel: string;
-  value: number;
-  max: number;
-  atCap: boolean;
-  disabled?: boolean;
-  onChange: (v: number) => void;
+  q: string;
+  sub: string;
+  group: string;
+  value: boolean;
+  onChange: (v: boolean) => void;
+  children?: React.ReactNode;
 }) {
   return (
-    <div className="slider-block">
-      <div className="slider-top">
-        <span className="sl-name">{name}</span>
-        <span className="sl-val">{valueLabel}</span>
+    <div className="qrow">
+      <div className="qtext">
+        {q}
+        <small>{sub}</small>
       </div>
-      <div className="slider-cap">{cap}</div>
-      <input
-        type="range"
-        aria-label={name}
-        min={0}
-        max={max}
-        step={1000}
-        value={Math.min(value, max)}
-        disabled={disabled}
-        onChange={(e) => onChange(Number(e.target.value))}
-      />
-      <div className={`cap-hit ${atCap && !disabled ? "show" : ""}`}>⛔ Statutory max — can't go higher.</div>
+      <div className="yn" data-q={group}>
+        <button className={value ? "on" : ""} aria-pressed={value} onClick={() => onChange(true)}>
+          Yes
+        </button>
+        <button className={!value ? "on" : ""} aria-pressed={!value} onClick={() => onChange(false)}>
+          No
+        </button>
+      </div>
+      {children}
     </div>
   );
 }
 
-function RegimeRow({
+function TeachingCard({ card }: { card: LeverCard }) {
+  const cls = card.tone === "star" ? "tcard star" : card.tone === "active" ? "tcard on" : "tcard";
+  const stateCls = card.appliesIn === "both" && card.active ? "both" : card.active ? "onp" : "off";
+  const stateText =
+    card.appliesIn === "both" && card.active ? "works in both" : card.active ? "on for you" : "off for you";
+  return (
+    <div className={cls} data-testid={`tcard-${card.id}`}>
+      <div className="tc-h">
+        {card.tone === "star" ? "⭐ " : ""}
+        {card.label}
+        <span className="term" tabIndex={0}>
+          <span className="qhint">?</span>
+          <span className="tt">
+            <b>
+              {card.label} — {card.section}
+            </b>{" "}
+            {card.what}
+          </span>
+        </span>
+        <span className={`tc-state ${stateCls}`}>{stateText}</span>
+      </div>
+      <div className="tc-line">
+        <span className="k">What</span>
+        <span>{card.what}</span>
+      </div>
+      <div className="tc-line">
+        <span className="k">Why</span>
+        <span>{card.plainReason}</span>
+      </div>
+      <div className="tc-line">
+        <span className="k">You</span>
+        <span>{card.whatToDo}</span>
+      </div>
+    </div>
+  );
+}
+
+function LeverMapRow({
+  name,
+  sec,
+  active,
+  input,
+  old,
+  star,
+  both,
+  saved,
+}: {
+  name: string;
+  sec: string;
+  active: boolean;
+  input: string;
+  old: string;
+  star?: boolean;
+  both?: boolean;
+  saved?: string;
+}) {
+  return (
+    <tr className={star ? "row-star" : active ? "" : "row-inactive"}>
+      <td>
+        <span className="lname">
+          {star ? <span className="lstar">★</span> : null}
+          {name}
+        </span>
+        <span className="lsec">{sec}</span>
+      </td>
+      <td className={active ? "" : "cell-muted"}>{input}</td>
+      <td className={active ? "" : "cell-muted"}>{old}</td>
+      <td className="colnew">
+        {both ? (
+          <>
+            {input} <span className="tag-both">★ BOTH</span>
+          </>
+        ) : (
+          <span className="tag-old">Old-regime only</span>
+        )}
+      </td>
+      <td className={saved ? "save-c" : "cell-muted"}>{saved ?? "—"}</td>
+    </tr>
+  );
+}
+
+function CmpRow({
   label,
+  sub,
+  newWins,
   old,
   neu,
-  win,
-  net,
-  winBadge,
 }: {
   label: string;
-  old: React.ReactNode;
-  neu: React.ReactNode;
-  win: Regime;
-  net?: boolean;
-  winBadge?: boolean;
+  sub?: string;
+  newWins: boolean;
+  old: string;
+  neu: string;
 }) {
-  const oldWins = win === "old";
   return (
-    <tr className={net ? "net" : ""}>
-      <td>{label}</td>
-      <td className={oldWins ? "winner-col" : ""}>
-        {old}
-        {winBadge && oldWins ? <span className="winbadge">WINS</span> : null}
+    <tr>
+      <td>
+        {label}
+        {sub ? <small>{sub}</small> : null}
       </td>
-      <td className={!oldWins ? "winner-col" : ""}>
-        {neu}
-        {winBadge && !oldWins ? <span className="winbadge">WINS</span> : null}
-      </td>
+      <td className={!newWins ? "wincol" : ""}>{old}</td>
+      <td className={newWins ? "wincol" : ""}>{neu}</td>
     </tr>
   );
 }

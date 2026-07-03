@@ -318,8 +318,17 @@ function oldRegimeDeductions(caps: LeverCaps): number {
  * regime (max-everything == optimum). We do this for BOTH regimes and pick the
  * lower final tax. NPS 80CCD(2) is allocated in both; old-only levers are only
  * ever allocated when the old regime wins (so the allocation is never illegal).
+ *
+ * ANSWER-AWARE MODE: when `answers` is supplied (the R4 intake), the OLD-regime
+ * deduction set is restricted to the levers the user actually has — HRA only if
+ * they pay rent, 80C/80CCD(1B)/80D only if they invest, §24b only if they have a
+ * home loan, and meal coupons are EXCLUDED entirely (the R4 intake has no meal
+ * question and the expert tables show no meal row, so excluding it keeps the
+ * per-lever rows reconciling to the printed total). NPS 80CCD(2) is still gated
+ * solely by `inp.employerNps` (it works in both regimes). When `answers` is
+ * omitted the legacy max-everything behaviour is preserved unchanged.
  */
-export function optimize(ctc: number, inp: Inputs): OptimizeResult {
+export function optimize(ctc: number, inp: Inputs, answers?: IntakeAnswers): OptimizeResult {
   const d = decomposeCTC(ctc, inp);
 
   // Income base for tax = gross salary (employee EPF is itself an 80C component
@@ -343,6 +352,22 @@ export function optimize(ctc: number, inp: Inputs): OptimizeResult {
   // to pay (inp.medicalPremiumCap), never above the statutory self+parents ceiling.
   capsOld.sec80D = Math.min(capsOld.sec80D, inp.medicalPremiumCap);
   if (!inp.employerNps) capsOld.nps80CCD2 = 0;
+
+  // When answers are supplied, gate each old-only lever to what the user has.
+  // HRA is already gated upstream via inp.annualRent (the view zeroes rent when
+  // payRent is false), so capsOld.hraExempt is 0 for a non-renter; we additionally
+  // honour answers.payRent for defence-in-depth. Meal is excluded outright.
+  if (answers) {
+    if (!answers.payRent) capsOld.hraExempt = 0;
+    if (!answers.invests) {
+      capsOld.sec80C = 0;
+      capsOld.sec80CCD1B = 0;
+      capsOld.sec80D = 0;
+    }
+    if (!answers.homeLoan) capsOld.sec24b = 0;
+    capsOld.meal = 0; // no meal question in the R4 intake → no meal row to reconcile
+  }
+
   const oldDeductions = capsOld.nps80CCD2 + oldRegimeDeductions(capsOld);
   const taxableOldOptimised = Math.max(0, grossTaxableBase - oldDeductions);
   const taxOld = computeTax(taxableOldOptimised, "old", { salaried: inp.salaried }).totalTax;
@@ -351,7 +376,11 @@ export function optimize(ctc: number, inp: Inputs): OptimizeResult {
   const winningRegime: Regime = taxNew <= taxOld ? "new" : "old";
 
   const allocation: Allocation = { nps80CCD2: winningRegime === "new" ? npsNew : capsOld.nps80CCD2 };
-  if (winningRegime === "old") {
+  // Surface the old-regime per-lever allocation whenever old wins OR answers were
+  // supplied — the answer-aware expert table renders the "if old regime" column
+  // even when New is recommended, and those rows must sum to the printed taxOld.
+  if (winningRegime === "old" || answers) {
+    allocation.nps80CCD2 = capsOld.nps80CCD2;
     allocation.hraExempt = capsOld.hraExempt;
     allocation.meal = capsOld.meal;
     allocation.sec80C = capsOld.sec80C;
@@ -412,6 +441,172 @@ export function generateHRMemo(r: OptimizeResult): string {
     );
   }
   return lines.join("\n");
+}
+
+// ---- Novice-first teaching cards (EXPLAIN-DON'T-BLOCK) ---------------------
+
+/** The four yes/no answers the R4 intake asks a fresh-graduate user. They drive
+ *  which deduction levers are *relevant* — never which are hidden. */
+export interface IntakeAnswers {
+  /** Pays monthly rent on a flat/PG → makes the HRA lever relevant (old regime). */
+  payRent: boolean;
+  /** Pays EMIs on a home loan → makes the §24b interest lever relevant. */
+  homeLoan: boolean;
+  /** Invests in PPF / insurance / ELSS → makes 80C/80CCD(1B)/80D relevant. */
+  invests: boolean;
+  /** Employer offers an NPS 80CCD(2) contribution (false = "no"/"not sure"). */
+  employerNps: boolean;
+}
+
+/** Visual tone of a teaching card. Never "red"/"blocked" — an inactive lever is
+ *  a muted "off" teaching card, never an error. `star` is the best available move. */
+export type LeverTone = "off" | "active" | "star";
+
+/** One teaching card: WHAT it is, WHY it's on/off for THIS user, WHAT to do. */
+export interface LeverCard {
+  id: "nps" | "hra" | "sec80C" | "sec80CCD1B" | "sec80D" | "sec24b";
+  /** Short plain-words heading, e.g. "Company NPS". */
+  label: string;
+  /** Statutory section, e.g. "80CCD(2)" — shown small, for the curious. */
+  section: string;
+  /** Plain-English "what is this?" (no jargon). */
+  what: string;
+  /** Why it's on/off FOR THIS USER, in plain words. Never empty. */
+  plainReason: string;
+  /** What (if anything) the user should do. Never empty. */
+  whatToDo: string;
+  /** Which regime(s) the lever lives in: "both" (NPS), or "old". */
+  appliesIn: "both" | "old";
+  /** Whether the lever is engaged for this user's answers. */
+  active: boolean;
+  tone: LeverTone;
+}
+
+const inrRound = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
+
+/**
+ * Build the novice-first teaching cards from the intake answers + the engine's
+ * decomposition/optimisation. Pure derivation — adds NO tax math; every figure
+ * comes from `decomp`/`result` (which themselves come from optimize/computeTax).
+ *
+ * EXPLAIN-DON'T-BLOCK: every lever produces a card with a plain WHY and a
+ * WHAT-TO-DO, whether it's on or off. Off means "doesn't apply to you right now",
+ * never "hidden". NPS 80CCD(2) is the one lever that survives into the New regime,
+ * so it is the star when the employer offers it.
+ */
+export function explainLevers(
+  answers: IntakeAnswers,
+  decomp: CTCDecomposition,
+  result: OptimizeResult,
+  inp: Inputs,
+): LeverCard[] {
+  const newWins = result.winningRegime === "new";
+  const npsAmt = inp.employerNps ? leverCaps(decomp.basic, "new").nps80CCD2 : 0;
+  const npsSave = Math.max(0, result.taxNewBaseline - result.taxNew);
+  const cards: LeverCard[] = [];
+
+  // --- NPS 80CCD(2): the only lever that works in BOTH regimes → the star. ---
+  cards.push({
+    id: "nps",
+    label: "Company NPS",
+    section: "80CCD(2)",
+    what: "A retirement contribution your employer adds on top of salary — it lowers your taxable income.",
+    appliesIn: "both",
+    active: answers.employerNps,
+    tone: answers.employerNps ? "star" : "off",
+    plainReason: answers.employerNps
+      ? "This is the one break that works in the New regime too — so it's the best move available to you."
+      : "Off because your employer doesn't offer it (or you're unsure). It's the only break that would help in the New regime.",
+    whatToDo: answers.employerNps
+      ? `Ask HR to route 14% of Basic (${inrRound(npsAmt)}/yr) into NPS.` +
+        (npsSave > 0 ? ` Saves about ${inrRound(npsSave)}/yr.` : "")
+      : "Ask HR whether a company NPS contribution is possible — if yes, it's your single biggest tax move.",
+  });
+
+  // --- HRA: rent benefit, OLD regime only. ---
+  cards.push({
+    id: "hra",
+    label: "Rent (HRA)",
+    section: "10(13A)",
+    what: "A tax break on the rent you pay your landlord.",
+    appliesIn: "old",
+    active: answers.payRent,
+    tone: answers.payRent ? "active" : "off",
+    plainReason: answers.payRent
+      ? "On because you pay rent — but it only counts in the Old regime. We claim it there when Old is cheaper."
+      : `Off because you don't pay rent — and it only counts in the Old regime anyway, while ${newWins ? "New saves you more" : "your other breaks already win"}.`,
+    whatToDo: answers.payRent
+      ? "Nothing to do — we've already used your rent in the Old-regime comparison."
+      : 'Nothing — unless you start renting. Then switch "Do you pay rent?" to Yes above.',
+  });
+
+  // --- 80C investments, OLD only. ---
+  cards.push({
+    id: "sec80C",
+    label: "Investments (80C)",
+    section: "80C",
+    what: "A break for money you put into PPF, insurance or ELSS funds (up to ₹1.5L/yr).",
+    appliesIn: "old",
+    active: answers.invests,
+    tone: answers.invests ? "active" : "off",
+    plainReason: answers.invests
+      ? "On because you invest — it counts in the Old regime (up to ₹1.5L). We use it when Old is cheaper."
+      : "Off because you don't invest in these yet — and it only counts in the Old regime.",
+    whatToDo: answers.invests
+      ? "Nothing extra — we've filled it to its ₹1.5L cap in the Old-regime comparison."
+      : "Nothing needed. Worth revisiting if you ever switch to the Old regime.",
+  });
+
+  // --- 80CCD(1B) own NPS top-up, OLD only. ---
+  cards.push({
+    id: "sec80CCD1B",
+    label: "Your own NPS top-up (80CCD-1B)",
+    section: "80CCD(1B)",
+    what: "An extra ₹50,000 you can add to NPS yourself (separate from the company one).",
+    appliesIn: "old",
+    active: answers.invests,
+    tone: answers.invests ? "active" : "off",
+    plainReason: answers.invests
+      ? "On — an extra ₹50k of NPS on top of 80C, counted in the Old regime."
+      : "Off because it only counts in the Old regime — and the company NPS above is the one that helps you in New.",
+    whatToDo: answers.invests
+      ? "Optional top-up; we've included it in the Old-regime comparison."
+      : "Nothing for now. The company NPS above is the one that helps in New.",
+  });
+
+  // --- 80D health insurance, OLD only. ---
+  cards.push({
+    id: "sec80D",
+    label: "Health insurance (80D)",
+    section: "80D",
+    what: "A break on health-insurance premiums you pay (yourself or for parents).",
+    appliesIn: "old",
+    active: answers.invests,
+    tone: answers.invests ? "active" : "off",
+    plainReason: answers.invests
+      ? "On — your health-cover premium is counted in the Old regime (up to ₹50k)."
+      : "Off because it only counts in the Old regime.",
+    whatToDo: "Having health cover is a good idea regardless of tax.",
+  });
+
+  // --- §24b home-loan interest, OLD only. ---
+  cards.push({
+    id: "sec24b",
+    label: "Home-loan interest (§24b)",
+    section: "24(b)",
+    what: "A break on the interest part of your home-loan EMIs (up to ₹2L/yr).",
+    appliesIn: "old",
+    active: answers.homeLoan,
+    tone: answers.homeLoan ? "active" : "off",
+    plainReason: answers.homeLoan
+      ? "On because you have a home loan — the interest counts in the Old regime (up to ₹2L)."
+      : "Off because you don't have a home loan — and it only counts in the Old regime anyway.",
+    whatToDo: answers.homeLoan
+      ? "Nothing to do — we've used your home-loan interest in the Old-regime comparison."
+      : "Nothing unless you take a home loan one day.",
+  });
+
+  return cards;
 }
 
 /** Default inputs: ₹40% Basic, ₹50% HRA-of-Basic, metro renter, salaried. */

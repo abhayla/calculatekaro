@@ -6,8 +6,10 @@ import {
   optimize,
   detectRebateCliff,
   generateHRMemo,
+  explainLevers,
   DEFAULT_INPUTS,
   type Inputs,
+  type IntakeAnswers,
 } from "./ctc-tax";
 
 const inp: Inputs = { ...DEFAULT_INPUTS };
@@ -377,6 +379,191 @@ describe("optimize — employerNps=false zeroes the NPS 80CCD(2) allocation", ()
     const r = optimize(2_000_000, { ...inp, employerNps: false });
     const memo = generateHRMemo(r);
     expect(memo).toMatch(/Ask HR whether they offer an NPS 80CCD\(2\)/i);
+  });
+});
+
+// ----------------------------------------------------------------------------
+// explainLevers — novice-first teaching-card data driven by intake answers
+// (EXPLAIN-DON'T-BLOCK: every lever returns plain WHAT/WHY/WHAT-TO-DO, never
+// a silent grey box). No new tax math — derives from optimize()/leverCaps().
+// ----------------------------------------------------------------------------
+describe("explainLevers — teaching cards from intake answers", () => {
+  // A fresh graduate: rents nothing, no loan, no investments, employer offers NPS.
+  const novice: IntakeAnswers = {
+    payRent: false,
+    homeLoan: false,
+    invests: false,
+    employerNps: true,
+  };
+
+  const build = (answers: IntakeAnswers, ctc = 1_400_000) => {
+    const inputs: Inputs = {
+      ...DEFAULT_INPUTS,
+      annualRent: answers.payRent ? DEFAULT_INPUTS.annualRent : 0,
+      employerNps: answers.employerNps,
+    };
+    const decomp = decomposeCTC(ctc, inputs);
+    const result = optimize(ctc, inputs);
+    return explainLevers(answers, decomp, result, inputs);
+  };
+
+  it("returns one card per lever, each with the full WHAT/WHY/WHAT-TO-DO trio", () => {
+    const cards = build(novice);
+    expect(cards.length).toBeGreaterThanOrEqual(6);
+    for (const c of cards) {
+      expect(c.id).toBeTruthy();
+      expect(c.label).toBeTruthy();
+      expect(c.what.length).toBeGreaterThan(0);
+      expect(c.plainReason.length).toBeGreaterThan(0); // WHY — never empty
+      expect(c.whatToDo.length).toBeGreaterThan(0); // WHAT TO DO — never empty
+      expect(["off", "active", "star"]).toContain(c.tone); // never "red"/"blocked"
+    }
+  });
+
+  it("for a fresh graduate (no rent/loan/invest), NPS is the star and works in both regimes", () => {
+    const cards = build(novice);
+    const nps = cards.find((c) => c.id === "nps")!;
+    expect(nps.tone).toBe("star");
+    expect(nps.appliesIn).toBe("both");
+    expect(nps.active).toBe(true);
+    expect(nps.plainReason.toLowerCase()).toMatch(/both|new regime/);
+  });
+
+  it("HRA/80C/24b are OFF (not hidden) for the novice with a friendly explain + next step", () => {
+    const cards = build(novice);
+    for (const id of ["hra", "sec80C", "sec24b"]) {
+      const card = cards.find((c) => c.id === id)!;
+      expect(card.active).toBe(false);
+      expect(card.tone).toBe("off");
+      // EXPLAIN-DON'T-BLOCK: an off card still tells the user WHY + WHAT to do.
+      expect(card.plainReason.length).toBeGreaterThan(0);
+      expect(card.whatToDo.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("answering 'I pay rent' flips the HRA card on and changes its reason", () => {
+    const off = build(novice).find((c) => c.id === "hra")!;
+    const on = build({ ...novice, payRent: true }).find((c) => c.id === "hra")!;
+    expect(off.active).toBe(false);
+    expect(on.active).toBe(true);
+    expect(on.plainReason).not.toBe(off.plainReason);
+  });
+
+  it("answering 'I invest' flips the 80C card on", () => {
+    const on = build({ ...novice, invests: true }).find((c) => c.id === "sec80C")!;
+    expect(on.active).toBe(true);
+    expect(on.tone).toBe("active");
+  });
+
+  it("answering 'I have a home loan' flips the §24b card on", () => {
+    const on = build({ ...novice, homeLoan: true }).find((c) => c.id === "sec24b")!;
+    expect(on.active).toBe(true);
+  });
+
+  it("when the employer offers no NPS, the NPS card is off and tells the user to ASK HR", () => {
+    const cards = build({ ...novice, employerNps: false });
+    const nps = cards.find((c) => c.id === "nps")!;
+    expect(nps.active).toBe(false);
+    expect(nps.tone).toBe("off");
+    expect(nps.whatToDo.toLowerCase()).toMatch(/ask hr/);
+  });
+});
+
+// ----------------------------------------------------------------------------
+// optimize — ANSWER-AWARE old-regime allocation (only the levers the user has)
+//
+// The R4 view gates old-only levers by intake answers (rent/loan/invest). The
+// engine must mirror that when answers are supplied: a no-deductions novice gets
+// the FULL old tax (only SD + employer-NPS), NOT the maxed-deduction figure —
+// otherwise the novice "Old would tax you ₹X" number understates how bad Old is.
+// Passing NO answers MUST preserve the legacy max-everything behaviour.
+// ----------------------------------------------------------------------------
+describe("optimize — answer-aware old-regime tax (only the user's actual levers)", () => {
+  // ₹25L CTC, default profile (40% Basic, employer NPS on). Re-derived by hand:
+  //   basic 10L · phantom 1,68,100 · gross 23,31,900 · NPS 14% = 1,40,000.
+  const CTC = 2_500_000;
+
+  const novice: IntakeAnswers = {
+    payRent: false,
+    homeLoan: false,
+    invests: false,
+    employerNps: true,
+  };
+
+  it("no-deductions novice at ₹25L gets the FULL old tax (~₹4.73L), not the maxed ₹3.25L figure", () => {
+    const noRent: Inputs = { ...DEFAULT_INPUTS, annualRent: 0 };
+    const aware = optimize(CTC, noRent, novice);
+    const legacy = optimize(CTC, noRent); // no answers → max-everything (the old buggy figure)
+
+    // Honest old tax: only SD (₹50k) + employer NPS (₹1.4L) come off — no 80C/24b/meal/HRA.
+    expect(aware.taxOld).toBeCloseTo(473_273, -2); // ~₹4.73L
+    // The legacy max-everything figure is far lower (~₹3.25L) — proving the gap.
+    expect(legacy.taxOld).toBeLessThan(aware.taxOld - 100_000);
+    // New still correctly wins for the novice (lower rates beat ₹0 old deductions).
+    expect(aware.winningRegime).toBe("new");
+    expect(aware.taxNew).toBeLessThan(aware.taxOld);
+  });
+
+  it("an 'everything on' user matches the fully-allocated (legacy) old tax", () => {
+    const everythingOn: IntakeAnswers = {
+      payRent: true,
+      homeLoan: true,
+      invests: true,
+      employerNps: true,
+    };
+    const inputs: Inputs = { ...DEFAULT_INPUTS, annualRent: 600_000 };
+    const aware = optimize(CTC, inputs, everythingOn);
+    const legacy = optimize(CTC, inputs);
+    // With every lever answered "yes", answer-aware == max-everything EXCEPT meal,
+    // which the answer-aware path excludes (no meal question in R4). So the aware
+    // old taxable is higher by exactly the meal cap → aware tax ≥ legacy tax.
+    expect(aware.allocation.sec80C).toBeCloseTo(legacy.allocation.sec80C ?? 0, 0);
+    expect(aware.allocation.sec24b).toBeCloseTo(legacy.allocation.sec24b ?? 0, 0);
+    expect(aware.allocation.hraExempt).toBeCloseTo(legacy.allocation.hraExempt ?? 0, 0);
+    expect(aware.allocation.meal ?? 0).toBe(0); // meal excluded in answer-aware path
+  });
+
+  it("per-lever old allocation + SD reconciles to the taxable the old tax is computed from", () => {
+    const inputs: Inputs = { ...DEFAULT_INPUTS, annualRent: 600_000 };
+    const everythingOn: IntakeAnswers = {
+      payRent: true,
+      homeLoan: true,
+      invests: true,
+      employerNps: true,
+    };
+    const r = optimize(CTC, inputs, everythingOn);
+    const d = decomposeCTC(CTC, inputs);
+
+    const a = r.allocation;
+    const oldOnlySum =
+      (a.hraExempt ?? 0) +
+      (a.sec80C ?? 0) +
+      (a.sec80CCD1B ?? 0) +
+      (a.sec80D ?? 0) +
+      (a.sec24b ?? 0) +
+      (a.meal ?? 0);
+    const sdOld = 50_000;
+    const expectedTaxable = Math.max(0, d.grossSalary - sdOld - a.nps80CCD2 - oldOnlySum);
+    // The taxable the printed taxOld is computed from must equal SD + NPS + per-lever sum off gross.
+    const detail = computeTax(d.grossSalary - a.nps80CCD2 - oldOnlySum, "old", { salaried: true });
+    expect(detail.taxable).toBeCloseTo(expectedTaxable, 0);
+    expect(detail.totalTax).toBeCloseTo(r.taxOld, 0);
+  });
+
+  it("flipping invests on lowers the answer-aware old tax (more legal deductions)", () => {
+    const inputs: Inputs = { ...DEFAULT_INPUTS, annualRent: 0 };
+    const off = optimize(CTC, inputs, novice);
+    const on = optimize(CTC, inputs, { ...novice, invests: true });
+    expect(on.taxOld).toBeLessThan(off.taxOld);
+  });
+
+  it("passing NO answers preserves the legacy max-everything old tax (back-compat)", () => {
+    const inputs: Inputs = { ...DEFAULT_INPUTS, annualRent: 600_000 };
+    const legacyA = optimize(CTC, inputs);
+    const legacyB = optimize(CTC, inputs, undefined);
+    expect(legacyA.taxOld).toBeCloseTo(legacyB.taxOld, 0);
+    // The legacy path still fills meal (max-everything) — proving it's unchanged.
+    expect(legacyA.allocation.meal ?? 0).toBeGreaterThan(0);
   });
 });
 
