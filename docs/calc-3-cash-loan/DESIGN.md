@@ -39,7 +39,14 @@ after-tax corpus.**
 principal — an EMI stream discounted at the loan rate equals the loan principal (`price − down`).
 So the ONLY drivers of the outcome gap are (a) SIP-vs-lumpsum timing and (b) the spread between
 the **loan rate** and the **expected return**. If return ≫ rate, the loan's lump-sum head start
-wins; if return = 0, cash always wins. The math cannot silently favour either side.
+wins; if return = 0, cash always wins.
+
+> **Timing footnote (be honest about the model):** the SIP is contributed at the **start of each
+> month** (annuity-due, `×(1+r)`), which gives the CASH path a small systematic timing edge. At
+> *return = loan rate* the SIP corpus `P(1+i)^(n+1)` slightly exceeds the lump `P(1+i)^n`, so cash
+> wins by a hair and the true **break-even sits just below the loan rate**, not exactly on it. This
+> is a deliberate, disclosed asymmetry (real SIPs debit at month start) — not perfect neutrality.
+> The engine implements this faithfully; surface it as an in-app footnote so the claim is honest.
 
 ### Formulas
 

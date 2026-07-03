@@ -162,3 +162,17 @@ describe("breakEvenReturn (DESIGN §5)", () => {
     expect(be).toBeLessThan(14);
   });
 });
+
+describe("output-plausibility clamps (rate/return bounded to [0,100])", () => {
+  it("clamps an absurd expected return to 100% — result stays finite and matches the clamp", () => {
+    const absurd = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: 999 });
+    const clamped = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: 100 });
+    expect(Number.isFinite(absurd.deltaAfterTax)).toBe(true);
+    expect(absurd.corpusLoanNet).toBeCloseTo(clamped.corpusLoanNet, 2);
+  });
+  it("clamps a negative loan rate to 0% (EMI = principal / months)", () => {
+    const neg = computeCashVsLoan({ ...DEFAULT_INPUTS, loanRatePct: -5 });
+    expect(neg.emi).toBeCloseTo(neg.loanPrincipal / neg.months, 2);
+    expect(neg.totalInterest).toBeCloseTo(0, 2);
+  });
+});

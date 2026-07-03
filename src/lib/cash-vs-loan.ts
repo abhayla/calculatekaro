@@ -94,6 +94,15 @@ function finite(n: number, fallback = 0): number {
 }
 
 /**
+ * Clamp a percentage rate to a domain-sane [0, 100] p.a. No planning-grade loan
+ * rate or expected return exceeds 100%/yr, so this keeps an absurd typed value
+ * (e.g. 999%) from rendering a nonsense corpus (output-plausibility guard).
+ */
+function clampPct(v: number): number {
+  return Math.min(100, Math.max(0, finite(v)));
+}
+
+/**
  * Reducing-balance EMI. `P·i·(1+i)^n / ((1+i)^n − 1)`, with the zero-rate limit
  * `P / n` (avoids divide-by-zero). Tenure is floored to 1 month.
  */
@@ -168,20 +177,22 @@ export function computeCashVsLoan(inp: Inputs): CashVsLoanResult {
   const months = tenureYears * 12;
   const price = Math.max(0, inp.price);
   const downPct = Math.min(100, Math.max(0, inp.downPct));
+  const loanRatePct = clampPct(inp.loanRatePct);
+  const returnPct = clampPct(inp.expectedReturnPct);
   const down = price * (downPct / 100);
   const loanPrincipal = Math.max(0, price - down);
 
-  const emiAmt = emi(loanPrincipal, inp.loanRatePct, months);
+  const emiAmt = emi(loanPrincipal, loanRatePct, months);
   const totalInterest = Math.max(0, emiAmt * months - loanPrincipal);
 
   // CASH path: no EMI, invests the EMI-sized amount monthly (SIP).
   const contributedCash = emiAmt * months;
-  const corpusCashGross = fvSip(emiAmt, inp.expectedReturnPct, months);
+  const corpusCashGross = fvSip(emiAmt, returnPct, months);
   const cash = netCorpus(corpusCashGross, contributedCash, inp.assetClass, inp.slabPct);
 
   // LOAN path: invests the freed lump (price − down) at t0, pays EMIs.
   const contributedLoan = loanPrincipal;
-  const corpusLoanGross = fvLump(loanPrincipal, inp.expectedReturnPct, months);
+  const corpusLoanGross = fvLump(loanPrincipal, returnPct, months);
   const loan = netCorpus(corpusLoanGross, contributedLoan, inp.assetClass, inp.slabPct);
 
   const deltaAfterTax = finite(loan.net - cash.net);
@@ -230,13 +241,14 @@ export function corpusByYear(inp: Inputs): CorpusYear[] {
   const price = Math.max(0, inp.price);
   const downPct = Math.min(100, Math.max(0, inp.downPct));
   const loanPrincipal = Math.max(0, price - price * (downPct / 100));
-  const emiAmt = emi(loanPrincipal, inp.loanRatePct, totalMonths);
+  const returnPct = clampPct(inp.expectedReturnPct);
+  const emiAmt = emi(loanPrincipal, clampPct(inp.loanRatePct), totalMonths);
 
   const rows: CorpusYear[] = [];
   for (let y = 1; y <= tenure; y++) {
     const m = y * 12;
-    const cashGross = fvSip(emiAmt, inp.expectedReturnPct, m);
-    const loanGross = fvLump(loanPrincipal, inp.expectedReturnPct, m);
+    const cashGross = fvSip(emiAmt, returnPct, m);
+    const loanGross = fvLump(loanPrincipal, returnPct, m);
     const cash = netCorpus(cashGross, emiAmt * m, inp.assetClass, inp.slabPct).net;
     const loan = netCorpus(loanGross, loanPrincipal, inp.assetClass, inp.slabPct).net;
     rows.push({ year: y, cash: finite(cash), loan: finite(loan), delta: finite(loan - cash) });
