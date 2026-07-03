@@ -4,6 +4,30 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Google Analytics 4 (gtag) + Consent Mode v2 + blanket every-button/link click tracking -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted',wait_for_update:500});
+      gtag('js', new Date());
+      gtag('config','G-59ZSS91CLL');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-59ZSS91CLL"></script>
+    <script>
+      // Blanket interaction tracking — every internal button/link, by its visible label
+      document.addEventListener('click', function(e){
+        var el = e.target.closest('[data-track], a, button, [role="button"]');
+        if(!el) return;
+        gtag('event','ui_click',{
+          interaction_id: el.getAttribute('data-track') || null,
+          link_text: (el.textContent||'').trim().slice(0,100),
+          link_url: el.getAttribute('href') || null,
+          element_id: el.id || null,
+          page_section: el.getAttribute('data-section') || null
+        });
+      }, {capture:true});
+    </script>
+
     <title>Car Cost Calculator India — Loan vs Lease vs Company Car | CalculateKaro</title>
     <meta
       name="description"
