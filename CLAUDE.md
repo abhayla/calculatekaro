@@ -5,11 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 **CalculateKaro** (`calculatekaro.in`) — a website of India personal-finance calculators.
-**Calculator #1 = Car Buy Calculator**: a net-after-tax Total-Cost-of-Ownership (TCO)
-comparator showing how the real cost of the *same* car differs by buyer type (salaried,
-self-employed, company, hire/transport, …) × financing mode (loan / cash / lease / CTC).
-More calculators (home loan, SIP, income tax, …) plug into the same shell — this calculator
-is the reference standard for UI/UX and build process for all future ones.
+Two are live today (see `src/lib/calculators.ts`; the rest are seeded as "soon"):
+- **Calc #1 = Car Buy Calculator** (`view: "car"`): a net-after-tax Total-Cost-of-Ownership
+  (TCO) comparator showing how the real cost of the *same* car differs by buyer type
+  (salaried, self-employed, company, hire/transport, …) × financing mode (loan / cash /
+  lease / CTC). This is the **reference standard** for UI/UX and build process.
+- **Calc #2 = Salary & Tax Optimizer** (`view: "salary"`): decomposes a CTC into take-home
+  vs employer-borne, computes tax under old vs new regime, and solves the tax-optimal
+  allocation. Engine `src/lib/ctc-tax.ts`; UI `src/components/CtcCalculator.tsx`; styles
+  `src/styles/ctc.css`; SSOT `docs/calc-2-ctc/VALUE-AND-USE-CASES.md`.
+
+More calculators (home loan, SIP, …) plug into the same shell.
 
 | Attribute | Details |
 |-----------|---------|
@@ -20,16 +26,17 @@ is the reference standard for UI/UX and build process for all future ones.
 
 ## Architecture
 
-Pure client-side SPA; no backend. Data flows: **car picker → derive taxes → engine → report**.
+Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes → engine → report**.
 
-- **Engine (pure, the source of truth)** — `src/lib/car-finance.ts`. `computeScenario(actor, mode, inputs, years)` returns the net after-tax TCO for one (actor × mode). Actors are declared in `ACTORS`; each carries its OWN `taxBasis` (slab/corp/flat/exempt → `actorTaxRate`), `loanRatePremiumPct` (risk-tier interest → `actorLoanRatePct`), depreciation rule, GST-ITC eligibility, and `commercialReg` flag. Keep this file framework-free and fully unit-tested.
-- **Derivation** — `src/lib/derive.ts`: `deriveGstPct` (56th-GST-Council 2025 regime: EV 5%, small 18%, else 40%) and `deriveRoadTaxPct` (per-state tables). The user never types a GST band or road-tax %.
-- **Car catalogue** — `src/lib/car-models.ts`: curated ~42 popular India variants for the Brand→Model→Variant picker (+ a manual "Other" fallback). `src/lib/car-selection.ts` bridges a picked car to engine `Inputs` (`deriveInputsFromCar`, `roadTaxForPrice`).
+- **Engine (pure, the source of truth)** — `src/lib/car-finance.ts` (calc-1) and `src/lib/ctc-tax.ts` (calc-2). Calc-1's `computeScenario(actor, mode, inputs, years)` returns the net after-tax TCO for one (actor × mode). Actors are declared in `ACTORS`; each carries its OWN `taxBasis` (slab/corp/flat/exempt → `actorTaxRate`), `loanRatePremiumPct` (risk-tier interest → `actorLoanRatePct`), depreciation rule, GST-ITC eligibility, and `commercialReg` flag. Keep these files framework-free and fully unit-tested. `src/lib/breakdown-explain.ts` renders a plain-language per-line audit trail of an engine result.
+- **Derivation** — `src/lib/derive.ts`: `deriveGstPct` (56th-GST-Council 2025 regime: EV 5%, small 18%, else 40%) — GST is **always derived**, never typed. `roadTaxRefPct(state)` returns a per-state **reference** the UI uses to *pre-fill* road tax %, which then stays an editable input; `onRoadPrice(...)` computes the on-road total.
+- **Car input model** — `src/lib/car-selection.ts`: the car is entered as **generic specs** (fuel + engine cc + length in mm) via `CarSpecs.tsx` — state-agnostic, no Brand→Model→Variant catalogue. `deriveInputsFromCar(sel)` bridges the specs to engine `Inputs` (currently just the GST band). (The old `car-models.ts` variant catalogue was removed.)
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
-- **Shell + UI** — `src/App.tsx` holds state and does view routing (`"home"` grid landing ↔ `"car"` calculator) with NO router (just a `view` state). `src/components/`: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarPicker`, `InputPanel` (top, collapsible), `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`. `src/lib/calculators.ts` is the catalogue powering nav + home grid (add a calculator = one entry + its view).
-- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay: shell, top layout, collapsible sections; intentional cascade winner). Imported via `src/index.css`.
+- **Shell + UI** — `src/App.tsx` is a thin 3-way view router (`"home"` grid ↔ `"car"` ↔ `"salary"`) with NO router lib — just a `view` state matching the `calculators.ts` id. Each calculator owns its own state: `CarCalculator.tsx` (calc-1) and `CtcCalculator.tsx` (calc-2). Calc-1 components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarSpecs`, `InputPanel`, `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/calculators.ts` is the catalogue powering nav + home grid (add a calculator = one entry + a view).
+- **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
+- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (calc-1 overlay: shell, top layout, collapsible sections; intentional cascade winner) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
 
-Domain terms → code: **actor** = legal/tax buyer type (`ActorConfig`); **mode** = acquisition method (`Mode`); **scenario** = one actor×mode pair, keyed `"<actorId>:<mode>"`; **net** = the headline after-tax cost (lower = cheaper). Design SSOT + sourced tax rules: `docs/calc-1-car/VALUE-AND-USE-CASES.md` and `DESIGN-DECISIONS-round2.md`.
+Domain terms → code: **actor** = legal/tax buyer type (`ActorConfig`); **mode** = acquisition method (`Mode`); **scenario** = one actor×mode pair, keyed `"<actorId>:<mode>"`; **net** = the headline after-tax cost (lower = cheaper). Design SSOT + sourced tax rules: `docs/calc-1-car/VALUE-AND-USE-CASES.md` and `docs/calc-1-car/DESIGN-DECISIONS-round2.md`.
 
 ## Development Commands
 
@@ -63,20 +70,20 @@ npm run test:watch                # watch mode
 
 | Issue | Solution |
 |-------|----------|
-| Numbers look wrong after editing the ex-showroom price | Road tax is **band-by-price** and is re-derived via `onPriceChange` (App.tsx) — edit price through that path, never a bare `{price}` patch, or road tax goes stale (fixed round-2). |
-| GST shows an unexpected band | GST derives from `{fuel, cc, lengthMm}` per the 2025 regime (`deriveGstPct`); check the car's specs in `car-models.ts`, not a GST input. |
+| Road tax % looks off after picking a state | Selecting a state only **pre-fills** `roadTaxPct` via `roadTaxRefPct(state)` (a reference), then it's a free editable input — it does NOT re-derive on price changes. Edit the % directly in `CarSpecs.tsx`. |
+| GST shows an unexpected band | GST derives from `{fuel, cc, lengthMm}` per the 2025 regime (`deriveGstPct`); check the entered car specs (fuel/cc/length) in `CarSpecs.tsx` / `car-selection.ts`, not a GST input. |
 | `computeScenario` returns NaN / negative | Guarded: tenure floored to 1, holdYears floored to 1, loan clamped to `[0, price]`. Keep these clamps — they have regression tests. |
 
 Known gotchas:
 - The car GST regime CHANGED on 22 Sep 2025 (56th GST Council): compensation cess abolished, 18% small / 40% large / 5% EV. Do NOT reintroduce the old 28%+cess model.
-- `commercialReg` (yellow-board) actors carry an insurance + registration delta; a normal white-board company car does NOT — "company pays more for the same car" is mostly a myth (only commercial insurance/registration differ). See `DESIGN-DECISIONS-round2.md` D6.
+- `commercialReg` (yellow-board) actors carry an insurance + registration delta; a normal white-board company car does NOT — "company pays more for the same car" is mostly a myth (only commercial insurance/registration differ). See `docs/calc-1-car/DESIGN-DECISIONS-round2.md` D6.
 
 ## Patterns We DON'T Use
 
-- We don't use a router — view switching is a plain `view` state in `App.tsx` (home grid ↔ calculator). Add a real router only when deep-linkable URLs are actually needed.
+- We don't use a router — view switching is a plain `view` state in `App.tsx` (`home` ↔ `car` ↔ `salary`). Add a real router only when deep-linkable URLs are actually needed.
 - We don't put financial math in components — all of it lives in `src/lib/` (pure, unit-tested). Components only render.
 - We don't ask the user for GST band / road-tax % — they are derived from the car + state.
-- We don't ship a backend or external paid car-data API in v1 — the curated `car-models.ts` catalogue is the data source (refresh quarterly).
+- We don't ship a backend or external paid car-data API — the user enters generic car specs (fuel/cc/length) in `CarSpecs.tsx`; GST + a road-tax reference derive from those. (There is no car-variant catalogue; `car-models.ts` was removed.)
 
 ## Conventions
 
