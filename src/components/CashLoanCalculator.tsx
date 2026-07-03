@@ -58,7 +58,7 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
     setInp((prev) => ({ ...prev, assetClass: cls, expectedReturnPct: RETURN_DEFAULT[cls] }));
 
   const loanWins = r.winner === "loan";
-  const deltaPctOfPrice = inp.price > 0 ? (r.deltaAfterTax / inp.price) * 100 : 0;
+  const nYears = r.tenureYears;
   const taxLabel = gainTaxPct(inp.assetClass, inp.slabPct);
 
   return (
@@ -268,7 +268,7 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
           </span>
           <div>
             <h2>The verdict</h2>
-            <p>Whichever after-tax corpus is larger, after {Math.max(1, Math.round(inp.tenureYears))} years.</p>
+            <p>Whichever after-tax corpus is larger, after {nYears} years.</p>
           </div>
         </div>
         <section className="card pad" aria-label="The verdict" data-testid="verdict">
@@ -285,11 +285,15 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
             <b>
               {inr(Math.abs(r.deltaAfterTax))} {loanWins ? "richer" : "poorer"}
             </b>{" "}
-            after {Math.max(1, Math.round(inp.tenureYears))} years — about{" "}
-            <b>{Math.abs(deltaPctOfPrice).toFixed(1)}% of the price</b>.{" "}
-            {loanWins
-              ? "Your expected return beats the loan rate, so keeping the lump invested wins."
-              : "The loan rate is too high relative to your expected return — paying cash wins."}
+            after {nYears} years — about{" "}
+            <b>{Math.abs(r.deltaPctOfPrice).toFixed(1)}% of the price</b>.{" "}
+            {Number.isFinite(be)
+              ? loanWins
+                ? `Your expected return clears the ${be.toFixed(1)}% break-even, so keeping the lump invested wins.`
+                : `Your expected return is below the ${be.toFixed(1)}% break-even, so paying cash wins.`
+              : loanWins
+                ? "Keeping the lump invested wins here."
+                : "Paying cash wins here."}
           </p>
 
           <div className="kpis" data-testid="kpis">

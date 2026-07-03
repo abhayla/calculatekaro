@@ -106,6 +106,17 @@ describe("computeCashVsLoan — plausibility bounds (DESIGN §8)", () => {
     expect(Math.abs(r.deltaAfterTax)).toBeLessThan(1);
   });
 
+  it("deltaPctOfPrice equals delta / price × 100, and is 0 at price 0", () => {
+    const r = computeCashVsLoan(DEFAULT_INPUTS);
+    expect(r.deltaPctOfPrice).toBeCloseTo((r.deltaAfterTax / DEFAULT_INPUTS.price) * 100, 6);
+    expect(computeCashVsLoan({ ...DEFAULT_INPUTS, price: 0 }).deltaPctOfPrice).toBe(0);
+  });
+
+  it("result.tenureYears floors a zero/fractional tenure to ≥1", () => {
+    expect(computeCashVsLoan({ ...DEFAULT_INPUTS, tenureYears: 0 }).tenureYears).toBe(1);
+    expect(computeCashVsLoan({ ...DEFAULT_INPUTS, tenureYears: 7 }).tenureYears).toBe(7);
+  });
+
   it("guards divide-by-zero for zero tenure and zero rate together", () => {
     const r = computeCashVsLoan({ ...DEFAULT_INPUTS, tenureYears: 0, loanRatePct: 0, expectedReturnPct: 0 });
     expect(Number.isFinite(r.deltaAfterTax)).toBe(true);
@@ -139,6 +150,9 @@ describe("breakEvenReturn (DESIGN §5)", () => {
     expect(be).toBeLessThan(100);
     const atBe = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: be });
     expect(Math.abs(atBe.deltaAfterTax) / DEFAULT_INPUTS.price).toBeLessThan(0.01);
+  });
+  it("returns NaN for the degenerate 100%-down case (no real break-even)", () => {
+    expect(Number.isNaN(breakEvenReturn({ ...DEFAULT_INPUTS, downPct: 100 }))).toBe(true);
   });
   it("roughly tracks the loan rate for a tax-symmetric asset (debt)", () => {
     // With flat slab-rate tax applied to both paths, the tie is near the loan rate.

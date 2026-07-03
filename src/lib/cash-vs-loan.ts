@@ -58,6 +58,8 @@ export const DEFAULT_INPUTS: Inputs = {
 /** Result of a full cash-vs-loan comparison on one input set. */
 export interface CashVsLoanResult {
   months: number;
+  /** Effective tenure in years after flooring to ≥1 (the horizon the report shows). */
+  tenureYears: number;
   /** Down-payment amount (₹) = price × downPct, clamped to [0, price]. */
   down: number;
   /** Loan principal (₹) = price − down = the lump the loan path invests. */
@@ -80,6 +82,8 @@ export interface CashVsLoanResult {
   contributedLoan: number;
   /** Loan after-tax corpus − cash after-tax corpus (₹). Positive ⇒ loan wins. */
   deltaAfterTax: number;
+  /** deltaAfterTax as a % of price (0 when price is 0). Signed like the delta. */
+  deltaPctOfPrice: number;
   /** Whichever after-tax corpus is larger (ties resolve to cash). */
   winner: "cash" | "loan";
 }
@@ -160,7 +164,8 @@ function netCorpus(gross: number, contributed: number, assetClass: AssetClass, s
  * tenure ≥1, principal ≥0) per DESIGN §2 edge/guard rules.
  */
 export function computeCashVsLoan(inp: Inputs): CashVsLoanResult {
-  const months = Math.max(1, Math.round(inp.tenureYears)) * 12;
+  const tenureYears = Math.max(1, Math.round(inp.tenureYears));
+  const months = tenureYears * 12;
   const price = Math.max(0, inp.price);
   const downPct = Math.min(100, Math.max(0, inp.downPct));
   const down = price * (downPct / 100);
@@ -180,10 +185,12 @@ export function computeCashVsLoan(inp: Inputs): CashVsLoanResult {
   const loan = netCorpus(corpusLoanGross, contributedLoan, inp.assetClass, inp.slabPct);
 
   const deltaAfterTax = finite(loan.net - cash.net);
+  const deltaPctOfPrice = price > 0 ? finite((deltaAfterTax / price) * 100) : 0;
   const winner: "cash" | "loan" = deltaAfterTax > 0 ? "loan" : "cash";
 
   return {
     months,
+    tenureYears,
     down: finite(down),
     loanPrincipal: finite(loanPrincipal),
     emi: finite(emiAmt),
@@ -197,6 +204,7 @@ export function computeCashVsLoan(inp: Inputs): CashVsLoanResult {
     contributedCash: finite(contributedCash),
     contributedLoan: finite(contributedLoan),
     deltaAfterTax,
+    deltaPctOfPrice,
     winner,
   };
 }
@@ -250,6 +258,9 @@ export function breakEvenReturn(inp: Inputs): number {
   const flo = f(lo);
   const fhi = f(hi);
   if (!Number.isFinite(flo) || !Number.isFinite(fhi)) return NaN;
+  // Degenerate case (e.g. 100% down): the delta is 0 for every return, so there
+  // is no real break-even. Return NaN rather than a misleading 0%.
+  if (flo === 0 && fhi === 0) return NaN;
   if (flo === 0) return 0;
   if (fhi === 0) return 100;
   if (flo > 0 === fhi > 0) return NaN; // no sign change → no break-even in range
