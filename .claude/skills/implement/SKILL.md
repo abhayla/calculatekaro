@@ -69,6 +69,23 @@ Before implementing, write or update tests that define the expected behavior:
 3. Keep changes reversible where possible
 4. Add comments only where logic isn't self-evident
 
+> **`--team` mode (optional).** A single focused feature is usually best built by one coherent
+> author — keep it flat. ONLY when the feature genuinely splits into **disjoint file sets** built
+> in parallel should this run as an agent team, and then strictly under the partition +
+> worktree-isolation + zero-collision discipline in `development-loop` **STEP 4-TEAM** (self-gated on
+> `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`; same anti-fake-team + zero-collision hard gates). Same-file
+> or sequential work stays flat (best-practice §C).
+>
+> **`--team` is BINDING when explicitly set:** with the flag passed AND `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`
+> on a genuinely disjoint-partition feature, you MUST spawn REAL teammate sessions and confirm the anti-fake-team
+> gate (`config.json` `members` > 1 + teammate-attributed events) + zero-collision; you MUST NOT fall back to flat
+> or pause to ask — the flag IS the instruction. Flat applies ONLY when `--team` is absent, the env var is unset,
+> or the feature is genuinely same-file/sequential.
+>
+> **Spawn-first (no deliberation):** spawning the builder teammates is your FIRST action — do NOT spend
+> turns planning or ground-truthing the team mechanism before spawning. Spawn the worktree-isolated
+> teammates immediately, let them build, then verify the anti-fake-team + zero-collision gates AFTER.
+
 ## STEP 4: Run Tests
 
 Run the relevant test suite to verify implementation:

@@ -2,13 +2,13 @@
   "_meta": {
     "created": "2026-06-17T10:33:00.713041+00:00",
     "hub_repo": "abhayla/claude-best-practices",
-    "last_sync": "2026-06-17T10:33:03.773845+00:00",
+    "last_sync": "2026-07-03T19:26:27.247320+00:00",
     "version": "1.0.0"
   },
   "files": {
     "agents/code-reviewer-agent.md": {
-      "hub_hash": "sha256:cdd4c906ba5f1b04c5be923957aa1dd501d5e2c22d3c47ed7cbf9d64cf054757",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:388245058a5ddc05ed87b2299ffb85c7cb8dfb84de5219877f4d7ed494bdbf8d",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/context-reducer-agent.md": {
       "hub_hash": "sha256:61978720b793ad8216de83f0a91ba85525399573e172bddb33009111a3f8e4e5",
@@ -43,20 +43,20 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "agents/plan-executor-agent.md": {
-      "hub_hash": "sha256:b4290d6037811dfd4c86aba5831de06fd8eca155a6a8ada3c79c524a78cc8804",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:908f5739831a55305c74cb81cd4ace48e3ba3693ab583aa9cc26b3fb60c6681a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/planner-researcher-agent.md": {
       "hub_hash": "sha256:e325201fecfdb26f8a6d10e359f09b1e9f66957f2d4b65548bfad6399f835a6a",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "agents/project-manager-agent.md": {
-      "hub_hash": "sha256:6109b2ffea21b135ee3c5b2186ee220d1b1a3993c4d32fcb3056d409e0b08f85",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:bc9ec16c0ee9ea75dbb77a1075e41177de2337d3698e88e20bbe65c795f7226e",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/security-auditor-agent.md": {
-      "hub_hash": "sha256:abe5321c078d3ad21329bd8229ac50b7fc516dc221b55e354c874d9da599bb11",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:64e09e1ec403f3470f7f93433b6cca5bbb8ddcae535988d7a9b65fff71c1a255",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/session-summarizer-agent.md": {
       "hub_hash": "sha256:84ffa7c26790e4443732fdfa17eb7fd62f92b9b2a02606c294fac53713de0249",
@@ -79,8 +79,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "agents/test-scout-agent.md": {
-      "hub_hash": "sha256:8f7436483449da639c6a992bd21912f9e82e6fa93e5ff1cf0df96bada04206c1",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d2af868c16be212784d5677a4f4950f565324c95d1bfc908894d2f30d3c59fa5",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/tester-agent.md": {
       "hub_hash": "sha256:767424c8dbc119fd3b67147186b291fa99bf2b9baf06fe623dd7dcc1079ae1f8",
@@ -91,8 +91,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "agents/visual-inspector-agent.md": {
-      "hub_hash": "sha256:e3d8d9c91991082aa2115f3166059a915a1c03e6425a03e1598920fcb8a6b287",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:3c5d33a0dbcc00521537591fbd2649f13d1f33af8ca7beb3b01d0c2ff02fb5a5",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "agents/web-research-specialist-agent.md": {
       "hub_hash": "sha256:1bc360e708caa3c71536f56d68a5aa4793277e6d01fc301c23127085be96be2c",
@@ -111,8 +111,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "config/workflow-contracts.yaml": {
-      "hub_hash": "sha256:633ccf40a9773b9e07d265d453a2380710a9a5b4ed8cb578db87ab693e6b0ace",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:dfb6f9c5d5a8a9e0ef2e01c42744d818dada1e4c2797ed014f4620777d0bf8c2",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "hooks/auto-format.sh": {
       "hub_hash": "sha256:f104fdb45777cb8ea407ebabf35bc6439cf99fff928f21791b6360b1e4681fa8",
@@ -123,8 +123,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "hooks/no-overask-guard.sh": {
-      "hub_hash": "sha256:65cf8270635f0aeea22d570c5c778d71b5114583384a6e78fd8bb67645e96e8a",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:f97b61ae1b64632f6e3e6598c2122029bda2a216c7e43a77f6276ac046f06ce8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "hooks/prompt-enhance-reminder.sh": {
       "hub_hash": "sha256:775bae3cd8470e2f2ab902984850fa4f6aba4b6bc00f9161e0f9e845ef80a9d7",
@@ -138,6 +138,10 @@
       "hub_hash": "sha256:93cacf367f838f72edcef8102f74e81cdf12f8e88a0f81b828f201db8cb2508c",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "hooks/session-git-landing.sh": {
+      "hub_hash": "sha256:74af6bca631954ae5e4ef166549a64dcad8ec05625683cb78d9896c805e2e6d8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "hooks/session-governance-status.sh": {
       "hub_hash": "sha256:ae61321517dd4de15e44e7dbaaad5c101ee65212b62052915d5e6075d1bf799a",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
@@ -146,9 +150,25 @@
       "hub_hash": "sha256:3d79cd069b740ee686986fb8234af816685a92a9d28aaa8a519c576770ffbd9d",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "hooks/team-task-completed-verifier.sh": {
+      "hub_hash": "sha256:2eb97f839a9e43b09830d38c4197a95b5b29278857befe2104bb7bde5033dcab",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "hooks/team-task-created-deliverable.sh": {
+      "hub_hash": "sha256:880d6ab14687369e3bdffecd6ded330decffb8c388fbae39dd11cfe659032877",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "hooks/team-teammate-idle-drain.sh": {
+      "hub_hash": "sha256:8c35a66f747d432134ceaaa8214d82b55c40c53ec81352fd28e5e844073c1e80",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "rules/agent-orchestration.md": {
-      "hub_hash": "sha256:1e4e2643b51f20512dc6a4c636b9168b4596a4bf1473bc20e556083d8c0bba0e",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:be45ea26f497c42914e8f403186a077094f63a0339c90e983c83cc26d3a6047a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "rules/agent-team-selection.md": {
+      "hub_hash": "sha256:5c00f3ca662180dba65123cdd3d61dc48b7cff31f357ba0358539570729c7666",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/bug-triage-discipline.md": {
       "hub_hash": "sha256:79bed6cd1a9dfd7c34588ce38b17527863ba6ef10e2b4d3899dd2250838b8eae",
@@ -170,9 +190,17 @@
       "hub_hash": "sha256:5aa4b1f36a2f627730e8fa006b1ced5e8a720e01c5245fab1171b82fb218d8bd",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "rules/continuous-improvement.md": {
+      "hub_hash": "sha256:35aa9d4d5365db8d7e3fc4d9ac481aa24b3623cadb850d357a4488d9397460bc",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "rules/cross-project-context-capture.md": {
+      "hub_hash": "sha256:a06b136188a6c19735cac5969628ee48eae9248053b48619c8efb002f24970e3",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "rules/decision-authority.md": {
-      "hub_hash": "sha256:b5f5434762f6f4f11a97b726c61344a043d9be71cb5bb0a866d0aa8a6e54267d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:865eb0edb56a9dc429b45561e362828ee9fc68f1e4cf80b0ede9f526596e63ae",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/design-principles.md": {
       "hub_hash": "sha256:3aa245b9b733106b586731ba645b77a0d78c61ee915e7cfbe1733c2282c96b56",
@@ -194,6 +222,10 @@
       "hub_hash": "sha256:0d7bd3a8cd9f5b9e523d09f45cc0dfd2732aa16122697c32654521940d76a598",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "rules/engineering-roles.md": {
+      "hub_hash": "sha256:dd9e15deabecd469e9b6440036609015ceafa895ab8defbca862ee4aaf2dc674",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "rules/environment-validation.md": {
       "hub_hash": "sha256:767ec24a3b2b004f177897f75e395f05461a22dada9e64386174ea8a77b2da90",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
@@ -210,29 +242,33 @@
       "hub_hash": "sha256:b45e652e7f9031257d3cd64297d6d5edc4be8434b9149f4786f96cd390b348fa",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "rules/human-approval-gates.md": {
+      "hub_hash": "sha256:014697da847b540981acce00a06382a66721e445b4f9da398ea3b33b05b8c1bf",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "rules/independent-test-verification.md": {
-      "hub_hash": "sha256:0e6efc963c01006fd4baadda54f455a3382eed992cc78854b2556659f0cf158c",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:a34766e11c71aca91f217adbb92a8bfa3e13fd90dd21256582ec5375c69d0f89",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/learnings-routing.md": {
       "hub_hash": "sha256:031eae87c67727dd1b5fb62127ac4fdff0bccd76f7299acbe554634fda7dc6f0",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "rules/notifier-integration.md": {
-      "hub_hash": "sha256:dded3471a037b1f3a79f9dca6bfa21607b76a2f02482cfab3521961fb1a9ce77",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:db195fdb41b828fac188b7f2bd2cf2a7d5c6f0b89045f2f1078e6edff97455ec",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/output-plausibility-verification.md": {
-      "hub_hash": "sha256:9f3fbee2800ca9bad0e6e4ed89693f57c8cf790a01425e37d41659f612cd9a81",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:333707306428a3c762b0df41b69a79864193918e96df0d3eb96e48db7e932ad8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/pattern-structure.md": {
-      "hub_hash": "sha256:9fd032b571781fabd2d64861188bc1286053c024ed5d805d3fc2150ecc79bd35",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:c590f18c4b16a40c22d908012c513c93158761e2b61bad1b62a2ed519933e6e8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/plan-before-coding.md": {
-      "hub_hash": "sha256:6648fa95a0efdb819af860ac36321117e805982eb8c25a0014d79422437802fd",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:7017a60026751360d12b268d1149c7da35890aa9c4fe8a3cbcd8809302a57f00",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/prompt-auto-enhance-rule.md": {
       "hub_hash": "sha256:2eadea630ecc13aa81689f7131aaf59f7da81ee455cb57e5f8d78ebd6b7f01b5",
@@ -247,8 +283,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "rules/supervisor-verification.md": {
-      "hub_hash": "sha256:6f2440c339f87ca95f5e239bc1f89609d0c874837de2a28097835da227cbb57c",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:6d6a3b5eca104143a7b86bb24b4ec7d6a7198b7d932ec3b96a0508a7f141dd6f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "rules/tdd-rule.md": {
       "hub_hash": "sha256:586004967d21f080f093ec5c11156aba7a9db225fe98d05490ed37518c6aff93",
@@ -258,9 +294,13 @@
       "hub_hash": "sha256:e108b6739b31757d5dd94ec08a444f42dba6ffe09fdfe9cf2bdb99a14894cc92",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "rules/web-deploy-readiness.md": {
+      "hub_hash": "sha256:aa20263d3158a688653617490d5c95ad639918e8ae3eaf60bce3177b065e06bd",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "rules/workflow.md": {
-      "hub_hash": "sha256:c74b29abb5054f1eaab0474917e76e7b82a0b8e48f3e32e8b98596ee238be9d7",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:ca5902675cacc8e478ed2386974a1b66ba921092910c704605bf2ec4a493916b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/adr/SKILL.md": {
       "hub_hash": "sha256:c9ba77f0e9425b07f16aa815fefef1a70beb10bc229b6d43700f13f4a9834e25",
@@ -331,12 +371,20 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/auto-verify/SKILL.md": {
-      "hub_hash": "sha256:6f95ffe603b46f874eb501d472845c38ddd4ff74da028de6bce2ac3c0587e2b4",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:ee6747f3476e7185dd39cb880052a64a1694efb922370be43ab40facd8252c6a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/auto-verify/evals/2026-07-02-eval-report.md": {
+      "hub_hash": "sha256:f394c4e13e7f3024a0c3ae33fa21660345a0540bafcbc55dd1c5a377a77dd858",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/auto-verify/evals/2026-07-03-eval-report-v2.md": {
+      "hub_hash": "sha256:91e8663791e72007f4abcc92113cd563ef004223a31138fdd96911780478608d",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/auto-verify/references/visual-proof-review.md": {
-      "hub_hash": "sha256:9aff4a43183d96506e4e52cf4f655a4f58bb51a22322b7ed089ee2c9e4080105",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:625a8b4d9b8eda9782ca014cc1c0a970f2b859a3500e226160df286c8647227b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/batch/SKILL.md": {
       "hub_hash": "sha256:34c529c05770ade318273b53b8d01a6593933a5712f303516343b168d06e93dc",
@@ -399,8 +447,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/brainstorm/SKILL.md": {
-      "hub_hash": "sha256:c55d8af28836564022fbbad120e013a027f9d35db1ac6d5a7eb7a2f200d32c4d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:3e2c37dc60efafd5e80d2233fd41a8e4289bb5bba26f7f5366552b0316efca4b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/branching/SKILL.md": {
       "hub_hash": "sha256:c0c55b4fb40f382627c56a62f2991be6dead213862a20487cbbc47eba16c8d84",
@@ -551,12 +599,72 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/code-review-workflow/SKILL.md": {
-      "hub_hash": "sha256:98a25e48ce6d15f380e3be557167c929ea928822077ec84abe3b149059bb7be2",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d41d260479bf4eaa1256e8135e84bd0de60fab648d548bb35ab1abbfcd04bdda",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/continue/SKILL.md": {
       "hub_hash": "sha256:df2c7a801b02d94e10a4b6c2c4811cabcfa126e8a9d06643d7a3ae713fdf5b5e",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
+    },
+    "skills/contract-test/SKILL.md": {
+      "hub_hash": "sha256:1775ece374075040593974b5bda945644792cf76fc64f7d81bec6166d44382d0",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/breaking-change-rules.md": {
+      "hub_hash": "sha256:a17d065579d580db052c54cc68a871fb851df64f2db90c9f93711057f8ce8be4",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/breaking-vs-non-breaking-changes.md": {
+      "hub_hash": "sha256:c23a629516c8fc5e774de3b4a3b522d146be380fdb364a593280898d63dc3a30",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/bufyaml-configuration.md": {
+      "hub_hash": "sha256:dd7243ae61dd17a9bd1ae4fe03087709680f8c834d9c4454021075ac06625d0e",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/ci-integration-1.md": {
+      "hub_hash": "sha256:959e941d65edcba91a9794153323c6a107aefcd38f20a47aa1ac3b03bec44a03",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/ci-integration.md": {
+      "hub_hash": "sha256:b8e1a81e4c6cbf19212ca74de32dc06c479282884aee2b545ee828c4a7858f43",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/contract-evolution-handling-breaking-changes.md": {
+      "hub_hash": "sha256:acaf29c9603190dabd3fe105a110a820705cef0566d4d62fe4ff5df58229ead7",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/generate-pact-files.md": {
+      "hub_hash": "sha256:3b830d29facb1ef200ddd47da6e3022be2ca1e71df6285b9cc26507efa77972c",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/language-selection.md": {
+      "hub_hash": "sha256:4a5e065c7486b790d4f7331dc0fbbc35bd8244049b2bed0e84956f75d81c27b0",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/pipeline-flow.md": {
+      "hub_hash": "sha256:f46994299022aa594ab99d1501f175678bbcace8a0b1e94a89ed0de941a0a807",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/run-provider-verification.md": {
+      "hub_hash": "sha256:7d9c7b7e98a7232f03ae4aea4c53101745f2ffd4a7aab89cf369babd4e849842",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/stale-mock-checklist.md": {
+      "hub_hash": "sha256:7771b748b72cb93a795c5631789325ffc1631320452b065f2692632f6c69ec64",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/verification-checklist.md": {
+      "hub_hash": "sha256:b8fb323374bcb16de30b3b18156786dbb3734b3360823d826379c3bd89504620",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/when-to-use-specmatic-vs-pact.md": {
+      "hub_hash": "sha256:3d0c12471dd8cb4b6052078fc5406bd590000423767c869878163dc05242755c",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/contract-test/references/write-consumer-contract-tests.md": {
+      "hub_hash": "sha256:329f4da066347f0553f0a863e0e05c38f9cb2a3d1f764688f55b6d41bab01886",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/coverage-analysis/SKILL.md": {
       "hub_hash": "sha256:e62edfeee2d2beaf728f465b5a2fbc75ca60327bb6457e0940a283fc2c174242",
@@ -575,8 +683,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/debugging-loop/SKILL.md": {
-      "hub_hash": "sha256:f97f2b2d4f0e548a5c84d3c490d396d4d1315caaa1441411ef890818ab08ed78",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:2f61321462ccb80ec289803f92dc849d196d854deca7d0b797fa5269d8b58b76",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/deploy-strategy/SKILL.md": {
       "hub_hash": "sha256:48fe512a6e1ea35e16f604fa4229686cd78547c43fb5e869b0dd1e8b78c0c77b",
@@ -647,8 +755,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/development-loop/SKILL.md": {
-      "hub_hash": "sha256:be289c6c0a7d6b99b1fc93f0efd3d3910a80af99f559545543731ae81f070d08",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:a3de0e884f801bb2c3c92c56aba610a4a548ccc0ae7a56ceda3ad454d77430e8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/diataxis-docs/SKILL.md": {
       "hub_hash": "sha256:64bafd49cbf663166f6ee9811d03ee90b1ce5a1dd531f43810b3de61fb2d9a7f",
@@ -671,36 +779,56 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/e2e-best-practices/SKILL.md": {
-      "hub_hash": "sha256:e0efcbe41c92460921b3a34a291ed07f08b5faea6faecc6dec0a3b59096b3f11",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:47cd8d1616dee6211bea9e0e964ab22612d040133b84fee7df8c0a7b39b0bf9a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/e2e-best-practices/references/anti-patterns.md": {
       "hub_hash": "sha256:bd223e4b86396eedfc213fe5f7939cac57bed1e631a45792466f03e5a5b4afc1",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/e2e-best-practices/references/cross-framework-selector-philosophy.md": {
+      "hub_hash": "sha256:89e902623fdec7cb15998718eca9b03eaf4cb2c5f02ac741c9fb2d555545f240",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/e2e-best-practices/references/e2e-auth-patterns.md": {
+      "hub_hash": "sha256:a7e858a7d525125111297554976a717800382141f8da1ef4343ca93374e39e52",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/e2e-best-practices/references/edge-cases.md": {
       "hub_hash": "sha256:94191b0a4329d195ae933e373f9e449a5c3ea5c18fc79dc766f2e5892935b426",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/e2e-best-practices/references/web-first-assertions-wait-strategy.md": {
+      "hub_hash": "sha256:47db372bab2b357a6b79d07fe018cd4b4ee2b629756d8729a993e9ffd43feda8",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/e2e-visual-run/SKILL.md": {
       "hub_hash": "sha256:77fa1e6e9806369d82bc05f0e52776fb6d024e0f4ac4e9213f851f2f5697245f",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
+    },
+    "skills/end-session/SKILL.md": {
+      "hub_hash": "sha256:8dcfb253cf5f025ab3e27542b1f6d3a638b88fdf056778d46f8c9ce09f392a15",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/end-session/references/session-template.md": {
+      "hub_hash": "sha256:de8c2608168a802b962678ceb5f50e14fc74e5961d8bb2816c5eefeb8a1cbb9f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/escalation-report/SKILL.md": {
       "hub_hash": "sha256:b00573c7d48ff13ecb6076674f4bedd6432191098ae4a6d2cc83a8699d37b4d9",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/executing-plans/SKILL.md": {
-      "hub_hash": "sha256:6f9b81a6fbd5f04ac194969c7fc11ba3847574f2609d636b06f03bf782be85a7",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:3a13554d4f512a6d75280a28c8f7d544cd3ee6692787f5382dca7ef455851812",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/executing-plans/references/completion-summary.md": {
       "hub_hash": "sha256:2641def1360a60fbf4815878cad5ee21d684746c265227be00e281848d3390fa",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/executing-plans/references/execute-tasks.md": {
       "hub_hash": "sha256:b1784124cbc8f0f49fbf815638f522d47b8bc66fe37a0ff81d3f62978bedb235",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/fastapi-db-migrate/SKILL.md": {
       "hub_hash": "sha256:011945b2c6ac0ca380e854a3f63dd63ea58c21121dce5e75c954cc862d1b9503",
@@ -719,80 +847,88 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/fix-loop/SKILL.md": {
-      "hub_hash": "sha256:6b5469664d9beea85382703633376e6335c46ba46d89a2773ad16254b3327fa0",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d81936964add4aaf00d99846666b01c06bd132f0f93187ab5f680c23fde5b785",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/fix-loop/evals/2026-07-02-full-eval.md": {
+      "hub_hash": "sha256:466aa4fc6ed9e7b4312fe51fbdf4e79ff779c8d9e4f5ce34af4cbc9eabee254c",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/SKILL.md": {
-      "hub_hash": "sha256:f18a016bd0cc432b4fed0b95ae64bfda10e7f6dfca624e9b7b6862a61ee71df0",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:4cd5b4705dae904657dc8f7567c81982865018bbd4a0fda05d87b2b3711f4aa0",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/112-forgetting-cleanup.md": {
       "hub_hash": "sha256:09daa73dde8fb073b62fbd06ea24ae96e50aba59a00eda72034208c3d693012c",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/116-long-lived-worktrees.md": {
       "hub_hash": "sha256:e0ba5d8d04362e47e5e2552dab08e25b85ed947ee3eaf0465b1632530d6163ac",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/33-branch-strategies.md": {
       "hub_hash": "sha256:4b3998f320c3f201a8f0021c83311885890d84969c5eb576c14a0acfc8422513",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/42-when-to-use-isolation-worktree.md": {
       "hub_hash": "sha256:39a7a94734ce2fc1cba0b9d182aed73c1681a1ad235c360ead6be25b716d75ba",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/61-choosing-a-merge-strategy.md": {
       "hub_hash": "sha256:4f9b7167405c7c1b181610785ce36fb1aab1bfd8cc4a04b6e50ae5af42c233cd",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/64-sequential-merge-order.md": {
       "hub_hash": "sha256:49d330b9a84cd9d5498f960cf229c8951560a2cde7b649dc73106aafc12ced24",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/71-planning-phase.md": {
       "hub_hash": "sha256:3a4cb345409b3fa28bc4b5d4015d98cb4e3c837dee8ce142e9b944ce55a8f8f2",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/anti-patterns.md": {
       "hub_hash": "sha256:ae970c54707675c26e6a6272b86a2d4d76cb02252edb3f15c6a41850508266fa",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/claude-code-isolation.md": {
       "hub_hash": "sha256:718ec6b0be7bfaea65c6ececcc557dddd2b3d86a082161f39c6d11dab82105cf",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/cleanup-hygiene.md": {
       "hub_hash": "sha256:b5aea447218d7b71ff39a043b9dc2ed51727e80cae0235a22727b33ef60643ff",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/common-pitfalls.md": {
       "hub_hash": "sha256:e19d505c511fda96f79f610faa25d44f79779013656aaa3ef2f316c61058626b",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/decide-when-to-use-worktrees.md": {
       "hub_hash": "sha256:f3c867226a38f31eb11bd33fb58e02e96433edc34b0fc5aee7fc94c5a09c78a1",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/manual-worktree-management.md": {
       "hub_hash": "sha256:bab4706add95e16ab7dbffe50db3b198512f019ba60a0d7c35abb8971b32c50a",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/parallel-agent-workflow.md": {
       "hub_hash": "sha256:f87af047640f715996d40abb410abe539372daa9fc137bcc20f26ef5d57ea67c",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/understand-git-worktrees.md": {
       "hub_hash": "sha256:1b6c792e6d7ff07c872bce2fd40e020a5762d23a6d8e96ed7e42e330f230d881",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/verification.md": {
       "hub_hash": "sha256:3a0068a2e348448306d4ef12add6074c87c416c84d9200c7bd885537c138b619",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/git-worktrees/references/worktree-patterns.md": {
       "hub_hash": "sha256:b6c56260de69c6baebc38541a4c64aa311902e05258f41eea3f43e95879f69b8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/github/SKILL.md": {
+      "hub_hash": "sha256:71858642235aec41615aaa24ffc075ed93553d42a21d0b77122b350b760629dc",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/grill-me/SKILL.md": {
       "hub_hash": "sha256:c1251151196b04823d7adaacfa6c2187f871b74b6da03954657d3e1fae526ab1",
@@ -887,8 +1023,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/implement/SKILL.md": {
-      "hub_hash": "sha256:3f06bf5656378eb5db6984a92975ae1549fa8b6c38a2665feb20a42a93feda35",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d0aa7f17d80bb33b293e60e773d2031c1244a5548e0b4cf2c0663412dbf1122a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/improve-codebase-architecture/SKILL.md": {
       "hub_hash": "sha256:bd1722830006f710994882cdaa79a0211ff062620bb1d3068b727f2a2f1b7fc1",
@@ -947,20 +1083,44 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/learn-n-improve/SKILL.md": {
-      "hub_hash": "sha256:178d66e90a03020fd5331231c4cb5dca677ac8293cdb7a55bc7aee132d51b457",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:b8818d390f24a752fa4ad062ac61b45e86fa199a17708ca5ba7a52c1ae1ebb50",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/learn-n-improve/evals/2026-07-03-eval-report.md": {
+      "hub_hash": "sha256:6d64376d23ef36877179c9143d85675e00514ab063605619c7bbcca47a783b7b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/learn-n-improve/references/self-improving-skill-design.md": {
       "hub_hash": "sha256:fa35509359a3a17de0dbd9a6f750c7cff30e4a54638c7433d610a2d62a6a30ea",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/learning-self-improvement/SKILL.md": {
       "hub_hash": "sha256:9fe3f87715926f48fcfe8c257180d4e21e1569273490a50cd59032e700eb961e",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/loop-engineering/SKILL.md": {
-      "hub_hash": "sha256:ab73d2d5748d8ccbca44ba8830d5e546ccb44a5ee8baa077088a8a4f2f255f4b",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:0ef614c8aba54143280a28c0ba690dc21dc6ddbe47530129d1ce7c7ae769ced0",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/loop-engineering/evals/2026-07-02-eval-report-v2.md": {
+      "hub_hash": "sha256:b87f94cb736ec75a015f6a52c1ac3ff6fd89621a498c4c666cf8eb3a154efd04",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/loop-engineering/evals/2026-07-02-eval-report-v3.md": {
+      "hub_hash": "sha256:7d62ced09c58624eb3d2f3029efad012852db3914877e071d4e1d7ebb3d6e5cc",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/loop-engineering/evals/2026-07-02-eval-report-v4.md": {
+      "hub_hash": "sha256:dd624f540ef0a30bb8bec0066258ed173feeaae5b33f3e71803c031c2ba933bf",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/loop-engineering/evals/2026-07-02-eval-report.md": {
+      "hub_hash": "sha256:3fbca73da04030a704d903f3dae1702e5e61552ee2ed208ce233684595be90c1",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/loop-engineering/evals/trigger-queries.json": {
+      "hub_hash": "sha256:403c30dc0ba431c7f7c55d273538d170effb1d9059fa21e9cd94e58b5ad999ac",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/merge-strategy/SKILL.md": {
       "hub_hash": "sha256:96e93603c22aa4ca467b11693680ded08a1349b7439a7ed00411fc4df7908a90",
@@ -995,8 +1155,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/pipeline-fix-pr/SKILL.md": {
-      "hub_hash": "sha256:11513b077e790fcaacaa6f08de9d39904fbf938de308da674e3a96b8c6fc4fb2",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:34c9ce9babba5e36377687998f7b2c3c9cefee7761301e02925ced5d4d951b75",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/pipeline-orchestrator/SKILL.md": {
       "hub_hash": "sha256:d216bbf73d26e8af00c5f15b4add2a64f7f14f18dfde64632a9643d5f2f68b5e",
@@ -1123,8 +1283,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/prompt-auto-enhance/SKILL.md": {
-      "hub_hash": "sha256:8cb0d2a23209b6a0f45840e02f2305f41e5c95ce63f323ac19f5b99024d0ebfa",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:389f36b495530646e234711088221edaef202313984932d213c9d7bf457f406f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/prompt-auto-enhance/references/constraint-engineering.md": {
       "hub_hash": "sha256:c01f76b5af36eb4dd424f488e5e4677f7b35fc9ac3efabff7d8d938300aae88d",
@@ -1210,6 +1370,86 @@
       "hub_hash": "sha256:f5b09320d5bf8c9705eb2bad03534c516ce36f1b8604fb613f708d521ea0a998",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "skills/reddit/SKILL.md": {
+      "hub_hash": "sha256:9356aaa4fd5d69ecb44a52fedbe6d5eae36351edbffa516d8b5bda2c5b9944da",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/account-health-score-0-100.md": {
+      "hub_hash": "sha256:570e3b1642794d5895cdaa62fa28a707f9524494fb556aa1c8f2429c62677c1b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/advanced-search-operators.md": {
+      "hub_hash": "sha256:ca47ccf3b17c574428884c5c8f70d5fb5ad239573e07f01036bf9731f18a8dfc",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/alert-criteria.md": {
+      "hub_hash": "sha256:ab9b89c38c6b47fee7a3d5048480fa260224f88e6a376988e643fc3dd13a514e",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/content-repurposing-for-reddit.md": {
+      "hub_hash": "sha256:1419acff3c31b86c746bff9bbc92e6f283a89ec480e5e07b9c2449d461e72795",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/engagement-actions.md": {
+      "hub_hash": "sha256:d5456f2fe66e729939669dc7372e335dc557462217d74c487f38ef6bba0dc02a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/karma-building-strategy.md": {
+      "hub_hash": "sha256:2f55dc42827846aa4d27068d6018600edec070c706f864f516a605c2e029a788",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/mode-2-compose-post-comment.md": {
+      "hub_hash": "sha256:451d26b1893eb91d7b83e6905cdab93add3e146fff075be6f0051dca1f0ee28a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/mode-3-thread-analysis.md": {
+      "hub_hash": "sha256:98e437651564f4ce3a2b7e7ab2968c67d21c6646c60a8eec064f4bb0945e69f6",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/mode-4-viral-potential-scoring.md": {
+      "hub_hash": "sha256:ae874d82c338f66deab6613cbc81eb88747ee9b9f06a5bc31c5b732fb925179f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/mode-6-post-engage.md": {
+      "hub_hash": "sha256:b60b6e26377760c51cbfd9b68e8f557686eecbb4c61dce329a88627cf9de9fe4",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/mode-9-content-strategy-planning.md": {
+      "hub_hash": "sha256:9a98c168da353467a501fd5379c74b8fdbd0ca12bd10ffde533fb0f6f7de7e96",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/option-d-oldredditcom-lighter-pages-easier-to-pars.md": {
+      "hub_hash": "sha256:614192d1b43b45167f8d8b3d7bc336f7c4c698724f179b07c20c5b701afe5ccc",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/quick-reference.md": {
+      "hub_hash": "sha256:6f84061489e29b2de0dee40d64ff14e420e005c6ab9011c4f1a1a84c12e4dfed",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/rate-limits.md": {
+      "hub_hash": "sha256:d3b1bee617ecccd9701c222d95e5530281f3ea3831bef91b7bad4636f308dd5c",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/reddit-monitor-keyword.md": {
+      "hub_hash": "sha256:d785766813509ff7485e10af9945724ff73d21a477e162ddca64e874ed6ee6d6",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/score-xx100-grade-x.md": {
+      "hub_hash": "sha256:e5d989f74bb053c954efa8c99f9006fe89c619ec6b4dd16c0d6fbd799889332f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/spam-filter-avoidance.md": {
+      "hub_hash": "sha256:cd6899763dcb7a1b51d14cf08d4e6db4250d9f76cd5a28b2204d46751f740a3f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/thing-id-prefixes.md": {
+      "hub_hash": "sha256:1a7c3794a525bbfada3bb32fa5964015ad75616b2c621f144cb52d2af1b4480f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/reddit/references/thread-analysis-post-title.md": {
+      "hub_hash": "sha256:973086e6b67e2caec169f078e9b84524f3bfed72c70942e50a0e08185e989e94",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "skills/regression-test/SKILL.md": {
       "hub_hash": "sha256:b2e366f2b1a63340426d4166008aa772ddb177abcbdc848a37f0b967183fd429",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
@@ -1251,40 +1491,40 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/research-mode/SKILL.md": {
-      "hub_hash": "sha256:7a5edaa08c01236711283fbd43013dcd71fa1e00caf87dcbbaf1bc10e6df1978",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:beff16a68b8f24363d4b180d864feafe46a73b21764334d5f8f43cf498fed702",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/SKILL.md": {
-      "hub_hash": "sha256:e5fa51ef591c6318746f16aa42252dd0d6882de33ec71b8e9cdfa995f1405a76",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:c3add1ded495f6ffcb533a0e13bacc68e45aece53c3b3b15a3e917149d6dbee1",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/batch-b-security-risk-scoring-parallel.md": {
       "hub_hash": "sha256:31ffd86338f75144f883a9b31687367f2cfeb59966e70e70078a9c047e4b748b",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/batch-c-adversarial-review-pr-standards-sequential.md": {
       "hub_hash": "sha256:72dc354587e2fb2799b88a20be8d8b96aedb090ff81ffc772cf4be637175a59d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/batch-d-test-health-audit-optional.md": {
       "hub_hash": "sha256:b72110dbc586fae6c56f4f2c9e993e3813b8fb59f8f799d2858a52d3d036304c",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/fix-loop-conditional.md": {
       "hub_hash": "sha256:4c38abf1f3d5f0e3034ff53af0dc971367ff45600fbb9aa66f458bc429107fb8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/pipeline-flow-summary.md": {
       "hub_hash": "sha256:51f5ea9399b112002811117faafe1f5b2127fcd4bee7ac436b8f0c81b2765c7a",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/review-gate/references/recommendations.md": {
       "hub_hash": "sha256:f644da6138903559d43e1556027a727091c7d59fc6d36a1af38e13151a627fb8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/save-session/SKILL.md": {
-      "hub_hash": "sha256:88e83856870e86140b6f9736756f39094cb982ae308137b769d5de27657132d6",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:7c6246935900a8dcf6ec43676004e490a70acec00e0de94502314f55645ef48c",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/save-session/references/session-template.md": {
       "hub_hash": "sha256:de8c2608168a802b962678ceb5f50e14fc74e5961d8bb2816c5eefeb8a1cbb9f",
@@ -1327,8 +1567,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/session-continuity/SKILL.md": {
-      "hub_hash": "sha256:a6e5cd6f349e4db0127f3d92ac19216c0b7d51ab488f6f3cd45054866e3831ed",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:2e5d5ce290b325282c940eff4eab458e05316798e9e149b831e2d8e636502998",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/skill-authoring-workflow/SKILL.md": {
       "hub_hash": "sha256:112116ec7102e3baacf0ffd3b24133f7cd3ce722066b33693c100f0d2be582bd",
@@ -1387,8 +1627,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/start-session/SKILL.md": {
-      "hub_hash": "sha256:988d2c3debddc89bc1a1ce5f740468686d50a1571f35cc7103fd022a97347b52",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:463476766c44eaf79f3eaaaf4eb4f669abdaa4575f2acf3a164f99292f9d1497",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/status/SKILL.md": {
       "hub_hash": "sha256:3953049288a77129006ec98a3702c9e372138f531f68e6a23840c88932490f0d",
@@ -1431,44 +1671,48 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/systematic-debugging/SKILL.md": {
-      "hub_hash": "sha256:efc216f87d41e1318ba76330531a6b9386f46d8c9a5bf1cef6ed5864d1fe6821",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:0f839b1b596de15960d556d1ab1959cb3f6ee88a45370fd4e07795577f4da404",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/anti-patterns-to-avoid.md": {
       "hub_hash": "sha256:f63e116ab3f1d74ae129100aeee3ba060969c375a4fc8f9553f063b96edff25d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/apply-a-targeted-fix.md": {
       "hub_hash": "sha256:d7523501edd28568ea75ad20d9848903ff778ea82acde433c2cb5cadd2f4bfc1",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/common-debugging-patterns.md": {
       "hub_hash": "sha256:061c40f853912767840bbf1dbfb633152ea982e7cf85b31b053d5fb58afc7ea5",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/debugging-report-template-1.md": {
       "hub_hash": "sha256:3c1963dbff159b5a5dc6fd2bfc76864d509b20ae9ebe7cd821ee1621e90a8dbb",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/debugging-report-template.md": {
       "hub_hash": "sha256:3c1963dbff159b5a5dc6fd2bfc76864d509b20ae9ebe7cd821ee1621e90a8dbb",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/form-hypotheses.md": {
       "hub_hash": "sha256:a61ebb17ca7db717aea350fb73affb314c00384b2aa2dcb47ad79658fcba2fb6",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/prevent-recurrence.md": {
       "hub_hash": "sha256:ebe43160df774bed40c0f3c2f576d3de8a1dffd5be97256d6cedc172488e102b",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/reproduce-the-failure.md": {
       "hub_hash": "sha256:db6910a18a51f45bb6b1dee0fa364e9bb7e8dbb41397daddaa09904f22d8e6dc",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/systematic-debugging/references/root-cause-analysis.md": {
       "hub_hash": "sha256:6dd0a575aed5a3b37cf941f49ba40bb456d0ad01cd2c480962de9ad73f46f4b8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/tailwind-dev/SKILL.md": {
+      "hub_hash": "sha256:e34b509f053f8fecb2f18d6ae73337bb3b4dd795375d25dc51925c585d61b6b6",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/tdd-failing-test-generator/SKILL.md": {
       "hub_hash": "sha256:2509b93a9fbe673cb4e2ad47a413dde44cc67d24bcb9ff9a7109214a07a66722",
@@ -1598,145 +1842,169 @@
       "hub_hash": "sha256:87c1e7a2b542fba5d408233108f760936b640345c269a0de36946692105096b0",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "skills/twitter-x/SKILL.md": {
+      "hub_hash": "sha256:fa547b0e594f630b9554ce052246bf46debf23beeffd135490de488d71ef93cb",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/twitter-x/references/account-health-growth.md": {
+      "hub_hash": "sha256:336faab60c38812889d93c0e291887ea8dafdd0cf5f88b3a25a64e32fbe55d6f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/twitter-x/references/compose-tweet.md": {
+      "hub_hash": "sha256:b4986df9bb7d29b2eb8fa005bca90331c2c91704ff1685eb98fc84692b240bf3",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/twitter-x/references/viral-potential-scoring.md": {
+      "hub_hash": "sha256:1039b0949fda1b972ef32b0568c1153d297bf4b5b1cd927c446b37e3e5e1b68b",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "skills/ui-ux-pro-max/SKILL.md": {
-      "hub_hash": "sha256:e894964879a06795b91e0721da111829136607985123007d82a1e9e6977eb747",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d8b57a775d8a5200b6a31a6f2d51f84d3ffbdbbd5b5ebbe1e8165daa24b07f65",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/_sync_all.py": {
       "hub_hash": "sha256:b540b3a4f87598ae29048b3cceae1fc17b39b629aee2cbe5c802ffc7b48abf6d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/app-interface.csv": {
       "hub_hash": "sha256:2a17ef810dab715ce1f339861817a8fbe3ccc38142b70517301e874803e838ac",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/charts.csv": {
       "hub_hash": "sha256:a70ef7460b0eaaea8614f86a0d09a4bc38b467804179762464b5ca45b491baac",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/colors.csv": {
       "hub_hash": "sha256:5a6cb6c5d6f19b5f5e51865ae1e643e4baa05d04304d0bab976f064632149a6a",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/design.csv": {
       "hub_hash": "sha256:6f0ae42f16b3cbfa3f07050268387557859ff666e2651b1b82763f099d724b3f",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/draft.csv": {
       "hub_hash": "sha256:e190c796b707858a5436dc4c27f9ee9bb6618014ca73f533e423abe5ce9e4d06",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/google-fonts.csv": {
       "hub_hash": "sha256:3fd2898fb0fdd31ba758bf05cfcd2b58cd0f038a20cf08e417d09e5a8a4a509e",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/icons.csv": {
       "hub_hash": "sha256:f376c29fb4df37b4bdb366a5aa70cb211ba3dd8b435390aaa03152a64b07d2e8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/landing.csv": {
       "hub_hash": "sha256:121a2cac7cf21050234b5f80e7b4e182f10123536032e0f9ad862ad3aec9677d",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/products.csv": {
       "hub_hash": "sha256:9fd9e776ba847cf44c1ea78f95fe5e33b2c56bb7e186e3cfff9c49bc7fcb691b",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/react-performance.csv": {
       "hub_hash": "sha256:904c8afcda229629545912dde0e8ac37503757131f0169f80b016f1f58c4fd3f",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/angular.csv": {
       "hub_hash": "sha256:dd7cc2a2b34cd8f0508bd05b067545e7a44f7724440c432d491d92a61a8fb6c1",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/astro.csv": {
       "hub_hash": "sha256:ad18dae3ab6d148d37d144592df80dc1825b6c9e86d9d2d68fdda77434206a37",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/flutter.csv": {
       "hub_hash": "sha256:fe36d404c799781e8ba6e9a8179b45799ed5126a545528550cd2eb0f2346e8c5",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/html-tailwind.csv": {
       "hub_hash": "sha256:7aef38e75c53559470afcfa91580a9917ca8b7dbf8b92110389e23e93703ac52",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv": {
       "hub_hash": "sha256:6c8fd4b0391c342c12b0af15610cd5becbeccaef0bbe8dcfc01d928c3195d93e",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/laravel.csv": {
       "hub_hash": "sha256:50e11e60a64b30f329af25ae71f4b8bbdb43bafc1865451b74f9f540a88964d5",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/nextjs.csv": {
       "hub_hash": "sha256:e828ccc04843742f52f545a068e8a9ab0d2b97c0e771f7e93bf0cef74da05554",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv": {
       "hub_hash": "sha256:05d6e74501b2b6a636faed32450622759f49a5bcafad971f5f4e7eba0eb7be71",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/nuxtjs.csv": {
       "hub_hash": "sha256:f7a3f2d9542856d00199f85c6c023b7c284cc698e2e6e12d61afce2edacb24d6",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/react-native.csv": {
       "hub_hash": "sha256:077aefc81d194895ecf7936b3ed298b978e36961f183e3a275f8acda19b5f621",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/react.csv": {
       "hub_hash": "sha256:e5624ab41d33427d88e41d07581ce4eca59b37b36ab72a6ad43a9c8e2d0a1c72",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/shadcn.csv": {
       "hub_hash": "sha256:395c2e415ef6f48a474acccdc8eb2c7258a6ed751a5037ba171a2d8823e02ded",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/svelte.csv": {
       "hub_hash": "sha256:71af52d64f266c88070b91dbbaa900c2f8074b6baae9f35eaea6ba9cec6fd803",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/swiftui.csv": {
       "hub_hash": "sha256:c9c2d2510f8e66281a2514e8dd0125a6b653b9ef53a71281b5e7dfe003d5b569",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/threejs.csv": {
       "hub_hash": "sha256:f1c05f8f269fc4784170c837f4ff43b50042f00bbd6ba7dbef2896081a052544",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/stacks/vue.csv": {
       "hub_hash": "sha256:c2724915d3c11cd67263f25896cff721f787a0fdd8326002d31e9f5806dfd8f8",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/styles.csv": {
       "hub_hash": "sha256:f37eb20e7403a715d440efd45ce6952ea6a445d6143fd130c52e219a4bec9911",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/typography.csv": {
       "hub_hash": "sha256:dbea262a54e3bfa2e6c3b15989a365d5ef4c43349316aff46635e82ca825adce",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/ui-reasoning.csv": {
       "hub_hash": "sha256:06e4369445388ba9b7a57347510b125b7a2145bbf8546a327ba50292503b204a",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/data/ux-guidelines.csv": {
       "hub_hash": "sha256:e01943c433b2cad3040f19389b3b0455673758a569b7a927b5bedf65c989cb96",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/ui-ux-pro-max/references/common-rules-for-professional-ui.md": {
+      "hub_hash": "sha256:ebafc7a3003242d98d70f7a7ae913361db56e8504433eebb3e065f76782bfe3f",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/ui-ux-pro-max/references/quick-reference.md": {
+      "hub_hash": "sha256:3eb4548009f05e9f1ceb9e5759755ed51d0cb500b9df5bce3846b161c1cacb75",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/scripts/core.py": {
       "hub_hash": "sha256:772b4d567c7a948c5d4a10343473b4123fec04238d250c9ffce31d0733f752c0",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/scripts/design_system.py": {
       "hub_hash": "sha256:f7a21e83739c5ac6ca3738846220f6a9eb7f3c1ae7a44989c5aaa2061ca60310",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/ui-ux-pro-max/scripts/search.py": {
       "hub_hash": "sha256:211546b262fb14d397228dbf982e32254c938d364b6386da69b62e7c3805b319",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/update-practices/SKILL.md": {
       "hub_hash": "sha256:fb907bc564c284480517792ee02f51d581e11a35b62f7f49a1df60e57f8b66d2",
@@ -1766,6 +2034,10 @@
       "hub_hash": "sha256:04ef50dba3d0d96c175f1ed624e11b051a63ab612cbb385a11059db387d95657",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
+    "skills/vitest-dev/SKILL.md": {
+      "hub_hash": "sha256:b4caf8f82a9c5513cfbfad568118b8ee71e29973729248e56e1036d5c9fdf028",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
     "skills/web-quality/SKILL.md": {
       "hub_hash": "sha256:026dbe119bfda6e7f909ec34703a06c57c0c6517d64ef75061338ddf48332e19",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
@@ -1787,8 +2059,8 @@
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
     },
     "skills/writing-plans/SKILL.md": {
-      "hub_hash": "sha256:fae43cfaf919f6892234e15e8a5b552dc3575179eb5485e2e7a95898a790a4e9",
-      "synced_at": "2026-06-17T10:33:03.520187+00:00"
+      "hub_hash": "sha256:d5364b2b83b36b290a286bd3e65f1d9fc90604f3cd821c1a0bf3a81354581d56",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/writing-skills/SKILL.md": {
       "hub_hash": "sha256:557d2e26702f882d7ad5f9e5e1141cf5b3dd365b1c7582857ecebb007faa6038",
@@ -1865,6 +2137,14 @@
     "skills/writing-skills/references/step-n-action-verb-object.md": {
       "hub_hash": "sha256:af7f5da8013d9ab6c8e857a4df0812e92eb780221d1e9b0317dd186a750cfc33",
       "synced_at": "2026-06-17T10:33:03.520187+00:00"
+    },
+    "skills/youtube-transcript/SKILL.md": {
+      "hub_hash": "sha256:8b4a39662b3668294ed1e828e90ee3a4fc468386a953e73491649091d23521f7",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
+    },
+    "skills/youtube-transcript/yt_transcript.py": {
+      "hub_hash": "sha256:a4e79702439135661b3a59af2cbbf089ab23e521c8f4e8813b6936733947520a",
+      "synced_at": "2026-07-03T19:26:27.221532+00:00"
     },
     "skills/zoom-out/SKILL.md": {
       "hub_hash": "sha256:6671bd5b1c990338543e497993dcfa390d93678baf673c4a144cba827c6c3c08",

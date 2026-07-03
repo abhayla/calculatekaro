@@ -19,7 +19,7 @@ triggers:
   - full review pipeline
 allowed-tools: "Agent Bash Read Write Edit Grep Glob Skill"
 argument-hint: "<branch name, 'current', or review scope description>"
-version: "2.1.1"
+version: "2.3.0"
 ---
 
 # /code-review-workflow — Skill-at-T0 Orchestrator
@@ -44,7 +44,7 @@ findings requires explicit user confirmation.
 
 ```
 /code-review-workflow <branch | 'current' | scope description>
-                      [--no-pr] [--auto-fix] [--deep-audit]
+                      [--no-pr] [--auto-fix] [--deep-audit] [--team]
 ```
 
 | Flag | Default | Meaning |
@@ -52,6 +52,8 @@ findings requires explicit user confirmation.
 | `--no-pr` | off | Stop after STEP 2 QUALITY_GATES; don't create PR |
 | `--auto-fix` | off | Attempt auto-fix for blocking findings before escalating to user |
 | `--deep-audit` | off | Dispatch code-reviewer-agent + security-auditor-agent in STEP 2b for agent-level audit beyond the /review-gate skill's checks |
+| `--nested-verify` | off | (Requires `--deep-audit`.) Run STEP 2b dimension audits as **dual-mode nested orchestrators**: each audit spawns one adversarial verifier subagent per finding (depth-2) to refute-or-confirm BEFORE returning, so only confirmed findings reach T0. Default keeps the flat single-level parallel-sibling dispatch. See STEP 2b "Nested-verify mode". |
+| `--team` | off | Run the audit as a real **agent team** (peer reviewers who share + challenge each other before the lead synthesizes), not flat subagents. Read-only; requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` (else self-gates to the flat path). See STEP 2-TEAM. |
 
 ---
 
@@ -117,6 +119,74 @@ Capture verdict + deferred items into state.
 
 ---
 
+## STEP 2-TEAM: PARALLEL REVIEW TEAM (optional, `--team` flag)
+
+> **Read-only, peer-challenge review.** Use a real agent team (not flat subagents)
+> ONLY here, where reviewers benefit from reading + disputing each other's findings
+> before synthesis (Anthropic's flagship parallel-review pattern). For a single-lens
+> or mechanical check, the flat `--deep-audit` path is cheaper — stay there.
+>
+> **SELF-GATE:** requires `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1`. Without it no team
+> forms — fall back to the flat `--deep-audit` path. (Validated live 2026-06-23: a real
+> 3-member team formed via `claude --bg`; `TaskCreated` hooks fired with the real schema.)
+>
+> **`--team` is BINDING when explicitly set (env on):** you MUST spawn REAL teammate sessions for the
+> review lenses and confirm the anti-fake-team gate (`~/.claude/teams/<session>/config.json` `members` > 1
+> + `TaskCompleted by=<teammate>` / `TeammateIdle teammate=<name>`). You MUST NOT satisfy `--team` by
+> running the native **Workflow** tool or flat `Agent()` subagents, and MUST NOT pause to ask how to run —
+> the flag IS the instruction. (The Workflow/`--deep-audit` subagent path is the DEFAULT only when `--team`
+> is absent or the env var is unset.)
+>
+> **Spawn-first (no deliberation):** spawning the reviewer teammates is your FIRST action — do NOT spend
+> turns planning, ground-truthing the team mechanism, or invoking the Workflow tool/launcher before
+> spawning. Spawn the shaped lens teammates immediately, let them review, then verify the anti-fake-team
+> gate AFTER they return.
+
+**Procedure (bakes in multi-agent best-practice items 1, 4, 5, 6 — `docs/claude-references/multi-agent-best-practices.md`):**
+
+1. **Lead spawns 2–4 peer reviewers as a TEAM, one orthogonal LENS each** (correctness /
+   security / tests / perf — pick by what the diff touches). The lead does NOT review; it
+   waits, then synthesizes (item 3: lead-waits).
+2. **Shaped tasks (item 1):** each spawn task is self-contained — objective + the exact
+   file/scope + **out-of-scope** + a required deliverable shape `(file:hunk → issue → why)`
+   + the rule "**SHOW EVIDENCE (quote the diff hunk / grep result), never bare assertions.**"
+   The `team-task-created-deliverable` hook (`TaskCreated`) rejects a deliverable-less task.
+3. **Partition is by LENS, not by file** — review is read-only, so there are no concurrent
+   same-file edits to isolate (item 2 / worktree isolation is N/A here; it applies to the
+   Execute team, Stage C). A coupled cross-cutting concern goes to ONE reviewer, not split.
+4. **Cross-challenge (the reason it's a team):** after both report, each reviewer READS the
+   other's findings and agrees/disputes with a reason. This is what subagents cannot do.
+5. **Doer ≠ checker (item 4):** the lead's synthesized review is then verified by a SEPARATE
+   read-only reviewer (`tools: Read, Grep, Glob, Bash` only — no Edit/Write/Agent), fresh
+   context, told to flag ONLY correctness/requirement gaps and to SHOW evidence. A teammate
+   never self-attests its own finding as confirmed.
+6. **Context passing (item 6):** ALL task context goes in the spawn prompt — teammates inherit
+   no conversation history, and `skills`/`mcpServers` frontmatter is **NOT applied** to a
+   teammate (it loads skills/MCP from project+user settings). Restate any rule a teammate must
+   follow directly in its spawn task. The long-run review plan is the spawn prompt itself.
+7. **Hooks (item 5):** `TaskCreated` (scope/deliverable gate), `TaskCompleted` (definition-of-done),
+   `TeammateIdle` (quality backstop) are active (shipped pre-wired-but-inert in `settings.json`;
+   they fire only when a team exists). The honest-audit log must show real `session=`/`team=`
+   values — never fabricated/`?`.
+8. **Synthesize:** the lead writes a single consolidated review (per-lens findings + the
+   cross-challenge outcome + a final `APPROVED | APPROVED_WITH_CAVEATS | REJECTED` verdict)
+   into `test-results/review-gate.json` shape, then merges into the STEP 2 verdict flow.
+
+**Anti-fake-team gate (MANDATORY before trusting team output):** the DECISIVE proof is
+`~/.claude/teams/<name>/config.json` EXISTS with `members` > 1 (real teammate sessions joined, not just
+`team-lead`) AND `TaskCompleted` events attributed to a teammate (`by=<name>`, not `lead/unattributed`).
+**Hooks firing is necessary but NOT sufficient** — a lead-only / headless run drives the shared task list
+and fires `TaskCreated`/`TaskCompleted` (and will even NARRATE teammate output) with NO real teammates and
+NO `config.json` members (firsthand-confirmed on CC v2.1.186 — see
+`docs/contracts/2026-06-23-agent-teams-readonly-validation-attempt.md`). Missing `config.json`/`members`,
+or `lead/unattributed` completions = a NARRATED fake team — reject it, never accept narrated team output.
+(Headless `claude -p` forms NO real team; teams need an interactive / `claude agents` session.)
+
+**Cost (item 7):** a team is ~4–7× tokens vs a single session. Use 2–4 reviewers; route workers
+to a cheaper model where the lens allows; gauge spend on a small diff first.
+
+---
+
 ## STEP 2b: DEEP_AUDIT (optional, `--deep-audit` flag)
 
 Dispatch agent-level audits in parallel (one T0 message, two Agent() calls):
@@ -142,6 +212,59 @@ secret leakage, injection vectors). Return audit contract.
 Parallel via single-message dispatch. Increment `dispatches_used` by 2.
 Merge findings into the state's `deep_audit` block. Re-evaluate the
 APPROVED / WITH_CAVEATS / REJECTED verdict incorporating the new findings.
+
+### Nested-verify mode (opt-in, `--nested-verify` — requires `--deep-audit`)
+
+The DEFAULT dispatch above is flat (two parallel-sibling audits return raw findings to T0).
+The known weakness: raw audit findings include false positives, and T0 must then either accept
+them or serialize a second verification wave itself. `--nested-verify` adopts GA **recursive
+subagents** (Claude Code v2.1.172, ≤5-level cap) to push per-finding adversarial verification
+DOWN into each dimension audit — the first concrete nested-dispatch consumer in the hub
+(`agent-orchestration.md` nested-consumer note).
+
+When `--nested-verify` is set, dispatch the SAME two audits, but append `mode: nested-verify`
+to each dispatch prompt. In this mode each dual-mode audit agent (depth-1):
+
+1. Produces its raw findings (as today).
+2. For EACH finding, spawns ONE adversarial verifier subagent (depth-2) prompted to **refute**
+   the finding — default-to-refuted on uncertainty (`independent-test-verification.md` adversarial
+   posture). Per-finding verifiers run as a single-message batch.
+3. Returns ONLY findings the verifier could not refute, each tagged `verified: true` + the
+   verifier's one-line rationale. Refuted findings are dropped (logged in the return as
+   `refuted: <n>`).
+
+```
+Agent(subagent_type="code-reviewer-agent", prompt="""
+## Workflow: code-review deep audit
+## mode: nested-verify          # ← spawns depth-2 per-finding verifiers; flat if absent
+## Branch: <branch>
+## Upstream: <review-gate.json path>
+Audit for code smells, architectural drift, edge cases. For EACH finding, spawn one
+adversarial verifier subagent (depth-2) to refute it; return only the confirmed findings
+with `verified: true`. Design for the 5-level cap — if Agent dispatch fails or you are at
+the cap, fall back to the flat path and set `nested_verify: "fell-back-flat"` in your return.
+""")
+```
+
+**Guard rails (MUST):** (a) the default (no flag) path is byte-for-byte unchanged — flat, no
+nesting; (b) the audit agent's worker path MUST degrade to flat if `Agent` is unavailable
+(depth-5 cap) — never silently inline; (c) increment `dispatches_used` by 2 + the count of
+per-finding verifiers actually spawned, and honor the global retry budget
+(`agent-orchestration.md` §5); (d) T0 still supervises the confirmed findings
+(`supervisor-verification.md`) — nesting moves verification earlier, it does not remove the T0 gate.
+
+> **Verification status:** this mode is **structurally** integrated + CI-validated; its empirical
+> "does it produce better reviews / lower false-positive rate" is a SEPARATE live-run measurement,
+> not yet performed. Treat the false-positive-reduction benefit as designed-for, not yet measured.
+
+**Native cloud alternative (optional):** for an even deeper, independent pass,
+the user MAY run Claude Code's native **`/code-review ultra`** (or
+`/code-review ultra <PR#>` for a GitHub PR) — a multi-agent review that runs in
+the cloud. It is **user-triggered and billed**, needs the Claude GitHub App, and
+**cannot be launched by this workflow itself** — surface it as a recommendation,
+never auto-invoke it. The local `/review-gate` (STEP 2) + this agent dispatch
+remain the free, default deep audit; `/code-review ultra` is an opt-in escalation
+for high-stakes changes.
 
 ---
 
@@ -231,6 +354,11 @@ Capture resolution status + outstanding comment count into state.
   `--auto-fix` is not set. The flag is opt-in, not default.
 - MUST emit both parallel Agent() calls in STEP 2b in a SINGLE T0 message.
   Splitting across messages serializes the dispatch.
+- MUST keep the DEFAULT (no `--nested-verify`) STEP 2b path flat and single-level —
+  `--nested-verify` is opt-in and MUST NOT change behavior when absent. When the flag IS
+  set, the dual-mode audit agents MUST degrade to the flat path if `Agent` is unavailable
+  (depth-5 cap) rather than silently inline, and T0 still supervises the confirmed findings
+  (`supervisor-verification.md`).
 - MUST preserve deferred-item TTL (14-day auto-promotion to blocker) — the
   /review-gate skill handles this; don't override.
 - MUST write `.workflows/code-review/state.json` + `events.jsonl` after

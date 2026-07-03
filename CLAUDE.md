@@ -99,7 +99,7 @@ Known gotchas:
 
 ## Claude Code Configuration
 
-The `.claude/` directory contains 97 skills, 23 agents, and 29 rules for Claude Code.
+The `.claude/` directory contains 105 skills, 23 agents, and 35 rules for Claude Code.
 
 <!-- hub:best-practices:end -->
 
