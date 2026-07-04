@@ -1,44 +1,56 @@
-/* Cash-vs-Loan (calculator #3) — scoped overlay reusing the shared dashboard
-   tokens (--ink, --violet, --radius, --shadow-*). Self-contained like ctc.css;
-   nothing here leaks outside the `.cash-loan` wrapper. */
+/* Cash-vs-Loan (calculator #3) — v3 FINAL.
+   Ported from docs/calc-3-cash-loan/mockup-G-final.html. Fully scoped under the
+   `.cash-loan` wrapper (nothing leaks out); the mockup's cobalt/Inter/light tokens
+   are defined locally so the port matches the approved design pixel-for-pixel while
+   the other calculators keep their own palette. */
 
 .cash-loan {
-  font-family: var(--sans);
+  /* cobalt/light token system (mockup G :root) */
+  --card: #ffffff;
+  --ink: #0f1729;
+  --ink-soft: #48526a;
+  --ink-faint: #8a93a8;
+  --line: #edeff4;
+  --line2: #e2e5ee;
+  --accent: #2f5fe0;
+  --accent-ink: #1f47b8;
+  --accent-soft: #eaf0ff;
+  --win: #1f9d63;
+  --win-soft: #e8f6ee;
+  --win-line: #bfe6cf;
+  --warn: #b9791a;
+  --radius: 14px;
+  --radius-sm: 10px;
+
   color: var(--ink);
-  max-width: 1080px;
+  font-family: var(--sans);
+  max-width: 1120px;
   margin: 0 auto;
 }
-.cash-loan .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.cash-loan .num {
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.01em;
 }
 .cash-loan :focus-visible {
-  outline: 2px solid var(--violet);
-  outline-offset: 2px;
+  outline: 2px solid rgba(47, 95, 224, 0.45);
+  outline-offset: 1px;
   border-radius: 6px;
 }
 
-/* breadcrumb + topbar */
+/* breadcrumb + header */
 .cash-loan .crumb {
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-bottom: 14px;
+  font-size: 12.5px;
+  color: var(--ink-faint);
+  font-weight: 600;
+  margin: 2px 2px 10px;
 }
 .cash-loan .crumb button {
   background: none;
   border: 0;
-  color: var(--violet);
+  color: var(--accent);
+  font: inherit;
   font-weight: 700;
   cursor: pointer;
-  font-family: var(--sans);
-  font-size: 13px;
   padding: 0;
 }
 .cash-loan .topbar {
@@ -47,7 +59,11 @@
   justify-content: space-between;
   gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 22px;
+  margin-bottom: 14px;
 }
 .cash-loan .brand {
   display: flex;
@@ -57,432 +73,877 @@
 .cash-loan .logo {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
   display: grid;
   place-items: center;
-  font-size: 24px;
-  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
-  border: 1px solid var(--line2);
+  font-size: 23px;
+  flex: 0 0 auto;
 }
 .cash-loan .brand h1 {
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.4px;
   margin: 0;
 }
 .cash-loan .brand p {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--ink-soft);
+  font-weight: 500;
   margin: 2px 0 0;
 }
 .cash-loan .live {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 7px;
+  background: var(--win-soft);
+  color: var(--win);
   font-weight: 700;
-  color: var(--emerald);
+  font-size: 12px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--win-line);
 }
 .cash-loan .live .dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--emerald);
+  background: var(--win);
 }
 .cash-loan .intro {
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: 13px;
   color: var(--ink-soft);
-  margin: 6px 0 20px;
+  font-weight: 500;
+  line-height: 1.6;
+  margin: 2px 2px 16px;
 }
 .cash-loan .intro b {
   color: var(--ink);
 }
 
-/* section headers */
+/* section head */
 .cash-loan .sec-head {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 26px 0 12px;
+  gap: 11px;
+  margin: 22px 2px 11px;
 }
 .cash-loan .sec-num {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
   display: grid;
   place-items: center;
-  font-weight: 800;
-  font-size: 14px;
   color: #fff;
-  background: linear-gradient(135deg, var(--violet), var(--indigo));
-  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  background: var(--accent);
+  flex: 0 0 auto;
 }
 .cash-loan .sec-head h2 {
-  font-size: 17px;
+  font-size: 16.5px;
   font-weight: 800;
+  letter-spacing: -0.3px;
   margin: 0;
 }
 .cash-loan .sec-head p {
-  font-size: 12.5px;
-  color: var(--ink-soft);
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-weight: 600;
   margin: 1px 0 0;
 }
-
-/* cards */
 .cash-loan .card {
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
 }
 .cash-loan .pad {
   padding: 20px 22px;
 }
 
 /* inputs */
-.cash-loan .frow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
 .cash-loan .field label {
   display: block;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 11.5px;
+  font-weight: 700;
   color: var(--ink-soft);
   margin-bottom: 6px;
+}
+.cash-loan .field label .hint {
+  color: var(--ink-faint);
+  font-weight: 600;
 }
 .cash-loan .input-wrap {
   display: flex;
   align-items: center;
-  background: #faf9ff;
-  border: 1px solid var(--line2);
-  border-radius: 12px;
-  padding: 0 12px;
-  height: 44px;
+  gap: 8px;
+  background: #f8f9fc;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 .cash-loan .input-wrap:focus-within {
-  border-color: var(--violet);
+  border-color: var(--accent);
   background: #fff;
+  box-shadow: 0 0 0 4px rgba(47, 95, 224, 0.1);
 }
 .cash-loan .input-wrap .sym {
   color: var(--ink-faint);
   font-weight: 700;
-  margin-right: 6px;
+  font-size: 15px;
 }
 .cash-loan .input-wrap input {
   border: 0;
-  background: none;
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
+  background: transparent;
+  outline: none;
   width: 100%;
   min-width: 0;
-  outline: none;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 .cash-loan .input-wrap .suffix {
   color: var(--ink-faint);
+  font-weight: 700;
   font-size: 12px;
-  font-weight: 600;
-  margin-left: 6px;
   white-space: nowrap;
 }
+.cash-loan .hero-field .input-wrap {
+  padding: 14px 16px;
+}
+.cash-loan .hero-field .input-wrap input {
+  font-size: 24px;
+}
+.cash-loan .grid-in {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 14px;
+  align-items: end;
+}
+.cash-loan .grid-in2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+  align-items: end;
+}
 .cash-loan .smallnote {
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ink-faint);
-  margin-top: 12px;
+  font-weight: 600;
+  margin-top: 8px;
   line-height: 1.5;
 }
-
-/* segmented control (asset class) */
+.cash-loan .smallnote b {
+  color: var(--accent-ink);
+}
 .cash-loan .seg {
   display: inline-flex;
-  gap: 4px;
-  background: #f3f1fb;
-  border: 1px solid var(--line2);
-  border-radius: 12px;
-  padding: 4px;
+  border: 1.5px solid var(--line2);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: #f8f9fc;
 }
 .cash-loan .seg button {
   border: 0;
-  background: none;
-  font-family: var(--sans);
-  font-size: 13px;
+  background: transparent;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--ink-soft);
-  padding: 8px 14px;
-  border-radius: 9px;
   cursor: pointer;
+  font-family: var(--sans);
+  border-right: 1.5px solid var(--line2);
+}
+.cash-loan .seg button:last-child {
+  border-right: 0;
 }
 .cash-loan .seg button[aria-pressed="true"] {
-  background: #fff;
-  color: var(--violet);
-  box-shadow: var(--shadow-sm);
-}
-
-/* headline verdict + KPIs */
-.cash-loan .verdict {
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 4px;
-}
-.cash-loan .vbadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 18px;
-  font-weight: 800;
+  background: var(--accent);
   color: #fff;
-  padding: 9px 18px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--emerald), var(--teal));
 }
-.cash-loan .vbadge.cash {
-  background: linear-gradient(135deg, var(--indigo), var(--violet));
-}
-.cash-loan .vdelta {
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-.cash-loan .vsub {
-  font-size: 13.5px;
+.cash-loan .override-note {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  margin-top: 16px;
+  background: var(--accent-soft);
+  border: 1px solid #dbe6ff;
+  border-radius: 11px;
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 600;
   color: var(--ink-soft);
-  margin-top: 6px;
   line-height: 1.55;
 }
-.cash-loan .vsub b {
-  color: var(--ink);
+.cash-loan .override-note b {
+  color: var(--accent-ink);
 }
 
-.cash-loan .kpis {
+/* two buyer slots (§2) */
+.cash-loan .slots {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 14px;
-  margin-top: 18px;
 }
-.cash-loan .kpi {
-  background: #faf9ff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 14px 16px;
-}
-.cash-loan .kpi .kl {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--ink-faint);
-}
-.cash-loan .kpi .kv {
-  font-size: 20px;
-  font-weight: 800;
-  margin-top: 4px;
-}
-.cash-loan .kpi .ks {
-  font-size: 12px;
-  color: var(--ink-soft);
-  margin-top: 2px;
-}
-.cash-loan .kpi.win .kv {
-  color: var(--emerald);
-}
-
-/* actor picker (buyers to compare) */
-.cash-loan .apick {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 10px;
-}
-.cash-loan .achk {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 10px;
-  align-items: center;
-  background: #faf9ff;
-  border: 1px solid var(--line2);
+.cash-loan .slot {
+  border: 1.5px solid var(--line2);
   border-radius: 12px;
-  padding: 11px 13px;
-  cursor: pointer;
+  padding: 15px 16px;
+  background: #f8f9fc;
 }
-.cash-loan .achk.on {
-  border-color: var(--violet);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-.cash-loan .achk input {
-  grid-row: 1 / span 2;
-  width: 17px;
-  height: 17px;
-  accent-color: var(--violet);
-}
-.cash-loan .achk .aname {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.cash-loan .achk .anote {
-  font-size: 11.5px;
+.cash-loan .slot .slbl {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
   color: var(--ink-faint);
-}
-
-/* per-buyer ranked comparison */
-.cash-loan .ranklist {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 8px;
 }
-.cash-loan .rrow {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto auto;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  text-align: left;
-  background: #faf9ff;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 14px;
-  font-family: var(--sans);
-  cursor: pointer;
-}
-.cash-loan button.rrow:hover {
-  border-color: var(--line2);
-}
-.cash-loan .rrow.focused {
-  border-color: var(--violet);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-.cash-loan .rrow.na {
-  cursor: default;
-  opacity: 0.72;
-}
-.cash-loan .rrow .rname {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.cash-loan .rrow .rna {
-  grid-column: 2 / -1;
-  font-size: 12px;
-  color: var(--ink-faint);
-  text-align: right;
-}
-.cash-loan .rrow .rbadge {
-  font-size: 11.5px;
-  font-weight: 800;
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--emerald), var(--teal));
-  white-space: nowrap;
-}
-.cash-loan .rrow .rbadge.cash {
-  background: linear-gradient(135deg, var(--indigo), var(--violet));
-}
-.cash-loan .rrow .rdelta {
-  font-size: 15px;
-  font-weight: 800;
-  white-space: nowrap;
-}
-.cash-loan .rrow .rdelta.pos {
-  color: var(--emerald);
-}
-.cash-loan .rrow .rdelta.neg {
-  color: #e2799a;
-}
-.cash-loan .rrow .rbe {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: var(--ink-faint);
-  white-space: nowrap;
-}
-@media (max-width: 560px) {
-  .cash-loan .rrow {
-    grid-template-columns: 1fr auto;
-    row-gap: 4px;
-  }
-  .cash-loan .rrow .rname {
-    grid-column: 1 / -1;
-  }
-  .cash-loan .rrow .rbe {
-    text-align: right;
-  }
-}
-
-/* chart */
-.cash-loan .chart-legend {
-  display: flex;
-  gap: 18px;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ink-soft);
-  margin-bottom: 8px;
-}
-.cash-loan .chart-legend i {
-  display: inline-block;
+.cash-loan .slot .slbl .sw {
   width: 12px;
   height: 12px;
   border-radius: 3px;
-  margin-right: 6px;
-  vertical-align: -1px;
+  background: var(--dot, var(--ink-faint));
 }
-.cash-loan .line-svg {
+.cash-loan .slot .slbl .tone {
+  margin-left: auto;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--dot, var(--ink-faint));
+}
+.cash-loan .slot select {
+  width: 100%;
+  margin-top: 10px;
+  padding: 11px 12px;
+  border: 1.5px solid var(--line2);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink);
+  font-family: var(--sans);
+  cursor: pointer;
+  letter-spacing: -0.2px;
+}
+.cash-loan .slot select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(47, 95, 224, 0.1);
+}
+.cash-loan .slot select option:disabled {
+  color: var(--ink-faint);
+  background: #f2f4f8;
+}
+.cash-loan .slot .dna2 {
+  margin-top: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cash-loan .dna2 .d,
+.cash-loan .dna .d {
+  font-size: 9.6px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid var(--line2);
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+.cash-loan .dna2 .d.yes,
+.cash-loan .dna .d.yes {
+  color: var(--win);
+  background: var(--win-soft);
+  border-color: var(--win-line);
+}
+.cash-loan .dna2 .d.no,
+.cash-loan .dna .d.no {
+  color: var(--ink-faint);
+  background: #fafbfd;
+  border-color: var(--line);
+}
+.cash-loan .slotnote {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  background: var(--accent-soft);
+  border: 1px solid #dbe6ff;
+  border-radius: 10px;
+  padding: 9px 13px;
+}
+.cash-loan .slotnote b {
+  color: var(--accent-ink);
+}
+
+/* 4-column comparison grid (§3) */
+.cash-loan .table-scroll {
+  overflow-x: auto;
+  margin: 0 -2px;
+  padding: 2px;
+}
+.cash-loan table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 820px;
+}
+.cash-loan table.cmp col.c-lbl {
+  width: 200px;
+}
+.cash-loan table.cmp col.c-data {
+  width: 150px;
+}
+.cash-loan table.cmp thead th {
+  padding: 12px 12px 11px;
+  border-bottom: 2px solid var(--line2);
+  vertical-align: top;
+  text-align: right;
+  white-space: nowrap;
+}
+.cash-loan table.cmp thead th.c-lbl {
+  text-align: left;
+  vertical-align: bottom;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-faint);
+}
+.cash-loan th.buyerhead {
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+.cash-loan .buyerhead .btop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.cash-loan .buyerhead .nm {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.cash-loan .buyerhead .nm .sw {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  background: var(--dot);
+}
+.cash-loan .buyerhead .nm .slot-tag {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: var(--dot);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  padding: 1px 7px;
+  opacity: 0.85;
+}
+.cash-loan .buyerhead .dna {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.cash-loan .ainput {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+}
+.cash-loan .ainput .k {
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--ink-faint);
+}
+.cash-loan .ainput .ov {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: #f8f9fc;
+  border: 1.5px solid var(--line2);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.cash-loan .ainput .ov:focus-within {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(47, 95, 224, 0.09);
+}
+.cash-loan .ainput .ov input.slabin {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 26px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.cash-loan .ainput .ov .u,
+.cash-loan .ainput .auto .u {
+  color: var(--ink-faint);
+  font-weight: 700;
+  font-size: 11px;
+}
+.cash-loan .ainput .auto {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  background: #f2f4f8;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  padding: 4px 10px;
+}
+.cash-loan .ainput .auto .lk {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-faint);
+}
+.cash-loan tr.subhead th {
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-soft);
+  border-bottom: 2px solid var(--line2);
+  text-align: right;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.cash-loan tr.subhead th .sh {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+.cash-loan tr.subhead th .bestflag {
+  font-size: 8.5px;
+  font-weight: 900;
+  background: var(--win);
+  color: #fff;
+  padding: 1px 7px;
+  border-radius: 999px;
+  letter-spacing: 0.4px;
+}
+.cash-loan .bsep {
+  border-left: 2px solid var(--line2) !important;
+}
+.cash-loan th.wincol,
+.cash-loan td.wincol {
+  background: #f4faf6;
+}
+.cash-loan th.wincol {
+  border-bottom-color: var(--win-line);
+}
+.cash-loan table.cmp tbody td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+.cash-loan table.cmp tbody td.c-lbl {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.cash-loan table.cmp tbody td.c-lbl small {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  margin-top: 2px;
+  white-space: normal;
+}
+.cash-loan table.cmp tbody tr:hover td {
+  background: #fafbff;
+}
+.cash-loan table.cmp tbody tr:hover td.wincol {
+  background: #eef7f1;
+}
+.cash-loan table.cmp tbody tr.grp td {
+  background: #fafbfe;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--ink-faint);
+  font-weight: 800;
+  padding: 7px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: normal;
+}
+.cash-loan .dash {
+  color: var(--ink-faint);
+  font-weight: 600;
+}
+.cash-loan .pos {
+  color: var(--win);
+  font-weight: 900;
+}
+.cash-loan .subtxt {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  margin-top: 2px;
+}
+
+/* clean value + "hover for the math" affordance */
+.cash-loan .hasinfo {
+  display: inline-block;
+  position: relative;
+  cursor: help;
+}
+.cash-loan .hasinfo .mval {
+  border-bottom: 1.5px dotted #a9bdf2;
+  padding-bottom: 1px;
+}
+.cash-loan .hasinfo:hover .mval,
+.cash-loan .hasinfo:focus-within .mval {
+  border-bottom-color: var(--accent);
+}
+.cash-loan .iglyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  margin-left: 5px;
+  padding: 0;
+  border: 1px solid #cdd9f7;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background 0.12s, border-color 0.12s, color 0.12s;
+}
+.cash-loan .hasinfo:hover .iglyph,
+.cash-loan .iglyph:focus-visible {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.cash-loan .hasinfo.pos-val .mval {
+  color: var(--win);
+}
+
+/* the single shared tooltip card (fixed → never clipped by the table scroll) */
+.cash-loan .ck-tip {
+  position: fixed;
+  z-index: 9999;
+  max-width: 290px;
+  transform: translate(-50%, calc(-100% - 10px));
+  background: #fff;
+  border: 1px solid var(--line2);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(20, 30, 60, 0.16);
+  padding: 10px 13px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  text-align: left;
+  pointer-events: none;
+  white-space: normal;
+  letter-spacing: 0;
+}
+.cash-loan .ck-tip b {
+  color: var(--ink);
+  font-weight: 800;
+}
+.cash-loan .ck-tip .g {
+  color: var(--win);
+  font-weight: 800;
+}
+.cash-loan .ck-tip .cap {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ink-faint);
+  margin-bottom: 5px;
+}
+
+/* verdict + delta rows */
+.cash-loan .vbadge {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.cash-loan .vbadge.loan,
+.cash-loan .vbadge.cash {
+  background: var(--win-soft);
+  color: var(--win);
+  border: 1px solid var(--win-line);
+}
+.cash-loan .vbadge.lose {
+  background: #f4f5f9;
+  color: var(--ink-faint);
+  border: 1px solid var(--line2);
+}
+.cash-loan table.cmp tbody tr.delta td {
+  font-size: 15.5px;
+  font-weight: 900;
+  padding-top: 13px;
+  padding-bottom: 13px;
+  border-bottom: 2px solid var(--line2);
+}
+.cash-loan table.cmp tbody tr.delta td.c-lbl {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.cash-loan table.cmp tbody tr.delta td .bey {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ink-faint);
+  margin-top: 3px;
+  white-space: normal;
+}
+
+/* insight callout */
+.cash-loan .callout {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  background: var(--win-soft);
+  border: 1px solid var(--win-line);
+  border-radius: 12px;
+  padding: 13px 15px;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+.cash-loan .callout b {
+  color: var(--win);
+}
+.cash-loan .callout .em {
+  color: var(--ink);
+  font-weight: 800;
+}
+.cash-loan .scrollhint {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-weight: 600;
+  margin: 10px 2px 0;
+  display: none;
+}
+
+/* graphics (§4) */
+.cash-loan .chart-legend {
+  display: flex;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+.cash-loan .chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.cash-loan .chart-legend i {
+  width: 16px;
+  height: 11px;
+  border-radius: 3px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.cash-loan .chart-legend i.faint {
+  opacity: 0.35;
+  border: 1.5px solid currentColor;
+}
+.cash-loan .viz-block + .viz-block {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.cash-loan .viz-h {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  letter-spacing: -0.2px;
+}
+.cash-loan .viz-h .n {
+  font-size: 10px;
+  font-weight: 900;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 6px;
+  padding: 2px 8px;
+  letter-spacing: 0.5px;
+}
+.cash-loan .viz-sub {
+  font-size: 11.5px;
+  color: var(--ink-faint);
+  font-weight: 600;
+  margin-bottom: 13px;
+  line-height: 1.55;
+}
+.cash-loan .viz-sub b {
+  color: var(--ink-soft);
+}
+.cash-loan .viz-svg {
   display: block;
   width: 100%;
   height: auto;
 }
-
-/* year table */
-.cash-loan .table-scroll {
-  overflow-x: auto;
-}
-.cash-loan table.yt {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
-  min-width: 440px;
-}
-.cash-loan table.yt th,
-.cash-loan table.yt td {
-  text-align: right;
-  padding: 9px 12px;
-  border-bottom: 1px solid var(--line);
-}
-.cash-loan table.yt th:first-child,
-.cash-loan table.yt td:first-child {
-  text-align: left;
-}
-.cash-loan table.yt thead th {
-  font-size: 11.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--ink-faint);
-}
-.cash-loan table.yt td.pos {
-  color: var(--emerald);
-  font-weight: 700;
-}
-.cash-loan table.yt td.neg {
-  color: #e2799a;
-  font-weight: 700;
-}
-.cash-loan table.yt tr:last-child td {
-  border-bottom: 0;
+.cash-loan .viz-svg text {
+  font-family: var(--sans);
 }
 
+/* final summary (§5) */
+.cash-loan .summary {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--win);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.cash-loan .summary .ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: var(--win-soft);
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex: 0 0 auto;
+}
+.cash-loan .summary h3 {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: -0.2px;
+}
+.cash-loan .summary p {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-weight: 600;
+  line-height: 1.65;
+}
+.cash-loan .summary p + p {
+  margin-top: 9px;
+}
+.cash-loan .summary p b.g {
+  color: var(--win);
+}
+.cash-loan .summary p b.w {
+  color: var(--warn);
+}
+.cash-loan .summary p b.n {
+  color: var(--ink);
+}
+
+/* footer */
 .cash-loan .foot {
-  font-size: 12px;
+  padding: 22px 4px 8px;
+  font-size: 11.5px;
   color: var(--ink-faint);
-  margin: 26px 0 10px;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 1.6;
+}
+.cash-loan .foot b {
+  color: var(--ink-soft);
+}
+
+/* responsive */
+@media (max-width: 920px) {
+  .cash-loan .grid-in {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cash-loan .grid-in .hero-field {
+    grid-column: 1 / -1;
+  }
+  .cash-loan .grid-in2 {
+    grid-template-columns: 1fr;
+  }
+  .cash-loan .scrollhint {
+    display: block;
+  }
+}
+@media (max-width: 620px) {
+  .cash-loan .grid-in {
+    grid-template-columns: 1fr;
+  }
+  .cash-loan .brand h1 {
+    font-size: 18px;
+  }
+  .cash-loan .slots {
+    grid-template-columns: 1fr;
+  }
+  .cash-loan .summary {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cash-loan table.cmp thead th.c-lbl,
+  .cash-loan table.cmp tbody td.c-lbl {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: #fff;
+  }
+  .cash-loan table.cmp tbody tr:hover td.c-lbl {
+    background: #fafbff;
+  }
+  .cash-loan table.cmp tbody tr.grp td.c-lbl {
+    background: #fafbfe;
+  }
+  .cash-loan tr.subhead th.c-lbl {
+    background: #fff;
+  }
 }
