@@ -171,3 +171,137 @@ math in components.
 - Variable/floating rates, step-up SIPs, inflation adjustment.
 - Loan processing fees, insurance, affordability (income) check.
 - Extending the investment horizon **beyond** the loan tenure (horizon = tenure in v1).
+
+---
+
+# v2 — Actor dimension (approved 2026-07-04, G1)
+
+**Why:** the single-actor v1 dropped this app's core value axis — the *same* cash-vs-loan
+decision has a *different* answer per actor because loan-interest deductibility and the
+applicable tax rate differ. v2 makes the engine actor-aware and lets the user compare
+actors side by side (mirrors calc-1).
+
+## Actors (all 9 from calc-1 `ACTORS`, reduced to two cash-vs-loan levers)
+
+Each actor → `{ interestDeductible: boolean, incomeRatePct: number, applicable: boolean }`.
+`incomeRatePct` is the rate on the interest shield AND on debt/FD gains: slab-based actors
+use the user's `slabPct` input; fixed-rate actors use their entity rate.
+
+| id | Actor | interestDeductible | incomeRatePct | applicable |
+|----|-------|--------------------|---------------|------------|
+| sal | Salaried — personal | false | slabPct | true |
+| ctc | Salaried — employer/CTC | false | slabPct | **false** (employer owns; no personal cash-vs-loan choice — render "not applicable", not a fake number) |
+| se | Self-employed / HUF | true | slabPct | true |
+| llp | Partnership / LLP | true | 30 | true |
+| co | Company (Pvt Ltd) | true | 25.17 | true |
+| hire | Hire / transport | true | 30 | true |
+| driver | Owner-driver (44AE presumptive) | false | slabPct | true |
+| trust | Trust / NGO (exempt) | false | 0 | true |
+| dealer | Car dealer (inventory finance) | true | 25.17 | true |
+
+## Model (per applicable actor)
+
+Both paths deploy the same total money and own the same asset (asset value cancels).
+
+**LOAN path:**
+- Base corpus = `fvLump(price − down, return, months)` (the freed lump).
+- **Interest tax shield** (only if `interestDeductible`): for each year `y = 1..tenure`, the
+  interest paid during year `y` × `incomeRatePct` is refunded at year-end and reinvested for
+  the remaining `(tenure − y)` years at the expected return. Sum → `shieldCorpus`. The
+  refunded principal (Σ yearly interest × rate) is a contribution; its growth is a gain.
+- `contributedLoan = (price − down) + Σ(yearly interest × rate)`; `corpusLoanGross = base + shieldCorpus`.
+
+**CASH path:** unchanged — `fvSip(EMI, return, months)`; `contributedCash = EMI × months`.
+No loan ⇒ no shield.
+
+**Gain tax** (both paths, applied to `gross − contributed`):
+- **Equity → 12.5% LTCG for EVERY actor** (asset-based, ₹1.25L exempt once at exit) — NOT the
+  actor's slab/corp rate. This is the corrected reading of "actor-rate gains".
+- **Debt / FD → `incomeRatePct`** (the actor's rate: slab / 30 / 25.17 / 0).
+- Trust (`incomeRatePct = 0`) ⇒ gains untaxed.
+
+Winner = larger after-tax corpus, per actor. The **interest shield makes the loan win by a
+wide margin for deductible high-rate actors (company, LLP, business) and not at all for
+salaried/presumptive** — that spread across actors IS the headline insight.
+
+## Inputs (added)
+- **Actor multi-select** (checkboxes, mirroring calc-1's `ScenarioSelector`): pick which of the
+  9 actors to compare. Default: salaried + self-employed + company checked.
+- Existing shared inputs unchanged (price, down%, loan rate, tenure, asset class, return, slab).
+
+## Outputs (changed)
+- **Per-actor ranked comparison** (like calc-1's rank list): one row per selected applicable
+  actor — verdict (loan/cash) + ₹ delta + break-even — sorted so the reader SEES which actors
+  the loan wins for. `ctc` (not applicable) renders a muted "employer owns it — no cash-vs-loan
+  choice" row.
+- Keep the single-actor detail (corpus chart + year table) for the currently-focused actor.
+
+## Tests / DoD (added)
+- Per-actor engine tests: salaried (no shield) == v1 result; company/LLP (shield) → loan delta
+  strictly greater than salaried's; trust → gains untaxed; equity gain-tax == 12.5% regardless
+  of actor; debt/FD gain-tax scales with incomeRatePct.
+- Plausibility: deductible high-rate actor's loan delta > non-deductible actor's, same inputs.
+- Component test: N selected actors → N verdict rows; ctc shows the not-applicable row.
+
+---
+
+# v3 — FINAL (approved from mockup G, 2026-07-04) — BUILD THIS
+
+Supersedes v1/v2 for the build. Visual spec = `docs/calc-3-cash-loan/mockup-G-final.html` (port its
+exact layout/CSS). Math spec below.
+
+## The decision
+"I need ₹L for a purchase. Pay cash (use my ₹L), or take a ₹L loan and keep my ₹L invested?"
+Purpose-agnostic — only the **loan amount** matters, not the asset. Compared for TWO buyers side by side.
+
+## Inputs (global, §1)
+- **loanAmount** ₹ (the money in question; default 25,00,000) — replaces price+down.
+- loanRatePct (default 9), tenureYears (default 5), expectedReturnPct (default 10), assetClass {equity|debt|fd}.
+
+## Actors (exactly 5 — vehicle-specific ones removed; each = {interestDeductible, incomeRatePct})
+| id | Actor | interestDeductible | incomeRatePct |
+|----|-------|--------------------|---------------|
+| sal | Salaried — personal | false | slabPct (editable, default 30) |
+| se | Self-employed / HUF | true | slabPct (editable, default 30) |
+| llp | Partnership / LLP | true | 30 (auto) |
+| co | Company (Pvt Ltd) | true | 25.17 (auto) |
+| trust | Trust / NGO (exempt) | false | 0 (auto) |
+
+`incomeRatePct` = the rate on the interest shield AND on debt/FD gains. Slab actors take the user's
+editable slab; fixed-rate actors use their entity rate. A buyer's slab input lives IN its column.
+
+## Model (per actor; both paths deploy the same money, own the same asset → asset cancels)
+- **EMI** = emi(loanAmount, loanRatePct, months).  months = tenureYears×12.
+- **CASH path:** pay ₹L cash; invest the EMI as a monthly SIP. `corpusCashGross = fvSip(EMI, g, months)`,
+  `contributedCash = EMI×months`.
+- **LOAN path:** take the ₹L loan (pay EMI); keep ₹L invested as a lump.
+  `corpusLoanGross = fvLump(loanAmount, g, months) + interestShield`.
+  **interestShield** (only if `interestDeductible`, else 0): for each year y=1..tenure, the interest paid
+  that year × `incomeRatePct` is refunded at year-end and reinvested for the remaining (tenure−y) years at g.
+  `contributedLoan = loanAmount + Σ(yearly interest × incomeRatePct)`.
+- **Gain tax** (both paths, on gross−contributed): **equity → 12.5% LTCG for EVERY actor** (₹1.25L exempt once);
+  **debt/FD → incomeRatePct**; trust (incomeRatePct 0) ⇒ untaxed.
+- **Winner** (per actor) = larger after-tax corpus; delta = loanNet − cashNet.
+- **breakEvenReturn(actor)** = the g at which cashNet==loanNet (bisection). For a non-deductible actor it sits
+  just above the loan rate; the shield pulls it well below for deductible actors — THAT spread is the value.
+
+## Engine API (extend `src/lib/cash-vs-loan.ts`)
+- `CASH_LOAN_ACTORS` (the 5), `resolveActor(id, slabPct)` → {interestDeductible, incomeRatePct, name}.
+- `computeCashVsLoan(inputs, actor)` → per-path gross/net corpus, tax, EMI, interest, shield, delta, winner, break-even.
+- `compareTwo(inputs, actorAId, actorBId, slabs)` → the two ActorResults for the 4-column grid.
+- Keep finite-guards + rate clamps. Add per-derivation fields so the UI tooltips show the math
+  (e.g. `emi`, `totalInterest`, `interestShield`, corpus build-up parts).
+
+## UI (port mockup G exactly)
+§1 loan inputs · §2 two buyer <select>s, **A≠B mutually exclusive** (5 actors), per-buyer slab shown in
+its column · §3 4-column grid ([A cash|loan][B cash|loan]) with clean cells + **hover/tap tooltips** carrying
+the derivation · §4 grouped who-wins **bar chart** + company **why-waterfall** (SVG, computed from the engine)
+· §5 bottom-line summary. Reuse `format.ts`; self-contained component (calc-2 pattern); NO math in the component.
+
+## Tests / DoD
+- Engine: salaried (no shield) cash vs loan; company shield > 0 and loan-delta > salaried's at same inputs;
+  equity gain-tax==12.5% for every actor; debt/FD scales with incomeRatePct; trust untaxed; break-even
+  ordering (deductible actor's break-even < non-deductible's); the verdict FLIPS at ~10% (salaried→cash,
+  company→loan). Plausibility bounds + finite guards.
+- Component: 2 buyers → 4 columns; A≠B enforced; tooltip content matches engine; winner highlight correct.
+- `npm test` + `npm run build` green; drive the live UI at 390/1280.

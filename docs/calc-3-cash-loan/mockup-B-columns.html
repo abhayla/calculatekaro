@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Cash vs Loan — Mockup B (Columns) | CalculateKaro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+/* ============================================================
+   Cash vs Loan (calc-3) — DESIGN REFERENCE mockup B.
+   Side-by-side COLUMN layout: each buyer is a column, rows are
+   the comparison lines (loan, EMI, shield, corpuses, verdict,
+   delta, break-even) — Zerodha / Levels.fyi data-dense table.
+   Same design language as Mockup A: Inter · light theme · ONE
+   cobalt accent (#2f5fe0) · soft per-buyer viz · no neon/
+   gradients · thin 1px dividers · tabular numbers.
+   Self-contained: all CSS inline, no build, no JS math.
+   ============================================================ */
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#0f1729; --ink-soft:#48526a; --ink-faint:#8a93a8;
+  --line:#edeff4; --line2:#e2e5ee; --line3:#f2f4f8;
+  --accent:#2f5fe0; --accent-ink:#1f47b8; --accent-soft:#eaf0ff;
+  --win:#1f9d63; --win-soft:#e8f6ee; --win-line:#bfe6cf;
+  --warn:#b9791a; --warn-soft:#fdf5e6;
+  --na:#9aa2b4;
+  --a-llp:#2e9e6b; --a-se:#2f9ea0; --a-hire:#3f92cf; --a-co:#2f5fe0;
+  --a-dealer:#6c6ce0; --a-trust:#c98a2b; --a-sal:#e07a6b; --a-driver:#a878c8;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  --radius:14px; --radius-sm:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.5;padding:22px}
+.num{font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+.shell{max-width:1120px;margin:0 auto}
+
+/* ---------- top nav ---------- */
+.cknav{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px 20px;margin-bottom:16px;position:relative}
+.cklogo{font-size:18px;font-weight:800;letter-spacing:-.03em;color:var(--ink);background:none;border:0;font-family:var(--sans);cursor:pointer}
+.cklogo b{color:var(--accent)}
+.ckmenu-btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent-soft);color:var(--accent-ink);
+  font-weight:700;font-size:13px;padding:8px 14px;border-radius:9px;border:1px solid #dbe6ff;cursor:pointer;font-family:var(--sans)}
+.ckctx{margin-left:auto;color:var(--ink-soft);font-size:12.5px;font-weight:600}
+.ckmega{position:absolute;top:58px;left:110px;z-index:40;background:#fff;border:1px solid var(--line2);
+  border-radius:13px;box-shadow:0 18px 45px rgba(20,30,60,.13);padding:14px;display:grid;
+  grid-template-columns:repeat(3,180px);gap:2px 16px}
+.ckmega .grp{grid-column:1/-1;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--ink-faint);font-weight:800;padding:6px 8px 2px}
+.ckmega button{display:block;width:100%;text-align:left;padding:8px 10px;border:0;background:none;border-radius:8px;
+  font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;font-family:var(--sans)}
+.ckmega button:hover{background:var(--bg)}
+.ckmega button.on{color:var(--accent);font-weight:800}
+.ckmega button.soon{color:var(--ink-faint);font-weight:500;cursor:default}
+.ckmega .tag{font-size:9.5px;font-weight:800;padding:1px 7px;border-radius:999px;margin-left:6px}
+.ckmega .tag.live{background:var(--win-soft);color:var(--win)}
+.ckmega .tag.soon{background:#f0f1f6;color:var(--ink-faint)}
+
+/* ---------- breadcrumb + header ---------- */
+.crumb{font-size:12.5px;color:var(--ink-faint);font-weight:600;margin:2px 2px 10px}
+.crumb b{color:var(--ink-soft);font-weight:700}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 22px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:23px;flex:0 0 auto}
+.brand h1{font-size:20px;font-weight:800;letter-spacing:-.4px}
+.brand p{font-size:12.5px;color:var(--ink-soft);font-weight:500;margin-top:2px}
+.live{display:inline-flex;align-items:center;gap:7px;background:var(--win-soft);color:var(--win);font-weight:700;
+  font-size:12px;padding:6px 13px;border-radius:999px;border:1px solid var(--win-line)}
+.live .dot{width:8px;height:8px;border-radius:50%;background:var(--win)}
+.intro{font-size:13px;color:var(--ink-soft);font-weight:500;line-height:1.6;margin:2px 2px 16px}
+.intro b{color:var(--ink)}
+
+/* ---------- section head ---------- */
+.sec-head{display:flex;align-items:center;gap:11px;margin:22px 2px 11px}
+.sec-num{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;color:#fff;font-size:13px;
+  font-weight:800;background:var(--accent);flex:0 0 auto}
+.sec-head h2{font-size:16.5px;font-weight:800;letter-spacing:-.3px}
+.sec-head p{font-size:12px;color:var(--ink-faint);font-weight:600;margin-top:1px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.pad{padding:20px 22px}
+
+/* ---------- inputs ---------- */
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--ink-soft);margin-bottom:6px}
+.field label .hint{color:var(--ink-faint);font-weight:600}
+.input-wrap{display:flex;align-items:center;gap:8px;background:#f8f9fc;border:1.5px solid var(--line2);
+  border-radius:var(--radius-sm);padding:11px 14px}
+.input-wrap.focus{border-color:var(--accent);background:#fff;box-shadow:0 0 0 4px rgba(47,95,224,.10)}
+.input-wrap .sym{color:var(--ink-faint);font-weight:700;font-size:15px}
+.input-wrap input{border:0;background:transparent;outline:none;width:100%;font-size:18px;font-weight:800;
+  color:var(--ink);font-family:var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.input-wrap .suffix{color:var(--ink-faint);font-weight:700;font-size:12px;white-space:nowrap}
+.hero-field .input-wrap{padding:14px 16px}
+.hero-field .input-wrap input{font-size:24px}
+.grid-in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;align-items:end}
+.grid-in3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:14px;align-items:end}
+.smallnote{font-size:11.5px;color:var(--ink-faint);font-weight:600;margin-top:8px}
+.smallnote b{color:var(--accent-ink)}
+.seg{display:inline-flex;border:1.5px solid var(--line2);border-radius:var(--radius-sm);overflow:hidden;background:#f8f9fc}
+.seg button{border:0;background:transparent;padding:10px 16px;font:inherit;font-size:12.5px;font-weight:700;
+  color:var(--ink-soft);cursor:pointer;font-family:var(--sans);border-right:1.5px solid var(--line2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+
+/* ---------- buyer chip strip (which columns) ---------- */
+.chipstrip{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chipstrip .cs-lbl{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--ink-faint);margin-right:4px}
+.bchip{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line2);border-radius:999px;
+  padding:6px 12px;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;background:#fff}
+.bchip .sw{width:10px;height:10px;border-radius:3px;background:var(--dot,var(--na))}
+.bchip.on{border-color:var(--accent);background:#fafcff;color:var(--ink)}
+.bchip.off{opacity:.65}
+.bchip.na{opacity:.55;cursor:not-allowed;border-style:dashed}
+.bchip .x{color:var(--ink-faint);font-weight:800;font-size:13px;margin-left:2px}
+
+/* ---------- comparison table (Zerodha-dense) ---------- */
+.table-scroll{overflow-x:auto;margin:0 -2px;padding:2px}
+table.cmp{width:100%;border-collapse:collapse;min-width:720px}
+table.cmp col.c-lbl{width:214px}
+table.cmp thead th{padding:14px 14px 12px;border-bottom:2px solid var(--line2);vertical-align:top;text-align:right;white-space:nowrap}
+table.cmp thead th.c-lbl{text-align:left}
+.cbrand{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.cbrand .nm{font-size:13px;font-weight:800;color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.cbrand .nm .sw{width:11px;height:11px;border-radius:3px;background:var(--dot)}
+.dna{display:flex;flex-direction:column;gap:3px;align-items:flex-end}
+.dna .d{font-size:9.6px;font-weight:700;color:var(--ink-soft);background:#f5f7fc;border:1px solid var(--line2);
+  border-radius:6px;padding:2px 7px;white-space:nowrap}
+.dna .d.yes{color:var(--win);background:var(--win-soft);border-color:var(--win-line)}
+.dna .d.no{color:var(--ink-faint);background:#fafbfd;border-color:var(--line)}
+th.wincol,td.wincol{background:#f4faf6}
+th.wincol{border-bottom-color:var(--win-line)}
+.winflag{font-size:9px;font-weight:900;background:var(--win);color:#fff;padding:2px 8px;border-radius:999px}
+
+table.cmp tbody td{padding:11px 14px;border-bottom:1px solid var(--line);text-align:right;font-size:13.5px;
+  font-weight:700;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+table.cmp tbody td.c-lbl{text-align:left;font-size:12.5px;font-weight:700;color:var(--ink-soft)}
+table.cmp tbody td.c-lbl small{display:block;font-size:10.5px;font-weight:500;color:var(--ink-faint);margin-top:2px}
+table.cmp tbody tr:hover td{background:#fafbff}
+table.cmp tbody tr:hover td.wincol{background:#eef7f1}
+table.cmp tbody tr.grp td{background:#fafbfe;font-size:10px;text-transform:uppercase;letter-spacing:.6px;
+  color:var(--ink-faint);font-weight:800;padding:7px 14px;text-align:left;border-bottom:1px solid var(--line)}
+.dash{color:var(--ink-faint);font-weight:600}
+.pos{color:var(--win);font-weight:900}
+.muted-cell{color:var(--ink-faint);font-weight:600}
+
+/* editable-looking override cells */
+.ov{display:inline-flex;align-items:center;gap:3px;background:#f8f9fc;border:1.5px solid var(--line2);
+  border-radius:8px;padding:3px 8px;font-size:12.5px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.ov .u{color:var(--ink-faint);font-weight:700;font-size:11px}
+.ov.foc{border-color:var(--accent);background:#fff;box-shadow:0 0 0 3px rgba(47,95,224,.09)}
+
+/* verdict + delta rows */
+.vbadge{display:inline-block;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:800}
+.vbadge.loan{background:var(--win-soft);color:var(--win);border:1px solid var(--win-line)}
+.vbadge.cash{background:var(--warn-soft);color:var(--warn);border:1px solid #f0dcaf}
+table.cmp tbody tr.delta td{font-size:16px;font-weight:900;padding-top:13px;padding-bottom:13px;border-bottom:2px solid var(--line2)}
+table.cmp tbody tr.delta td.c-lbl{font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+table.cmp tbody tr.delta td .bey{display:block;font-size:10.5px;font-weight:600;color:var(--ink-faint);margin-top:3px}
+
+/* mini corpus bar row (cash vs loan stacked compare) */
+.minibar{display:flex;flex-direction:column;gap:5px;align-items:stretch;min-width:120px}
+.mb-row{display:flex;align-items:center;gap:6px}
+.mb-row .k{font-size:9.5px;font-weight:700;color:var(--ink-faint);width:30px;text-align:left;flex:0 0 auto}
+.mb-track{flex:1;height:9px;background:#eef0f6;border-radius:999px;overflow:hidden}
+.mb-fill{height:100%;border-radius:999px}
+.mb-fill.cash{background:#8b93bd}
+.mb-fill.loan{background:var(--dot)}
+
+/* insight + footer */
+.callout{font-size:12.5px;color:var(--ink-soft);font-weight:600;background:var(--win-soft);border:1px solid var(--win-line);
+  border-radius:12px;padding:13px 15px;margin-top:16px;line-height:1.6}
+.callout b{color:var(--win)}
+.callout .em{color:var(--ink)}
+.scrollhint{font-size:11px;color:var(--ink-faint);font-weight:600;margin:10px 2px 0;display:none}
+.foot{text-align:center;padding:22px 16px 8px;font-size:11.5px;color:var(--ink-faint);font-weight:600;line-height:1.6}
+.foot b{color:var(--ink-soft)}
+
+/* ---------- responsive ---------- */
+@media(max-width:920px){
+  .grid-in{grid-template-columns:1fr 1fr}
+  .grid-in .hero-field{grid-column:1/-1}
+  .grid-in3{grid-template-columns:1fr}
+  .scrollhint{display:block}
+}
+@media(max-width:620px){
+  body{padding:13px}
+  .ckmega{left:14px;grid-template-columns:repeat(2,150px)}
+  .grid-in{grid-template-columns:1fr}
+  .brand h1{font-size:18px}
+  /* pin the label column so buyer columns scroll under it */
+  table.cmp thead th.c-lbl,table.cmp tbody td.c-lbl{position:sticky;left:0;z-index:2;background:#fff}
+  table.cmp tbody tr:hover td.c-lbl{background:#fafbff}
+  table.cmp tbody tr.grp td.c-lbl{background:#fafbfe}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <!-- top nav -->
+  <nav class="cknav" aria-label="Primary">
+    <button class="cklogo">Calculate<b>Karo</b></button>
+    <button class="ckmenu-btn" aria-expanded="true">Calculators ▾</button>
+    <span class="ckctx">India · FY 2025-26</span>
+    <div class="ckmega" role="menu" aria-label="Calculators">
+      <div class="grp">Vehicle &amp; finance</div>
+      <button class="on" role="menuitem">Cash vs Loan <span class="tag live">LIVE</span></button>
+      <button role="menuitem">Car Buy (TCO)</button>
+      <button role="menuitem">Salary &amp; Tax</button>
+      <div class="grp">Coming soon</div>
+      <button class="soon" role="menuitem">Home Loan <span class="tag soon">SOON</span></button>
+      <button class="soon" role="menuitem">SIP &amp; Goal <span class="tag soon">SOON</span></button>
+      <button class="soon" role="menuitem">Rent vs Buy <span class="tag soon">SOON</span></button>
+    </div>
+  </nav>
+
+  <nav class="crumb"><button style="background:none;border:0;color:inherit;font:inherit;cursor:pointer">Calculators</button> › <b>Cash vs Loan</b></nav>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">💸</div>
+      <div>
+        <h1>Cash vs Loan</h1>
+        <p>Compare buyers side by side · India FY 2025-26</p>
+      </div>
+    </div>
+    <span class="live"><span class="dot" aria-hidden="true"></span> Live</span>
+  </header>
+
+  <p class="intro">Same ₹25L loan, one screen — <b>every buyer as a column</b>. Read down a column for one buyer's full picture, or read across a row to see how the interest tax-shield swings the verdict. <b>Business buyers top the table;</b> the salaried barely benefit.</p>
+
+  <!-- 1. INPUTS -->
+  <div class="sec-head"><span class="sec-num">1</span>
+    <div><h2>Your loan</h2><p>Global defaults — override any of them per-buyer in the table below.</p></div></div>
+  <section class="card pad" aria-label="Your loan">
+    <div class="grid-in">
+      <div class="field hero-field">
+        <label>Loan amount <span class="hint">= cash kept invested</span></label>
+        <div class="input-wrap focus"><span class="sym">₹</span><input class="num" value="25,00,000" aria-label="Loan amount" /><span class="suffix">borrowed</span></div>
+      </div>
+      <div class="field">
+        <label>Loan rate</label>
+        <div class="input-wrap"><input class="num" value="9" aria-label="Loan rate" /><span class="suffix">% p.a.</span></div>
+      </div>
+      <div class="field">
+        <label>Tenure</label>
+        <div class="input-wrap"><input class="num" value="5" aria-label="Tenure" /><span class="suffix">years</span></div>
+      </div>
+    </div>
+    <div class="grid-in3">
+      <div class="field">
+        <label>Where the cash is invested</label>
+        <div class="seg" role="group" aria-label="Asset class">
+          <button aria-pressed="true">Equity</button>
+          <button aria-pressed="false">Debt</button>
+          <button aria-pressed="false">FD</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Expected return</label>
+        <div class="input-wrap"><input class="num" value="12" aria-label="Expected return" /><span class="suffix">% p.a.</span></div>
+      </div>
+      <div class="field">
+        <label>Your income-tax slab</label>
+        <div class="input-wrap"><input class="num" value="30" aria-label="Income tax slab" /><span class="suffix">%</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COLUMNS -->
+  <div class="sec-head"><span class="sec-num">2</span>
+    <div><h2>Buyers to compare (columns)</h2><p>Pick 2–4 buyers to place side by side. Tax treatment is derived automatically.</p></div></div>
+  <section class="card pad" aria-label="Buyers to compare">
+    <div class="chipstrip">
+      <span class="cs-lbl">Columns</span>
+      <span class="bchip on" style="--dot:var(--a-llp)"><span class="sw"></span>Partnership / LLP <span class="x">×</span></span>
+      <span class="bchip on" style="--dot:var(--a-co)"><span class="sw"></span>Company (Pvt Ltd) <span class="x">×</span></span>
+      <span class="bchip on" style="--dot:var(--a-sal)"><span class="sw"></span>Salaried — personal <span class="x">×</span></span>
+      <span class="bchip on" style="--dot:var(--a-driver)"><span class="sw"></span>Owner-driver (44AE) <span class="x">×</span></span>
+      <span class="bchip off" style="--dot:var(--a-se)"><span class="sw"></span>+ Self-employed / HUF</span>
+      <span class="bchip off" style="--dot:var(--a-hire)"><span class="sw"></span>+ Hire / transport</span>
+      <span class="bchip off" style="--dot:var(--a-dealer)"><span class="sw"></span>+ Car dealer</span>
+      <span class="bchip off" style="--dot:var(--a-trust)"><span class="sw"></span>+ Trust / NGO</span>
+      <span class="bchip na"><span class="sw"></span>Salaried — CTC · N/A</span>
+    </div>
+  </section>
+
+  <!-- 3. SIDE-BY-SIDE TABLE -->
+  <div class="sec-head"><span class="sec-num">3</span>
+    <div><h2>Side-by-side comparison</h2><p>Read across a row to see the spread; the winning column is highlighted.</p></div></div>
+  <section class="card pad" aria-label="Side-by-side comparison">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Buyer comparison table (scrollable)">
+      <table class="cmp">
+        <colgroup><col class="c-lbl" /><col /><col /><col /><col /></colgroup>
+        <thead>
+          <tr>
+            <th class="c-lbl">Buyer →</th>
+            <th class="wincol" style="--dot:var(--a-llp)">
+              <div class="cbrand"><span class="nm"><span class="sw"></span>Partnership / LLP</span>
+                <span class="winflag">WINS BIGGEST</span>
+                <div class="dna"><span class="d yes">interest deductible</span><span class="d">income 30%</span><span class="d">equity LTCG 12.5%</span></div></div></th>
+            <th style="--dot:var(--a-co)">
+              <div class="cbrand"><span class="nm"><span class="sw"></span>Company (Pvt Ltd)</span>
+                <div class="dna"><span class="d yes">interest deductible</span><span class="d">income 25.17%</span><span class="d">equity LTCG 12.5%</span></div></div></th>
+            <th style="--dot:var(--a-sal)">
+              <div class="cbrand"><span class="nm"><span class="sw"></span>Salaried — personal</span>
+                <div class="dna"><span class="d no">no interest set-off</span><span class="d">slab 30%</span><span class="d">equity LTCG 12.5%</span></div></div></th>
+            <th style="--dot:var(--a-driver)">
+              <div class="cbrand"><span class="nm"><span class="sw"></span>Owner-driver (44AE)</span>
+                <div class="dna"><span class="d no">no interest set-off</span><span class="d">presumptive</span><span class="d">equity LTCG 12.5%</span></div></div></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="grp"><td colspan="5">Loan &amp; inputs (editable per buyer)</td></tr>
+          <tr>
+            <td class="c-lbl">Loan amount</td>
+            <td class="wincol"><span class="ov num">₹25,00,000</span></td>
+            <td><span class="ov num">₹25,00,000</span></td>
+            <td><span class="ov num">₹25,00,000</span></td>
+            <td><span class="ov num">₹25,00,000</span></td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Loan rate <small>reducing balance</small></td>
+            <td class="wincol"><span class="ov num">9.0<span class="u">%</span></span></td>
+            <td><span class="ov num">9.0<span class="u">%</span></span></td>
+            <td><span class="ov num">9.0<span class="u">%</span></span></td>
+            <td><span class="ov num foc">10.5<span class="u">%</span></span></td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Expected return</td>
+            <td class="wincol"><span class="ov num">12<span class="u">%</span></span></td>
+            <td><span class="ov num">12<span class="u">%</span></span></td>
+            <td><span class="ov num">12<span class="u">%</span></span></td>
+            <td><span class="ov num">12<span class="u">%</span></span></td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Tax rate <small>derived, not typed</small></td>
+            <td class="wincol num">30%</td>
+            <td class="num">25.17%</td>
+            <td class="num">30% <small class="muted-cell">slab</small></td>
+            <td class="num muted-cell">presumptive</td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Loan mechanics</td></tr>
+          <tr>
+            <td class="c-lbl">EMI</td>
+            <td class="wincol num">₹51,895<small class="muted-cell" style="font-weight:600">/mo</small></td>
+            <td class="num">₹51,895<small class="muted-cell" style="font-weight:600">/mo</small></td>
+            <td class="num">₹51,895<small class="muted-cell" style="font-weight:600">/mo</small></td>
+            <td class="num">₹53,742<small class="muted-cell" style="font-weight:600">/mo</small></td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Total interest paid</td>
+            <td class="wincol num">₹6.14L</td>
+            <td class="num">₹6.14L</td>
+            <td class="num">₹6.14L</td>
+            <td class="num">₹7.25L</td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Interest tax-shield <small>reinvested, after-tax</small></td>
+            <td class="wincol pos">+₹2.03L</td>
+            <td class="pos">+₹1.70L</td>
+            <td><span class="dash">— none</span></td>
+            <td><span class="dash">— none</span></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">After-tax corpus after 5 years</td></tr>
+          <tr>
+            <td class="c-lbl">Cash path <small>invest the EMI as a SIP</small></td>
+            <td class="wincol num">₹41.51L</td>
+            <td class="num">₹41.51L</td>
+            <td class="num">₹41.51L</td>
+            <td class="num">₹42.98L</td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Loan path <small>invest the ₹25L lump</small></td>
+            <td class="wincol num">₹44.75L</td>
+            <td class="num">₹44.42L</td>
+            <td class="num">₹42.72L</td>
+            <td class="num">₹44.19L</td>
+          </tr>
+          <tr>
+            <td class="c-lbl">Cash vs loan corpus</td>
+            <td class="wincol"><div class="minibar" style="--dot:var(--a-llp)">
+              <div class="mb-row"><span class="k">cash</span><div class="mb-track"><div class="mb-fill cash" style="width:93%"></div></div></div>
+              <div class="mb-row"><span class="k">loan</span><div class="mb-track"><div class="mb-fill loan" style="width:100%"></div></div></div></div></td>
+            <td><div class="minibar" style="--dot:var(--a-co)">
+              <div class="mb-row"><span class="k">cash</span><div class="mb-track"><div class="mb-fill cash" style="width:93%"></div></div></div>
+              <div class="mb-row"><span class="k">loan</span><div class="mb-track"><div class="mb-fill loan" style="width:100%"></div></div></div></div></td>
+            <td><div class="minibar" style="--dot:var(--a-sal)">
+              <div class="mb-row"><span class="k">cash</span><div class="mb-track"><div class="mb-fill cash" style="width:97%"></div></div></div>
+              <div class="mb-row"><span class="k">loan</span><div class="mb-track"><div class="mb-fill loan" style="width:100%"></div></div></div></div></td>
+            <td><div class="minibar" style="--dot:var(--a-driver)">
+              <div class="mb-row"><span class="k">cash</span><div class="mb-track"><div class="mb-fill cash" style="width:97%"></div></div></div>
+              <div class="mb-row"><span class="k">loan</span><div class="mb-track"><div class="mb-fill loan" style="width:100%"></div></div></div></div></td>
+          </tr>
+
+          <tr class="grp"><td colspan="5">Verdict</td></tr>
+          <tr>
+            <td class="c-lbl">Recommendation</td>
+            <td class="wincol"><span class="vbadge loan">Take the loan</span></td>
+            <td><span class="vbadge loan">Take the loan</span></td>
+            <td><span class="vbadge loan">Take the loan</span></td>
+            <td><span class="vbadge loan">Take the loan</span></td>
+          </tr>
+          <tr class="delta">
+            <td class="c-lbl">Loan wins by</td>
+            <td class="wincol"><span class="pos">+₹3.24L</span><span class="bey">break-even 6.7%</span></td>
+            <td><span class="pos">+₹2.91L</span><span class="bey">break-even 7.2%</span></td>
+            <td><span class="pos">+₹1.21L</span><span class="bey">break-even 8.4%</span></td>
+            <td><span class="pos">+₹1.21L</span><span class="bey">break-even 8.4%</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="scrollhint">↔ Scroll the table sideways to see every buyer column.</p>
+
+    <div class="callout"><span class="em">Read the bottom row across:</span> the loan wins for everyone here, but a <b>deductible business buyer banks ~2.7×</b> the salaried buyer's gain (+₹3.24L vs +₹1.21L). The difference is entirely the <b>interest tax-shield</b> — the ₹6.14L of interest returns ~30% (LLP) or ~25% (company) as tax saved, reinvested for the tenure. Salaried &amp; owner-driver get <b>no set-off</b>, so their loan only wins on the lump's head-start. Note the owner-driver column carries a higher <b>10.5%</b> risk-tier loan rate (an editable per-buyer override), which trims its edge.</div>
+  </section>
+
+  <footer class="foot">🔒 <b>Planning-grade estimates for India FY 2025-26.</b> Opportunity-cost model only (no home-loan tax breaks, prepayment, or inflation). <b>Not tax advice</b> — verify with a CA before deciding.</footer>
+
+</div>
+</body>
+</html>

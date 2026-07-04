@@ -37,3 +37,25 @@ After committing UI changes, either (a) redeploy and smoke-check prod, or (b) st
 fixed. When a user re-reports an already-fixed issue, suspect a stale deploy FIRST and check
 prod build vs branch before re-touching code. (Ties to supervisor-verification.md + the G3
 deploy gate in DEPLOY.md.)
+
+## 2026-07-04 — Missed the ACTOR dimension on calc-3 (Cash vs Loan)
+
+**Mistake:** Built & shipped calc-3 modeling a single tax-blind investor. Dropped the
+actor axis — the core value proposition of this app (calc-1 proves it): the SAME
+cash-vs-loan decision yields DIFFERENT answers per actor because loan-interest
+deductibility and the applicable tax rate differ (salaried: interest usually NOT
+deductible; business/self-employed & company: interest deductible against income, so
+the effective loan cost drops sharply; company uses the corporate rate ~25.17%).
+
+**Root cause:** Anchored to a "generic single-person opportunity-cost" frame at the
+FIRST design question, then grilled narrowly WITHIN that frame (asset class, SIP timing)
+instead of first enumerating the ACTORS × COMPONENTS × LIFECYCLE space. Skipped the
+mandated BA-discovery completeness audit (engineering-roles.md PM mandate +
+ba-discovery-checklist.md). Got G1 design approval on INCOMPLETE discovery → gap baked in.
+
+**Rule (apply every time):** For ANY comparison/decision calculator in this app, the
+ACTOR dimension is presumed core — run full-space actor discovery (who faces this
+decision, how does each one's tax treatment differ) BEFORE proposing a design, and
+reason in the actors×components×lifecycle MATRIX, never as a single scalar case. A
+single-actor calculator in a multi-actor app is an incompleteness bug, not a v1 scope cut.
+Grill the user on the actor set first; state actor tax facts as researched assumptions.
