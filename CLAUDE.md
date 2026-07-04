@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 **CalculateKaro** (`calculatekaro.in`) — a website of India personal-finance calculators.
-Two are live today (see `src/lib/calculators.ts`; the rest are seeded as "soon"):
+Three are live today (see `src/lib/calculators.ts`; the rest are seeded as "soon"):
 - **Calc #1 = Car Buy Calculator** (`view: "car"`): a net-after-tax Total-Cost-of-Ownership
   (TCO) comparator showing how the real cost of the *same* car differs by buyer type
   (salaried, self-employed, company, hire/transport, …) × financing mode (loan / cash /
@@ -14,6 +14,12 @@ Two are live today (see `src/lib/calculators.ts`; the rest are seeded as "soon")
   vs employer-borne, computes tax under old vs new regime, and solves the tax-optimal
   allocation. Engine `src/lib/ctc-tax.ts`; UI `src/components/CtcCalculator.tsx`; styles
   `src/styles/ctc.css`; SSOT `docs/calc-2-ctc/VALUE-AND-USE-CASES.md`.
+- **Calc #3 = Cash vs Loan** (`view: "cash-loan"`): asset-agnostic opportunity-cost tool —
+  pay cash vs take a loan and invest the freed cash. Fair same-outlay model (cash invests
+  the EMI as a SIP; loan invests the freed lump), asset-class-derived return + gain-tax,
+  headline verdict + ₹ delta + break-even. Engine `src/lib/cash-vs-loan.ts`; UI
+  `src/components/CashLoanCalculator.tsx`; styles `src/styles/cash-loan.css`; SSOT
+  `docs/calc-3-cash-loan/DESIGN.md`.
 
 More calculators (home loan, SIP, …) plug into the same shell.
 
@@ -32,7 +38,7 @@ Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes
 - **Derivation** — `src/lib/derive.ts`: `deriveGstPct` (56th-GST-Council 2025 regime: EV 5%, small 18%, else 40%) — GST is **always derived**, never typed. `roadTaxRefPct(state)` returns a per-state **reference** the UI uses to *pre-fill* road tax %, which then stays an editable input; `onRoadPrice(...)` computes the on-road total.
 - **Car input model** — `src/lib/car-selection.ts`: the car is entered as **generic specs** (fuel + engine cc + length in mm) via `CarSpecs.tsx` — state-agnostic, no Brand→Model→Variant catalogue. `deriveInputsFromCar(sel)` bridges the specs to engine `Inputs` (currently just the GST band). (The old `car-models.ts` variant catalogue was removed.)
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
-- **Shell + UI** — `src/App.tsx` is a thin 3-way view router (`"home"` grid ↔ `"car"` ↔ `"salary"`) with NO router lib — just a `view` state matching the `calculators.ts` id. Each calculator owns its own state: `CarCalculator.tsx` (calc-1) and `CtcCalculator.tsx` (calc-2). Calc-1 components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarSpecs`, `InputPanel`, `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/calculators.ts` is the catalogue powering nav + home grid (add a calculator = one entry + a view).
+- **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid ↔ `"car"` ↔ `"salary"` ↔ `"cash-loan"`) with NO router lib — just a `view` state matching the `calculators.ts` id. Each calculator owns its own state: `CarCalculator.tsx` (calc-1), `CtcCalculator.tsx` (calc-2), `CashLoanCalculator.tsx` (calc-3). Calc-1 components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarSpecs`, `InputPanel`, `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/calculators.ts` is the catalogue powering nav + home grid (add a calculator = one entry + a view).
 - **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
 - **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (calc-1 overlay: shell, top layout, collapsible sections; intentional cascade winner) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
 
@@ -80,7 +86,7 @@ Known gotchas:
 
 ## Patterns We DON'T Use
 
-- We don't use a router — view switching is a plain `view` state in `App.tsx` (`home` ↔ `car` ↔ `salary`). Add a real router only when deep-linkable URLs are actually needed.
+- We don't use a router — view switching is a plain `view` state in `App.tsx` (`home` ↔ `car` ↔ `salary` ↔ `cash-loan`). Add a real router only when deep-linkable URLs are actually needed.
 - We don't put financial math in components — all of it lives in `src/lib/` (pure, unit-tested). Components only render.
 - We don't ask the user for GST band / road-tax % — they are derived from the car + state.
 - We don't ship a backend or external paid car-data API — the user enters generic car specs (fuel/cc/length) in `CarSpecs.tsx`; GST + a road-tax reference derive from those. (There is no car-variant catalogue; `car-models.ts` was removed.)
