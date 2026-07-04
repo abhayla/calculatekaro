@@ -1,39 +1,39 @@
 /**
- * Cash-vs-Loan engine (opportunity-cost, India FY2025-26).
+ * Cash-vs-Loan engine — v3 FINAL (opportunity-cost, India FY2025-26).
  *
- * Pure calculation core for calculator #3. For a large purchase it races the two
- * ways the SAME total money can be deployed while ending up owning the SAME asset:
+ * The decision: "I need ₹L for a purchase. Pay cash (use my ₹L), or take a ₹L
+ * loan and keep my ₹L invested?" Purpose-agnostic — only the LOAN AMOUNT matters,
+ * not the asset. Both paths deploy the same total money and end up owning the same
+ * asset, so the asset value cancels and the winner is whichever after-tax
+ * investment corpus is larger:
  *
- *  - CASH path:  buy outright (₹0 EMI), then invest the EMI-sized amount monthly
- *                as a SIP for the tenure.
- *  - LOAN path:  pay the down-payment, invest the freed lump (price − down) at t0,
- *                and pay EMIs (nothing extra to invest).
+ *  - CASH path:  pay ₹L cash (₹0 EMI), invest the EMI-sized amount monthly as a SIP.
+ *  - LOAN path:  take the ₹L loan (pay EMI), keep the ₹L invested as a lump; a
+ *                deductible actor additionally reinvests its yearly interest tax-shield.
  *
- * The asset value cancels, so the winner is whichever after-tax investment corpus
- * is larger. No React, no I/O — mirrors the pure-function + typed-interface
- * convention of car-finance.ts / ctc-tax.ts. Planning-grade, not tax advice.
+ * Compared for TWO buyers side by side — the same decision has a different answer
+ * per buyer because loan-interest deductibility and the applicable tax rate differ.
+ * No React, no I/O — pure functions + typed interfaces (mirrors car-finance.ts /
+ * ctc-tax.ts). Planning-grade, not tax advice.
  *
- * Tax/return facts are the FY2025-26 figures from docs/calc-3-cash-loan/DESIGN.md.
+ * Tax/return facts are the FY2025-26 figures from docs/calc-3-cash-loan/DESIGN.md
+ * (§"v3 — FINAL"), the canonical design SSOT.
  */
 
 export type AssetClass = "equity" | "debt" | "fd";
 
 export interface Inputs {
-  /** Optional purchase label — cosmetic/context only, never used in math. */
-  label: string;
-  /** The purchase amount (₹). */
-  price: number;
-  /** Down-payment as a % of price (0–100). */
-  downPct: number;
+  /** The money in question (₹) — the loan taken / the cash kept invested. */
+  loanAmount: number;
   /** Loan interest rate (% p.a., reducing balance). */
   loanRatePct: number;
   /** Loan/investment horizon in years (floored to ≥1). */
   tenureYears: number;
-  /** Asset class the freed cash is invested in — derives default return + gain-tax. */
-  assetClass: AssetClass;
   /** Expected investment return (% p.a., editable override of the class default). */
   expectedReturnPct: number;
-  /** Income-tax slab % — drives the gain-tax on Debt/FD. */
+  /** Asset class the cash is invested in — derives default return + gain-tax treatment. */
+  assetClass: AssetClass;
+  /** Income-tax slab % — the rate slab-based actors (salaried, self-employed) resolve to. */
   slabPct: number;
 }
 
@@ -45,116 +45,111 @@ export const EQUITY_LTCG_PCT = 12.5;
 export const EQUITY_EXEMPT = 125_000;
 
 export const DEFAULT_INPUTS: Inputs = {
-  label: "",
-  price: 2_000_000,
-  downPct: 20,
+  loanAmount: 2_500_000,
   loanRatePct: 9,
   tenureYears: 5,
+  expectedReturnPct: 10,
   assetClass: "equity",
-  expectedReturnPct: 12,
   slabPct: 30,
 };
 
 /**
- * A cash-vs-loan actor reduced to the two levers that change THIS decision
- * (DESIGN §"v2 — Actor dimension"):
+ * A cash-vs-loan actor reduced to the two levers that change THIS decision:
  *  - `interestDeductible` — can the actor set the loan interest off against income?
- *    If so, the loan path earns a yearly **interest tax shield** (see computeCashVsLoan).
- *  - `incomeRatePct` — the rate that applies to (a) the interest shield refund and
+ *    If so, the loan path earns a yearly interest tax shield (see computeCashVsLoan).
+ *  - `incomeRatePct` — the rate that applies to (a) the interest-shield refund and
  *    (b) Debt/FD investment gains. Equity gains are ALWAYS taxed at 12.5% LTCG
  *    regardless of the actor (asset-based, not actor-based).
- *  - `applicable` — false for the CTC actor (the employer owns and runs the car, so
- *    the individual has no personal cash-vs-loan choice to model).
  */
 export interface ActorTax {
   id: string;
   name: string;
   interestDeductible: boolean;
   incomeRatePct: number;
-  applicable: boolean;
 }
 
 /**
  * Static per-actor definition. Slab-based actors carry `rate: "slab"` and resolve
- * to the user's `slabPct` at compute time; fixed-rate entities carry a number.
+ * to the user's per-buyer slab at compute time; fixed-rate entities carry a number.
  */
-interface ActorTaxDef {
+export interface ActorTaxDef {
   id: string;
   name: string;
   interestDeductible: boolean;
   rate: number | "slab";
-  applicable: boolean;
 }
 
 /**
- * The 9 India actors from calc-1 `ACTORS`, reduced to the cash-vs-loan levers.
- * Index 0 (salaried) is the engine default and reproduces the v1 result exactly
- * (no interest shield, gains at the user's slab / equity LTCG).
+ * The 5 income-tax actors that actually differ on this decision (DESIGN v3).
+ * Vehicle-specific actors (car dealer, hire/transport, owner-driver) and the CTC
+ * N/A row are gone — this calculator is asset-agnostic. Index 0 (salaried) is the
+ * engine default (no interest shield).
  */
 export const CASH_LOAN_ACTORS: ActorTaxDef[] = [
-  { id: "sal", name: "Salaried — personal", interestDeductible: false, rate: "slab", applicable: true },
-  { id: "ctc", name: "Salaried — employer / CTC", interestDeductible: false, rate: "slab", applicable: false },
-  { id: "se", name: "Self-employed / HUF", interestDeductible: true, rate: "slab", applicable: true },
-  { id: "llp", name: "Partnership / LLP", interestDeductible: true, rate: 30, applicable: true },
-  { id: "co", name: "Company (Pvt Ltd)", interestDeductible: true, rate: 25.17, applicable: true },
-  { id: "hire", name: "Hire / transport", interestDeductible: true, rate: 30, applicable: true },
-  { id: "driver", name: "Owner-driver (44AE)", interestDeductible: false, rate: "slab", applicable: true },
-  { id: "trust", name: "Trust / NGO (exempt)", interestDeductible: false, rate: 0, applicable: true },
-  { id: "dealer", name: "Car dealer (inventory)", interestDeductible: true, rate: 25.17, applicable: true },
+  { id: "sal", name: "Salaried — personal", interestDeductible: false, rate: "slab" },
+  { id: "se", name: "Self-employed / HUF", interestDeductible: true, rate: "slab" },
+  { id: "llp", name: "Partnership / LLP", interestDeductible: true, rate: 30 },
+  { id: "co", name: "Company (Pvt Ltd)", interestDeductible: true, rate: 25.17 },
+  { id: "trust", name: "Trust / NGO (exempt)", interestDeductible: false, rate: 0 },
 ];
 
-/** Resolve an actor definition for a slab %: slab-based → user's slab, fixed → entity rate. */
-export function resolveActor(def: ActorTaxDef, slabPct: number): ActorTax {
+/** Resolve an actor id for a slab %: slab-based → the buyer's slab, fixed → entity rate. */
+export function resolveActor(id: string, slabPct: number): ActorTax {
+  const def = CASH_LOAN_ACTORS.find((a) => a.id === id) ?? CASH_LOAN_ACTORS[0];
   return {
     id: def.id,
     name: def.name,
     interestDeductible: def.interestDeductible,
-    incomeRatePct: def.rate === "slab" ? slabPct : def.rate,
-    applicable: def.applicable,
+    incomeRatePct: def.rate === "slab" ? Math.max(0, slabPct) : def.rate,
   };
 }
 
-/** The default actor for a given input set — salaried, which reproduces the v1 math. */
+/** The default actor (salaried) for a given input set. */
 export function defaultCashLoanActor(inp: Inputs): ActorTax {
-  return resolveActor(CASH_LOAN_ACTORS[0], inp.slabPct);
+  return resolveActor("sal", inp.slabPct);
 }
 
-/** Result of a full cash-vs-loan comparison on one input set. */
+/** Result of a full cash-vs-loan comparison for one input set + actor. */
 export interface CashVsLoanResult {
+  /** Actor whose levers produced this result. */
+  actorId: string;
   months: number;
-  /** Effective tenure in years after flooring to ≥1 (the horizon the report shows). */
+  /** Effective tenure in years after flooring to ≥1. */
   tenureYears: number;
-  /** Down-payment amount (₹) = price × downPct, clamped to [0, price]. */
-  down: number;
-  /** Loan principal (₹) = price − down = the lump the loan path invests. */
-  loanPrincipal: number;
+  /** The loan amount (₹) = the lump the loan path keeps invested. */
+  loanAmount: number;
   /** Monthly EMI (₹). */
   emi: number;
   /** Total interest paid over the tenure (₹). */
   totalInterest: number;
-  /** Gross (pre-tax) corpus of each path (₹). */
-  corpusCashGross: number;
-  corpusLoanGross: number;
-  /** Gain-tax charged on each path's gains (₹). */
-  taxCash: number;
-  taxLoan: number;
-  /** After-tax corpus of each path (₹). */
-  corpusCashNet: number;
-  corpusLoanNet: number;
-  /** Total contributions into each path (₹) — for the gain calculation/reporting. */
+  /** The actor's income-tax rate applied to the shield refund + Debt/FD gains (%). */
+  incomeRatePct: number;
+  interestDeductible: boolean;
+
+  /** CASH path — invests the EMI-sized amount monthly as a SIP. */
   contributedCash: number;
+  corpusCashGross: number;
+  taxCash: number;
+  corpusCashNet: number;
+
+  /** LOAN path — keeps the ₹L invested as a lump (+ shield for a deductible actor). */
   contributedLoan: number;
-  /** Actor whose levers produced this result (id) — for per-actor reporting. */
-  actorId: string;
-  /**
-   * The extra corpus the LOAN path earns from the interest tax shield (₹), grown to
-   * the horizon. 0 for a non-deductible actor (salaried, presumptive, trust).
-   */
-  interestShieldCorpus: number;
+  corpusLoanGross: number;
+  taxLoan: number;
+  corpusLoanNet: number;
+
+  /** Interest tax-shield derivation. */
+  shieldRefundTotal: number; // Σ (yearly interest × incomeRatePct), un-grown (₹)
+  interestShieldCorpus: number; // the shield refunds grown to the horizon (₹)
+
+  /** The loan path WITHOUT the shield (freed-lump only) — for the waterfall bridge. */
+  corpusLoanNoShieldGross: number;
+  corpusLoanNoShieldNet: number;
+
   /** Loan after-tax corpus − cash after-tax corpus (₹). Positive ⇒ loan wins. */
   deltaAfterTax: number;
-  /** deltaAfterTax as a % of price (0 when price is 0). Signed like the delta. */
-  deltaPctOfPrice: number;
+  /** deltaAfterTax as a % of the loan amount (0 when loanAmount is 0). Signed. */
+  deltaPctOfLoan: number;
   /** Whichever after-tax corpus is larger (ties resolve to cash). */
   winner: "cash" | "loan";
 }
@@ -208,30 +203,30 @@ export function deriveReturnDefault(assetClass: AssetClass): number {
   return RETURN_DEFAULT[assetClass];
 }
 
-/** Headline marginal gain-tax rate (%) for an asset class (equity LTCG vs slab). */
-export function gainTaxPct(assetClass: AssetClass, slabPct: number): number {
-  return assetClass === "equity" ? EQUITY_LTCG_PCT : slabPct;
+/** Headline marginal gain-tax rate (%) for an asset class (equity LTCG vs the rate). */
+export function gainTaxPct(assetClass: AssetClass, ratePct: number): number {
+  return assetClass === "equity" ? EQUITY_LTCG_PCT : ratePct;
 }
 
 /**
  * Gain-tax (₹) on a total gain for an asset class.
  *  - Equity: LTCG 12.5% on gains ABOVE the ₹1.25L exemption (applied once at exit —
- *    the documented v1 simplification in DESIGN §4).
- *  - Debt / FD: taxed at the user's slab %.
+ *    the documented v1 simplification), for EVERY actor (asset-based, not actor-rate).
+ *  - Debt / FD: taxed at the actor's income rate (`ratePct`).
  * A non-positive gain is never taxed.
  */
-export function gainTax(gain: number, assetClass: AssetClass, slabPct: number): number {
+export function gainTax(gain: number, assetClass: AssetClass, ratePct: number): number {
   if (gain <= 0) return 0;
   if (assetClass === "equity") {
     const taxable = Math.max(0, gain - EQUITY_EXEMPT);
     return finite(taxable * (EQUITY_LTCG_PCT / 100));
   }
-  return finite(gain * (slabPct / 100));
+  return finite(gain * (ratePct / 100));
 }
 
-/** After-tax corpus + contribution for a gross corpus (helper, keeps compute DRY). */
-function netCorpus(gross: number, contributed: number, assetClass: AssetClass, slabPct: number) {
-  const tax = gainTax(gross - contributed, assetClass, slabPct);
+/** After-tax corpus + charged tax for a gross corpus (helper, keeps compute DRY). */
+function netCorpus(gross: number, contributed: number, assetClass: AssetClass, ratePct: number) {
+  const tax = gainTax(gross - contributed, assetClass, ratePct);
   return { net: finite(gross - tax), tax };
 }
 
@@ -255,18 +250,18 @@ export function yearlyInterest(principal: number, ratePct: number, months: numbe
 }
 
 /**
- * The interest tax shield corpus + its own contributed principal, accumulated
+ * The interest tax-shield corpus + its own contributed principal, accumulated
  * through year `throughYear`. For each loan year `y`, the refund
  * `interest[y] × incomeRatePct` is credited at that year-end and grown at the
- * expected return for the remaining `(throughYear − y)` years. The refunds are
- * a contribution (Σ refund), their growth is a gain.
+ * expected return for the remaining `(throughYear − y)` years. The refunds are a
+ * contribution (Σ refund); their growth is a gain.
  */
-function interestShield(
+export function interestShield(
   yInterest: number[],
   incomeRatePct: number,
   returnPct: number,
   throughYear: number,
-) {
+): { corpus: number; contributed: number } {
   let corpus = 0;
   let contributed = 0;
   for (let y = 1; y <= throughYear; y++) {
@@ -278,12 +273,11 @@ function interestShield(
 }
 
 /**
- * Compute the full cash-vs-loan comparison for one input set.
+ * Compute the full cash-vs-loan comparison for one input set + actor.
  *
  * Both paths deploy the same total money and own the same asset, so the winner is
  * the larger after-tax investment corpus. All derived numbers are guarded finite
- * (no NaN/Infinity) and every quantity is clamped to a sane domain (downPct 0–100,
- * tenure ≥1, principal ≥0) per DESIGN §2 edge/guard rules.
+ * (no NaN/Infinity) and every rate is clamped to a sane domain (DESIGN §2).
  */
 export function computeCashVsLoan(
   inp: Inputs,
@@ -291,112 +285,71 @@ export function computeCashVsLoan(
 ): CashVsLoanResult {
   const tenureYears = Math.max(1, Math.round(inp.tenureYears));
   const months = tenureYears * 12;
-  const price = Math.max(0, inp.price);
-  const downPct = Math.min(100, Math.max(0, inp.downPct));
+  const loanAmount = Math.max(0, inp.loanAmount);
   const loanRatePct = clampPct(inp.loanRatePct);
   const returnPct = clampPct(inp.expectedReturnPct);
-  const down = price * (downPct / 100);
-  const loanPrincipal = Math.max(0, price - down);
   // The actor's income rate drives the shield refund AND Debt/FD gain-tax; equity
   // gain-tax is always 12.5% regardless of actor (handled in gainTax).
   const incomeRatePct = clampPct(actor.incomeRatePct);
 
-  const emiAmt = emi(loanPrincipal, loanRatePct, months);
-  const totalInterest = Math.max(0, emiAmt * months - loanPrincipal);
+  const emiAmt = emi(loanAmount, loanRatePct, months);
+  const totalInterest = Math.max(0, emiAmt * months - loanAmount);
 
   // CASH path: no EMI, invests the EMI-sized amount monthly (SIP). No loan ⇒ no shield.
   const contributedCash = emiAmt * months;
   const corpusCashGross = fvSip(emiAmt, returnPct, months);
   const cash = netCorpus(corpusCashGross, contributedCash, inp.assetClass, incomeRatePct);
 
-  // LOAN path: invests the freed lump (price − down) at t0, pays EMIs, and — only for a
-  // deductible actor — reinvests the yearly interest-tax-shield refund.
+  // LOAN path, freed-lump only (no shield) — also the bridge start for the waterfall.
+  const corpusLoanNoShieldGross = fvLump(loanAmount, returnPct, months);
+  const noShield = netCorpus(corpusLoanNoShieldGross, loanAmount, inp.assetClass, incomeRatePct);
+
+  // Interest tax shield — only for a deductible actor.
   const shield = actor.interestDeductible
-    ? interestShield(yearlyInterest(loanPrincipal, loanRatePct, months), incomeRatePct, returnPct, tenureYears)
+    ? interestShield(yearlyInterest(loanAmount, loanRatePct, months), incomeRatePct, returnPct, tenureYears)
     : { corpus: 0, contributed: 0 };
-  const contributedLoan = loanPrincipal + shield.contributed;
-  const corpusLoanGross = fvLump(loanPrincipal, returnPct, months) + shield.corpus;
+  const contributedLoan = loanAmount + shield.contributed;
+  const corpusLoanGross = corpusLoanNoShieldGross + shield.corpus;
   const loan = netCorpus(corpusLoanGross, contributedLoan, inp.assetClass, incomeRatePct);
 
   const deltaAfterTax = finite(loan.net - cash.net);
-  const deltaPctOfPrice = price > 0 ? finite((deltaAfterTax / price) * 100) : 0;
+  const deltaPctOfLoan = loanAmount > 0 ? finite((deltaAfterTax / loanAmount) * 100) : 0;
   const winner: "cash" | "loan" = deltaAfterTax > 0 ? "loan" : "cash";
 
   return {
+    actorId: actor.id,
     months,
     tenureYears,
-    down: finite(down),
-    loanPrincipal: finite(loanPrincipal),
+    loanAmount: finite(loanAmount),
     emi: finite(emiAmt),
     totalInterest: finite(totalInterest),
-    corpusCashGross: finite(corpusCashGross),
-    corpusLoanGross: finite(corpusLoanGross),
-    taxCash: finite(cash.tax),
-    taxLoan: finite(loan.tax),
-    corpusCashNet: finite(cash.net),
-    corpusLoanNet: finite(loan.net),
+    incomeRatePct,
+    interestDeductible: actor.interestDeductible,
     contributedCash: finite(contributedCash),
+    corpusCashGross: finite(corpusCashGross),
+    taxCash: finite(cash.tax),
+    corpusCashNet: finite(cash.net),
     contributedLoan: finite(contributedLoan),
-    actorId: actor.id,
+    corpusLoanGross: finite(corpusLoanGross),
+    taxLoan: finite(loan.tax),
+    corpusLoanNet: finite(loan.net),
+    shieldRefundTotal: finite(shield.contributed),
     interestShieldCorpus: finite(shield.corpus),
+    corpusLoanNoShieldGross: finite(corpusLoanNoShieldGross),
+    corpusLoanNoShieldNet: finite(noShield.net),
     deltaAfterTax,
-    deltaPctOfPrice,
+    deltaPctOfLoan,
     winner,
   };
 }
 
-/** One row of the corpus-over-time chart/table: after-tax corpus of each path at year y. */
-export interface CorpusYear {
-  year: number;
-  cash: number;
-  loan: number;
-  /** loan − cash after-tax corpus at this year (running delta). */
-  delta: number;
-}
-
-/**
- * After-tax corpus of each path at the end of each year 1..tenure, for the chart
- * and year-by-year table. The EMI is fixed at the full-tenure amount; each year
- * grows the SIP (cash) and the lump (loan) to that point and applies gain-tax on
- * the gain so-far — consistent with the headline (which is the final year).
- */
-export function corpusByYear(
-  inp: Inputs,
-  actor: ActorTax = defaultCashLoanActor(inp),
-): CorpusYear[] {
-  const tenure = Math.max(1, Math.round(inp.tenureYears));
-  const totalMonths = tenure * 12;
-  const price = Math.max(0, inp.price);
-  const downPct = Math.min(100, Math.max(0, inp.downPct));
-  const loanPrincipal = Math.max(0, price - price * (downPct / 100));
-  const returnPct = clampPct(inp.expectedReturnPct);
-  const incomeRatePct = clampPct(actor.incomeRatePct);
-  const emiAmt = emi(loanPrincipal, clampPct(inp.loanRatePct), totalMonths);
-  const yInterest = actor.interestDeductible
-    ? yearlyInterest(loanPrincipal, clampPct(inp.loanRatePct), totalMonths)
-    : [];
-
-  const rows: CorpusYear[] = [];
-  for (let y = 1; y <= tenure; y++) {
-    const m = y * 12;
-    const cashGross = fvSip(emiAmt, returnPct, m);
-    const cash = netCorpus(cashGross, emiAmt * m, inp.assetClass, incomeRatePct).net;
-    const shield = actor.interestDeductible
-      ? interestShield(yInterest, incomeRatePct, returnPct, y)
-      : { corpus: 0, contributed: 0 };
-    const loanGross = fvLump(loanPrincipal, returnPct, m) + shield.corpus;
-    const loan = netCorpus(loanGross, loanPrincipal + shield.contributed, inp.assetClass, incomeRatePct).net;
-    rows.push({ year: y, cash: finite(cash), loan: finite(loan), delta: finite(loan - cash) });
-  }
-  return rows;
-}
-
 /**
  * Expected-return %, solved numerically, at which the two paths tie (the standout
- * "break-even" insight). At 0% return cash always wins (delta < 0); at a high
- * return the loan's lump-sum head start wins (delta > 0), so a root exists in
- * (0, 100) — found by bisection. Returns NaN if no sign change (e.g. 100% down,
- * where both paths are degenerate and the delta never changes sign).
+ * "break-even" insight). At 0% return the SIP of the EMI beats the smaller lump so
+ * cash wins (delta < 0); at a high return the lump's head start wins (delta > 0),
+ * so a root exists in (0, 100) — found by bisection. For a deductible actor the
+ * shield pulls the break-even well below the loan rate; for a non-deductible one it
+ * sits just above it — that spread across buyers is the whole value of the tool.
  */
 export function breakEvenReturn(
   inp: Inputs,
@@ -408,9 +361,7 @@ export function breakEvenReturn(
   const flo = f(lo);
   const fhi = f(hi);
   if (!Number.isFinite(flo) || !Number.isFinite(fhi)) return NaN;
-  // Degenerate case (e.g. 100% down): the delta is 0 for every return, so there
-  // is no real break-even. Return NaN rather than a misleading 0%.
-  if (flo === 0 && fhi === 0) return NaN;
+  if (flo === 0 && fhi === 0) return NaN; // degenerate: delta never changes sign
   if (flo === 0) return 0;
   if (fhi === 0) return 100;
   if (flo > 0 === fhi > 0) return NaN; // no sign change → no break-even in range
@@ -423,41 +374,31 @@ export function breakEvenReturn(
   return (lo + hi) / 2;
 }
 
-/** One actor's row in the per-actor ranked comparison. `result`/`breakEven` are
- *  null/NaN for a non-applicable actor (CTC — no personal cash-vs-loan choice). */
-export interface ActorComparison {
+/** One buyer's full outcome for the 4-column grid + charts. */
+export interface ActorResult {
   actor: ActorTax;
-  applicable: boolean;
-  result: CashVsLoanResult | null;
+  slabPct: number;
+  result: CashVsLoanResult;
   breakEven: number;
 }
 
 /**
- * Compute the cash-vs-loan outcome for each of `actorIds`, sorted for display:
- * applicable actors first, ranked by after-tax delta descending (the actors the
- * loan wins for, biggest lead first), then non-applicable actors last. The order
- * of `actorIds` does not matter — the ranking is by outcome.
+ * Compute both buyers for the side-by-side comparison. Each buyer carries its OWN
+ * slab (a slab-based actor resolves to it; a fixed-rate entity ignores it), so
+ * `compareTwo(inp, "sal", "co", 30, 30)` races a salaried buyer at 30% against a
+ * company at its auto 25.17%. The caller enforces A ≠ B in the UI.
  */
-export function compareActors(inp: Inputs, actorIds: readonly string[]): ActorComparison[] {
-  const rows: ActorComparison[] = [];
-  for (const id of actorIds) {
-    const def = CASH_LOAN_ACTORS.find((a) => a.id === id);
-    if (!def) continue;
-    const actor = resolveActor(def, inp.slabPct);
-    if (!actor.applicable) {
-      rows.push({ actor, applicable: false, result: null, breakEven: NaN });
-      continue;
-    }
-    rows.push({
-      actor,
-      applicable: true,
-      result: computeCashVsLoan(inp, actor),
-      breakEven: breakEvenReturn(inp, actor),
-    });
-  }
-  return rows.sort((a, b) => {
-    if (a.applicable !== b.applicable) return a.applicable ? -1 : 1;
-    if (!a.applicable || !b.applicable) return 0;
-    return b.result!.deltaAfterTax - a.result!.deltaAfterTax;
-  });
+export function compareTwo(
+  inp: Inputs,
+  actorAId: string,
+  actorBId: string,
+  slabA: number,
+  slabB: number,
+): { a: ActorResult; b: ActorResult } {
+  const build = (id: string, slab: number): ActorResult => {
+    const actor = resolveActor(id, slab);
+    const inputs: Inputs = { ...inp, slabPct: slab };
+    return { actor, slabPct: slab, result: computeCashVsLoan(inputs, actor), breakEven: breakEvenReturn(inputs, actor) };
+  };
+  return { a: build(actorAId, slabA), b: build(actorBId, slabB) };
 }

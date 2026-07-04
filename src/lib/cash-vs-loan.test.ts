@@ -7,11 +7,11 @@ import {
   gainTaxPct,
   deriveReturnDefault,
   computeCashVsLoan,
-  corpusByYear,
   breakEvenReturn,
   yearlyInterest,
+  interestShield,
   resolveActor,
-  compareActors,
+  compareTwo,
   CASH_LOAN_ACTORS,
   DEFAULT_INPUTS,
   RETURN_DEFAULT,
@@ -20,14 +20,15 @@ import {
   type ActorTax,
 } from "./cash-vs-loan";
 
-/** Resolve one of the 9 defined actors by id for the given slab (test helper). */
+/** Resolve one of the 5 actors by id for the given slab (test helper). */
 function actor(id: string, slabPct = DEFAULT_INPUTS.slabPct): ActorTax {
-  const def = CASH_LOAN_ACTORS.find((a) => a.id === id);
-  if (!def) throw new Error(`no actor ${id}`);
-  return resolveActor(def, slabPct);
+  return resolveActor(id, slabPct);
 }
 
 describe("cash-vs-loan primitives", () => {
+  it("emi: 25L @ 9% for 5y ≈ ₹51,897/mo (hand-verified, matches mockup)", () => {
+    expect(emi(2_500_000, 9, 60)).toBeCloseTo(51_897, -1);
+  });
   it("emi: 10L @ 9% for 5y ≈ 20758/mo", () => {
     expect(emi(1_000_000, 9, 60)).toBeCloseTo(20758, -1);
   });
@@ -37,8 +38,8 @@ describe("cash-vs-loan primitives", () => {
   it("emi: months floored to ≥1 (no divide-by-zero)", () => {
     expect(Number.isFinite(emi(1_000_000, 9, 0))).toBe(true);
   });
-  it("fvLump: 10L @ 12% for 5y ≈ 18.17L", () => {
-    expect(fvLump(1_000_000, 12, 60)).toBeCloseTo(1_816_697, -2);
+  it("fvLump: 25L @ 10% for 5y (monthly compounding) ≈ ₹41.13L (hand-verified)", () => {
+    expect(fvLump(2_500_000, 10, 60)).toBeCloseTo(4_113_272, -2);
   });
   it("fvLump: 0% return → lump unchanged", () => {
     expect(fvLump(500_000, 0, 60)).toBeCloseTo(500_000, 5);
@@ -54,7 +55,7 @@ describe("gain-tax derivation (DESIGN §4)", () => {
     expect(deriveReturnDefault("debt")).toBe(RETURN_DEFAULT.debt);
     expect(deriveReturnDefault("fd")).toBe(RETURN_DEFAULT.fd);
   });
-  it("gainTaxPct: equity = 12.5%, debt/fd = slab", () => {
+  it("gainTaxPct: equity = 12.5%, debt/fd = rate", () => {
     expect(gainTaxPct("equity", 30)).toBe(12.5);
     expect(gainTaxPct("debt", 30)).toBe(30);
     expect(gainTaxPct("fd", 20)).toBe(20);
@@ -65,7 +66,7 @@ describe("gain-tax derivation (DESIGN §4)", () => {
   it("equity: only the gain above the exemption is taxed at 12.5%", () => {
     expect(gainTax(EQUITY_EXEMPT + 100_000, "equity", 30)).toBeCloseTo(12_500, 5);
   });
-  it("debt/fd: whole gain taxed at slab", () => {
+  it("debt/fd: whole gain taxed at the actor's rate", () => {
     expect(gainTax(100_000, "debt", 30)).toBeCloseTo(30_000, 5);
     expect(gainTax(100_000, "fd", 20)).toBeCloseTo(20_000, 5);
   });
@@ -75,8 +76,29 @@ describe("gain-tax derivation (DESIGN §4)", () => {
   });
 });
 
-describe("computeCashVsLoan — plausibility bounds (DESIGN §8)", () => {
-  it("default path: winner is decided and every output is finite & sane", () => {
+describe("the 5 v3 actors", () => {
+  it("are exactly sal, se, llp, co, trust", () => {
+    expect(CASH_LOAN_ACTORS.map((a) => a.id)).toEqual(["sal", "se", "llp", "co", "trust"]);
+  });
+  it("resolveActor: slab-based actors take the buyer's slab; fixed-rate use their entity rate", () => {
+    expect(actor("sal", 30).incomeRatePct).toBe(30);
+    expect(actor("sal", 20).incomeRatePct).toBe(20); // slab-based tracks the input
+    expect(actor("se", 15).incomeRatePct).toBe(15);
+    expect(actor("llp").incomeRatePct).toBe(30); // fixed, ignores slab
+    expect(actor("co").incomeRatePct).toBe(25.17);
+    expect(actor("trust").incomeRatePct).toBe(0);
+  });
+  it("only se/llp/co are interest-deductible; sal & trust are not", () => {
+    expect(actor("sal").interestDeductible).toBe(false);
+    expect(actor("trust").interestDeductible).toBe(false);
+    expect(actor("se").interestDeductible).toBe(true);
+    expect(actor("llp").interestDeductible).toBe(true);
+    expect(actor("co").interestDeductible).toBe(true);
+  });
+});
+
+describe("computeCashVsLoan — plausibility & finite guards (DESIGN §8)", () => {
+  it("default path: winner decided and every output finite & sane", () => {
     const r = computeCashVsLoan(DEFAULT_INPUTS);
     expect(["cash", "loan"]).toContain(r.winner);
     for (const v of [
@@ -87,44 +109,37 @@ describe("computeCashVsLoan — plausibility bounds (DESIGN §8)", () => {
       r.deltaAfterTax,
       r.taxCash,
       r.taxLoan,
+      r.interestShieldCorpus,
+      r.corpusLoanNoShieldNet,
     ]) {
       expect(Number.isFinite(v)).toBe(true);
     }
-    // No path can end below zero corpus; interest is non-negative.
     expect(r.corpusCashNet).toBeGreaterThan(0);
     expect(r.corpusLoanNet).toBeGreaterThan(0);
     expect(r.totalInterest).toBeGreaterThan(0);
-    // Delta is a modest slice of the price, not an absurd multiple.
-    expect(Math.abs(r.deltaAfterTax) / DEFAULT_INPUTS.price).toBeLessThan(1);
+    // Delta is a modest slice of the loan amount, not an absurd multiple.
+    expect(Math.abs(r.deltaAfterTax) / DEFAULT_INPUTS.loanAmount).toBeLessThan(1);
   });
 
   it("return >> rate → loan wins (positive delta)", () => {
     const r = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: 20, loanRatePct: 9 });
     expect(r.winner).toBe("loan");
     expect(r.deltaAfterTax).toBeGreaterThan(0);
-    expect(Number.isFinite(r.deltaAfterTax)).toBe(true);
   });
 
-  it("return = 0 → cash wins (loan pays interest for nothing)", () => {
+  it("return = 0 → cash wins (the SIP of the EMI beats the smaller lump)", () => {
     const r = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: 0 });
     expect(r.winner).toBe("cash");
     expect(r.deltaAfterTax).toBeLessThan(0);
   });
 
-  it("down = 100% → both paths degenerate, delta ≈ 0", () => {
-    const r = computeCashVsLoan({ ...DEFAULT_INPUTS, downPct: 100 });
-    expect(r.loanPrincipal).toBe(0);
-    expect(r.emi).toBe(0);
-    expect(Math.abs(r.deltaAfterTax)).toBeLessThan(1);
-  });
-
-  it("deltaPctOfPrice equals delta / price × 100, and is 0 at price 0", () => {
+  it("deltaPctOfLoan equals delta / loanAmount × 100, and is 0 at loanAmount 0", () => {
     const r = computeCashVsLoan(DEFAULT_INPUTS);
-    expect(r.deltaPctOfPrice).toBeCloseTo((r.deltaAfterTax / DEFAULT_INPUTS.price) * 100, 6);
-    expect(computeCashVsLoan({ ...DEFAULT_INPUTS, price: 0 }).deltaPctOfPrice).toBe(0);
+    expect(r.deltaPctOfLoan).toBeCloseTo((r.deltaAfterTax / DEFAULT_INPUTS.loanAmount) * 100, 6);
+    expect(computeCashVsLoan({ ...DEFAULT_INPUTS, loanAmount: 0 }).deltaPctOfLoan).toBe(0);
   });
 
-  it("result.tenureYears floors a zero/fractional tenure to ≥1", () => {
+  it("tenureYears floors a zero/fractional tenure to ≥1", () => {
     expect(computeCashVsLoan({ ...DEFAULT_INPUTS, tenureYears: 0 }).tenureYears).toBe(1);
     expect(computeCashVsLoan({ ...DEFAULT_INPUTS, tenureYears: 7 }).tenureYears).toBe(7);
   });
@@ -136,45 +151,6 @@ describe("computeCashVsLoan — plausibility bounds (DESIGN §8)", () => {
   });
 });
 
-describe("corpusByYear", () => {
-  it("returns one finite row per year up to the tenure", () => {
-    const rows = corpusByYear(DEFAULT_INPUTS);
-    expect(rows).toHaveLength(DEFAULT_INPUTS.tenureYears);
-    expect(rows[rows.length - 1].year).toBe(DEFAULT_INPUTS.tenureYears);
-    for (const row of rows) {
-      expect(Number.isFinite(row.cash)).toBe(true);
-      expect(Number.isFinite(row.loan)).toBe(true);
-      expect(row.delta).toBeCloseTo(row.loan - row.cash, 3);
-    }
-  });
-  it("final-year rows agree with the headline after-tax corpuses", () => {
-    const r = computeCashVsLoan(DEFAULT_INPUTS);
-    const last = corpusByYear(DEFAULT_INPUTS).at(-1)!;
-    expect(last.cash).toBeCloseTo(r.corpusCashNet, 2);
-    expect(last.loan).toBeCloseTo(r.corpusLoanNet, 2);
-  });
-});
-
-describe("breakEvenReturn (DESIGN §5)", () => {
-  it("sits strictly between 0 and 100 and ties the two paths there", () => {
-    const be = breakEvenReturn(DEFAULT_INPUTS);
-    expect(be).toBeGreaterThan(0);
-    expect(be).toBeLessThan(100);
-    const atBe = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: be });
-    expect(Math.abs(atBe.deltaAfterTax) / DEFAULT_INPUTS.price).toBeLessThan(0.01);
-  });
-  it("returns NaN for the degenerate 100%-down case (no real break-even)", () => {
-    expect(Number.isNaN(breakEvenReturn({ ...DEFAULT_INPUTS, downPct: 100 }))).toBe(true);
-  });
-  it("roughly tracks the loan rate for a tax-symmetric asset (debt)", () => {
-    // With flat slab-rate tax applied to both paths, the tie is near the loan rate.
-    const inp: Inputs = { ...DEFAULT_INPUTS, assetClass: "debt", loanRatePct: 10, slabPct: 30 };
-    const be = breakEvenReturn(inp);
-    expect(be).toBeGreaterThan(6);
-    expect(be).toBeLessThan(14);
-  });
-});
-
 describe("output-plausibility clamps (rate/return bounded to [0,100])", () => {
   it("clamps an absurd expected return to 100% — result stays finite and matches the clamp", () => {
     const absurd = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: 999 });
@@ -182,69 +158,49 @@ describe("output-plausibility clamps (rate/return bounded to [0,100])", () => {
     expect(Number.isFinite(absurd.deltaAfterTax)).toBe(true);
     expect(absurd.corpusLoanNet).toBeCloseTo(clamped.corpusLoanNet, 2);
   });
-  it("clamps a negative loan rate to 0% (EMI = principal / months)", () => {
+  it("clamps a negative loan rate to 0% (EMI = loanAmount / months, no interest)", () => {
     const neg = computeCashVsLoan({ ...DEFAULT_INPUTS, loanRatePct: -5 });
-    expect(neg.emi).toBeCloseTo(neg.loanPrincipal / neg.months, 2);
+    expect(neg.emi).toBeCloseTo(neg.loanAmount / neg.months, 2);
     expect(neg.totalInterest).toBeCloseTo(0, 2);
   });
 });
 
-describe("actor model (DESIGN §v2 — Actor dimension)", () => {
-  it("resolveActor: slab-based actors take the user's slab; fixed-rate use their entity rate", () => {
-    expect(actor("sal", 30).incomeRatePct).toBe(30);
-    expect(actor("sal", 20).incomeRatePct).toBe(20); // slab-based tracks the input
-    expect(actor("co").incomeRatePct).toBe(25.17); // fixed corp rate ignores slab
-    expect(actor("llp").incomeRatePct).toBe(30);
-    expect(actor("trust").incomeRatePct).toBe(0);
-  });
-
-  it("the 9 calc-1 actors are all present; only CTC is not applicable", () => {
-    const ids = CASH_LOAN_ACTORS.map((a) => a.id);
-    expect(ids).toEqual(["sal", "ctc", "se", "llp", "co", "hire", "driver", "trust", "dealer"]);
-    expect(CASH_LOAN_ACTORS.find((a) => a.id === "ctc")!.applicable).toBe(false);
-    expect(CASH_LOAN_ACTORS.filter((a) => !a.applicable)).toHaveLength(1);
-  });
-
-  it("salaried actor == v1 default (no actor passed) — backward compatible", () => {
-    const v1 = computeCashVsLoan(DEFAULT_INPUTS);
+describe("actor model — the interest tax shield is the whole story (DESIGN v3)", () => {
+  it("salaried gets NO shield (non-deductible)", () => {
     const sal = computeCashVsLoan(DEFAULT_INPUTS, actor("sal"));
-    expect(sal.corpusLoanNet).toBeCloseTo(v1.corpusLoanNet, 6);
-    expect(sal.corpusCashNet).toBeCloseTo(v1.corpusCashNet, 6);
-    expect(sal.deltaAfterTax).toBeCloseTo(v1.deltaAfterTax, 6);
-    expect(sal.interestShieldCorpus).toBe(0); // salaried gets no shield
+    expect(sal.interestShieldCorpus).toBe(0);
+    expect(sal.corpusLoanNet).toBeCloseTo(sal.corpusLoanNoShieldNet, 6);
   });
 
-  it("company & LLP (deductible) loan-delta is STRICTLY greater than salaried's (same inputs)", () => {
+  it("company shield > 0 AND its loan-delta is STRICTLY greater than salaried's (same inputs)", () => {
     const sal = computeCashVsLoan(DEFAULT_INPUTS, actor("sal"));
     const co = computeCashVsLoan(DEFAULT_INPUTS, actor("co"));
-    const llp = computeCashVsLoan(DEFAULT_INPUTS, actor("llp"));
     expect(co.interestShieldCorpus).toBeGreaterThan(0);
-    expect(llp.interestShieldCorpus).toBeGreaterThan(0);
     expect(co.deltaAfterTax).toBeGreaterThan(sal.deltaAfterTax);
-    expect(llp.deltaAfterTax).toBeGreaterThan(sal.deltaAfterTax);
   });
 
-  it("a deductible high-rate actor's loan delta > a non-deductible actor's (same inputs)", () => {
-    // hire (deductible, 30%) vs driver (non-deductible, slab) — identical everything else.
-    const hire = computeCashVsLoan(DEFAULT_INPUTS, actor("hire"));
-    const driver = computeCashVsLoan(DEFAULT_INPUTS, actor("driver"));
-    expect(hire.deltaAfterTax).toBeGreaterThan(driver.deltaAfterTax);
+  it("se & llp (deductible) also out-gain salaried on the loan", () => {
+    const sal = computeCashVsLoan(DEFAULT_INPUTS, actor("sal"));
+    for (const id of ["se", "llp", "co"]) {
+      const r = computeCashVsLoan(DEFAULT_INPUTS, actor(id));
+      expect(r.interestShieldCorpus).toBeGreaterThan(0);
+      expect(r.deltaAfterTax).toBeGreaterThan(sal.deltaAfterTax);
+    }
   });
 
-  it("trust (incomeRatePct 0) → Debt/FD gains are untaxed on BOTH paths", () => {
-    const inp: Inputs = { ...DEFAULT_INPUTS, assetClass: "debt" };
-    const trust = computeCashVsLoan(inp, actor("trust"));
-    expect(trust.taxCash).toBe(0);
-    expect(trust.taxLoan).toBe(0);
-    // a slab actor on the same debt inputs IS taxed — proving the 0-rate is the cause.
-    const sal = computeCashVsLoan(inp, actor("sal"));
-    expect(sal.taxCash).toBeGreaterThan(0);
+  it("THE FLIP: on defaults (₹25L, 9%, 5y, 10% equity) salaried → cash, company → loan", () => {
+    const sal = computeCashVsLoan(DEFAULT_INPUTS, actor("sal"));
+    const co = computeCashVsLoan(DEFAULT_INPUTS, actor("co"));
+    expect(sal.winner).toBe("cash");
+    expect(co.winner).toBe("loan");
+    // Salaried loses the loan by a small margin; company wins it by a bigger one.
+    expect(sal.deltaAfterTax).toBeLessThan(0);
+    expect(co.deltaAfterTax).toBeGreaterThan(0);
+    expect(co.deltaAfterTax).toBeGreaterThan(Math.abs(sal.deltaAfterTax));
   });
 
   it("equity gain-tax == 12.5% LTCG regardless of actor (asset-based, not actor-rate)", () => {
-    // Equity: the tax must NOT scale with the actor's income rate — company (25.17),
-    // LLP (30) and salaried (30) all tax equity gains at 12.5% above the ₹1.25L exempt.
-    for (const id of ["sal", "co", "llp", "trust", "hire"]) {
+    for (const id of ["sal", "se", "llp", "co", "trust"]) {
       const r = computeCashVsLoan(DEFAULT_INPUTS, actor(id));
       const gainCash = r.corpusCashGross - r.contributedCash;
       const expected = Math.max(0, gainCash - EQUITY_EXEMPT) * 0.125;
@@ -258,50 +214,78 @@ describe("actor model (DESIGN §v2 — Actor dimension)", () => {
     const llp = computeCashVsLoan(inp, actor("llp")); // 30%
     const gainCo = co.corpusCashGross - co.contributedCash;
     expect(co.taxCash).toBeCloseTo(gainCo * 0.2517, 2);
-    // higher rate ⇒ higher cash-path tax on the same asset class.
-    expect(llp.taxCash).toBeGreaterThan(co.taxCash);
+    expect(llp.taxCash).toBeGreaterThan(co.taxCash); // higher rate ⇒ higher tax
+  });
+
+  it("trust (incomeRatePct 0) → Debt/FD gains are untaxed on BOTH paths", () => {
+    const inp: Inputs = { ...DEFAULT_INPUTS, assetClass: "debt" };
+    const trust = computeCashVsLoan(inp, actor("trust"));
+    expect(trust.taxCash).toBe(0);
+    expect(trust.taxLoan).toBe(0);
+    // a slab actor on the same debt inputs IS taxed — proving the 0-rate is the cause.
+    expect(computeCashVsLoan(inp, actor("sal")).taxCash).toBeGreaterThan(0);
   });
 
   it("yearlyInterest sums to the loan's total interest and is zero at 0% rate", () => {
     const r = computeCashVsLoan(DEFAULT_INPUTS);
-    const yi = yearlyInterest(r.loanPrincipal, DEFAULT_INPUTS.loanRatePct, r.months);
+    const yi = yearlyInterest(r.loanAmount, DEFAULT_INPUTS.loanRatePct, r.months);
     expect(yi).toHaveLength(DEFAULT_INPUTS.tenureYears);
     expect(yi.reduce((a, b) => a + b, 0)).toBeCloseTo(r.totalInterest, 0);
-    expect(yearlyInterest(1_600_000, 0, 60).every((x) => x === 0)).toBe(true);
+    expect(yearlyInterest(2_500_000, 0, 60).every((x) => x === 0)).toBe(true);
   });
 
-  it("corpusByYear final row agrees with the actor's headline (shield included)", () => {
-    const co = actor("co");
-    const r = computeCashVsLoan(DEFAULT_INPUTS, co);
-    const last = corpusByYear(DEFAULT_INPUTS, co).at(-1)!;
-    expect(last.loan).toBeCloseTo(r.corpusLoanNet, 2);
-    expect(last.cash).toBeCloseTo(r.corpusCashNet, 2);
+  it("interestShield refund total = Σ(yearly interest) × rate; grows with the return", () => {
+    const yi = yearlyInterest(2_500_000, 9, 60);
+    const total = yi.reduce((a, b) => a + b, 0);
+    const s = interestShield(yi, 25.17, 10, 5);
+    expect(s.contributed).toBeCloseTo(total * 0.2517, 2);
+    expect(s.corpus).toBeGreaterThan(s.contributed); // reinvested at a positive return
   });
 });
 
-describe("compareActors (per-actor ranked comparison)", () => {
-  it("returns one row per selected actor, applicable ranked by delta desc, CTC last & not applicable", () => {
-    const rows = compareActors(DEFAULT_INPUTS, ["sal", "ctc", "se", "co"]);
-    expect(rows).toHaveLength(4);
-    // CTC sinks to the bottom and carries no result.
-    expect(rows.at(-1)!.actor.id).toBe("ctc");
-    expect(rows.at(-1)!.applicable).toBe(false);
-    expect(rows.at(-1)!.result).toBeNull();
-    // Applicable rows are sorted by after-tax delta descending.
-    const applicable = rows.filter((r) => r.applicable);
-    for (let i = 1; i < applicable.length; i++) {
-      expect(applicable[i - 1].result!.deltaAfterTax).toBeGreaterThanOrEqual(
-        applicable[i].result!.deltaAfterTax,
-      );
-    }
-    // The deductible company should out-rank the non-deductible salaried.
-    const ids = applicable.map((r) => r.actor.id);
-    expect(ids.indexOf("co")).toBeLessThan(ids.indexOf("sal"));
+describe("breakEvenReturn (DESIGN §5) — the ordering IS the value", () => {
+  it("sits strictly in (0,100) and ties the two paths there", () => {
+    const be = breakEvenReturn(DEFAULT_INPUTS, actor("sal"));
+    expect(be).toBeGreaterThan(0);
+    expect(be).toBeLessThan(100);
+    const atBe = computeCashVsLoan({ ...DEFAULT_INPUTS, expectedReturnPct: be }, actor("sal"));
+    expect(Math.abs(atBe.deltaAfterTax) / DEFAULT_INPUTS.loanAmount).toBeLessThan(0.01);
   });
 
-  it("ranking is independent of the input id order", () => {
-    const a = compareActors(DEFAULT_INPUTS, ["sal", "co", "se"]).map((r) => r.actor.id);
-    const b = compareActors(DEFAULT_INPUTS, ["se", "sal", "co"]).map((r) => r.actor.id);
-    expect(a).toEqual(b);
+  it("a deductible actor's break-even is BELOW a non-deductible actor's (shield pulls it down)", () => {
+    const beSal = breakEvenReturn(DEFAULT_INPUTS, actor("sal")); // non-deductible
+    const beCo = breakEvenReturn(DEFAULT_INPUTS, actor("co")); // deductible
+    expect(beCo).toBeLessThan(beSal);
+  });
+
+  it("on defaults the flip straddles 10%: salaried break-even above 10, company below", () => {
+    expect(breakEvenReturn(DEFAULT_INPUTS, actor("sal"))).toBeGreaterThan(10);
+    expect(breakEvenReturn(DEFAULT_INPUTS, actor("co"))).toBeLessThan(10);
+  });
+});
+
+describe("compareTwo (the 4-column grid data)", () => {
+  it("builds both buyers, each with its own slab, result and break-even", () => {
+    const { a, b } = compareTwo(DEFAULT_INPUTS, "sal", "co", 30, 30);
+    expect(a.actor.id).toBe("sal");
+    expect(b.actor.id).toBe("co");
+    expect(a.result.winner).toBe("cash");
+    expect(b.result.winner).toBe("loan");
+    expect(Number.isFinite(a.breakEven)).toBe(true);
+    expect(Number.isFinite(b.breakEven)).toBe(true);
+  });
+
+  it("a slab-based buyer's own slab drives its result (per-column slab)", () => {
+    // Two self-employed buyers at different slabs on debt: the higher slab is taxed more.
+    const inp: Inputs = { ...DEFAULT_INPUTS, assetClass: "debt" };
+    const { a, b } = compareTwo(inp, "se", "se", 30, 10);
+    expect(a.result.incomeRatePct).toBe(30);
+    expect(b.result.incomeRatePct).toBe(10);
+    expect(a.result.taxCash).toBeGreaterThan(b.result.taxCash);
+  });
+
+  it("a fixed-rate buyer (company) ignores the slab it is handed", () => {
+    const { b } = compareTwo(DEFAULT_INPUTS, "sal", "co", 30, 5);
+    expect(b.result.incomeRatePct).toBe(25.17);
   });
 });
