@@ -1,0 +1,215 @@
+// Build-time prerender — NO headless browser.
+//
+// After `vite build` emits dist/index.html (the SPA shell), this script clones
+// that shell once per route defined in src/lib/seo-routes.json (the SSOT) and
+// writes a static, crawler-ready page for each:
+//   • per-route <title>, meta description, canonical, OG/Twitter tags
+//   • per-route schema.org JSON-LD (WebApplication/WebSite + BreadcrumbList + FAQ)
+//   • a static <h1> + intro + key content injected INSIDE #root, so no-JS
+//     crawlers get real per-page HTML. React's createRoot().render() replaces
+//     #root on mount, so there is no duplicate content for JS users.
+// It also (re)generates dist/sitemap.xml from the same route list.
+//
+// Home (slug "") is written back to dist/index.html; every other route is
+// written to dist/<slug>/index.html, which nginx's `try_files $uri $uri/
+// /index.html` serves directly for that path.
+
+import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT = join(__dirname, "..");
+const DIST = join(ROOT, "dist");
+
+const data = JSON.parse(
+  await readFile(join(ROOT, "src/lib/seo-routes.json"), "utf8"),
+);
+const BASE = data.base;
+const DEFAULT_OG = data.defaultOgImage;
+const routes = data.routes;
+
+const template = await readFile(join(DIST, "index.html"), "utf8");
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const canonicalFor = (r) => (r.slug ? `${BASE}/${r.slug}` : `${BASE}/`);
+const ogImageFor = (r) => r.ogImage ?? DEFAULT_OG;
+
+// Remove the SEO tags we regenerate; leave charset/viewport/robots/author/
+// theme-color/favicon and the analytics <script> blocks untouched.
+function stripSeo(html) {
+  return html
+    .replace(/<title>[\s\S]*?<\/title>\s*/gi, "")
+    .replace(/<meta\s+name="description"[\s\S]*?>\s*/gi, "")
+    .replace(/<meta\s+name="keywords"[\s\S]*?>\s*/gi, "")
+    .replace(/<link\s+rel="canonical"[\s\S]*?>\s*/gi, "")
+    .replace(/<meta\s+property="og:[\s\S]*?>\s*/gi, "")
+    .replace(/<meta\s+name="twitter:[\s\S]*?>\s*/gi, "")
+    .replace(/<script\s+type="application\/ld\+json">[\s\S]*?<\/script>\s*/gi, "");
+}
+
+function jsonLdFor(route) {
+  const org = { "@type": "Organization", name: "CalculateKaro", url: `${BASE}/` };
+
+  if (route.view === "home") {
+    const calcRoutes = routes.filter((r) => r.view !== "home");
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "CalculateKaro",
+        url: `${BASE}/`,
+        description: route.description,
+      },
+      { "@context": "https://schema.org", ...org },
+      {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: "CalculateKaro calculators",
+        itemListElement: calcRoutes.map((r, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: r.name,
+          url: canonicalFor(r),
+        })),
+      },
+    ];
+  }
+
+  const url = canonicalFor(route);
+  const blocks = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      name: route.name,
+      url,
+      applicationCategory: route.appCategory ?? "FinanceApplication",
+      operatingSystem: "Web",
+      description: route.description,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+      publisher: { "@type": "Organization", name: "CalculateKaro" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${BASE}/` },
+        { "@type": "ListItem", position: 2, name: route.name, item: url },
+      ],
+    },
+  ];
+  if (route.faq?.length) {
+    blocks.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: route.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
+  return blocks;
+}
+
+function headFor(route) {
+  const url = canonicalFor(route);
+  const img = ogImageFor(route);
+  const t = escapeHtml(route.title);
+  const d = escapeHtml(route.description);
+  const jsonLd = JSON.stringify(jsonLdFor(route), null, 2);
+  return [
+    `<title>${t}</title>`,
+    `<meta name="description" content="${d}" />`,
+    `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:title" content="${t}" />`,
+    `<meta property="og:description" content="${d}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:site_name" content="CalculateKaro" />`,
+    `<meta property="og:locale" content="en_IN" />`,
+    `<meta property="og:image" content="${img}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:title" content="${t}" />`,
+    `<meta name="twitter:description" content="${d}" />`,
+    `<meta name="twitter:image" content="${img}" />`,
+    `<script type="application/ld+json">\n${jsonLd}\n</script>`,
+  ].join("\n    ");
+}
+
+// The static fallback rendered inside #root (replaced by React on mount).
+function seoContentFor(route) {
+  const parts = [`<h1>${escapeHtml(route.h1)}</h1>`, `<p>${escapeHtml(route.intro)}</p>`];
+  if (route.view === "home") {
+    const links = routes
+      .filter((r) => r.view !== "home")
+      .map(
+        (r) =>
+          `<li><a href="/${r.slug}">${escapeHtml(r.name)}</a> — ${escapeHtml(
+            r.description,
+          )}</li>`,
+      )
+      .join("");
+    parts.push(`<ul>${links}</ul>`);
+  } else if (route.highlights?.length) {
+    const items = route.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
+    parts.push(`<ul>${items}</ul>`);
+    parts.push(`<p><a href="/">All CalculateKaro calculators</a></p>`);
+  }
+  if (route.faq?.length) {
+    const faq = route.faq
+      .map((f) => `<h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p>`)
+      .join("");
+    parts.push(faq);
+  }
+  return `<div id="seo-content">${parts.join("")}</div>`;
+}
+
+function renderRoute(route) {
+  let html = stripSeo(template);
+  html = html.replace(/<\/head>/i, `  ${headFor(route)}\n  </head>`);
+  html = html.replace(
+    /<div id="root">\s*<\/div>/i,
+    `<div id="root">${seoContentFor(route)}</div>`,
+  );
+  return html;
+}
+
+async function writeRoute(route) {
+  const html = renderRoute(route);
+  if (route.slug === "") {
+    await writeFile(join(DIST, "index.html"), html, "utf8");
+    return "index.html";
+  }
+  const dir = join(DIST, route.slug);
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, "index.html"), html, "utf8");
+  return `${route.slug}/index.html`;
+}
+
+function sitemapXml() {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = routes
+    .map(
+      (r) =>
+        `  <url>\n    <loc>${canonicalFor(r)}</loc>\n    <lastmod>${today}</lastmod>\n` +
+        `    <changefreq>${r.changefreq}</changefreq>\n    <priority>${r.priority}</priority>\n  </url>`,
+    )
+    .join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+}
+
+const written = [];
+for (const route of routes) written.push(await writeRoute(route));
+await writeFile(join(DIST, "sitemap.xml"), sitemapXml(), "utf8");
+
+console.log(
+  `prerender: wrote ${written.length} route page(s) → ${written.join(", ")} + sitemap.xml`,
+);
