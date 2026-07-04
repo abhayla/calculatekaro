@@ -1,0 +1,92 @@
+{
+  "base": "https://calculatekaro.in",
+  "defaultOgImage": "https://calculatekaro.in/og-car-calculator.png",
+  "routes": [
+    {
+      "view": "home",
+      "slug": "",
+      "name": "CalculateKaro",
+      "title": "CalculateKaro — Free India Personal-Finance Calculators (FY 2025-26)",
+      "description": "Free, tax-aware personal-finance calculators for India (FY 2025-26): car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up — get planning-grade numbers instantly.",
+      "h1": "India Personal-Finance Calculators",
+      "intro": "A growing set of free, India-specific calculators that go beyond the sticker price to the real, after-tax number. Built for FY 2025-26 — no sign-up, no spreadsheets.",
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    {
+      "view": "car",
+      "slug": "car-cost-calculator",
+      "name": "Car Cost Calculator India",
+      "title": "Car Cost Calculator India — Loan vs Lease vs Company Car | CalculateKaro",
+      "description": "Free India car cost calculator: compare the real after-tax total cost of owning a car — loan vs lease vs cash, company car vs personal — across buyer types (salaried, self-employed, HUF, company) for FY 2025-26.",
+      "h1": "Car Cost Calculator (India)",
+      "intro": "See the true after-tax total cost of owning the same car across buyer types and financing modes. The calculator nets out GST input credit, depreciation, loan-interest set-off and TCS so you can compare loan vs lease vs cash — and company car vs personal — on a like-for-like basis over your chosen ownership period.",
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Compare loan, lease and cash on a net after-tax basis",
+        "Company car vs personal for salaried, self-employed, HUF and company buyers",
+        "Auto-derives GST band (5% EV / 18% small / 40% large) and per-state road tax",
+        "Year-by-year depreciation, GST input credit and interest set-off — FY 2025-26"
+      ],
+      "faq": [
+        {
+          "q": "Is a company car cheaper than buying personally in India?",
+          "a": "Often yes for a business or company buyer, because the company can claim depreciation on the car, set off GST input tax credit where eligible, and deduct loan interest — lowering the net after-tax cost. A salaried person buying personally gets none of these benefits, so the same car effectively costs more. The exact gap depends on tax slab, perquisite valuation and how much the car is used for business, which is what this calculator works out."
+        },
+        {
+          "q": "Loan vs lease vs cash — which is cheapest for a car in India?",
+          "a": "There is no single winner — it depends on the buyer type. A business buyer may find a lease attractive because lease rentals are deductible, while a company buying outright can claim depreciation and GST input credit. Paying cash avoids interest but ties up capital that could earn a return. This calculator compares loan, lease and cash on a net after-tax basis over your chosen ownership period so you can see which is actually cheapest for your situation."
+        },
+        {
+          "q": "Can a salaried person claim car depreciation in India?",
+          "a": "No. A salaried individual buying a car for personal use cannot claim depreciation, GST input tax credit or interest deduction on it. Those benefits are available to businesses, companies, self-employed professionals and HUFs that use the car for their profession or business. That is why the after-tax cost of the same car is higher for a salaried-personal buyer than for a business buyer."
+        },
+        {
+          "q": "How much does a car really cost to own over 6 years in India?",
+          "a": "The true cost is far more than the sticker price. Over a typical ownership period you add interest or lease rentals, TCS, and the capital tied up if you pay cash, then subtract any tax benefits such as depreciation, GST input credit and interest deduction available to business buyers. This calculator nets all of these out for your buyer type and financing choice to show the real total cost of ownership."
+        }
+      ]
+    },
+    {
+      "view": "salary",
+      "slug": "salary-tax-optimizer",
+      "name": "Salary & Tax Optimizer India",
+      "title": "Salary & CTC Tax Optimizer India — Old vs New Regime (FY 2025-26) | CalculateKaro",
+      "description": "Free India salary & CTC tax optimizer: restructure your CTC tax-optimally, compare the old vs new regime for FY 2025-26, and get an HR-ready memo. See exactly how much income tax you can save.",
+      "h1": "Salary & Tax Optimizer",
+      "intro": "Turn your CTC into the most tax-efficient structure for FY 2025-26. The optimizer compares the old and new regimes, sizes each allowance to its legal cap, and produces an HR-ready restructuring memo — so you keep more of what you earn.",
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Old vs new regime compared side by side for FY 2025-26",
+        "Tax-optimal CTC structure with allowance caps applied automatically",
+        "Full slab-by-slab breakdown of the tax you actually pay",
+        "HR-ready restructuring memo you can hand to payroll"
+      ]
+    },
+    {
+      "view": "cash-loan",
+      "slug": "cash-vs-loan",
+      "name": "Cash vs Loan Calculator India",
+      "title": "Cash vs Loan Calculator India — Pay Cash or Borrow & Invest? | CalculateKaro",
+      "description": "Should you pay cash or take a loan and invest the difference? This tax-aware India calculator compares both buyers on opportunity cost, interest set-off and post-tax returns for FY 2025-26.",
+      "h1": "Cash vs Loan",
+      "intro": "Pay cash, or take a loan and invest the difference? This calculator pits both choices against each other on a post-tax basis — factoring the loan's interest cost, any interest set-off your buyer type can claim, and the after-tax return on the capital you would otherwise deploy — so you can see which is genuinely ahead.",
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Compares paying cash vs borrowing-and-investing on a post-tax basis",
+        "Opportunity cost of capital across equity, debt and FD",
+        "Interest set-off modelled per buyer type (individual, business, company, trust)",
+        "See the break-even return where a loan starts to win"
+      ]
+    }
+  ]
+}
