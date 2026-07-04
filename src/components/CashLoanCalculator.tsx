@@ -3,14 +3,30 @@ import {
   computeCashVsLoan,
   corpusByYear,
   breakEvenReturn,
+  compareActors,
+  resolveActor,
   gainTaxPct,
   RETURN_DEFAULT,
+  CASH_LOAN_ACTORS,
   DEFAULT_INPUTS,
   type Inputs,
   type AssetClass,
   type CorpusYear,
 } from "../lib/cash-vs-loan";
 import { inr, inrShort } from "../lib/format";
+
+/** Which buyer types are compared by default — mirrors calc-1's initial selection. */
+const DEFAULT_ACTORS = ["sal", "se", "co"];
+
+/** One-line note describing an actor's cash-vs-loan levers, for the picker. */
+function actorNote(id: string, slabPct: number): string {
+  const def = CASH_LOAN_ACTORS.find((a) => a.id === id)!;
+  if (!def.applicable) return "employer owns it — not applicable";
+  const rate = def.rate === "slab" ? slabPct : def.rate;
+  return def.interestDeductible
+    ? `interest deductible · gains @ ${rate}%`
+    : `no interest set-off · gains @ ${rate}%`;
+}
 
 interface CashLoanCalculatorProps {
   onNavigate: (view: string) => void;
@@ -45,13 +61,37 @@ const LOAN_COLOR = "#54c79f"; // var(--emerald)
  */
 export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
   const [inp, setInp] = useState<Inputs>(DEFAULT_INPUTS);
+  const [selectedActors, setSelectedActors] = useState<Set<string>>(new Set(DEFAULT_ACTORS));
+  // The buyer whose detail (corpus chart + year table) is shown. Defaults to salaried,
+  // so the headline reproduces the v1 result until the user focuses another buyer.
+  const [focusId, setFocusId] = useState<string>("sal");
 
-  const r = useMemo(() => computeCashVsLoan(inp), [inp]);
-  const years = useMemo(() => corpusByYear(inp), [inp]);
-  const be = useMemo(() => breakEvenReturn(inp), [inp]);
+  // Per-buyer ranked comparison (loan-favouring first; CTC/non-applicable last).
+  const comparisons = useMemo(
+    () => compareActors(inp, CASH_LOAN_ACTORS.filter((a) => selectedActors.has(a.id)).map((a) => a.id)),
+    [inp, selectedActors],
+  );
+
+  // The focused actor drives the single-actor detail below the ranking.
+  const focusActor = useMemo(() => {
+    const def = CASH_LOAN_ACTORS.find((a) => a.id === focusId) ?? CASH_LOAN_ACTORS[0];
+    return resolveActor(def, inp.slabPct);
+  }, [focusId, inp.slabPct]);
+
+  const r = useMemo(() => computeCashVsLoan(inp, focusActor), [inp, focusActor]);
+  const years = useMemo(() => corpusByYear(inp, focusActor), [inp, focusActor]);
+  const be = useMemo(() => breakEvenReturn(inp, focusActor), [inp, focusActor]);
 
   const set = <K extends keyof Inputs>(key: K, value: Inputs[K]) =>
     setInp((prev) => ({ ...prev, [key]: value }));
+
+  const toggleActor = (id: string, on: boolean) =>
+    setSelectedActors((prev) => {
+      const next = new Set(prev);
+      if (on) next.add(id);
+      else next.delete(id);
+      return next;
+    });
 
   // Switching asset class pre-fills the expected-return default for that class.
   const pickAsset = (cls: AssetClass) =>
@@ -261,14 +301,93 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
           </div>
         </section>
 
-        {/* 2. VERDICT */}
+        {/* 2. BUYERS TO COMPARE */}
         <div className="sec-head">
           <span className="sec-num" aria-hidden="true">
             2
           </span>
           <div>
-            <h2>The verdict</h2>
-            <p>Whichever after-tax corpus is larger, after {nYears} years.</p>
+            <h2>Which buyers to compare?</h2>
+            <p>The same decision has a different answer per buyer — interest set-off &amp; tax rate differ.</p>
+          </div>
+        </div>
+        <section className="card pad" aria-label="Buyers to compare">
+          <div className="apick" role="group" aria-label="Buyer types" data-testid="actor-picker">
+            {CASH_LOAN_ACTORS.map((a) => {
+              const on = selectedActors.has(a.id);
+              return (
+                <label key={a.id} className={`achk ${on ? "on" : ""}`} data-key={a.id}>
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    aria-label={a.name}
+                    onChange={(e) => toggleActor(a.id, e.target.checked)}
+                  />
+                  <span className="aname">{a.name}</span>
+                  <span className="anote">{actorNote(a.id, inp.slabPct)}</span>
+                </label>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 3. PER-BUYER VERDICT */}
+        <div className="sec-head">
+          <span className="sec-num" aria-hidden="true">
+            3
+          </span>
+          <div>
+            <h2>Verdict by buyer</h2>
+            <p>Ranked by how much the loan wins by. Tap a buyer to see its detail below.</p>
+          </div>
+        </div>
+        <section className="card pad" aria-label="Verdict by buyer">
+          <div className="ranklist" data-testid="rank-list">
+            {comparisons.map((c) => {
+              if (!c.applicable || !c.result) {
+                return (
+                  <div key={c.actor.id} className="rrow na" data-testid={`verdict-${c.actor.id}`}>
+                    <span className="rname">{c.actor.name}</span>
+                    <span className="rna">employer owns it — no cash-vs-loan choice</span>
+                  </div>
+                );
+              }
+              const wins = c.result.winner === "loan";
+              const focused = c.actor.id === focusId;
+              return (
+                <button
+                  key={c.actor.id}
+                  type="button"
+                  className={`rrow ${focused ? "focused" : ""}`}
+                  data-testid={`verdict-${c.actor.id}`}
+                  aria-pressed={focused}
+                  onClick={() => setFocusId(c.actor.id)}
+                >
+                  <span className="rname">{c.actor.name}</span>
+                  <span className={`rbadge ${wins ? "loan" : "cash"}`}>{wins ? "Take the loan" : "Pay cash"}</span>
+                  <span className={`rdelta ${wins ? "pos" : "neg"}`}>
+                    {wins ? "+" : "−"}
+                    {inr(Math.abs(c.result.deltaAfterTax))}
+                  </span>
+                  <span className="rbe">{Number.isFinite(c.breakEven) ? `${c.breakEven.toFixed(1)}% break-even` : "—"}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="smallnote">
+            The interest tax shield makes the loan win by a wide margin for buyers who can set the interest off against
+            income (company, LLP, business) — and not at all for salaried or presumptive buyers. That spread is the point.
+          </p>
+        </section>
+
+        {/* 4. FOCUSED VERDICT DETAIL */}
+        <div className="sec-head">
+          <span className="sec-num" aria-hidden="true">
+            4
+          </span>
+          <div>
+            <h2>Detail: {focusActor.name}</h2>
+            <p>Whichever after-tax corpus is larger for this buyer, after {nYears} years.</p>
           </div>
         </div>
         <section className="card pad" aria-label="The verdict" data-testid="verdict">
@@ -331,14 +450,14 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
           </p>
         </section>
 
-        {/* 3. CHART */}
+        {/* 5. CHART */}
         <div className="sec-head">
           <span className="sec-num" aria-hidden="true">
-            3
+            5
           </span>
           <div>
             <h2>Corpus over time</h2>
-            <p>After-tax corpus of each path, year by year.</p>
+            <p>After-tax corpus of each path for {focusActor.name}, year by year.</p>
           </div>
         </div>
         <section className="card pad" aria-label="Corpus over time">
@@ -353,10 +472,10 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
           <CorpusChart rows={years} />
         </section>
 
-        {/* 4. YEAR TABLE */}
+        {/* 6. YEAR TABLE */}
         <div className="sec-head">
           <span className="sec-num" aria-hidden="true">
-            4
+            6
           </span>
           <div>
             <h2>Year by year</h2>
