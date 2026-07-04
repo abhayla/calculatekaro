@@ -41,7 +41,7 @@
       ],
       "type": "GENERIC",
       "error": {
-        "message": "Edited a pinned rule + merged PR #88 red \u2014 ran only --validate-all + integrity test, not the full pytest. RECURRENCE of the 2026-06-16 'validators are necessary but not sufficient' lesson."
+        "message": "Edited a pinned rule + merged PR #88 red — ran only --validate-all + integrity test, not the full pytest. RECURRENCE of the 2026-06-16 'validators are necessary but not sufficient' lesson."
       },
       "fix": "Before push/merge: reproduce the FULL CI command set (validate-pr.yml) incl. complete pytest, every time a registered pattern changes. Fixed forward in PR #89.",
       "ts": "2026-06-17"
@@ -58,7 +58,7 @@
       "error": {
         "message": "Asked a clarification question premised on an unverified domain assumption (personal vs company car-loan rate difference) instead of researching first."
       },
-      "fix": "engineering-roles v1.1.0 \u2014 PM mandate now requires domain research BEFORE asking; decide domain matters as overridable assumptions; ask only product/preference forks.",
+      "fix": "engineering-roles v1.1.0 — PM mandate now requires domain research BEFORE asking; decide domain matters as overridable assumptions; ask only product/preference forks.",
       "ts": "2026-06-17"
     },
     {
@@ -75,6 +75,20 @@
       },
       "fix": "BA completeness: for a financial/asset tool, surface value-over-time + who-monetizes-it views, not only point-in-time totals. Decide the domain horizon (here 6-yr WDV) and build it.",
       "ts": "2026-06-17"
+    },
+    {
+      "hub_pattern_link": "loop-engineering",
+      "signal": "shipped",
+      "tags": [
+        "loop-engineering",
+        "shipped",
+        "calculator-feature"
+      ],
+      "error": {
+        "message": "calc-3 Cash vs Loan shipped: engine+component+shell, maker!=checker verified, 204 tests green"
+      },
+      "run_id": "2026-07-04_a8d5b92",
+      "ts": "2026-07-04"
     }
   ]
 }

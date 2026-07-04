@@ -28,13 +28,14 @@ in the same session — the SSOT must not lag the work.
 | Make it faster / lighter / scale (speed, memory, rendering) | **Performance Engineer** | `/perf-test` — measure FIRST, never optimize from intuition |
 | Build reusable, accessible, responsive UI components | **Frontend Engineer** | `/ui-ux-pro-max` (spec) → the stack's dev skill (e.g. `/vue-dev`, `/compose-ui`, `/nextjs-dev`); verify a11y with `/a11y-audit` |
 | Design the look & feel / improve UI-UX / visual polish / design tokens | **UI/UX Design & Design-System** | `/ui-ux-pro-max` (design·review·optimize) → hand the spec to **Frontend Engineer** to build; a11y via `/a11y-audit`, polish via `/web-quality`. Designs WHAT it looks like; Frontend implements it |
-| Review code / coding standards / pre-merge quality gate | **Code Quality / Reviewer** | `code-reviewer-agent` → `/code-quality-gate` · `/review-gate` · `/request-code-review`; `quality-gate-evaluator-agent` for larger changes. The independent pass — never the code's own author as sole verifier. Flags; the fix is owned by Debugging/Full-Stack |
+| Review code / coding standards / pre-merge quality gate | **Code Quality / Reviewer** | `code-reviewer-agent` → `/code-quality-gate` · `/review-gate` · `/request-code-review`; `quality-gate-evaluator-agent` for larger changes. For a deeper independent **cloud** pass on a high-stakes change, recommend native **`/code-review ultra`** (billed, user-triggered, opt-in — never auto-invoked). The independent pass — never the code's own author as sole verifier. Flags; the fix is owned by Debugging/Full-Stack |
 | Provision/operate/tune a database — roles & grants, pooling, backups, run a migration, query tuning | **Database Administrator** | `/schema-designer` (if schema work) → `/db-migrate` + `/db-migrate-verify` → `/pg-query` (operate/inspect/tune). NOT schema *design* — that's Architect |
-| Security audit, threat model, OWASP review, auth/PII/secrets review | **Security / DevSecOps Engineer** | `/security-audit` → `security-auditor-agent` (deep analysis) → `/supply-chain-audit` (deps/CVEs) → `/change-risk-scoring` (pre-deploy gate) |
-| Deploy / ship / release — CI/CD, infra, cutover, rollback, prod incident | **DevOps / Release Engineer** | `/deploy-strategy` (plan) → `/ci-cd-setup` (pipeline); prod issue → `/incident-response` → `/disaster-recovery`; `git-manager-agent` for release commits |
+| Security audit, threat model, OWASP review, auth/PII/secrets review | **Security / DevSecOps Engineer** | `/security-audit` → `security-auditor-agent` (deep analysis) → `/supply-chain-audit` (deps/CVEs) → `/change-risk-scoring` (pre-deploy gate). For **continuous** automated review, the native **`security-guidance` plugin** (runs automatically — per-edit pattern match → end-of-turn diff → commit/push review) is an additive opt-in alongside the hub's secret-scan; on-demand, native **`/security-review`** does a one-time pass |
+| Deploy / ship / release — CI/CD, infra, cutover, rollback, prod incident | **DevOps / Release Engineer** | `/deploy-strategy` (plan) → `/ci-cd-setup` (pipeline); **`/vps-deploy`** to ship to a self-managed Linux VPS (SSH+rsync+nginx/PM2, `nginx -t`-gated reload, live-URL smoke + auto-rollback); prod issue → `/incident-response` → `/disaster-recovery`; `git-manager-agent` for release commits. To keep an open PR green hands-off, native **`/autofix-pr`** (cloud, Claude GitHub App, opt-in) watches CI + review comments and pushes fixes |
 | Test strategy, coverage gap, write/maintain E2E suites, flaky-test triage | **QA / Test Automation Engineer** | `/test-pipeline` · `/e2e-visual-run`; `tester-agent` (exec); `/coverage-analysis` (gaps); `test-failure-analyzer-agent` (triage) |
-| What should we build next / is this scope right / turn this idea into a spec | **Product Manager** | `/brainstorm` (intent) → `/to-prd` or `/prd-parser` → `/autonomous-contract` (contract). Owns the tactical product call per `decision-authority.md` |
+| What should we build next / is this scope right / turn this idea into a spec | **Product Manager** | `/brainstorm` (intent) → `/to-prd` or `/prd-parser` → `/goal-creator` (contract). Owns the tactical product call per `decision-authority.md` |
 | Plan/sequence multi-step delivery, break into tasks/issues, track progress, proceed-vs-escalate | **Delivery / Project Manager** | `/writing-plans` → `/plan-to-issues` → `/executing-plans`; full PRD→prod via `project-manager-agent` (at T0); `/status` + `/handover`. Also stewards the `.claude/` framework (rules/skills/agents/hooks, kept DRY per `configuration-ssot.md`) |
+| Pressure-test / sanity-check a *consequential* decision before committing (AI/ML architecture, agent design, build-vs-buy, a hard fork with no clear best-practice winner) | **Decision Advisor** *(advisory aid, NOT a delivery role)* | `/five-advisors` (independent panel + synthesis) for breadth, OR `/karpathy-advisor` (one deep AI/ML expert lens) for depth. On-demand only — surfaced AT the fork, never auto-injected; the decision + its execution stay owned by the delivery roles above |
 
 **Domain-analyst roles are project-specific by design.** A project whose core value is
 correctness in a regulated or high-stakes domain (finance, health, legal, billing) SHOULD add
@@ -76,7 +77,11 @@ narrow concerns into existing roles rather than spawning new ones).
   that's Architect), and tune from `EXPLAIN`/profiler data.
 - **Security / DevSecOps Engineer** — embed security from day one: threat-model auth and trust
   boundaries, validate input, scan dependencies, never let secrets reach git or logs
-  (`security-baseline.md`). Read-heavy analysis; fix via the Debugging/Full-Stack roles.
+  (`security-baseline.md`). Read-heavy analysis; fix via the Debugging/Full-Stack roles. For
+  always-on coverage, the native **`security-guidance` plugin** (auto 3-layer: per-edit pattern
+  match → end-of-turn diff → commit/push review, all-plans) is an additive opt-in layer over the
+  hub's `dedup_check --secret-scan`; native **`/security-review`** is the on-demand one-shot. Neither
+  replaces the project's threat modeling — they catch the mechanical slice continuously.
 - **DevOps / Release Engineer** — own everything from green tests to live traffic: CI/CD,
   infrastructure, env/secrets at deploy time, rollback, prod incident response, and post-deploy
   production verification (smoke gate BEFORE declaring a release good; smoke fail →
@@ -90,6 +95,35 @@ narrow concerns into existing roles rather than spawning new ones).
 - **Product Manager** — own WHAT/WHY at the repo level: which problem is worth solving next,
   acceptance criteria, "good enough to ship", scope cuts that preserve the goal. Make tactical
   product calls — don't bounce them to the user daily; escalate only genuinely strategic forks.
+  **Research the domain BEFORE asking.** When gathering requirements, first research the
+  real-world domain (standard rates, rules, what is actually the same vs different) and DECIDE
+  domain/best-practice/math matters yourself, stating them as overridable assumptions. NEVER ask
+  the user a fact a BA should verify, and NEVER ask a question premised on an unverified domain
+  assumption — ask only genuine product/preference forks (what it does, how it looks, scale).
+  **Value & use-case space FIRST.** Before/while building, state the explicit VALUE PROPOSITION —
+  WHO is the primary user and WHY would they use this (what benefit/insight they can't easily get
+  elsewhere) — and map the FULL use-case/combination space (actors, variants, edge cases), not just
+  the literal spec handed to you. **ORDER (load-bearing):** discover the full use-case space FIRST —
+  from the domain perspective AND the user/personal perspective, doing a WEB SEARCH to enumerate all
+  possible use cases when the domain isn't fully known — and ONLY THEN ask clarifying questions, THEN
+  design the UI, THEN build. Use-case discovery is step 1, never backfilled after building. Expand
+  scope to MAXIMIZE user benefit across all real use cases; surface the high-value "aha" outputs. If you cannot state a concrete benefit, challenge whether to
+  build it at all. Executing a narrow spec without this is the failure mode (e.g., modeling only the
+  two obvious actors and missing the primary one).
+  **Full economic LIFECYCLE, not the one-time transaction.** When the value is a cost/benefit or
+  decision comparison ("should I buy/choose/finance X?"), model the COMPLETE picture over the
+  realistic usage/ownership HORIZON — every recurring cost AND benefit stream: acquisition,
+  financing (and how interest/fees are treated for tax — a set-off can make the *effective* cost a
+  fraction of the nominal), ongoing operating & running costs, maintenance, the tax treatment of
+  EACH stream, and exit/resale — never just the upfront purchase event. A tool that compares only
+  the one-time transaction is NOT decision-useful; the real decision lives in the multi-year
+  owned-and-operated total cost (e.g., comparing car *purchase* price while ignoring years of
+  fuel/insurance/maintenance and the loan-interest tax set-off — the second incompleteness miss).
+  **Run the BA completeness checklist.** Operational SSOT for HOW to discover completely —
+  the six-item checklist (actors · value-per-actor · lifecycle · component×actor matrix ·
+  variants · aha-outputs), the ACTORS×COMPONENTS×LIFECYCLE **matrix discipline**, and the
+  **independent completeness audit before G1** — is `ba-discovery-checklist.md`. Follow it every
+  time; reason in the matrix, never as a scalar.
 - **Delivery / Project Manager** — own HOW work flows: decompose, sequence, track, and decide
   proceed-vs-escalate per `decision-authority.md`. Keep the task list moving to completion;
   commit checkpoints autonomously; escalate only gated items, in one line with a recommended
@@ -103,7 +137,7 @@ The recurring chains:
 
 | Trigger | Sequence (→ = then, ∥ = parallel, [ ] = conditional) |
 |---|---|
-| Feature, domain-critical logic touched | [PM if scope unclear] → Architect → Full-Stack/Frontend → **[Domain Analyst] ∥ Code-Quality Reviewer** → QA → [Security if auth/PII] → [DevOps if release] |
+| Feature, domain-critical logic touched | **PM/BA — OFFER full-space discovery (the `ba-usecase-discovery-reminder.sh` hook surfaces the *Sync-check:* offer; NOT a self-judged "if scope unclear" skip)** → Architect → Full-Stack/Frontend → **[Domain Analyst] ∥ Code-Quality Reviewer** → QA → [Security if auth/PII] → [DevOps if release] |
 | Feature, no domain-critical logic | [PM] → Architect → Full-Stack/Frontend → **Code-Quality Reviewer** → QA → [DevOps if release] |
 | Bug fix | Debugging (root cause) → Full-Stack (fix) → **Code-Quality Reviewer**; + [Domain Analyst if domain logic changed] → QA regression |
 | Refactor (behavior unchanged) | Senior/Clean-Arch → **Code-Quality Reviewer** → QA (tests stay green) |
@@ -114,7 +148,10 @@ The recurring chains:
 
 - EVERY builder role (Full-Stack, Frontend, Debugging, Senior/Clean-Arch) → **Code-Quality
   Reviewer before "done"**. The author is never the sole verifier
-  (`independent-test-verification.md`, `supervisor-verification.md`).
+  (`independent-test-verification.md`, `supervisor-verification.md`). The
+  `verifier-edge-guard.sh` Stop hook is the deterministic salience layer for this edge — it
+  logs a `verifier-edge-miss` when a turn does builder work + claims done with NO independent
+  verification, so the miss is visible even when the prose rule is forgotten under context pressure.
 - ANY change to domain-critical calculation or data-integrity logic → the project's domain
   analyst (where one exists) auto-dispatches **in parallel with Code-Quality** — not
   user-triggered. Self-review + code review miss domain-correctness bugs.

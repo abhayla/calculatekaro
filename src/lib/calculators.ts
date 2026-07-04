@@ -18,6 +18,7 @@ export interface CalcEntry {
 
 export const CALCULATORS: CalcEntry[] = [
   { id: "car", name: "Car Buy", icon: "🚗", category: "Vehicle", blurb: "After-tax cost of owning a car by buyer type & financing.", live: true },
+  { id: "cash-loan", name: "Cash vs Loan", icon: "💸", category: "Loans", blurb: "Pay cash or take a loan & invest? Opportunity-cost, tax-aware.", live: true },
   { id: "home-loan", name: "Home Loan", icon: "🏠", category: "Loans", blurb: "EMI, prepayment & tax-benefit planner.", live: false },
   { id: "rent-vs-buy", name: "Rent vs Buy", icon: "🔁", category: "Loans", blurb: "Should you rent or buy a home?", live: false },
   { id: "sip", name: "SIP", icon: "📈", category: "Investing", blurb: "Mutual-fund SIP growth & goal planner.", live: false },

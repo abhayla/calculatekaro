@@ -22,7 +22,10 @@ asked," discovered too late.
 
 ## Why these three (and not more)
 
-- Building before **G1** risks implementing the wrong thing beautifully.
+- Building before **G1** risks implementing the wrong thing beautifully. **G1 has a
+  precondition:** the BA discovery completeness audit (`ba-discovery-checklist.md`) MUST be
+  clean first — a mockup approved on incomplete discovery just bakes the gap in. Do not present
+  G1 while the independent completeness audit dissents.
 - Shipping before **G2** makes the user discover the misfit in production.
 - **G3** is the irreversible/outward gate `decision-authority.md` already owns; this
   rule only names it as a pipeline checkpoint.
@@ -65,3 +68,9 @@ irreversible set; more gates is not more safety, it is friction.
 - MUST record each approval against the run / goal-contract.
 - MUST treat a gate pause as required clarification, not an over-ask — it is exempt
   from the decide-don't-ask ban.
+
+> **Salience note:** G1/G2 are **advisory-only** — firing on a flow-state ("a mockup exists,
+> now about to build") that no prompt/tool signal cleanly detects, so unlike the verifier-edge
+> gates they have no deterministic hook. G1's precondition (the BA completeness audit) DOES get
+> the `ba-usecase-discovery-reminder.sh` salience layer; the gate pauses themselves rely on this
+> rule + the model's discipline. Treat a forgotten G1/G2 as a first-class miss to capture in `lessons.md`.

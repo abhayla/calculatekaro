@@ -1,0 +1,173 @@
+# Calculator #3 — Cash vs Loan (opportunity-cost)
+
+**Status:** design approved 2026-07-03 (brainstorming). Awaiting spec review → implementation plan.
+**Author:** brainstorming session (PM → Systems Architect).
+**Canonical design SSOT for calc-3.** Tax/return facts here are the authoritative source for the engine tests.
+
+---
+
+## 1. What it answers
+
+For a large purchase, are you **wealthier paying cash, or taking a loan and keeping your
+cash invested?**
+
+Both paths deploy the **same total money** and end owning the **same asset**, so the asset
+value cancels out and the tool races the two resulting **investment corpuses**. This is the
+opportunity-cost decision — distinct from calc-1 (Car Buy), which compares financing *modes*
+for one specific asset (a car) on after-tax TCO. Calc-3 is **asset-agnostic**.
+
+**Primary user:** a salaried/self-employed Indian with the cash to buy outright, deciding
+whether to instead finance and invest — the "should I really pay cash?" question.
+
+---
+
+## 2. The model (the credibility core)
+
+At t0 both people have `price` in cash available.
+
+- **CASH path:** buy outright → ₹0 invested, but ₹0 EMI. They invest the **EMI-sized amount
+  monthly** (a SIP) for the tenure.
+  `corpus_cash = FV_SIP(EMI, r_monthly, months)`
+- **LOAN path:** pay `down = price × downPct`, invest the **freed lump** `price − down`, and
+  pay EMIs (nothing extra to invest).
+  `corpus_loan = FV_lump(price − down, r_monthly, months)`
+
+Both corpuses then pay **gain-tax** (see §4). Both own the same asset. **Winner = larger
+after-tax corpus.**
+
+**Why this is fair (not hand-waved):** in present-value terms both paths invest the *same*
+principal — an EMI stream discounted at the loan rate equals the loan principal (`price − down`).
+So the ONLY drivers of the outcome gap are (a) SIP-vs-lumpsum timing and (b) the spread between
+the **loan rate** and the **expected return**. If return ≫ rate, the loan's lump-sum head start
+wins; if return = 0, cash always wins.
+
+> **Timing footnote (be honest about the model):** the SIP is contributed at the **start of each
+> month** (annuity-due, `×(1+r)`), which gives the CASH path a small systematic timing edge. At
+> *return = loan rate* the SIP corpus `P(1+i)^(n+1)` slightly exceeds the lump `P(1+i)^n`, so cash
+> wins by a hair and the true **break-even sits just below the loan rate**, not exactly on it. This
+> is a deliberate, disclosed asymmetry (real SIPs debit at month start) — not perfect neutrality.
+> The engine implements this faithfully; surface it as an in-app footnote so the claim is honest.
+
+### Formulas
+
+```
+months        = tenureYears × 12
+r_monthly     = expectedReturnPct / 100 / 12
+EMI           = P·i·(1+i)^n / ((1+i)^n − 1)   where P = price − down, i = loanRate/12/100, n = months
+FV_lump(L)    = L · (1 + r_monthly)^months
+FV_SIP(A)     = A · [ ((1+r_monthly)^months − 1) / r_monthly ] · (1+r_monthly)   // SIP at start of month
+gainTax(corpus, contributed, class) = see §4
+```
+
+**Edge/guard rules (must have tests):**
+- `r_monthly == 0` → `FV_lump = L`, `FV_SIP = A × months` (avoid divide-by-zero).
+- loan rate `== 0` → `EMI = P / n`.
+- `down == price` (100% down) → loan path degenerates to cash; corpus_loan lump = 0.
+- All derived numbers guarded finite (no NaN/Infinity) per `output-plausibility-verification.md`.
+
+---
+
+## 3. Inputs
+
+| Input | Type | Default | Notes |
+|---|---|---|---|
+| Purchase label | text (optional) | "" | cosmetic/context + GA; not used in math |
+| Price | ₹ | 2,000,000 | the purchase amount |
+| Down-payment % | % | 20 | editable 0–100 |
+| Loan rate % | % p.a. | 9 | reducing-balance |
+| Tenure | years | 5 | floored to ≥1 |
+| Asset class | {Equity, Debt, FD} | Equity | **derives** default return + gain-tax treatment |
+| Expected return % | % p.a. | derived (see §4) | editable override |
+| Income-tax slab % | % | 30 | drives Debt/FD gain-tax |
+
+The user never types a gain-tax %, mirroring calc-1's "we derive it" philosophy — the asset
+class sets it (editable).
+
+---
+
+## 4. Returns & gain-tax by asset class (derivation)
+
+Lives in `derive.ts` (or the engine file) as `deriveReturnDefault(class)` + `gainTaxPct(class, slab)`.
+
+| Class | Default return % | Gain-tax treatment (FY 2025-26) |
+|---|---|---|
+| Equity | 12 | LTCG **12.5%** on gains above ₹1.25L/yr exemption (holding > 1yr assumed) |
+| Debt fund | 7 | taxed at the user's **slab %** (post-Apr-2023 debt-fund rule: no LTCG benefit) |
+| FD | 6.5 | interest taxed at **slab %** |
+
+**v1 simplification (documented):** the ₹1.25L equity LTCG exemption is applied **once against
+the total gain at exit** (not annually) — a conservative approximation; note it in-app. Slab
+applies to the whole gain for Debt/FD. All figures editable; all cited from FY2025-26 rules.
+Planning-grade, surfaced in-app as "not tax advice".
+
+---
+
+## 5. Outputs
+
+**Headline (KPI):**
+- **Verdict badge:** "Take the loan" / "Pay cash" (whichever after-tax corpus wins).
+- **₹ delta:** "Taking the loan leaves you **₹X richer / poorer** after N years."
+- **Subtitle:** that delta as **% of price**.
+
+**Supporting metrics:**
+- After-tax corpus for each path (Cash vs Loan).
+- Total loan interest paid.
+- **Break-even return %** — the expected return at which the two paths tie (the standout
+  insight; solved numerically by bisection over return).
+- **Corpus-over-time chart** — both paths' corpus by year (reuse `CumulativeChart`).
+- **Compact year-by-year table** — reuse the `BreakdownTable` pattern (year, cash corpus,
+  loan corpus, running delta).
+
+---
+
+## 6. Shell integration (unchanged pattern)
+
+- `src/lib/calculators.ts`: add `{ id: "cash-loan", name: "Cash vs Loan", icon: "💸",
+  category: "Loans", blurb: "Pay cash or take a loan & invest? Opportunity-cost, tax-aware.",
+  live: true }`.
+- `src/App.tsx`: add a `"cash-loan"` view branch (thin router, no router lib).
+- `src/components/CashLoanCalculator.tsx`: owns its own state; picker/InputPanel-style inputs
+  → engine → report. Follows `CarCalculator.tsx` / `CtcCalculator.tsx`.
+- Styles reuse `dashboard.css` + `round2.css` (add `cash-loan.css` only if a genuinely new
+  layout need appears).
+
+---
+
+## 7. Files
+
+| File | Purpose |
+|---|---|
+| `src/lib/cash-vs-loan.ts` | pure engine: EMI, FV_SIP, FV_lump, gain-tax, break-even, `computeCashVsLoan(inputs)` |
+| `src/lib/cash-vs-loan.test.ts` | unit tests + plausibility bounds (§8) |
+| `src/components/CashLoanCalculator.tsx` | view + state + report render |
+| `src/lib/calculators.ts` | +1 catalogue entry |
+| `src/App.tsx` | +1 view branch |
+| `docs/calc-3-cash-loan/DESIGN.md` | this doc (SSOT) |
+
+Engine stays framework-free and fully unit-tested (calc-1/calc-2 convention). No financial
+math in components.
+
+---
+
+## 8. Testing / Definition of Done
+
+- Unit: `EMI`, `FV_SIP`, `FV_lump` against hand-computed values; per-class gain-tax; break-even
+  solver converges.
+- **Plausibility bounds** (default path, per `output-plausibility-verification.md`):
+  - return ≫ loan rate → loan wins (positive delta).
+  - return = 0 → cash wins.
+  - return == loan rate (roughly) → delta near break-even, small.
+  - down = 100% → loan ≈ cash (delta ≈ 0).
+  - all outputs finite, no NaN/Infinity/negative-corpus.
+- Build + `npm test` green before "done".
+- G1 design gate: this doc approved. G2 feature gate: verified UI before release.
+
+---
+
+## 9. Explicitly out of scope (v1, YAGNI)
+
+- Home-loan tax breaks (Sec 24b / 80C) — the *specialized* variant deliberately deferred.
+- Prepayment / part-payment modelling.
+- Variable/floating rates, step-up SIPs, inflation adjustment.
+- Loan processing fees, insurance, affordability (income) check.
+- Extending the investment horizon **beyond** the loan tenure (horizon = tenure in v1).
