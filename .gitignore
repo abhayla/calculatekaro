@@ -12,3 +12,8 @@ test-evidence/
 .pipeline/
 node_modules/
 *.tsbuildinfo
+
+# transient UI-drive / mockup-screenshot artifacts
+.playwright-mcp/
+/real-*.png
+/demo*.png
