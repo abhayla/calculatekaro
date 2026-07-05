@@ -34,9 +34,10 @@ export const SEO_ROUTES: SeoRoute[] = seoRoutesData.routes;
 
 const DEFAULT_VIEW = "home";
 
-/** Canonical absolute URL for a route (root has no trailing slug segment). */
+/** Canonical absolute URL for a route. Trailing slash on slug routes so it matches
+ *  the directory-based static output nginx serves at 200 (the no-slash form 301s here). */
 export function canonicalFor(route: SeoRoute): string {
-  return route.slug ? `${SEO_BASE}/${route.slug}` : `${SEO_BASE}/`;
+  return route.slug ? `${SEO_BASE}/${route.slug}/` : `${SEO_BASE}/`;
 }
 
 /** Map a browser `location.pathname` to a view id. Unknown paths → home. */
@@ -47,10 +48,11 @@ export function viewForPath(pathname: string): string {
   return match ? match.view : DEFAULT_VIEW;
 }
 
-/** Map a view id to its absolute path (with leading slash). */
+/** Map a view id to its absolute path (with leading + trailing slash so client nav
+ *  lands on the canonical, 200-serving URL and never triggers the no-slash 301). */
 export function pathForView(view: string): string {
   const match = SEO_ROUTES.find((r) => r.view === view);
-  return match && match.slug ? `/${match.slug}` : "/";
+  return match && match.slug ? `/${match.slug}/` : "/";
 }
 
 /** The full SEO record for a view (falls back to home). */

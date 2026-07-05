@@ -39,7 +39,7 @@ function escapeHtml(s) {
     .replace(/"/g, "&quot;");
 }
 
-const canonicalFor = (r) => (r.slug ? `${BASE}/${r.slug}` : `${BASE}/`);
+const canonicalFor = (r) => (r.slug ? `${BASE}/${r.slug}/` : `${BASE}/`);
 const ogImageFor = (r) => r.ogImage ?? DEFAULT_OG;
 
 // Remove the SEO tags we regenerate; leave charset/viewport/robots/author/
@@ -166,7 +166,7 @@ function seoContentFor(route) {
       .filter((r) => r.view !== "home")
       .map(
         (r) =>
-          `<li><a href="/${r.slug}">${escapeHtml(r.name)}</a> — ${escapeHtml(
+          `<li><a href="/${r.slug}/">${escapeHtml(r.name)}</a> — ${escapeHtml(
             r.description,
           )}</li>`,
       )
