@@ -59,3 +59,21 @@ decision, how does each one's tax treatment differ) BEFORE proposing a design, a
 reason in the actors×components×lifecycle MATRIX, never as a single scalar case. A
 single-actor calculator in a multi-actor app is an incompleteness bug, not a v1 scope cut.
 Grill the user on the actor set first; state actor tax facts as researched assumptions.
+
+## 2026-07-05 — Post-deploy: verify canonical == served URL on the real host (prerender + nginx)
+
+**Issue:** A prerendered multipage static build wrote pages to `dist/<slug>/index.html`.
+nginx `try_files $uri $uri/ /index.html` serves them at `/<slug>/` (directory index) and
+**301-redirects the no-slash `/<slug>` form** to the slash form. But the prerendered
+canonical/sitemap/OG-url used the NO-slash URL → canonical pointed at a URL that 301s to
+the actually-served one. The static-HTML SEO review (9.6/10) could NOT catch this — it's a
+server-environment interaction, invisible in the built files.
+
+**Root cause:** reviewed/scored the built HTML in isolation; did not smoke-test the canonical
+against the actual host's served URL after deploy.
+
+**Rule:** For any prerendered/static multipage deploy, the post-deploy smoke MUST assert
+`canonical == the URL that returns 200` for every route (and that the sitemap `<loc>` returns
+200, not a 301). Directory-based output (`/slug/index.html`) ⇒ use trailing-slash canonicals to
+match nginx's directory serving, OR configure the server to serve no-slash directly. Decide the
+slash convention once and make canonical + sitemap + internal links + server all agree.
