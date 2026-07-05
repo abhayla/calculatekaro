@@ -136,7 +136,7 @@ function headFor(route) {
     `<meta property="og:site_name" content="CalculateKaro" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:image" content="${img}" />`,
-    `<meta property="og:image:alt" content="${escapeHtml(route.name)} — CalculateKaro" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(route.name === "CalculateKaro" ? "CalculateKaro — free India personal-finance calculators" : route.name + " — CalculateKaro")}" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${t}" />`,
     `<meta name="twitter:description" content="${d}" />`,
