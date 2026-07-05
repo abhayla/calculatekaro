@@ -31,10 +31,10 @@
     <!-- SEO meta below is a home-hub default; the build-time prerender
          (scripts/prerender.mjs) regenerates title / description / canonical /
          OG / JSON-LD per route from src/lib/seo-routes.json (the SSOT). -->
-    <title>CalculateKaro — Free India Personal-Finance Calculators (FY 2025-26)</title>
+    <title>Free India Personal-Finance Calculators — CalculateKaro</title>
     <meta
       name="description"
-      content="Free, tax-aware personal-finance calculators for India (FY 2025-26): car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up — get planning-grade numbers instantly."
+      content="Free, tax-aware personal-finance calculators for India, FY 2025-26: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed."
     />
     <link rel="canonical" href="https://calculatekaro.in/" />
     <meta name="robots" content="index,follow" />
@@ -46,21 +46,22 @@
     <meta name="theme-color" content="#9c7bf0" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="CalculateKaro — Free India Personal-Finance Calculators (FY 2025-26)" />
+    <meta property="og:title" content="Free India Personal-Finance Calculators — CalculateKaro" />
     <meta
       property="og:description"
-      content="Free, tax-aware personal-finance calculators for India (FY 2025-26): car ownership cost, salary & CTC tax optimizer, and cash vs loan."
+      content="Free, tax-aware personal-finance calculators for India, FY 2025-26: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed."
     />
     <meta property="og:url" content="https://calculatekaro.in/" />
     <meta property="og:site_name" content="CalculateKaro" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:image" content="https://calculatekaro.in/og-car-calculator.png" />
+    <meta property="og:image:alt" content="CalculateKaro — free India personal-finance calculators" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="CalculateKaro — Free India Personal-Finance Calculators (FY 2025-26)" />
+    <meta name="twitter:title" content="Free India Personal-Finance Calculators — CalculateKaro" />
     <meta
       name="twitter:description"
-      content="Free, tax-aware personal-finance calculators for India (FY 2025-26): car ownership cost, salary & CTC tax optimizer, and cash vs loan."
+      content="Free, tax-aware personal-finance calculators for India, FY 2025-26: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed."
     />
     <meta name="twitter:image" content="https://calculatekaro.in/og-car-calculator.png" />
 
@@ -73,13 +74,22 @@
           "@type": "WebSite",
           "name": "CalculateKaro",
           "url": "https://calculatekaro.in/",
-          "description": "Free, tax-aware personal-finance calculators for India (FY 2025-26)."
+          "description": "Free, tax-aware personal-finance calculators for India (FY 2025-26).",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://calculatekaro.in/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
         },
         {
           "@context": "https://schema.org",
           "@type": "Organization",
           "name": "CalculateKaro",
-          "url": "https://calculatekaro.in/"
+          "url": "https://calculatekaro.in/",
+          "logo": "https://calculatekaro.in/og-car-calculator.png"
         }
       ]
     </script>

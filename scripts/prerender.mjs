@@ -67,8 +67,16 @@ function jsonLdFor(route) {
         name: "CalculateKaro",
         url: `${BASE}/`,
         description: route.description,
+        potentialAction: {
+          "@type": "SearchAction",
+          target: {
+            "@type": "EntryPoint",
+            urlTemplate: `${BASE}/?q={search_term_string}`,
+          },
+          "query-input": "required name=search_term_string",
+        },
       },
-      { "@context": "https://schema.org", ...org },
+      { "@context": "https://schema.org", ...org, logo: DEFAULT_OG },
       {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -136,6 +144,7 @@ function headFor(route) {
     `<meta property="og:site_name" content="CalculateKaro" />`,
     `<meta property="og:locale" content="en_IN" />`,
     `<meta property="og:image" content="${img}" />`,
+    `<meta property="og:image:alt" content="${escapeHtml(route.name)} — CalculateKaro" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${t}" />`,
     `<meta name="twitter:description" content="${d}" />`,
@@ -146,7 +155,20 @@ function headFor(route) {
 
 // The static fallback rendered inside #root (replaced by React on mount).
 function seoContentFor(route) {
-  const parts = [`<h1>${escapeHtml(route.h1)}</h1>`, `<p>${escapeHtml(route.intro)}</p>`];
+  const parts = [];
+  // Visible breadcrumb (real <a> links) on every calculator page — crawler- and
+  // no-JS-user-facing; JSON-LD BreadcrumbList mirrors it in headFor.
+  if (route.view !== "home") {
+    parts.push(
+      `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> › ` +
+        `<span aria-current="page">${escapeHtml(route.name)}</span></nav>`,
+    );
+  }
+  parts.push(`<h1>${escapeHtml(route.h1)}</h1>`);
+  parts.push(`<p>${escapeHtml(route.intro)}</p>`);
+  if (route.body?.length) {
+    parts.push(route.body.map((p) => `<p>${escapeHtml(p)}</p>`).join(""));
+  }
   if (route.view === "home") {
     const links = routes
       .filter((r) => r.view !== "home")
@@ -161,13 +183,22 @@ function seoContentFor(route) {
   } else if (route.highlights?.length) {
     const items = route.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("");
     parts.push(`<ul>${items}</ul>`);
-    parts.push(`<p><a href="/">All CalculateKaro calculators</a></p>`);
   }
   if (route.faq?.length) {
     const faq = route.faq
       .map((f) => `<h2>${escapeHtml(f.q)}</h2><p>${escapeHtml(f.a)}</p>`)
       .join("");
     parts.push(faq);
+  }
+  // Lateral cross-links to related calculators (descriptive anchor text).
+  if (route.related?.length) {
+    const rel = route.related
+      .map((l) => `<li><a href="${l.href}">${escapeHtml(l.text)}</a></li>`)
+      .join("");
+    parts.push(`<h2>Related calculators</h2><ul>${rel}</ul>`);
+  }
+  if (route.view !== "home") {
+    parts.push(`<p><a href="/">All CalculateKaro calculators</a></p>`);
   }
   return `<div id="seo-content">${parts.join("")}</div>`;
 }

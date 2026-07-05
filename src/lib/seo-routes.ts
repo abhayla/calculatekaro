@@ -20,8 +20,12 @@ export interface SeoRoute {
   appCategory?: string;
   priority: string;
   changefreq: string;
+  /** Extra body-prose paragraphs rendered into the pre-render #seo-content block. */
+  body?: string[];
   highlights?: string[];
   faq?: { q: string; a: string }[];
+  /** Lateral cross-links to related calculators (descriptive anchor text). */
+  related?: { href: string; text: string }[];
 }
 
 export const SEO_BASE: string = seoRoutesData.base;
