@@ -1,6 +1,13 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, beforeEach } from "vitest";
 import { render, screen, cleanup, fireEvent, within, waitFor } from "@testing-library/react";
 import { App } from "./App";
+
+// The default view is now the home hub at "/"; the car calculator lives at its
+// own indexable route. Render the app AT the car route so these assertions
+// exercise the car calculator (substance preserved from the pre-routing suite).
+beforeEach(() => {
+  window.history.replaceState({}, "", "/car-cost-calculator");
+});
 
 afterEach(cleanup);
 

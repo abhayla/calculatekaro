@@ -1,0 +1,170 @@
+{
+  "base": "https://calculatekaro.in",
+  "defaultOgImage": "https://calculatekaro.in/og-car-calculator.png",
+  "routes": [
+    {
+      "view": "home",
+      "slug": "",
+      "name": "CalculateKaro",
+      "title": "Free India Personal-Finance Calculators — CalculateKaro",
+      "description": "Free, tax-aware personal-finance calculators for India, FY 2025-26: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed.",
+      "h1": "India Personal-Finance Calculators",
+      "intro": "A growing set of free, India-specific calculators that go beyond the sticker price to the real, after-tax number. Built for FY 2025-26 — no sign-up, no spreadsheets.",
+      "body": [
+        "Most money tools stop at the headline figure — the EMI, the take-home, the on-road price. CalculateKaro goes one step further and nets out the tax: GST input credit, depreciation, the loan-interest set-off, the old-vs-new regime choice and long-term capital-gains treatment. The result is the number that actually lands in (or leaves) your bank account.",
+        "Every calculator here is tuned to Indian tax rules for FY 2025-26, runs entirely in your browser, and never asks you to sign up or share personal data. Pick a calculator below to get a planning-grade answer in under a minute."
+      ],
+      "priority": "1.0",
+      "changefreq": "weekly"
+    },
+    {
+      "view": "car",
+      "slug": "car-cost-calculator",
+      "name": "Car Cost Calculator India",
+      "title": "Car Cost Calculator India — Loan vs Cash vs Company Car",
+      "description": "Compare the real after-tax cost of owning a car in India — loan vs cash, company car vs personal — for salaried, self-employed and business buyers.",
+      "h1": "Car Cost Calculator (India)",
+      "intro": "See the true after-tax total cost of owning the same car across buyer types and financing modes. The calculator nets out GST input credit, depreciation, loan-interest set-off and TCS so you can compare loan vs lease vs cash — and company car vs personal — on a like-for-like basis over your chosen ownership period.",
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Compare loan, lease and cash on a net after-tax basis",
+        "Company car vs personal for salaried, self-employed, HUF and company buyers",
+        "Auto-derives GST band (5% EV / 18% small / 40% large) and per-state road tax",
+        "Year-by-year depreciation, GST input credit and interest set-off — FY 2025-26"
+      ],
+      "faq": [
+        {
+          "q": "Is a company car cheaper than buying personally in India?",
+          "a": "Often yes for a business or company buyer, because the company can claim depreciation on the car, set off GST input tax credit where eligible, and deduct loan interest — lowering the net after-tax cost. A salaried person buying personally gets none of these benefits, so the same car effectively costs more. The exact gap depends on tax slab, perquisite valuation and how much the car is used for business, which is what this calculator works out."
+        },
+        {
+          "q": "Loan vs lease vs cash — which is cheapest for a car in India?",
+          "a": "There is no single winner — it depends on the buyer type. A business buyer may find a lease attractive because lease rentals are deductible, while a company buying outright can claim depreciation and GST input credit. Paying cash avoids interest but ties up capital that could earn a return. This calculator compares loan, lease and cash on a net after-tax basis over your chosen ownership period so you can see which is actually cheapest for your situation."
+        },
+        {
+          "q": "Can a salaried person claim car depreciation in India?",
+          "a": "No. A salaried individual buying a car for personal use cannot claim depreciation, GST input tax credit or interest deduction on it. Those benefits are available to businesses, companies, self-employed professionals and HUFs that use the car for their profession or business. That is why the after-tax cost of the same car is higher for a salaried-personal buyer than for a business buyer."
+        },
+        {
+          "q": "How much does a car really cost to own over 6 years in India?",
+          "a": "The true cost is far more than the sticker price. Over a typical ownership period you add interest or lease rentals, TCS, and the capital tied up if you pay cash, then subtract any tax benefits such as depreciation, GST input credit and interest deduction available to business buyers. This calculator nets all of these out for your buyer type and financing choice to show the real total cost of ownership."
+        }
+      ],
+      "related": [
+        {
+          "href": "/cash-vs-loan",
+          "text": "Cash vs Loan calculator — should you pay cash or finance the car and invest the difference?"
+        },
+        {
+          "href": "/salary-tax-optimizer",
+          "text": "Salary & CTC Tax Optimizer — cut the income tax on the salary that funds the car"
+        }
+      ]
+    },
+    {
+      "view": "salary",
+      "slug": "salary-tax-optimizer",
+      "name": "Salary & Tax Optimizer India",
+      "title": "Salary & CTC Tax Optimizer — Old vs New Regime (India)",
+      "description": "Optimize your CTC for FY 2025-26: compare the old vs new tax regime, size every allowance to its legal cap, and get an HR-ready memo of what to save.",
+      "h1": "Salary & Tax Optimizer",
+      "intro": "Turn your CTC into the most tax-efficient structure for FY 2025-26. The optimizer compares the old and new regimes, sizes each allowance to its legal cap, and produces an HR-ready restructuring memo — so you keep more of what you earn.",
+      "body": [
+        "Most salaried Indians overpay tax simply because their CTC is structured for convenience, not efficiency. The same gross package can carry very different tax bills depending on how it splits between basic pay, allowances and retirement contributions. This tool compares the old and new regimes for FY 2025-26 side by side, then sizes every eligible component to its statutory limit so you keep the most take-home.",
+        "It also flags the traps a plain take-home calculator misses — the ₹12.75 lakh rebate cliff, phantom CTC items like employer EPF and gratuity that never reach your bank account, and the point where extra deductions stop paying off. You walk away with an HR-ready restructuring memo you can hand to payroll, not just a number."
+      ],
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Old vs new regime compared side by side for FY 2025-26",
+        "Tax-optimal CTC structure with allowance caps applied automatically",
+        "Full slab-by-slab breakdown of the tax you actually pay",
+        "HR-ready restructuring memo you can hand to payroll"
+      ],
+      "faq": [
+        {
+          "q": "Old vs new tax regime — which is better for FY 2025-26?",
+          "a": "The new regime is the default and, thanks to the ₹60,000 section 87A rebate plus the ₹75,000 standard deduction, a salaried person pays zero tax up to ₹12.75 lakh of income. The old regime only wins when your deductions — HRA, home-loan interest under section 24b, 80C, 80D — together outweigh the new regime's simpler, wider slabs. This optimizer computes both and shows your personal crossover point."
+        },
+        {
+          "q": "How can I save tax under the new regime?",
+          "a": "The new regime removes most exemptions, but the employer NPS contribution under section 80CCD(2) — up to 14% of your basic salary — survives in both regimes and is the main structural lever left. Sizing your basic pay and NPS correctly, together with the ₹75,000 standard deduction, is often the only legal way to cut tax once you are on the new regime."
+        },
+        {
+          "q": "What is the ₹12.75 lakh zero-tax threshold?",
+          "a": "For FY 2025-26 the new regime grants a full section 87A rebate up to ₹12 lakh of taxable income, and salaried taxpayers also get a ₹75,000 standard deduction — so income up to ₹12.75 lakh can attract zero tax. Crossing the threshold by even ₹1 can cost roughly ₹60,000, so restructuring to stay under it is one of the highest-value moves this optimizer surfaces."
+        },
+        {
+          "q": "Which allowances cut tax under the old regime?",
+          "a": "HRA exemption, LTA, meal coupons (₹26,400 a year), section 80C (₹1.5 lakh), 80CCD(1B) NPS (₹50,000), 80D medical insurance and home-loan interest under section 24b (₹2 lakh) all reduce tax — but only in the old regime. The optimizer fills each lever to its statutory cap and lists exactly what to ask payroll to restructure."
+        }
+      ],
+      "related": [
+        {
+          "href": "/car-cost-calculator",
+          "text": "Car Cost Calculator — the true after-tax cost of owning a car in India"
+        },
+        {
+          "href": "/cash-vs-loan",
+          "text": "Cash vs Loan calculator — pay cash for a big purchase, or borrow and invest?"
+        }
+      ]
+    },
+    {
+      "view": "cash-loan",
+      "slug": "cash-vs-loan",
+      "name": "Cash vs Loan Calculator India",
+      "title": "Cash vs Loan Calculator India — Pay Cash or Borrow?",
+      "description": "Pay cash or take a loan and invest the difference? This tax-aware India calculator compares both on post-tax returns and interest set-off for FY 2025-26.",
+      "h1": "Cash vs Loan",
+      "intro": "Pay cash, or take a loan and invest the difference? This calculator pits both choices against each other on a post-tax basis — factoring the loan's interest cost, any interest set-off your buyer type can claim, and the after-tax return on the capital you would otherwise deploy — so you can see which is genuinely ahead.",
+      "body": [
+        "Paying cash for a big purchase feels safe, but it carries a hidden cost: the money you hand over could have stayed invested and compounded. This calculator treats the choice as an opportunity-cost race. Both paths deploy the same rupees and end up owning the same asset, so the asset value cancels out — what is left is a straight contest between two investment corpuses over your loan tenure.",
+        "The honest answer hinges on tax. If your buyer type can set the loan interest off against income, borrowing carries a tax shield that a salaried personal buyer never gets — which is why the same purchase can favour cash for one person and a loan for another. The tool computes each path's after-tax corpus for FY 2025-26 and shows the break-even return at which the verdict flips."
+      ],
+      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+      "appCategory": "FinanceApplication",
+      "priority": "0.9",
+      "changefreq": "monthly",
+      "highlights": [
+        "Compares paying cash vs borrowing-and-investing on a post-tax basis",
+        "Opportunity cost of capital across equity, debt and FD",
+        "Interest set-off modelled per buyer type (salaried, self-employed, LLP, company, trust)",
+        "See the break-even return where a loan starts to win"
+      ],
+      "faq": [
+        {
+          "q": "Should I pay cash or take a loan and invest the difference?",
+          "a": "It depends on two things: the gap between your expected investment return and the loan rate, and whether you can deduct the loan interest against tax. If your after-tax return beats the loan rate, keeping your cash invested and borrowing usually wins; if it does not, paying cash is safer. This calculator races both paths on a post-tax basis for FY 2025-26 and names the winner for your buyer type."
+        },
+        {
+          "q": "Why does the answer differ for a business versus a salaried buyer?",
+          "a": "A business, LLP, company or self-employed professional can deduct the loan interest against income, creating a tax shield that makes borrowing much cheaper — so the loan often wins by a wide margin. A salaried person financing a personal purchase gets no interest deduction, so cash tends to win unless investment returns are high. The tool models each buyer's applicable rate separately."
+        },
+        {
+          "q": "How is the investment gain taxed in this comparison?",
+          "a": "Equity gains are taxed as long-term capital gains at 12.5% for FY 2025-26, with the first ₹1.25 lakh of gains exempt, regardless of who you are. Debt-fund and FD gains are taxed at your income-tax rate — your slab for individuals, 25.17% for a company, 30% for an LLP, or nil for an exempt trust. The calculator applies the correct treatment automatically for each asset class and buyer."
+        },
+        {
+          "q": "What is the break-even return?",
+          "a": "The break-even return is the annual investment return at which paying cash and taking a loan leave you equally wealthy. Below it cash wins; above it the loan wins. For a salaried buyer it sits just above the loan rate, but the interest tax shield pulls it well below the loan rate for deductible business buyers — and that spread is the real insight this tool surfaces."
+        }
+      ],
+      "related": [
+        {
+          "href": "/car-cost-calculator",
+          "text": "Car Cost Calculator — compare loan, lease and cash financing modes for a car"
+        },
+        {
+          "href": "/salary-tax-optimizer",
+          "text": "Salary & CTC Tax Optimizer — optimise the income that funds the purchase"
+        }
+      ]
+    }
+  ]
+}

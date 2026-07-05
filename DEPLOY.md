@@ -2,6 +2,16 @@
 
 Production build is static (`dist/`), served by nginx in a container.
 
+## Per-route prerendered HTML (SEO)
+`npm run build` runs `scripts/prerender.mjs` after `vite build`, emitting a static
+per-calculator page: `dist/index.html` (home hub) plus `dist/car-cost-calculator/index.html`,
+`dist/salary-tax-optimizer/index.html`, and `dist/cash-vs-loan/index.html` — each with its own
+`<title>`, meta description, canonical, OG tags, JSON-LD and a static `<h1>`/intro. No nginx
+change is needed: the existing SPA fallback `try_files $uri $uri/ /index.html` serves
+`dist/<slug>/index.html` directly for each route (the SPA then hydrates to the matching view via
+`location.pathname`). Routes are defined once in `src/lib/seo-routes.json` (the SSOT), which also
+regenerates `dist/sitemap.xml`.
+
 ## Build & run locally
 ```
 docker build -t calculator .
