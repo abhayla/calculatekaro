@@ -67,14 +67,6 @@ function jsonLdFor(route) {
         name: "CalculateKaro",
         url: `${BASE}/`,
         description: route.description,
-        potentialAction: {
-          "@type": "SearchAction",
-          target: {
-            "@type": "EntryPoint",
-            urlTemplate: `${BASE}/?q={search_term_string}`,
-          },
-          "query-input": "required name=search_term_string",
-        },
       },
       { "@context": "https://schema.org", ...org, logo: DEFAULT_OG },
       {
