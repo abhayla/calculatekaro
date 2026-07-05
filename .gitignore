@@ -17,3 +17,6 @@ node_modules/
 .playwright-mcp/
 /real-*.png
 /demo*.png
+
+# Session checkpoints (local working state)
+.claude/sessions/
