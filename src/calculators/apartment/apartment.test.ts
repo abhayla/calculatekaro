@@ -15,6 +15,8 @@ const run = (over: InputValues, g: GlobalAssumptions = G15) =>
   runApartment(toParams({ ...defaultsFor(apartment.schema), ...over }), g);
 const flow = (r: ReturnType<typeof apartment.compute>, month: number) =>
   r.cashflows.filter((c) => c.month === month).reduce((s, c) => s + c.amount, 0);
+const taxedFlow = (r: ReturnType<typeof apartment.compute>, month: number) =>
+  r.afterTax.cashflows.filter((c) => c.month === month).reduce((s, c) => s + c.amount, 0);
 const bd = (r: ReturnType<typeof apartment.compute>, key: string) => r.breakdown.find((b) => b.key === key)!.value as number;
 
 describe("apartment: loan reference values", () => {
@@ -129,8 +131,9 @@ describe("apartment: tax layer (new regime, slab + 4% cess)", () => {
       G15_TAXED,
     );
     const taxForYear = 240_000 * 0.7 * 0.3 * 1.04;
-    expect(flow(r, 35)).toBeCloseTo(20_000 - taxForYear, 4); // March 2029: that month's rent, minus the whole year's tax
-    expect(flow(r, 24)).toBeCloseTo(20_000, 6);
+    expect(taxedFlow(r, 35)).toBeCloseTo(20_000 - taxForYear, 4); // March 2029: that month's rent, minus the whole year's tax
+    expect(taxedFlow(r, 24)).toBeCloseTo(20_000, 6);
+    expect(flow(r, 35)).toBeCloseTo(20_000, 6); // the core flow is pre-tax
   });
 
   it("guaranteed rent before possession is taxed in full at the slab (no standard deduction)", () => {
@@ -139,7 +142,7 @@ describe("apartment: tax layer (new regime, slab + 4% cess)", () => {
       G15_TAXED,
     );
     // Months 1..11 of FY 2026-27 (Apr 2026 = month 0 has no rent) → 11 × 20,000 taxed at 31.2%.
-    expect(flow(r, 11)).toBeCloseTo(20_000 - 11 * 20_000 * 0.3 * 1.04, 4);
+    expect(taxedFlow(r, 11)).toBeCloseTo(20_000 - 11 * 20_000 * 0.3 * 1.04, 4);
   });
 
   it("a house-property loss is not set off against other income in the new regime", () => {
@@ -184,9 +187,17 @@ describe("apartment: money in and out are consistent", () => {
     expect(r.totals.paidIn - r.totals.backIn).toBeCloseTo(r.totals.pay - r.totals.rent, 4);
   });
 
-  it("post-tax cashflows reproduce the headline: totalGain = pre-tax gain − all taxes", () => {
+  it("core totalGain is the pre-tax gain; the after-tax layer is that gain minus all taxes", () => {
     const r = apartment.compute({ rentGuaranteed: true }, G15_TAXED);
-    expect(r.summary.totalGain).toBeCloseTo(bd(r, "gainPreTax") - bd(r, "incomeTaxOnRent") - bd(r, "capitalGainsTax"), 2);
+    expect(r.summary.totalGain).toBeCloseTo(bd(r, "gainPreTax"), 2);
+    expect(r.afterTax.summary.totalGain).toBeCloseTo(bd(r, "gainPreTax") - bd(r, "incomeTaxOnRent") - bd(r, "capitalGainsTax"), 2);
+  });
+
+  it("the core result does not change with the tax slab", () => {
+    const a = apartment.compute({ rentGuaranteed: true }, G15);
+    const b = apartment.compute({ rentGuaranteed: true }, G15_TAXED);
+    expect(b.summary).toEqual(a.summary);
+    expect(b.cashflows).toEqual(a.cashflows);
   });
 
   it("default sample: plausible bounds on the default path (not a shape lock)", () => {

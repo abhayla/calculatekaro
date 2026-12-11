@@ -8,8 +8,10 @@ export interface ComparisonEntry {
 
 export type MetricFormat = "inr" | "percent" | "days" | "risk";
 
+export type MetricKey = keyof SummaryMetrics | "afterTaxGain" | "afterTaxXirrPct";
+
 export interface MetricSpec {
-  key: keyof SummaryMetrics;
+  key: MetricKey;
   label: string;
   format: MetricFormat;
   /** Which direction wins. "none" = shown but never highlighted (not a quality measure). */
@@ -19,13 +21,19 @@ export interface MetricSpec {
 /** The generic metric set — identical for every calculator mix. */
 export const COMPARISON_METRICS: MetricSpec[] = [
   { key: "totalInvested", label: "Total invested", format: "inr", better: "none" },
-  { key: "finalValue", label: "Value at horizon (pre-tax)", format: "inr", better: "higher" },
-  { key: "postTaxValue", label: "Post-tax money received", format: "inr", better: "higher" },
-  { key: "totalGain", label: "Net gain (post-tax)", format: "inr", better: "higher" },
-  { key: "xirrPct", label: "XIRR (post-tax)", format: "percent", better: "higher" },
+  { key: "finalValue", label: "Value at horizon", format: "inr", better: "higher" },
+  { key: "moneyReceived", label: "Money received", format: "inr", better: "higher" },
+  { key: "totalGain", label: "Net gain", format: "inr", better: "higher" },
+  { key: "xirrPct", label: "XIRR", format: "percent", better: "higher" },
   { key: "realValue", label: "Real value (today's ₹)", format: "inr", better: "higher" },
   { key: "liquidityDays", label: "Liquidity (days to cash)", format: "days", better: "lower" },
   { key: "risk", label: "Risk", format: "risk", better: "lower" },
+];
+
+/** Extra rows shown only when the user switches "Show tax impact" on. Every StandardResult carries `afterTax`. */
+export const TAX_IMPACT_METRICS: MetricSpec[] = [
+  { key: "afterTaxGain", label: "Net gain after tax (estimate)", format: "inr", better: "higher" },
+  { key: "afterTaxXirrPct", label: "XIRR after tax (estimate)", format: "percent", better: "higher" },
 ];
 
 const RISK_RANK: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2 };
@@ -41,6 +49,12 @@ export interface Comparison {
   metrics: MetricRow[];
   timelines: { instanceId: string; name: string; points: TimelinePoint[] }[];
   cashflowRows: { month: number; date: string; amounts: Record<string, number> }[];
+}
+
+function metricValue(result: StandardResult, key: MetricKey): number | RiskLevel {
+  if (key === "afterTaxGain") return result.afterTax.summary.totalGain;
+  if (key === "afterTaxXirrPct") return result.afterTax.summary.xirrPct;
+  return result.summary[key] as number | RiskLevel;
 }
 
 function comparable(value: number | RiskLevel): number {
@@ -73,7 +87,7 @@ function mergeCashflows(entries: ComparisonEntry[]): Comparison["cashflowRows"] 
  * Generic comparison of 2..5 StandardResults. Knows nothing about any specific
  * calculator — it reads only the contract. Throws if results are not aligned.
  */
-export function compareResults(entries: ComparisonEntry[]): Comparison {
+export function compareResults(entries: ComparisonEntry[], options: { taxImpact?: boolean } = {}): Comparison {
   if (entries.length === 0) throw new Error("[comparison.compareResults] no results to compare");
   const { startDate, horizonMonths } = entries[0].result;
   for (const e of entries) {
@@ -83,8 +97,9 @@ export function compareResults(entries: ComparisonEntry[]): Comparison {
       );
     }
   }
-  const metrics = COMPARISON_METRICS.map((metric): MetricRow => {
-    const values = entries.map((e) => ({ instanceId: e.instanceId, value: e.result.summary[metric.key] as number | RiskLevel }));
+  const specs = options.taxImpact ? [...COMPARISON_METRICS, ...TAX_IMPACT_METRICS] : COMPARISON_METRICS;
+  const metrics = specs.map((metric): MetricRow => {
+    const values = entries.map((e) => ({ instanceId: e.instanceId, value: metricValue(e.result, metric.key) }));
     return { metric, values, winnerIds: winners(metric, values) };
   });
   return {

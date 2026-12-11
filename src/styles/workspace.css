@@ -46,3 +46,30 @@
 .ws-cf { margin-top: 12px; font-size: 0.85rem; }
 .ws-cf summary { cursor: pointer; color: var(--ink-soft); }
 .ws-disclaimer { margin: 12px 0 0; font-size: 0.72rem; color: var(--ink-faint); }
+
+.ws-check { align-content: start; }
+.ws-check small { font-size: 0.72rem; color: var(--ink-faint); }
+.apt-view { display: grid; gap: 20px; }
+.apt-block h3 { margin: 0 0 8px; font-size: 1rem; }
+.apt-block h4 { margin: 14px 0 4px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.apt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.apt-tile { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 10px 12px; background: var(--card); }
+.apt-tile.self { border-color: var(--indigo); }
+.apt-tn { font-weight: 600; font-size: 0.85rem; }
+.apt-tv { font-size: 1.35rem; font-weight: 700; margin: 2px 0; }
+.apt-ts { font-size: 0.75rem; color: var(--ink-soft); }
+.apt-verdict { font-weight: 600; margin: 12px 0; }
+.apt-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; margin: 8px 0; }
+.apt-strip div { background: var(--bg); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 0.85rem; }
+.apt-strip b { display: block; font-size: 0.72rem; color: var(--ink-soft); margin-bottom: 2px; }
+.apt-note { font-size: 0.82rem; color: var(--ink-soft); background: var(--bg); border-radius: var(--radius-sm); padding: 8px 10px; margin: 8px 0; }
+.apt-note.warn { background: rgba(192, 57, 79, 0.08); color: var(--ink); }
+.apt-line { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); font-size: 0.88rem; }
+.apt-line small { display: block; font-size: 0.72rem; color: var(--ink-soft); }
+.apt-line.total { font-weight: 700; background: var(--bg); padding: 6px 8px; border-bottom: 0; }
+.apt-line.muted { color: var(--ink-soft); }
+.apt-neg { color: #c0394f; }
+.apt-check summary { cursor: pointer; }
+.apt-check ul { margin: 8px 0; padding-left: 18px; font-size: 0.85rem; display: grid; gap: 4px; }
+.apt-year th button { border: 1px solid var(--line2); background: var(--card); border-radius: 4px; width: 22px; cursor: pointer; }
+.apt-month th { padding-left: 28px; font-weight: 400; }

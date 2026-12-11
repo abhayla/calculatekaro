@@ -29,6 +29,8 @@ export interface ApartmentParams {
   exitMode: ExitMode;
   buyBackMonth: number;
   buyBackPrice: number;
+  monthlyIncome: number;
+  otherEmis: number;
 }
 
 export const apartmentSchema: InputSchema = [
@@ -65,6 +67,8 @@ export const apartmentSchema: InputSchema = [
   },
   { key: "buyBackMonth", label: "Buy-back month", type: "duration", unit: "months", default: 120, min: 1, max: 360, help: "Used only with the buy-back exit." },
   { key: "buyBackPrice", label: "Buy-back price", type: "amount", unit: "INR", default: 5_000_000, min: 0, max: 2_000_000_000, help: "Used only with the buy-back exit." },
+  { key: "monthlyIncome", label: "Your monthly income (optional)", type: "amount", unit: "INR", default: 0, min: 0, max: 1_000_000_000, help: "Only used for the affordability check. Leave 0 to skip it.", advanced: true },
+  { key: "otherEmis", label: "Other EMIs you pay now", type: "amount", unit: "INR", default: 0, min: 0, max: 1_000_000_000, help: "Counted in the affordability check.", advanced: true },
 ];
 
 export function toParams(v: InputValues): ApartmentParams {

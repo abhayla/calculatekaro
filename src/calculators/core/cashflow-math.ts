@@ -1,6 +1,7 @@
 /** Date + cashflow arithmetic shared by every calculator. Pure, framework-free. */
 
 import type {
+  AfterTaxLayer,
   BreakdownItem,
   Cashflow,
   GlobalAssumptions,
@@ -75,7 +76,10 @@ export function realValueOf(amount: number, month: number, inflationPct: number)
 export interface ResultParts {
   calculatorId: string;
   globals: GlobalAssumptions;
+  /** PRE-TAX monthly cashflows: these drive `summary`. */
   cashflows: Cashflow[];
+  /** The same cashflows after income tax and exit tax at the Workspace slab: these drive `afterTax`. */
+  afterTaxCashflows: Cashflow[];
   timeline: TimelinePoint[];
   liquidityDays: number;
   risk: RiskLevel;
@@ -83,18 +87,27 @@ export interface ResultParts {
   warnings?: string[];
 }
 
-/**
- * Derives every SummaryMetrics field from cashflows + timeline so all calculators
- * define the headline numbers identically (the comparison guarantee).
- */
-export function buildStandardResult(parts: ResultParts): StandardResult {
-  const { globals, cashflows, timeline } = parts;
-  const sorted = [...cashflows].sort((a, b) => a.month - b.month);
-  const totalInvested = sorted.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0);
-  const postTaxValue = sorted.filter((c) => c.amount > 0).reduce((s, c) => s + c.amount, 0);
-  const realValue = sorted
+function summarise(flows: Cashflow[], globals: GlobalAssumptions): AfterTaxLayer["summary"] & { totalInvested: number } {
+  const totalInvested = flows.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0);
+  const moneyReceived = flows.filter((c) => c.amount > 0).reduce((s, c) => s + c.amount, 0);
+  const realValue = flows
     .filter((c) => c.amount > 0)
     .reduce((s, c) => s + realValueOf(c.amount, c.month, globals.inflationPct), 0);
+  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested, xirrPct: xirrPct(flows), realValue };
+}
+
+/**
+ * Derives every SummaryMetrics field from cashflows + timeline so all calculators
+ * define the headline numbers identically (the comparison guarantee). The core summary is
+ * pre-tax; `afterTax` carries the same measures on the taxed cashflows.
+ */
+export function buildStandardResult(parts: ResultParts): StandardResult {
+  const { globals, timeline } = parts;
+  const byMonth = (a: Cashflow, b: Cashflow): number => a.month - b.month;
+  const sorted = [...parts.cashflows].sort(byMonth);
+  const taxedSorted = [...parts.afterTaxCashflows].sort(byMonth);
+  const core = summarise(sorted, globals);
+  const taxed = summarise(taxedSorted, globals);
   const last = timeline[timeline.length - 1];
   return {
     calculatorId: parts.calculatorId,
@@ -103,16 +116,20 @@ export function buildStandardResult(parts: ResultParts): StandardResult {
     cashflows: sorted,
     timeline,
     summary: {
-      totalInvested,
+      totalInvested: core.totalInvested,
       finalValue: last ? last.value : 0,
-      totalGain: postTaxValue - totalInvested,
-      xirrPct: xirrPct(sorted),
-      postTaxValue,
-      realValue,
+      totalGain: core.totalGain,
+      xirrPct: core.xirrPct,
+      moneyReceived: core.moneyReceived,
+      realValue: core.realValue,
       liquidityDays: parts.liquidityDays,
       risk: parts.risk,
     },
     breakdown: parts.breakdown,
     warnings: parts.warnings ?? [],
+    afterTax: {
+      cashflows: taxedSorted,
+      summary: { totalGain: taxed.totalGain, moneyReceived: taxed.moneyReceived, xirrPct: taxed.xirrPct, realValue: taxed.realValue },
+    },
   };
 }

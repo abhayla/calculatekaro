@@ -21,7 +21,7 @@ describe("workspace", () => {
     ws = updateInstance(ws, "w1", { inputs: { ...ws.instances[0].inputs, ratePct: 7 } });
     ws = updateInstance(ws, "w2", { inputs: { ...ws.instances[1].inputs, ratePct: 7.5 } });
     const [a, b] = runWorkspace(ws);
-    expect(b.result!.summary.postTaxValue).toBeGreaterThan(a.result!.summary.postTaxValue);
+    expect(b.result!.summary.moneyReceived).toBeGreaterThan(a.result!.summary.moneyReceived);
     const cmp = compareResults(runWorkspace(ws).map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })));
     const xirr = cmp.metrics.find((m) => m.metric.key === "xirrPct")!;
     expect(xirr.winnerIds).toEqual(["w2"]);
@@ -49,6 +49,12 @@ describe("workspace", () => {
     const text = serializeWorkspace(ws);
     expect(text).toMatch(/^[A-Za-z0-9_-]+$/);
     expect(parseWorkspace(text)).toEqual(ws);
+  });
+
+  it("round-trips the 'show tax impact' switch and leaves it off when absent", () => {
+    const on = { ...addInstance(base(), "fd"), assumptions: { ...base().assumptions, taxImpact: true } };
+    expect(parseWorkspace(serializeWorkspace(on))!.assumptions.taxImpact).toBe(true);
+    expect(parseWorkspace(serializeWorkspace(addInstance(base(), "fd")))!.assumptions.taxImpact).toBeUndefined();
   });
 
   it("parseWorkspace returns null for garbage, wrong version or hostile horizon", () => {

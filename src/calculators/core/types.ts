@@ -108,7 +108,7 @@ export interface GlobalAssumptions {
 /** Subset of the globals an individual calculator instance may override. */
 export type OverridableAssumptions = Pick<GlobalAssumptions, "inflationPct" | "taxSlabPct">;
 
-/** Money event. Negative = paid / invested, positive = received. Post-tax, monthly granularity. */
+/** Money event. Negative = paid / invested, positive = received. Pre-tax, monthly granularity (the taxed version lives in StandardResult.afterTax). */
 export interface Cashflow {
   /** 0..horizonMonths; month 0 is the start date. */
   month: number;
@@ -140,17 +140,26 @@ export interface SummaryMetrics {
   totalInvested: number;
   /** Pre-tax value of the holding / liability at the horizon (last timeline point). */
   finalValue: number;
-  /** Net post-tax gain = postTaxValue − totalInvested. Negative when money was lost. */
+  /** Net PRE-TAX gain = moneyReceived − totalInvested. Negative when money was lost. */
   totalGain: number;
-  /** Annualised post-tax XIRR (%) over the dated cashflows. */
+  /** Annualised pre-tax XIRR (%) over the dated cashflows. */
   xirrPct: number;
-  /** Σ money received after all taxes and exit costs (interim + terminal). */
-  postTaxValue: number;
-  /** postTaxValue discounted to the start date at the inflation rate. */
+  /** Σ money received before income tax (after exit costs such as selling cost or loan repayment). */
+  moneyReceived: number;
+  /** moneyReceived discounted to the start date at the inflation rate. */
   realValue: number;
   /** Days needed to convert to cash. */
   liquidityDays: number;
   risk: RiskLevel;
+}
+
+/**
+ * Optional tax layer (owner decision 2026-12-11: core results are pre-tax, tax is an extra the user
+ * switches on). Same cashflows with income tax and exit tax taken out, at the Workspace slab.
+ */
+export interface AfterTaxLayer {
+  cashflows: Cashflow[];
+  summary: { totalGain: number; moneyReceived: number; xirrPct: number; realValue: number };
 }
 
 export interface StandardResult {
@@ -163,6 +172,8 @@ export interface StandardResult {
   summary: SummaryMetrics;
   breakdown: BreakdownItem[];
   warnings: string[];
+  /** Tax impact estimate: the same investment after income tax and exit tax. Core fields above stay pre-tax. */
+  afterTax: AfterTaxLayer;
 }
 
 /** What a calculator author writes. compute() receives already-validated values. */

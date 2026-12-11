@@ -4,6 +4,8 @@
 
 **Formula:** monthly rate `i = (1+r)^(1/12) − 1`; contribution at the start of each month (step-up compounding yearly); `V_m = V_{m-1}·(1+i) + c_m`. Contributions stop after the SIP duration, the corpus keeps growing to the horizon, then is redeemed once.
 
+**Pre-tax core, tax layer:** `cashflows`/`summary` are pre-tax; the `afterTax` layer applies the exit tax below.
+
 **Exit tax:** equity — 12.5% LTCG above ₹1,25,000 (FY 2025-26); debt — gain at the workspace slab. Redemption is modelled as a single exit at the horizon (no staggered harvesting).
 
 **Assumptions:** constant return (no volatility), no expense-ratio drag beyond the entered return, no exit load. Liquidity 3 days; risk high (equity) / low (debt).

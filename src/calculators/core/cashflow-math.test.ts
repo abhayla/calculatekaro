@@ -41,14 +41,33 @@ describe("buildStandardResult", () => {
       calculatorId: "x",
       globals: G,
       cashflows: [cashflowAt(G, 12, 110, "out"), cashflowAt(G, 0, -100, "in")],
+      afterTaxCashflows: [cashflowAt(G, 12, 107, "out"), cashflowAt(G, 0, -100, "in")],
       timeline: [timelinePoint(G, 0, 100), timelinePoint(G, 12, 112)],
       liquidityDays: 1,
       risk: "low",
       breakdown: [],
     });
     expect(r.cashflows.map((c) => c.month)).toEqual([0, 12]);
-    expect(r.summary).toMatchObject({ totalInvested: 100, postTaxValue: 110, totalGain: 10, finalValue: 112 });
+    expect(r.summary).toMatchObject({ totalInvested: 100, moneyReceived: 110, totalGain: 10, finalValue: 112 });
     expect(r.summary.realValue).toBeCloseTo(110 / 1.06, 6);
     expect(r.summary.xirrPct).toBeGreaterThan(9.9);
+  });
+
+  it("keeps the core summary pre-tax and derives the optional tax layer from the taxed cashflows", () => {
+    const r = buildStandardResult({
+      calculatorId: "x",
+      globals: G,
+      cashflows: [cashflowAt(G, 0, -100, "in"), cashflowAt(G, 12, 110, "out")],
+      afterTaxCashflows: [cashflowAt(G, 0, -100, "in"), cashflowAt(G, 12, 107, "out")],
+      timeline: [timelinePoint(G, 0, 100), timelinePoint(G, 12, 112)],
+      liquidityDays: 1,
+      risk: "low",
+      breakdown: [],
+    });
+    expect(r.summary.totalGain).toBe(10);
+    expect(r.afterTax.summary.totalGain).toBe(7);
+    expect(r.afterTax.summary.moneyReceived).toBe(107);
+    expect(r.afterTax.summary.xirrPct).toBeLessThan(r.summary.xirrPct);
+    expect(r.afterTax.summary.realValue).toBeCloseTo(107 / 1.06, 6);
   });
 });

@@ -20,13 +20,14 @@ describe("SIP calculator", () => {
   it("applies 12.5% LTCG above the ₹1.25L exemption on equity", () => {
     const r = sip.compute({}, G10);
     const gain = r.summary.finalValue - r.summary.totalInvested;
-    expect(r.summary.postTaxValue).toBeCloseTo(r.summary.finalValue - (gain - 125_000) * 0.125, 4);
+    expect(r.summary.moneyReceived).toBeCloseTo(r.summary.finalValue, 4); // core is pre-tax
+    expect(r.afterTax.summary.moneyReceived).toBeCloseTo(r.summary.finalValue - (gain - 125_000) * 0.125, 4);
   });
 
   it("taxes debt funds at the slab with no exemption", () => {
     const r = sip.compute({ fundType: "debt", returnPct: 7 }, G10);
     const gain = r.summary.finalValue - r.summary.totalInvested;
-    expect(r.summary.postTaxValue).toBeCloseTo(r.summary.finalValue - gain * 0.3, 4);
+    expect(r.afterTax.summary.moneyReceived).toBeCloseTo(r.summary.finalValue - gain * 0.3, 4);
     expect(r.summary.risk).toBe("low");
   });
 

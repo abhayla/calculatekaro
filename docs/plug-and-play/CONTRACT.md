@@ -21,21 +21,23 @@ types are the authority on shapes. Decision date: 2026-12-11.
 - `globals` = `{ startDate, horizonMonths, inflationPct, taxSlabPct }`. Start date
   and horizon are workspace-only so comparisons align; a Workspace instance may
   override `inflationPct` and `taxSlabPct`.
-- Always build the result with `buildStandardResult` (`core/cashflow-math.ts`) so
-  summary metrics are derived identically for every calculator.
+- Always build the result with `buildStandardResult` (`core/cashflow-math.ts`), passing both `cashflows` (pre-tax) and `afterTaxCashflows`, so
+  summary and `afterTax` are derived identically for every calculator.
+- `globals.taxSlabPct` is only used to build `afterTaxCashflows`; the core result must not change with it (registry test).
 
 ## StandardResult semantics
 
 | Field | Meaning |
 |---|---|
-| `cashflows` | Dated, monthly (month 0..horizonMonths), **post-tax** money events. Negative = paid in, positive = received. Include the exit / liquidation at the horizon (net of exit tax). |
+| `cashflows` | Dated, monthly (month 0..horizonMonths), **pre-tax** money events (owner decision 2026-12-11; supersedes the earlier "post-tax" rule). Negative = paid in, positive = received. Include the exit / liquidation at the horizon (after selling cost and loan repayment, before tax). |
+| `afterTax` | Optional tax layer, **required on every result** so a Workspace never mixes taxed and untaxed modules: `{ cashflows, summary{totalGain, moneyReceived, xirrPct, realValue} }` on the same cashflows after income tax and exit tax at the slab (new regime). Shown only when the user switches "Show tax impact" on. Never exceeds the pre-tax gain. |
 | `timeline` | Exactly `horizonMonths + 1` points: pre-tax value of the holding (liability = negative). After an early maturity, matured money stays as cash value. |
 | `summary.totalInvested` | Σ negative cashflows (positive number). |
-| `summary.postTaxValue` | Σ positive cashflows. |
-| `summary.totalGain` | `postTaxValue − totalInvested` (net, post-tax). |
-| `summary.xirrPct` | XIRR of the post-tax cashflows, Actual/365. |
+| `summary.moneyReceived` | Σ positive cashflows (pre-tax). |
+| `summary.totalGain` | `moneyReceived − totalInvested` (net, pre-tax). |
+| `summary.xirrPct` | XIRR of the pre-tax cashflows, Actual/365. |
 | `summary.finalValue` | Last timeline value (pre-tax). |
-| `summary.realValue` | Positive cashflows discounted to the start date at `inflationPct`. |
+| `summary.realValue` | Positive (pre-tax) cashflows discounted to the start date at `inflationPct`. |
 | `summary.liquidityDays`, `risk` | Days to cash; `low` / `medium` / `high`. |
 | `breakdown` | Free-form labelled items (`inr` / `percent` / `number` / `text`). Must be non-empty. |
 | `warnings` | Human-readable caveats (e.g. tenure ≠ horizon). |
@@ -50,9 +52,16 @@ max 5 instances, same calculator addable repeatedly. `serializeWorkspace` /
 `parseWorkspace` round-trip it as a URL-safe base64 JSON string (shared via
 `#w=<string>`).
 
+## Optional result view (`<id>/view.tsx`)
+
+A calculator may add a `view.tsx` with a default React component taking `CalculatorViewProps`
+(`core/views.ts`). It is auto-discovered by folder id like the registry; the Workspace renders it
+for each instance and never imports it by name. Views only read props (inputs, globals, result,
+peers, `showTax`) and may import `../core/*` and shared `src/lib/*`, never another calculator.
+
 ## Comparison (`core/comparison.ts`)
 
-`compareResults(entries)` reads only `StandardResult`: metric table with
+`compareResults(entries, { taxImpact })` reads only `StandardResult`: metric table with
 winner-by-metric (`totalInvested` is never highlighted), overlaid timelines and a
 merged cashflow table. No pair-specific logic anywhere.
 

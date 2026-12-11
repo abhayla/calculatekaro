@@ -22,6 +22,16 @@ describe("compareResults", () => {
     expect(cmp.timelines).toHaveLength(3);
   });
 
+  it("adds after-tax rows only when tax impact is on, and every calculator can supply them", () => {
+    const off = compareResults(entries);
+    expect(off.metrics.map((m) => m.metric.key)).not.toContain("afterTaxGain");
+    const on = compareResults(entries, { taxImpact: true });
+    const gain = on.metrics.find((m) => m.metric.key === "afterTaxGain")!;
+    expect(gain.values).toHaveLength(entries.length);
+    entries.forEach((e, i) => expect(gain.values[i].value).toBe(e.result.afterTax.summary.totalGain));
+    expect(on.metrics.find((m) => m.metric.key === "afterTaxXirrPct")).toBeDefined();
+  });
+
   it("refuses misaligned results", () => {
     const skewed = [entries[0], { ...entries[1], result: { ...entries[1].result, horizonMonths: 60 } }];
     expect(() => compareResults(skewed)).toThrow(/not aligned/);

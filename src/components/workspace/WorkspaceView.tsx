@@ -7,6 +7,7 @@ import {
   MIN_HORIZON_YEARS,
   addInstance,
   createWorkspace,
+  effectiveGlobals,
   parseWorkspace,
   removeInstance,
   runWorkspace,
@@ -21,6 +22,7 @@ import { inr } from "../../lib/format";
 import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
 import { ComparisonTable } from "./ComparisonTable";
 import { SchemaForm } from "./SchemaForm";
+import { getCalculatorView } from "../../calculators/core/views";
 
 const SHARE_PARAM = "w=";
 const STARTER_CALCULATORS = ["fd", "sip"];
@@ -69,7 +71,13 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
         </label>
         <label>
           Tax slab (%)
-          <input type="number" step={1} min={0} max={45} value={a.taxSlabPct} onChange={(e) => set({ taxSlabPct: num(e.target.value) || 0 })} />
+          <input type="number" step={1} min={0} max={45} value={a.taxSlabPct} disabled={!a.taxImpact} onChange={(e) => set({ taxSlabPct: num(e.target.value) || 0 })} />
+        </label>
+        <label className="ws-check">
+          <span>
+            <input type="checkbox" checked={a.taxImpact === true} onChange={(e) => set({ taxImpact: e.target.checked })} /> Show tax impact (estimate)
+          </span>
+          <small>Results are before tax. Switch on to add an after-tax estimate at your slab, new regime.</small>
         </label>
       </div>
     </section>
@@ -146,9 +154,9 @@ export function WorkspaceView() {
   const comparison = useMemo(
     () =>
       valid.length > 0
-        ? compareResults(valid.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })))
+        ? compareResults(valid.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })), { taxImpact: state.assumptions.taxImpact === true })
         : null,
-    [runs],
+    [runs, state.assumptions.taxImpact],
   );
   const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
   const full = state.instances.length >= MAX_INSTANCES;
@@ -191,6 +199,25 @@ export function WorkspaceView() {
           <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} />
         ))}
       </div>
+
+      {valid.map((run) => {
+        const View = getCalculatorView(run.instance.calculatorId);
+        if (!View) return null;
+        const peers = valid.filter((x) => x !== run).map((x) => ({ name: x.instance.name, result: x.result! }));
+        return (
+          <section className="ws-card" key={run.instance.instanceId} aria-label={`${run.instance.name} results`}>
+            <h2>{run.instance.name}: results</h2>
+            <View
+              instanceName={run.instance.name}
+              inputs={run.instance.inputs}
+              globals={effectiveGlobals(state, run.instance)}
+              result={run.result!}
+              peers={peers}
+              showTax={state.assumptions.taxImpact === true}
+            />
+          </section>
+        );
+      })}
 
       {comparison ? (
         <section className="ws-card" aria-label="Comparison">

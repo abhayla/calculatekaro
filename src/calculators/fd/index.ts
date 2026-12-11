@@ -32,6 +32,7 @@ function accruedValue(principal: number, ratePct: number, compounding: string, m
 
 interface FdPlan {
   cashflows: Cashflow[];
+  afterTaxCashflows: Cashflow[];
   timeline: TimelinePoint[];
   interestEarned: number;
   incomeTax: number;
@@ -56,6 +57,7 @@ function planFd(inputs: InputValues, globals: GlobalAssumptions): FdPlan {
   }
 
   const cashflows: Cashflow[] = [cashflowAt(globals, 0, -principal, "FD deposit")];
+  const afterTaxCashflows: Cashflow[] = [cashflowAt(globals, 0, -principal, "FD deposit")];
   const timeline: TimelinePoint[] = [];
   let interestEarned = 0;
   let incomeTax = 0;
@@ -65,15 +67,18 @@ function planFd(inputs: InputValues, globals: GlobalAssumptions): FdPlan {
     for (let m = 1; m <= endMonth; m++) {
       interestEarned += monthlyInterest;
       incomeTax += monthlyInterest * taxRate;
-      cashflows.push(cashflowAt(globals, m, monthlyInterest * (1 - taxRate), "Monthly interest (post-tax)"));
+      cashflows.push(cashflowAt(globals, m, monthlyInterest, "Monthly interest"));
+      afterTaxCashflows.push(cashflowAt(globals, m, monthlyInterest * (1 - taxRate), "Monthly interest (after tax)"));
     }
     cashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned"));
+    afterTaxCashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned"));
     for (let m = 0; m <= horizon; m++) timeline.push(timelinePoint(globals, m, principal));
   } else {
     const maturityValue = accruedValue(principal, ratePct, compounding, endMonth);
     interestEarned = maturityValue - principal;
     incomeTax = interestEarned * taxRate;
-    cashflows.push(cashflowAt(globals, endMonth, maturityValue - incomeTax, "Maturity proceeds (post-tax)"));
+    cashflows.push(cashflowAt(globals, endMonth, maturityValue, "Maturity proceeds"));
+    afterTaxCashflows.push(cashflowAt(globals, endMonth, maturityValue - incomeTax, "Maturity proceeds (after tax)"));
     for (let m = 0; m <= horizon; m++) {
       timeline.push(timelinePoint(globals, m, accruedValue(principal, ratePct, compounding, Math.min(m, endMonth))));
     }
@@ -82,7 +87,7 @@ function planFd(inputs: InputValues, globals: GlobalAssumptions): FdPlan {
   const yearsHeld = endMonth / 12;
   const yearlyInterest = yearsHeld > 0 ? interestEarned / yearsHeld : 0;
   const tdsDeducted = yearlyInterest > FD_TDS_THRESHOLD ? interestEarned * (FD_TDS_PCT / 100) : 0;
-  return { cashflows, timeline, interestEarned, incomeTax, tdsDeducted, warnings };
+  return { cashflows, afterTaxCashflows, timeline, interestEarned, incomeTax, tdsDeducted, warnings };
 }
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
@@ -91,6 +96,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
     calculatorId: "fd",
     globals,
     cashflows: plan.cashflows,
+    afterTaxCashflows: plan.afterTaxCashflows,
     timeline: plan.timeline,
     liquidityDays: 3,
     risk: "low",
@@ -105,7 +111,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "Bank FD growth with cumulative or monthly-payout interest, post-tax." },
+  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "Bank FD growth with cumulative or monthly-payout interest." },
   schema,
   compute,
 });

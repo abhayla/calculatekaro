@@ -20,6 +20,8 @@ export interface WorkspaceAssumptions {
   horizonYears: number;
   inflationPct: number;
   taxSlabPct: number;
+  /** "Show tax impact": adds after-tax rows to the comparison and views. Off by default; core results stay pre-tax. */
+  taxImpact?: boolean;
 }
 
 export interface WorkspaceInstance {
@@ -205,6 +207,7 @@ export function parseWorkspace(text: string): WorkspaceState | null {
         horizonYears: a.horizonYears,
         inflationPct: a.inflationPct,
         taxSlabPct: a.taxSlabPct,
+        ...(a.taxImpact === true ? { taxImpact: true } : {}),
       },
       instances,
     };

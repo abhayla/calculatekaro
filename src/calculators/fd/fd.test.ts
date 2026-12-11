@@ -10,16 +10,17 @@ describe("FD calculator", () => {
     const expected = 1_000_000 * Math.pow(1 + 0.071 / 4, 40);
     expect(expected).toBeGreaterThan(2_020_000);
     expect(expected).toBeLessThan(2_030_000);
-    expect(r.summary.postTaxValue).toBeCloseTo(expected, 4);
+    expect(r.summary.moneyReceived).toBeCloseTo(expected, 4);
     expect(r.summary.finalValue).toBeCloseTo(expected, 4);
     expect(r.summary.xirrPct).toBeGreaterThan(7.1);
     expect(r.summary.xirrPct).toBeLessThan(7.4);
   });
 
-  it("taxes interest at the slab, so post-tax gain = pre-tax interest × (1 − slab)", () => {
+  it("taxes interest at the slab, so after-tax gain = pre-tax interest × (1 − slab)", () => {
     const r = fd.compute({}, G10);
     const interest = 1_000_000 * Math.pow(1 + 0.071 / 4, 40) - 1_000_000;
-    expect(r.summary.totalGain).toBeCloseTo(interest * 0.7, 4);
+    expect(r.summary.totalGain).toBeCloseTo(interest, 4); // core is pre-tax
+    expect(r.afterTax.summary.totalGain).toBeCloseTo(interest * 0.7, 4);
     const tax = r.breakdown.find((b) => b.key === "incomeTax")!;
     expect(tax.value).toBeCloseTo(interest * 0.3, 4);
   });
@@ -35,8 +36,8 @@ describe("FD calculator", () => {
   });
 
   it("monthly compounding beats quarterly", () => {
-    const m = fd.compute({ compounding: "monthly" }, G10).summary.postTaxValue;
-    const q = fd.compute({ compounding: "quarterly" }, G10).summary.postTaxValue;
+    const m = fd.compute({ compounding: "monthly" }, G10).summary.moneyReceived;
+    const q = fd.compute({ compounding: "quarterly" }, G10).summary.moneyReceived;
     expect(m).toBeGreaterThan(q);
   });
 
@@ -60,12 +61,12 @@ describe("FD calculator", () => {
   describe("external reference values", () => {
     it("matches a published bank-style calculator: ₹10L @ 7.1% quarterly, 5y → ₹14,21,747 (fincalculator.in, formula P(1+r/4)^4n, pre-tax)", () => {
       const r = fd.compute({ tenureYears: 5 }, { ...G10, horizonMonths: 60, taxSlabPct: 0 });
-      expect(Math.abs(r.summary.postTaxValue - 1_421_747)).toBeLessThan(1);
+      expect(Math.abs(r.summary.moneyReceived - 1_421_747)).toBeLessThan(1);
     });
 
     it("10y value ₹20,21,364 follows from the same published convention", () => {
       const r = fd.compute({}, { ...G10, taxSlabPct: 0 });
-      expect(Math.abs(r.summary.postTaxValue - 2_021_364)).toBeLessThan(1);
+      expect(Math.abs(r.summary.moneyReceived - 2_021_364)).toBeLessThan(1);
     });
   });
 

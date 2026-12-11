@@ -6,15 +6,17 @@ import { toParams } from "./params";
 /** Days to turn a flat into cash: marketing, negotiation, registration. A planning figure, not a promise. */
 const LIQUIDITY_DAYS = 180;
 
-function cashflowsOf(run: ApartmentRun, g: GlobalAssumptions): Cashflow[] {
+/** Monthly net (rent received less what you pay), plus the exit. With `taxed`, income tax and capital gains tax are taken out. */
+function cashflowsOf(run: ApartmentRun, g: GlobalAssumptions, taxed: boolean): Cashflow[] {
   const flows: Cashflow[] = [];
   for (let m = 0; m <= run.horizon; m++) {
-    const amount = run.A.net[m] - run.tax.incomeTaxByMonth[m];
+    const amount = run.A.net[m] - (taxed ? run.tax.incomeTaxByMonth[m] : 0);
     if (Math.abs(amount) < 0.005) continue;
-    const label = m === 0 ? "Booking: own money, GST and stamp duty" : "Rent received less EMI, instalments, maintenance and income tax";
+    const label = m === 0 ? "Booking: own money, GST and stamp duty" : taxed ? "Rent received less EMI, instalments, maintenance and income tax" : "Rent received less EMI, instalments and maintenance";
     flows.push(cashflowAt(g, m, amount, label));
   }
-  flows.push(cashflowAt(g, run.exitMonth, run.proceedsNet - run.tax.capitalGainsTax, run.buyBack ? "Builder buy-back after loan and capital gains tax" : "Sale after selling cost, loan and capital gains tax"));
+  const exit = run.proceedsNet - (taxed ? run.tax.capitalGainsTax : 0);
+  flows.push(cashflowAt(g, run.exitMonth, exit, run.buyBack ? "Builder buy-back after loan repayment" : "Sale after selling cost and loan repayment"));
   return flows;
 }
 
@@ -72,7 +74,8 @@ export function computeApartment(inputs: InputValues, g: GlobalAssumptions): Sta
   return buildStandardResult({
     calculatorId: "apartment",
     globals: g,
-    cashflows: cashflowsOf(run, g),
+    cashflows: cashflowsOf(run, g, false),
+    afterTaxCashflows: cashflowsOf(run, g, true),
     timeline: timelineOf(run, g),
     liquidityDays: LIQUIDITY_DAYS,
     risk: "high",

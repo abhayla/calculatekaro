@@ -18,6 +18,7 @@ const schema: InputSchema = [
 
 interface SipPlan {
   cashflows: Cashflow[];
+  afterTaxCashflows: Cashflow[];
   timeline: TimelinePoint[];
   invested: number;
   grossCorpus: number;
@@ -64,8 +65,10 @@ function planSip(inputs: InputValues, globals: GlobalAssumptions): SipPlan {
   }
 
   const { tax, exemptionUsed } = exitTaxFor(inputs.fundType as string, value - invested, globals.taxSlabPct);
-  cashflows.push(cashflowAt(globals, horizon, value - tax, "Redemption proceeds (post-tax)"));
-  return { cashflows, timeline, invested, grossCorpus: value, exitTax: tax, exemptionUsed, warnings };
+  const afterTaxCashflows = cashflows.map((c) => ({ ...c }));
+  cashflows.push(cashflowAt(globals, horizon, value, "Redemption proceeds"));
+  afterTaxCashflows.push(cashflowAt(globals, horizon, value - tax, "Redemption proceeds (after tax)"));
+  return { cashflows, afterTaxCashflows, timeline, invested, grossCorpus: value, exitTax: tax, exemptionUsed, warnings };
 }
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
@@ -75,6 +78,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
     calculatorId: "sip",
     globals,
     cashflows: plan.cashflows,
+    afterTaxCashflows: plan.afterTaxCashflows,
     timeline: plan.timeline,
     liquidityDays: 3,
     risk: isEquity ? "high" : "low",
@@ -89,7 +93,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", blurb: "Monthly SIP and lump-sum growth with step-up and exit tax, post-tax." },
+  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", blurb: "Monthly SIP and lump-sum growth with step-up; exit tax shown in the tax impact." },
   schema,
   compute,
 });
