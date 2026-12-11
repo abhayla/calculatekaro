@@ -47,3 +47,6 @@ only adds columns. No fields appear that belong to a calculator not in the works
 1. Auto-link on add (recommended) vs manual "link" action only.
 2. Show the horizon-end exit inside monthly net (default: separate).
 3. Baseline for single-calculator mode: none (default) vs "same cash left idle at a savings rate".
+
+## Owner decisions log
+- 2026-12-11: **New tax regime only** for all calculators (owner expects the old regime to lapse in 1–2 years). Workspace/contract tax inputs assume the new regime; no regime selector. Not yet applied in code. Open impact: the existing Salary & Tax Optimizer (`src/lib/ctc-tax.ts`, `CtcCalculator.tsx`) compares old vs new regime today, so it needs a separate approved change; the new calculators already use a single slab input (`taxSlabPct`) and need no regime logic.
