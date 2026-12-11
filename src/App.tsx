@@ -6,6 +6,7 @@ import { CtcCalculator } from "./components/CtcCalculator";
 import { CashLoanCalculator } from "./components/CashLoanCalculator";
 import { pathForView, viewForPath } from "./lib/seo-routes";
 import { WorkspaceView } from "./components/workspace/WorkspaceView";
+import { SiteFooter } from "./components/SiteFooter";
 import { useSeoHead } from "./hooks/useSeoHead";
 
 /** Thin path-based router: each view maps to its own indexable URL via the
@@ -42,6 +43,7 @@ export function App() {
       <div className="shell">
         <Nav current="home" onNavigate={navigate} />
         <HomeGrid onOpen={navigate} />
+        <SiteFooter />
       </div>
     );
   }
@@ -51,6 +53,7 @@ export function App() {
       <div className="shell">
         <Nav current="workspace" onNavigate={navigate} />
         <WorkspaceView />
+        <SiteFooter />
       </div>
     );
   }
@@ -60,6 +63,7 @@ export function App() {
       <div className="shell">
         <Nav current="salary" onNavigate={navigate} />
         <CtcCalculator onNavigate={navigate} />
+        <SiteFooter />
       </div>
     );
   }
@@ -69,6 +73,7 @@ export function App() {
       <div className="shell">
         <Nav current="cash-loan" onNavigate={navigate} />
         <CashLoanCalculator onNavigate={navigate} />
+        <SiteFooter />
       </div>
     );
   }
@@ -77,6 +82,7 @@ export function App() {
     <div className="shell">
       <Nav current="car" onNavigate={navigate} />
       <CarCalculator onNavigate={navigate} />
+      <SiteFooter />
     </div>
   );
 }

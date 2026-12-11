@@ -77,3 +77,11 @@
 .apt-peers { margin-bottom: 1rem; }
 .apt-peers caption { text-align: left; font-size: 0.85rem; color: #5b6477; padding: 0 0 0.4rem; }
 .apt-peers th:not(:first-child), .apt-peers td { text-align: right; }
+
+.zref { margin-top: 14px; }
+.zref-btn { display: inline-block; padding: 9px 18px; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; text-decoration: none; }
+.zref-btn:hover { background: #1d4ed8; }
+.site-foot { max-width: 1100px; margin: 32px auto 0; padding: 16px; border-top: 1px solid #dfe5ec; font-size: 0.75rem; line-height: 1.5; color: #475569; }
+.site-foot p { margin: 0 0 6px; }
+.site-foot-block { font-weight: 600; }
+.site-foot a { color: #2563eb; }

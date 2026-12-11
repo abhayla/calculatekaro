@@ -22,6 +22,7 @@ import { inr } from "../../lib/format";
 import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
 import { ComparisonTable } from "./ComparisonTable";
 import { SchemaForm } from "./SchemaForm";
+import { ZerodhaReferralButton } from "../ZerodhaReferralButton";
 import { getCalculatorView } from "../../calculators/core/views";
 
 const SHARE_PARAM = "w=";
@@ -160,6 +161,7 @@ export function WorkspaceView() {
   );
   const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
   const full = state.instances.length >= MAX_INSTANCES;
+  const hasSecuritiesExposure = valid.some((r) => getCalculator(r.instance.calculatorId)?.manifest.securitiesExposure);
 
   useEffect(() => {
     const url = `${window.location.pathname}${window.location.search}#${SHARE_PARAM}${serializeWorkspace(state)}`;
@@ -261,6 +263,7 @@ export function WorkspaceView() {
             </div>
           </details>
           <p className="ws-disclaimer">Planning-grade estimates, not tax advice. Returns are assumptions, not guarantees.</p>
+          {hasSecuritiesExposure ? <ZerodhaReferralButton /> : null}
         </section>
       ) : (
         <p className="ws-sub">Add a calculator above to get started.</p>
