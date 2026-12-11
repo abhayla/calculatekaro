@@ -31,7 +31,8 @@ export function standardResultViolations(result: StandardResult): string[] {
       if (c.month < 0 || c.month > result.horizonMonths) problems.push(`afterTax.cashflows[${i}] is outside the horizon`);
     });
     for (const [k, v] of Object.entries(taxed.summary)) if (!finite(v)) problems.push(`afterTax.summary.${k} is not finite`);
-    if (taxed.summary.totalGain > result.summary.totalGain + 1) problems.push("afterTax gain exceeds the pre-tax gain");
+    // Tax only reduces an investment's gain; a cost/liability (pre-tax gain <= 0) may legitimately gain tax benefits.
+    if (result.summary.totalGain > 0 && taxed.summary.totalGain > result.summary.totalGain + 1) problems.push("afterTax gain exceeds the pre-tax gain");
   }
   if (result.breakdown.length === 0) problems.push("breakdown is empty (a single number is not a result)");
   for (const [k, v] of Object.entries(result.summary)) {
