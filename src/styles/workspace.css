@@ -73,3 +73,7 @@
 .apt-check ul { margin: 8px 0; padding-left: 18px; font-size: 0.85rem; display: grid; gap: 4px; }
 .apt-year th button { border: 1px solid var(--line2); background: var(--card); border-radius: 4px; width: 22px; cursor: pointer; }
 .apt-month th { padding-left: 28px; font-weight: 400; }
+
+.apt-peers { margin-bottom: 1rem; }
+.apt-peers caption { text-align: left; font-size: 0.85rem; color: #5b6477; padding: 0 0 0.4rem; }
+.apt-peers th:not(:first-child), .apt-peers td { text-align: right; }

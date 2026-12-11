@@ -214,6 +214,11 @@ export function WorkspaceView() {
               result={run.result!}
               peers={peers}
               showTax={state.assumptions.taxImpact === true}
+              whatIf={(inputs) =>
+                runWorkspace(updateInstance(state, run.instance.instanceId, { inputs }))
+                  .filter((x) => x.instance.instanceId !== run.instance.instanceId && x.result)
+                  .map((x) => ({ name: x.instance.name, result: x.result! }))
+              }
             />
           </section>
         );

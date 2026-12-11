@@ -11,6 +11,8 @@ export interface CalculatorViewProps {
   peers: { name: string; result: StandardResult }[];
   /** The user's "Show tax impact" switch. */
   showTax: boolean;
+  /** Re-runs the whole Workspace with this instance's inputs replaced and returns the OTHER instances' results (funded peers follow the change). */
+  whatIf: (inputs: InputValues) => { name: string; result: StandardResult }[];
 }
 
 /**
