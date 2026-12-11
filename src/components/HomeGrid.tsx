@@ -1,4 +1,5 @@
 import { CALCULATORS } from "../lib/calculators";
+import { ComparePicker } from "./ComparePicker";
 
 interface HomeGridProps {
   onOpen: (id: string) => void;
@@ -29,6 +30,7 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
           </button>
         ))}
       </div>
+      <ComparePicker onOpen={onOpen} />
     </section>
   );
 }
