@@ -50,3 +50,10 @@ only adds columns. No fields appear that belong to a calculator not in the works
 
 ## Owner decisions log
 - 2026-12-11: **New tax regime only** for all calculators (owner expects the old regime to lapse in 1–2 years). Workspace/contract tax inputs assume the new regime; no regime selector. Not yet applied in code. Open impact: the existing Salary & Tax Optimizer (`src/lib/ctc-tax.ts`, `CtcCalculator.tsx`) compares old vs new regime today, so it needs a separate approved change; the new calculators already use a single slab input (`taxSlabPct`) and need no regime logic.
+
+## 5. Series links: fund an alternative from another card's net cashflow (from apartment thread, 2026-12-11)
+- Exports may be a **series** (`monthlyNet`: number per month, length horizonMonths+1) as well as a scalar.
+- New schema field type `series` (link-only, never typed by the user). FD and SIP declare an optional `funding` series field with `accepts: ["monthlyNet"]`.
+- Semantics: each month a negative net of the base card is deposited into the alternative that same month; a positive net is withdrawn from it, capped at the balance (any shortfall is reported in `warnings` and the breakdown). Withdrawals are taxed by the alternative's own rules (FD interest slab; MF LTCG on the redeemed gain).
+- No per-pair logic: the Workspace resolves the link and passes the series; FD/SIP only know "a funding series".
+- Not built; waits for owner "proceed".
