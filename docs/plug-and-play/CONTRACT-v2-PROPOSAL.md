@@ -1,6 +1,6 @@
 # Contract v2 proposal — shared facts, linked outputs, monthly net cashflow
 
-Status: PROPOSED 2026-12-11, awaiting owner approval of the model and of a UI mock-up. No code yet.
+Status: model defaults settled 2026-12-11 (auto-link on add with visible badge + unlink; exit shown separately from monthly net; no baseline in single-calculator mode). Awaiting owner approval of a clickable mock-up before any UI code.
 Trigger: owner feedback on the Workspace mock-up. Rules: nothing is asked twice, outputs of one
 calculator can feed inputs of another, and every calculator shows monthly out-of-pocket / in-pocket.
 
@@ -43,7 +43,7 @@ A Workspace with one calculator must be a complete screen: facts panel, its (non
 monthly net cashflow and the summary metrics without comparison columns; adding a second calculator
 only adds columns. No fields appear that belong to a calculator not in the workspace.
 
-## Open points for the owner
+## Settled defaults (changeable later)
 1. Auto-link on add (recommended) vs manual "link" action only.
 2. Show the horizon-end exit inside monthly net (default: separate).
 3. Baseline for single-calculator mode: none (default) vs "same cash left idle at a savings rate".
