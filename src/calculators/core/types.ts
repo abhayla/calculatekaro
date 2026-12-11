@@ -108,6 +108,8 @@ export interface CalculatorManifest {
   version: string;
   icon: string;
   blurb: string;
+  /** True when the calculator models securities-market investing; lets the Workspace show the broker referral without knowing which calculator it is. */
+  securitiesExposure?: boolean;
 }
 
 /** Workspace-level shared assumptions. Every compute() receives the effective set. */
