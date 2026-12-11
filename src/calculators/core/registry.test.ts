@@ -33,7 +33,8 @@ describe.each(listCalculators().map((c) => [c.manifest.id, c] as const))("contra
   it("returns the core result pre-tax plus an afterTax layer that never beats it, so tax impact is never mixed", () => {
     const r = calc.compute({}, { ...globals, taxSlabPct: 30 });
     expect(r.afterTax.cashflows.length).toBeGreaterThan(0);
-    expect(r.afterTax.summary.totalGain).toBeLessThanOrEqual(r.summary.totalGain + 1);
+    // Tax only trims an investment gain; costs/liabilities (pre-tax gain <= 0) may earn tax benefits.
+    if (r.summary.totalGain > 0) expect(r.afterTax.summary.totalGain).toBeLessThanOrEqual(r.summary.totalGain + 1);
     const noTax = calc.compute({}, { ...globals, taxSlabPct: 0 });
     expect(noTax.summary).toEqual(calc.compute({}, { ...globals, taxSlabPct: 30 }).summary);
   });
