@@ -1,10 +1,11 @@
 import { buildStandardResult, cashflowAt, timelinePoint } from "../core/cashflow-math";
 import { FD_TDS_PCT, FD_TDS_THRESHOLD } from "../core/tax-constants";
+import { buildFundedResult } from "../core/funded-account";
 import { defineCalculator } from "../core/schema-validation";
 import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
 
 const schema: InputSchema = [
-  { key: "principal", label: "Deposit amount", type: "amount", unit: "INR", default: 1_000_000, min: 1_000, max: 1_000_000_000, help: "Lump sum placed in the FD on the start date." },
+  { key: "principal", label: "Deposit amount", type: "amount", unit: "INR", default: 1_000_000, min: 0, max: 1_000_000_000, help: "Lump sum placed in the FD on the start date." },
   { key: "ratePct", label: "Interest rate", type: "percent", unit: "% p.a.", default: 7.1, min: 0, max: 20, help: "Nominal annual rate quoted by the bank." },
   { key: "tenureYears", label: "FD tenure", type: "duration", unit: "years", default: 10, min: 0.25, max: 40, help: "If shorter than the Workspace horizon the proceeds sit as cash (not reinvested); if longer, the FD is valued as accrued at the horizon." },
   {
@@ -15,6 +16,11 @@ const schema: InputSchema = [
   {
     key: "payout", label: "Interest payout", type: "select", default: "cumulative",
     options: [{ value: "cumulative", label: "Cumulative (at maturity)" }, { value: "monthly", label: "Monthly payout" }],
+  },
+  {
+    key: "funding", label: "Funded from another card", type: "series", accepts: ["monthlyNet"],
+    replaces: ["principal", "tenureYears", "payout"],
+    help: "Link to another card's monthly net cashflow: months it pays out are deposited here, months it receives are withdrawn.",
   },
 ];
 
@@ -70,15 +76,15 @@ function planFd(inputs: InputValues, globals: GlobalAssumptions): FdPlan {
       cashflows.push(cashflowAt(globals, m, monthlyInterest, "Monthly interest"));
       afterTaxCashflows.push(cashflowAt(globals, m, monthlyInterest * (1 - taxRate), "Monthly interest (after tax)"));
     }
-    cashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned"));
-    afterTaxCashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned"));
+    cashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned", "exit"));
+    afterTaxCashflows.push(cashflowAt(globals, endMonth, principal, "Principal returned", "exit"));
     for (let m = 0; m <= horizon; m++) timeline.push(timelinePoint(globals, m, principal));
   } else {
     const maturityValue = accruedValue(principal, ratePct, compounding, endMonth);
     interestEarned = maturityValue - principal;
     incomeTax = interestEarned * taxRate;
-    cashflows.push(cashflowAt(globals, endMonth, maturityValue, "Maturity proceeds"));
-    afterTaxCashflows.push(cashflowAt(globals, endMonth, maturityValue - incomeTax, "Maturity proceeds (after tax)"));
+    cashflows.push(cashflowAt(globals, endMonth, maturityValue, "Maturity proceeds", "exit"));
+    afterTaxCashflows.push(cashflowAt(globals, endMonth, maturityValue - incomeTax, "Maturity proceeds (after tax)", "exit"));
     for (let m = 0; m <= horizon; m++) {
       timeline.push(timelinePoint(globals, m, accruedValue(principal, ratePct, compounding, Math.min(m, endMonth))));
     }
@@ -90,7 +96,26 @@ function planFd(inputs: InputValues, globals: GlobalAssumptions): FdPlan {
   return { cashflows, afterTaxCashflows, timeline, interestEarned, incomeTax, tdsDeducted, warnings };
 }
 
+function computeFunded(funding: number[], inputs: InputValues, globals: GlobalAssumptions): StandardResult {
+  const periods = compoundingPeriodsPerYear(inputs.compounding as string);
+  const effectiveAnnual = Math.pow(1 + (inputs.ratePct as number) / 100 / periods, periods) - 1;
+  const taxRate = globals.taxSlabPct / 100;
+  return buildFundedResult({
+    calculatorId: "fd",
+    globals,
+    funding,
+    openingLump: 0,
+    monthlyRate: Math.pow(1 + effectiveAnnual, 1 / 12) - 1,
+    liquidityDays: 3,
+    risk: "low",
+    taxOnGain: (gain) => gain * taxRate,
+    warnings: ["Funded mode: runs as a recurring-deposit style account to the horizon; tenure, payout and the lump-sum deposit are ignored."],
+    breakdown: [],
+  });
+}
+
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
+  if (Array.isArray(inputs.funding)) return computeFunded(inputs.funding, inputs, globals);
   const plan = planFd(inputs, globals);
   return buildStandardResult({
     calculatorId: "fd",

@@ -4,6 +4,7 @@ import type {
   AfterTaxLayer,
   BreakdownItem,
   Cashflow,
+  CashflowKind,
   GlobalAssumptions,
   RiskLevel,
   StandardResult,
@@ -24,8 +25,20 @@ export function addMonthsIso(startIso: string, months: number): string {
   return new Date(Date.UTC(year, monthIndex, day)).toISOString().slice(0, 10);
 }
 
-export function cashflowAt(globals: GlobalAssumptions, month: number, amount: number, label: string): Cashflow {
-  return { month, date: addMonthsIso(globals.startDate, month), amount, label };
+export function cashflowAt(globals: GlobalAssumptions, month: number, amount: number, label: string, kind?: CashflowKind): Cashflow {
+  const flow: Cashflow = { month, date: addMonthsIso(globals.startDate, month), amount, label };
+  return kind ? { ...flow, kind } : flow;
+}
+
+/**
+ * Month-by-month net money movement (index 0..horizonMonths), pre-tax, excluding the exit lump.
+ * Negative = you pay that month, positive = you receive. Derived for every result, so every
+ * calculator can be a funding source for another without extra work.
+ */
+export function monthlyNetSeries(result: Pick<StandardResult, "cashflows" | "horizonMonths">): number[] {
+  const series = new Array<number>(result.horizonMonths + 1).fill(0);
+  for (const c of result.cashflows) if (c.kind !== "exit") series[c.month] += c.amount;
+  return series;
 }
 
 export function timelinePoint(globals: GlobalAssumptions, month: number, value: number): TimelinePoint {

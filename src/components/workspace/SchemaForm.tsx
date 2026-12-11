@@ -22,7 +22,7 @@ function suffixFor(field: InputField): string {
   }
 }
 
-function FieldControl({ field, value, id, onChange }: { field: InputField; value: InputValue; id: string; onChange: (v: InputValue) => void }) {
+function FieldControl({ field, value, id, onChange }: { field: Exclude<InputField, { type: "series" }>; value: InputValue; id: string; onChange: (v: InputValue) => void }) {
   switch (field.type) {
     case "select":
       return (
@@ -57,11 +57,13 @@ function FieldControl({ field, value, id, onChange }: { field: InputField; value
 /** Auto-generates a form from a calculator's declarative input schema. No per-calculator UI. */
 export function SchemaForm({ schema, values, errors, idPrefix, onChange }: SchemaFormProps) {
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const basic = schema.filter((f) => !f.advanced);
-  const advanced = schema.filter((f) => f.advanced);
+  const typed = schema.filter((f) => f.type !== "series");
+  const basic = typed.filter((f) => !f.advanced);
+  const advanced = typed.filter((f) => f.advanced);
   const errorFor = (key: string) => errors.find((e) => e.key === key)?.message;
 
   const renderField = (field: InputField) => {
+    if (field.type === "series") return null;
     const id = `${idPrefix}-${field.key}`;
     const value = values[field.key];
     const err = errorFor(field.key);

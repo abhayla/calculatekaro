@@ -4,7 +4,7 @@
  * only these types. Spec + rationale: docs/plug-and-play/CONTRACT.md.
  */
 
-export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle";
+export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle" | "series";
 
 export interface SelectOption {
   value: string;
@@ -61,16 +61,32 @@ export interface ToggleField extends FieldBase {
   default: boolean;
 }
 
+/** Name of the monthly net-cashflow series every result exposes to Workspace links. */
+export const MONTHLY_NET_EXPORT = "monthlyNet";
+export type ExportKey = typeof MONTHLY_NET_EXPORT;
+
+/**
+ * Link-only input: never typed by the user, filled by the Workspace from another instance's export
+ * (a month-by-month series of length horizonMonths + 1). Absent = unlinked.
+ */
+export interface SeriesField extends FieldBase {
+  type: "series";
+  accepts: ExportKey[];
+  /** Input keys this series supersedes while linked (metadata for the form; the module ignores them in funded mode). */
+  replaces?: string[];
+}
+
 export type InputField =
   | AmountField
   | PercentField
   | DurationField
   | DateField
   | SelectField
-  | ToggleField;
+  | ToggleField
+  | SeriesField;
 
 export type InputSchema = InputField[];
-export type InputValue = number | string | boolean;
+export type InputValue = number | string | boolean | number[];
 export type InputValues = Record<string, InputValue>;
 
 export interface InputError {
@@ -109,9 +125,13 @@ export interface GlobalAssumptions {
 export type OverridableAssumptions = Pick<GlobalAssumptions, "inflationPct" | "taxSlabPct">;
 
 /** Money event. Negative = paid / invested, positive = received. Pre-tax, monthly granularity (the taxed version lives in StandardResult.afterTax). */
+export type CashflowKind = "exit";
+
 export interface Cashflow {
   /** 0..horizonMonths; month 0 is the start date. */
   month: number;
+  /** "exit" marks the sale / redemption / maturity lump; it is excluded from the monthly net series. */
+  kind?: CashflowKind;
   /** ISO date of the event (derived from startDate + month). */
   date: string;
   amount: number;

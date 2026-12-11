@@ -56,4 +56,4 @@ only adds columns. No fields appear that belong to a calculator not in the works
 - New schema field type `series` (link-only, never typed by the user). FD and SIP declare an optional `funding` series field with `accepts: ["monthlyNet"]`.
 - Semantics: each month a negative net of the base card is deposited into the alternative that same month; a positive net is withdrawn from it, capped at the balance (any shortfall is reported in `warnings` and the breakdown). Withdrawals are taxed by the alternative's own rules (FD interest slab; MF LTCG on the redeemed gain).
 - No per-pair logic: the Workspace resolves the link and passes the series; FD/SIP only know "a funding series".
-- Not built; waits for owner "proceed".
+- Built 2026-12-11 (engine only, no UI): see CONTRACT.md "Series links".

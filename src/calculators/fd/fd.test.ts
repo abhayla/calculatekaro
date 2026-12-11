@@ -79,4 +79,12 @@ describe("FD calculator", () => {
     const edge = fd.compute({ principal: 650_000, ratePct: 7.1, tenureYears: 1 }, { ...G10, horizonMonths: 12 });
     expect(edge.breakdown.find((b) => b.key === "tdsDeducted")!.value).toBe(0);
   });
+
+  it("funded mode with one month-0 deposit reproduces the plain cumulative FD (same compounding maths)", () => {
+    const funding = Array.from({ length: 121 }, (_, m) => (m === 0 ? -1_000_000 : 0));
+    const funded = fd.compute({ funding }, G10);
+    const plain = fd.compute({}, G10);
+    expect(funded.summary.finalValue).toBeCloseTo(plain.summary.finalValue, 2);
+    expect(funded.summary.xirrPct).toBeCloseTo(plain.summary.xirrPct, 2);
+  });
 });

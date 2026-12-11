@@ -24,7 +24,7 @@ describe("registry", () => {
 describe.each(listCalculators().map((c) => [c.manifest.id, c] as const))("contract: %s", (_id, calc) => {
   it("declares only unique keys with in-range defaults and runs with zero edits", () => {
     const defaults = defaultsFor(calc.schema);
-    expect(Object.keys(defaults)).toHaveLength(calc.schema.length);
+    expect(Object.keys(defaults)).toHaveLength(calc.schema.filter((f) => f.type !== "series").length);
     const result = calc.compute(defaults, globals);
     expect(standardResultViolations(result)).toEqual([]);
     expect(result.calculatorId).toBe(calc.manifest.id);
@@ -36,6 +36,15 @@ describe.each(listCalculators().map((c) => [c.manifest.id, c] as const))("contra
     expect(r.afterTax.summary.totalGain).toBeLessThanOrEqual(r.summary.totalGain + 1);
     const noTax = calc.compute({}, { ...globals, taxSlabPct: 0 });
     expect(noTax.summary).toEqual(calc.compute({}, { ...globals, taxSlabPct: 30 }).summary);
+  });
+
+  it("returns a valid result when every series input is funded with a monthly series", () => {
+    const seriesFields = calc.schema.filter((f) => f.type === "series");
+    for (const field of seriesFields) {
+      const series = Array.from({ length: globals.horizonMonths + 1 }, (_, m) => (m % 12 === 0 ? -50_000 : 4_000));
+      const result = calc.compute({ [field.key]: series }, globals);
+      expect(standardResultViolations(result)).toEqual([]);
+    }
   });
 
   it("is deterministic and side-effect free", () => {

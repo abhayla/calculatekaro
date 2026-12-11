@@ -11,11 +11,15 @@ import {
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 export function defaultsFor(schema: InputSchema): InputValues {
-  return Object.fromEntries(schema.map((f) => [f.key, f.default]));
+  return Object.fromEntries(schema.flatMap((f) => (f.type === "series" ? [] : [[f.key, f.default]])));
 }
 
-function checkField(field: InputField, raw: unknown): { value: InputValues[string]; error?: string } {
+function checkField(field: InputField, raw: unknown): { value?: InputValues[string]; error?: string } {
   switch (field.type) {
+    case "series": {
+      const ok = Array.isArray(raw) && raw.every((n) => typeof n === "number" && Number.isFinite(n));
+      return ok ? { value: raw as number[] } : { error: "must be a numeric monthly series (link it to another calculator)" };
+    }
     case "amount":
     case "percent":
     case "duration": {
@@ -57,11 +61,11 @@ export function validateInputs(
   const errors: InputError[] = [];
   for (const field of schema) {
     if (!(field.key in raw)) {
-      values[field.key] = field.default;
+      if (field.type !== "series") values[field.key] = field.default;
       continue;
     }
     const checked = checkField(field, raw[field.key]);
-    values[field.key] = checked.value;
+    if (checked.value !== undefined) values[field.key] = checked.value;
     if (checked.error) errors.push({ key: field.key, message: checked.error });
   }
   const known = new Set(schema.map((f) => f.key));

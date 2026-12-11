@@ -16,7 +16,7 @@ function cashflowsOf(run: ApartmentRun, g: GlobalAssumptions, taxed: boolean): C
     flows.push(cashflowAt(g, m, amount, label));
   }
   const exit = run.proceedsNet - (taxed ? run.tax.capitalGainsTax : 0);
-  flows.push(cashflowAt(g, run.exitMonth, exit, run.buyBack ? "Builder buy-back after loan repayment" : "Sale after selling cost and loan repayment"));
+  flows.push(cashflowAt(g, run.exitMonth, exit, run.buyBack ? "Builder buy-back after loan repayment" : "Sale after selling cost and loan repayment", "exit"));
   return flows;
 }
 

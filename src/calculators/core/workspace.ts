@@ -1,11 +1,15 @@
 import { getCalculator } from "./registry";
+import { monthlyNetSeries } from "./cashflow-math";
 import { standardResultViolations } from "./contract-check";
 import { defaultsFor } from "./schema-validation";
 import {
   InputValidationError,
+  MONTHLY_NET_EXPORT,
+  type ExportKey,
   type GlobalAssumptions,
   type InputError,
   type InputValues,
+  type SeriesField,
   type OverridableAssumptions,
   type StandardResult,
 } from "./types";
@@ -24,11 +28,18 @@ export interface WorkspaceAssumptions {
   taxImpact?: boolean;
 }
 
+export interface InputLink {
+  fromInstanceId: string;
+  exportKey: ExportKey;
+}
+
 export interface WorkspaceInstance {
   instanceId: string;
   calculatorId: string;
   name: string;
   inputs: InputValues;
+  /** Series inputs fed from another instance's monthly net cashflow: inputKey → source instance. Set by link/auto-link, removed by unlink. */
+  links?: Record<string, InputLink>;
   /** Per-instance override of a shared assumption. Start date and horizon are NOT overridable: alignment is the point. */
   overrides: Partial<OverridableAssumptions>;
 }
@@ -95,17 +106,76 @@ export function addInstance(state: WorkspaceState, calculatorId: string): Worksp
     inputs: defaultsFor(calc.schema),
     overrides: {},
   };
-  return { ...state, instances: [...state.instances, instance] };
+  const next = { ...state, instances: [...state.instances, instance] };
+  return autoLinkNewInstance(next, instance);
+}
+
+function seriesFields(calculatorId: string): SeriesField[] {
+  const calc = getCalculator(calculatorId);
+  return (calc?.schema ?? []).filter((f): f is SeriesField => f.type === "series");
+}
+
+/** A base is an instance that is not itself funded from a series, so it can be a funding source. */
+function isBase(instance: WorkspaceInstance): boolean {
+  return seriesFields(instance.calculatorId).length === 0;
+}
+
+/**
+ * When a calculator with a funding input is added and the workspace already has a base card, link the
+ * input to the first base (visible in the UI, removable with unlinkInput). Nothing is linked otherwise.
+ */
+function autoLinkNewInstance(state: WorkspaceState, added: WorkspaceInstance): WorkspaceState {
+  const base = state.instances.find((i) => i.instanceId !== added.instanceId && isBase(i));
+  const field = seriesFields(added.calculatorId).find((f) => f.accepts.includes(MONTHLY_NET_EXPORT));
+  if (!base || !field) return state;
+  return linkInput(state, added.instanceId, field.key, base.instanceId);
+}
+
+/** Does following links from `fromId` reach `targetId`? Used to refuse cycles. */
+function reaches(state: WorkspaceState, fromId: string, targetId: string): boolean {
+  if (fromId === targetId) return true;
+  const from = state.instances.find((i) => i.instanceId === fromId);
+  return Object.values(from?.links ?? {}).some((l) => reaches(state, l.fromInstanceId, targetId));
+}
+
+/** Links a series input to another instance's monthly net cashflow. Throws on an invalid or cyclic link. */
+export function linkInput(state: WorkspaceState, instanceId: string, inputKey: string, fromInstanceId: string): WorkspaceState {
+  const target = state.instances.find((i) => i.instanceId === instanceId);
+  const source = state.instances.find((i) => i.instanceId === fromInstanceId);
+  if (!target || !source) throw new Error(`[workspace.linkInput] unknown instance "${instanceId}" or "${fromInstanceId}"`);
+  const field = seriesFields(target.calculatorId).find((f) => f.key === inputKey);
+  if (!field) throw new Error(`[workspace.linkInput] "${inputKey}" is not a linkable input of ${target.calculatorId}`);
+  if (reaches(state, fromInstanceId, instanceId)) {
+    throw new Error(`[workspace.linkInput] linking "${source.name}" into "${target.name}" would create a cycle`);
+  }
+  const link: InputLink = { fromInstanceId, exportKey: MONTHLY_NET_EXPORT };
+  return updateInstance(state, instanceId, { links: { ...(target.links ?? {}), [inputKey]: link } });
+}
+
+export function unlinkInput(state: WorkspaceState, instanceId: string, inputKey: string): WorkspaceState {
+  const target = state.instances.find((i) => i.instanceId === instanceId);
+  if (!target?.links || !(inputKey in target.links)) return state;
+  const { [inputKey]: _removed, ...rest } = target.links;
+  return updateInstance(state, instanceId, { links: rest });
 }
 
 export function removeInstance(state: WorkspaceState, instanceId: string): WorkspaceState {
-  return { ...state, instances: state.instances.filter((i) => i.instanceId !== instanceId) };
+  return {
+    ...state,
+    instances: state.instances
+      .filter((i) => i.instanceId !== instanceId)
+      .map((i) => {
+        if (!i.links) return i;
+        const links = Object.fromEntries(Object.entries(i.links).filter(([, l]) => l.fromInstanceId !== instanceId));
+        return { ...i, links };
+      }),
+  };
 }
 
 export function updateInstance(
   state: WorkspaceState,
   instanceId: string,
-  patch: Partial<Pick<WorkspaceInstance, "name" | "inputs" | "overrides">>,
+  patch: Partial<Pick<WorkspaceInstance, "name" | "inputs" | "overrides" | "links">>,
 ): WorkspaceState {
   return {
     ...state,
@@ -119,25 +189,55 @@ export interface InstanceRun {
   errors: InputError[];
 }
 
-/** Runs every instance on the shared start date + horizon. A failing instance never blocks the others. */
+/**
+ * Runs every instance on the shared start date + horizon, sources before the instances linked to them.
+ * A failing instance never blocks the others; one linked to a failing or missing source reports why.
+ */
 export function runWorkspace(state: WorkspaceState): InstanceRun[] {
-  return state.instances.map((instance): InstanceRun => {
+  const runs = new Map<string, InstanceRun>();
+  const inProgress = new Set<string>();
+
+  const runOne = (instance: WorkspaceInstance): InstanceRun => {
+    const done = runs.get(instance.instanceId);
+    if (done) return done;
     const calc = getCalculator(instance.calculatorId);
     if (!calc) {
       return { instance, errors: [{ key: "calculator", message: `unknown calculator "${instance.calculatorId}"` }] };
     }
-    try {
-      const result = calc.compute(instance.inputs, effectiveGlobals(state, instance));
-      const violations = standardResultViolations(result);
-      if (violations.length > 0) {
-        return { instance, errors: violations.map((message) => ({ key: "result", message })) };
+    inProgress.add(instance.instanceId);
+    const inputs: InputValues = { ...instance.inputs };
+    const linkErrors: InputError[] = [];
+    for (const [inputKey, link] of Object.entries(instance.links ?? {})) {
+      const source = state.instances.find((i) => i.instanceId === link.fromInstanceId);
+      const sourceRun = source && !inProgress.has(source.instanceId) ? runOne(source) : undefined;
+      if (!sourceRun?.result) {
+        linkErrors.push({ key: inputKey, message: source ? `linked card "${source.name}" has no valid result` : "linked card no longer exists" });
+      } else {
+        inputs[inputKey] = monthlyNetSeries(sourceRun.result);
       }
-      return { instance, result, errors: [] };
-    } catch (err) {
-      if (err instanceof InputValidationError) return { instance, errors: err.errors };
-      throw err;
     }
-  });
+    inProgress.delete(instance.instanceId);
+    const outcome = linkErrors.length > 0 ? ({ instance, errors: linkErrors } as InstanceRun) : computeInstance(state, instance, inputs);
+    runs.set(instance.instanceId, outcome);
+    return outcome;
+  };
+
+  return state.instances.map(runOne);
+}
+
+function computeInstance(state: WorkspaceState, instance: WorkspaceInstance, inputs: InputValues): InstanceRun {
+  const calc = getCalculator(instance.calculatorId)!;
+  try {
+    const result = calc.compute(inputs, effectiveGlobals(state, instance));
+    const violations = standardResultViolations(result);
+    if (violations.length > 0) {
+      return { instance, errors: violations.map((message) => ({ key: "result", message })) };
+    }
+    return { instance, result, errors: [] };
+  } catch (err) {
+    if (err instanceof InputValidationError) return { instance, errors: err.errors };
+    throw err;
+  }
 }
 
 // ---- URL / JSON serialization -------------------------------------------------
@@ -161,6 +261,13 @@ export function serializeWorkspace(state: WorkspaceState): string {
 
 function isRecord(x: unknown): x is Record<string, unknown> {
   return typeof x === "object" && x !== null && !Array.isArray(x);
+}
+
+function isLinkMap(x: unknown): boolean {
+  return (
+    isRecord(x) &&
+    Object.values(x).every((l) => isRecord(l) && typeof l.fromInstanceId === "string" && l.exportKey === MONTHLY_NET_EXPORT)
+  );
 }
 
 /** Parses a shared workspace string. Returns null on anything malformed (never throws). */
@@ -188,7 +295,8 @@ export function parseWorkspace(text: string): WorkspaceState | null {
         typeof raw.calculatorId !== "string" ||
         typeof raw.name !== "string" ||
         !isRecord(raw.inputs) ||
-        !isRecord(raw.overrides)
+        !isRecord(raw.overrides) ||
+        !(raw.links === undefined || isLinkMap(raw.links))
       ) {
         return null;
       }
@@ -198,6 +306,7 @@ export function parseWorkspace(text: string): WorkspaceState | null {
         name: raw.name,
         inputs: raw.inputs as InputValues,
         overrides: raw.overrides as Partial<OverridableAssumptions>,
+        ...(raw.links === undefined ? {} : { links: raw.links as Record<string, InputLink> }),
       });
     }
     return {

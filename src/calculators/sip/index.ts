@@ -1,4 +1,5 @@
 import { buildStandardResult, cashflowAt, monthlyRateFromAnnualPct, timelinePoint } from "../core/cashflow-math";
+import { buildFundedResult } from "../core/funded-account";
 import { defineCalculator } from "../core/schema-validation";
 import { EQUITY_EXEMPT, EQUITY_LTCG_PCT } from "../core/tax-constants";
 import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
@@ -13,6 +14,11 @@ const schema: InputSchema = [
     key: "fundType", label: "Fund type", type: "select", default: "equity",
     options: [{ value: "equity", label: "Equity fund (LTCG 12.5%)" }, { value: "debt", label: "Debt fund (slab-taxed)" }],
     help: "Decides exit-tax treatment and risk level.",
+  },
+  {
+    key: "funding", label: "Funded from another card", type: "series", accepts: ["monthlyNet"],
+    replaces: ["monthlyAmount", "lumpSum", "stepUpPct", "sipYears"],
+    help: "Link to another card's monthly net cashflow: months it pays out are invested here, months it receives are redeemed.",
   },
 ];
 
@@ -66,12 +72,29 @@ function planSip(inputs: InputValues, globals: GlobalAssumptions): SipPlan {
 
   const { tax, exemptionUsed } = exitTaxFor(inputs.fundType as string, value - invested, globals.taxSlabPct);
   const afterTaxCashflows = cashflows.map((c) => ({ ...c }));
-  cashflows.push(cashflowAt(globals, horizon, value, "Redemption proceeds"));
-  afterTaxCashflows.push(cashflowAt(globals, horizon, value - tax, "Redemption proceeds (after tax)"));
+  cashflows.push(cashflowAt(globals, horizon, value, "Redemption proceeds", "exit"));
+  afterTaxCashflows.push(cashflowAt(globals, horizon, value - tax, "Redemption proceeds (after tax)", "exit"));
   return { cashflows, afterTaxCashflows, timeline, invested, grossCorpus: value, exitTax: tax, exemptionUsed, warnings };
 }
 
+function computeFunded(funding: number[], inputs: InputValues, globals: GlobalAssumptions): StandardResult {
+  const fundType = inputs.fundType as string;
+  return buildFundedResult({
+    calculatorId: "sip",
+    globals,
+    funding,
+    openingLump: 0,
+    monthlyRate: monthlyRateFromAnnualPct(inputs.returnPct as number),
+    liquidityDays: 3,
+    risk: fundType === "equity" ? "high" : "low",
+    taxOnGain: (gain) => exitTaxFor(fundType, gain, globals.taxSlabPct).tax,
+    warnings: ["Funded mode: the monthly SIP, lump sum, step-up and SIP duration are ignored; the linked card sets every contribution."],
+    breakdown: [],
+  });
+}
+
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
+  if (Array.isArray(inputs.funding)) return computeFunded(inputs.funding, inputs, globals);
   const plan = planSip(inputs, globals);
   const isEquity = inputs.fundType === "equity";
   return buildStandardResult({
