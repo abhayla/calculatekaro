@@ -42,12 +42,23 @@ const CASES: CaseDef[] = [
   },
 ];
 
-/** Re-runs the apartment under a fixed set of bad outcomes. Pure; used by the result view, not by the comparison engine. */
-export function stressCases(rawInputs: InputValues, globals: GlobalAssumptions): StressCase[] {
+export interface StressInputs {
+  id: StressId;
+  label: string;
+  inputs: InputValues;
+}
+
+/** The input sets of the stress cases that apply to these inputs (guarantee-only cases are left out when it is off). */
+export function stressInputs(rawInputs: InputValues): StressInputs[] {
   const inputs = { ...defaultsFor(apartmentSchema), ...rawInputs };
   const guaranteed = inputs.rentGuaranteed === true;
-  return CASES.filter((c) => !c.when || c.when(guaranteed)).map((c) => {
-    const r = apartment.compute(c.change(inputs), globals);
+  return CASES.filter((c) => !c.when || c.when(guaranteed)).map((c) => ({ id: c.id, label: c.label, inputs: c.change(inputs) }));
+}
+
+/** Re-runs the apartment under a fixed set of bad outcomes. Pure; used by the result view, not by the comparison engine. */
+export function stressCases(rawInputs: InputValues, globals: GlobalAssumptions): StressCase[] {
+  return stressInputs(rawInputs).map((c) => {
+    const r = apartment.compute(c.inputs, globals);
     return { id: c.id, label: c.label, totalGain: r.summary.totalGain, xirrPct: r.summary.xirrPct };
   });
 }
