@@ -1,0 +1,81 @@
+import { describe, expect, it } from "vitest";
+import { compareResults } from "./comparison";
+import {
+  MAX_INSTANCES,
+  addInstance,
+  createWorkspace,
+  effectiveGlobals,
+  parseWorkspace,
+  removeInstance,
+  runWorkspace,
+  serializeWorkspace,
+  updateInstance,
+} from "./workspace";
+
+const base = () => createWorkspace(new Date("2026-04-01"));
+
+describe("workspace", () => {
+  it("lets the same calculator be added twice with different inputs (FD 7% vs 7.5%)", () => {
+    let ws = addInstance(addInstance(base(), "fd"), "fd");
+    expect(ws.instances.map((i) => i.name)).toEqual(["Fixed Deposit", "Fixed Deposit #2"]);
+    ws = updateInstance(ws, "w1", { inputs: { ...ws.instances[0].inputs, ratePct: 7 } });
+    ws = updateInstance(ws, "w2", { inputs: { ...ws.instances[1].inputs, ratePct: 7.5 } });
+    const [a, b] = runWorkspace(ws);
+    expect(b.result!.summary.postTaxValue).toBeGreaterThan(a.result!.summary.postTaxValue);
+    const cmp = compareResults(runWorkspace(ws).map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })));
+    const xirr = cmp.metrics.find((m) => m.metric.key === "xirrPct")!;
+    expect(xirr.winnerIds).toEqual(["w2"]);
+  });
+
+  it("caps the workspace at 5 calculators and rejects unknown ids", () => {
+    let ws = base();
+    for (let i = 0; i < MAX_INSTANCES; i++) ws = addInstance(ws, "sip");
+    expect(() => addInstance(ws, "fd")).toThrow(/at most 5/);
+    expect(() => addInstance(base(), "nope")).toThrow(/unknown calculator/);
+  });
+
+  it("applies per-instance overrides but never to start date or horizon", () => {
+    let ws = addInstance(base(), "fd");
+    ws = updateInstance(ws, "w1", { overrides: { taxSlabPct: 0 } });
+    const g = effectiveGlobals(ws, ws.instances[0]);
+    expect(g.taxSlabPct).toBe(0);
+    expect(g.horizonMonths).toBe(120);
+    expect(g.startDate).toBe("2026-04-01");
+  });
+
+  it("round-trips through the shareable string", () => {
+    let ws = addInstance(addInstance(base(), "fd"), "sip");
+    ws = updateInstance(ws, "w2", { name: "SIP ₹50k — रोज़", inputs: { ...ws.instances[1].inputs, monthlyAmount: 50_000 } });
+    const text = serializeWorkspace(ws);
+    expect(text).toMatch(/^[A-Za-z0-9_-]+$/);
+    expect(parseWorkspace(text)).toEqual(ws);
+  });
+
+  it("parseWorkspace returns null for garbage, wrong version or hostile horizon", () => {
+    expect(parseWorkspace("not base64 !!")).toBeNull();
+    expect(parseWorkspace(serializeWorkspace({ ...base(), version: 2 as unknown as 1 }))).toBeNull();
+    const bad = { ...base(), assumptions: { ...base().assumptions, horizonYears: 9999 } };
+    expect(parseWorkspace(serializeWorkspace(bad))).toBeNull();
+  });
+
+  it("reports invalid inputs per instance without blocking the others", () => {
+    let ws = addInstance(addInstance(base(), "fd"), "sip");
+    ws = updateInstance(ws, "w1", { inputs: { ...ws.instances[0].inputs, ratePct: 500 } });
+    const runs = runWorkspace(ws);
+    expect(runs[0].errors[0].key).toBe("ratePct");
+    expect(runs[1].result).toBeDefined();
+  });
+
+  it("removes an instance", () => {
+    const ws = removeInstance(addInstance(addInstance(base(), "fd"), "sip"), "w1");
+    expect(ws.instances.map((i) => i.calculatorId)).toEqual(["sip"]);
+  });
+
+  it("aligns different calculators on one start date and horizon", () => {
+    const runs = runWorkspace(addInstance(addInstance(base(), "fd"), "sip"));
+    for (const r of runs) {
+      expect(r.result!.startDate).toBe("2026-04-01");
+      expect(r.result!.timeline).toHaveLength(121);
+    }
+  });
+});

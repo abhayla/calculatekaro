@@ -165,6 +165,18 @@
           "text": "Salary & CTC Tax Optimizer — optimise the income that funds the purchase"
         }
       ]
+    },
+    {
+      "view": "workspace",
+      "slug": "compare-investments",
+      "name": "Compare Investments Workspace India",
+      "title": "Compare FD vs SIP vs More — Investment Comparison Workspace (India)",
+      "description": "Add FD, mutual fund SIP and other calculators to one workspace and compare post-tax returns, XIRR and real value side by side for India, FY 2025-26.",
+      "h1": "Compare Investments Workspace",
+      "intro": "Put a fixed deposit, a mutual fund SIP and more into one workspace, set the start date, horizon, inflation and tax slab once, and compare post-tax XIRR, real value, liquidity and risk side by side.",
+      "appCategory": "FinanceApplication",
+      "priority": "0.8",
+      "changefreq": "monthly"
     }
   ]
 }

@@ -21,7 +21,7 @@ export const CALCULATORS: CalcEntry[] = [
   { id: "cash-loan", name: "Cash vs Loan", icon: "💸", category: "Loans", blurb: "Pay cash or take a loan & invest? Opportunity-cost, tax-aware.", live: true },
   { id: "home-loan", name: "Home Loan", icon: "🏠", category: "Loans", blurb: "EMI, prepayment & tax-benefit planner.", live: false },
   { id: "rent-vs-buy", name: "Rent vs Buy", icon: "🔁", category: "Loans", blurb: "Should you rent or buy a home?", live: false },
-  { id: "sip", name: "SIP", icon: "📈", category: "Investing", blurb: "Mutual-fund SIP growth & goal planner.", live: false },
+  { id: "workspace", name: "Compare Workspace", icon: "⚖️", category: "Investing", blurb: "Add FD, SIP and more, then compare them side by side on one horizon.", live: true },
   { id: "salary", name: "Salary & Tax Optimizer", icon: "🧾", category: "Tax", blurb: "Tax-optimal CTC structure + HR memo, old vs new regime, FY 2025-26.", live: true },
   { id: "credit-card", name: "Credit Card", icon: "💳", category: "Loans", blurb: "Interest & minimum-due trap calculator.", live: false },
 ];
