@@ -5,6 +5,7 @@ import { CarCalculator } from "./components/CarCalculator";
 import { CtcCalculator } from "./components/CtcCalculator";
 import { CashLoanCalculator } from "./components/CashLoanCalculator";
 import { pathForView, viewForPath } from "./lib/seo-routes";
+import { WorkspaceView } from "./components/workspace/WorkspaceView";
 import { useSeoHead } from "./hooks/useSeoHead";
 
 /** Thin path-based router: each view maps to its own indexable URL via the
@@ -41,6 +42,15 @@ export function App() {
       <div className="shell">
         <Nav current="home" onNavigate={navigate} />
         <HomeGrid onOpen={navigate} />
+      </div>
+    );
+  }
+
+  if (view === "workspace") {
+    return (
+      <div className="shell">
+        <Nav current="workspace" onNavigate={navigate} />
+        <WorkspaceView />
       </div>
     );
   }

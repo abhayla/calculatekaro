@@ -1,0 +1,17 @@
+/** India FY 2025-26 tax facts shared by calculators. Single source of truth. */
+
+/**
+ * Equity / equity-MF long-term capital-gains rate (%) and annual exemption (₹), applied once at exit.
+ * Source: Budget 2024 (Finance (No.2) Act 2024), s.112A — 12.5% and ₹1.25 lakh, effective transfers
+ * on/after 23-Jul-2024. https://www.businesstoday.in/personal-finance/tax/story/budget-2024-income-tax-dept-issues-faqs-on-new-capital-gains-tax-regime-check-details-438651-2024-07-24
+ */
+export const EQUITY_LTCG_PCT = 12.5;
+export const EQUITY_EXEMPT = 125_000;
+
+/**
+ * TDS on bank FD interest (s.194A): 10% once a depositor's interest from one bank exceeds ₹50,000
+ * per financial year (non-senior; raised from ₹40,000 by Budget 2025, effective 1-Apr-2025 = FY 2025-26).
+ * Seniors (60+) have a ₹1 lakh threshold, not modelled. https://www.business-standard.com/amp/budget/news/fixed-depositors-your-tds-limit-hiked-to-rs-50-000-rs-1-lakh-for-seniors-125020101255_1.html
+ */
+export const FD_TDS_PCT = 10;
+export const FD_TDS_THRESHOLD = 50_000;

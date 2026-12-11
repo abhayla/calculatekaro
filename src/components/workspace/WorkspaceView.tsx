@@ -1,0 +1,265 @@
+import { useEffect, useMemo, useState } from "react";
+import { compareResults } from "../../calculators/core/comparison";
+import { listCalculators } from "../../calculators/core/registry";
+import {
+  MAX_HORIZON_YEARS,
+  MAX_INSTANCES,
+  MIN_HORIZON_YEARS,
+  addInstance,
+  createWorkspace,
+  effectiveGlobals,
+  parseWorkspace,
+  removeInstance,
+  runWorkspace,
+  serializeWorkspace,
+  updateInstance,
+  type InstanceRun,
+  type WorkspaceState,
+} from "../../calculators/core/workspace";
+import type { BreakdownItem, InputValue } from "../../calculators/core/types";
+import { getCalculator } from "../../calculators/core/registry";
+import { inr } from "../../lib/format";
+import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
+import { ComparisonTable } from "./ComparisonTable";
+import { SchemaForm } from "./SchemaForm";
+import { getCalculatorView } from "../../calculators/core/views";
+
+const SHARE_PARAM = "w=";
+const STARTER_CALCULATORS = ["fd", "sip"];
+
+function initialWorkspace(): WorkspaceState {
+  const shared = window.location.hash.startsWith(`#${SHARE_PARAM}`)
+    ? parseWorkspace(window.location.hash.slice(SHARE_PARAM.length + 1))
+    : null;
+  if (shared) return shared;
+  return STARTER_CALCULATORS.filter((id) => getCalculator(id)).reduce(addInstance, createWorkspace());
+}
+
+function formatBreakdown(item: BreakdownItem): string {
+  if (typeof item.value === "string") return item.value;
+  if (item.format === "inr") return inr(item.value);
+  if (item.format === "percent") return `${item.value.toFixed(2)}%`;
+  return String(item.value);
+}
+
+function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+  const a = state.assumptions;
+  const set = (patch: Partial<typeof a>) => onChange({ ...state, assumptions: { ...a, ...patch } });
+  const num = (v: string) => (v === "" ? Number.NaN : Number(v));
+  return (
+    <section className="ws-card" aria-label="Shared assumptions">
+      <h2>Shared assumptions</h2>
+      <p className="ws-sub">Set once for every calculator below so comparisons use the same start date and horizon.</p>
+      <div className="ws-assume">
+        <label>
+          Start date
+          <input type="date" value={a.startDate} onChange={(e) => e.target.value && set({ startDate: e.target.value })} />
+        </label>
+        <label>
+          Horizon (years)
+          <input
+            type="number" min={MIN_HORIZON_YEARS} max={MAX_HORIZON_YEARS} step={1} value={Number.isFinite(a.horizonYears) ? a.horizonYears : ""}
+            onChange={(e) => {
+              const v = num(e.target.value);
+              if (v >= MIN_HORIZON_YEARS && v <= MAX_HORIZON_YEARS) set({ horizonYears: Math.round(v) });
+            }}
+          />
+        </label>
+        <label>
+          Inflation (% p.a.)
+          <input type="number" step={0.1} min={0} max={30} value={a.inflationPct} onChange={(e) => set({ inflationPct: num(e.target.value) || 0 })} />
+        </label>
+        <label>
+          Tax slab (%)
+          <input type="number" step={1} min={0} max={45} value={a.taxSlabPct} disabled={!a.taxImpact} onChange={(e) => set({ taxSlabPct: num(e.target.value) || 0 })} />
+        </label>
+        <label className="ws-check">
+          <span>
+            <input type="checkbox" checked={a.taxImpact === true} onChange={(e) => set({ taxImpact: e.target.checked })} /> Show tax impact (estimate)
+          </span>
+          <small>Results are before tax. Switch on to add an after-tax estimate at your slab, new regime.</small>
+        </label>
+      </div>
+    </section>
+  );
+}
+
+function InstanceCard({ run, index, state, onChange }: { run: InstanceRun; index: number; state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+  const { instance } = run;
+  const calc = getCalculator(instance.calculatorId);
+  if (!calc) return null;
+  const setOverride = (key: "inflationPct" | "taxSlabPct", raw: string) => {
+    const overrides = { ...instance.overrides };
+    if (raw === "") delete overrides[key];
+    else overrides[key] = Number(raw);
+    onChange(updateInstance(state, instance.instanceId, { overrides }));
+  };
+  return (
+    <article className="ws-card ws-inst" aria-label={instance.name} style={{ borderTopColor: SERIES_COLORS[index % SERIES_COLORS.length] }}>
+      <header>
+        <span aria-hidden="true">{calc.manifest.icon}</span>
+        <input
+          className="ws-name" aria-label={`Name for ${instance.name}`} value={instance.name}
+          onChange={(e) => onChange(updateInstance(state, instance.instanceId, { name: e.target.value }))}
+        />
+        <button type="button" className="ws-x" aria-label={`Remove ${instance.name}`} onClick={() => onChange(removeInstance(state, instance.instanceId))}>
+          ×
+        </button>
+      </header>
+      <SchemaForm
+        schema={calc.schema}
+        values={instance.inputs}
+        errors={run.errors}
+        idPrefix={instance.instanceId}
+        onChange={(key: string, value: InputValue) =>
+          onChange(updateInstance(state, instance.instanceId, { inputs: { ...instance.inputs, [key]: value } }))
+        }
+      />
+      <details className="ws-override">
+        <summary>Override shared assumptions</summary>
+        <label>
+          Inflation %
+          <input type="number" step={0.1} placeholder={String(state.assumptions.inflationPct)} value={instance.overrides.inflationPct ?? ""} onChange={(e) => setOverride("inflationPct", e.target.value)} />
+        </label>
+        <label>
+          Tax slab %
+          <input type="number" step={1} placeholder={String(state.assumptions.taxSlabPct)} value={instance.overrides.taxSlabPct ?? ""} onChange={(e) => setOverride("taxSlabPct", e.target.value)} />
+        </label>
+      </details>
+      {run.result ? (
+        <>
+          <dl className="ws-breakdown">
+            {run.result.breakdown.map((b) => (
+              <div key={b.key} title={b.note}>
+                <dt>{b.label}</dt>
+                <dd>{formatBreakdown(b)}</dd>
+              </div>
+            ))}
+          </dl>
+          {run.result.warnings.map((w) => (
+            <p className="ws-warn" key={w}>⚠ {w}</p>
+          ))}
+        </>
+      ) : null}
+    </article>
+  );
+}
+
+/** Workspace: add any registered calculators, set shared assumptions once, compare side by side. */
+export function WorkspaceView() {
+  const [state, setState] = useState<WorkspaceState>(initialWorkspace);
+  const [copied, setCopied] = useState(false);
+  const runs = useMemo(() => runWorkspace(state), [state]);
+  const valid = runs.filter((r) => r.result);
+  const comparison = useMemo(
+    () =>
+      valid.length > 0
+        ? compareResults(valid.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })), { taxImpact: state.assumptions.taxImpact === true })
+        : null,
+    [runs, state.assumptions.taxImpact],
+  );
+  const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
+  const full = state.instances.length >= MAX_INSTANCES;
+
+  useEffect(() => {
+    const url = `${window.location.pathname}${window.location.search}#${SHARE_PARAM}${serializeWorkspace(state)}`;
+    window.history.replaceState(window.history.state, "", url);
+  }, [state]);
+
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.debug("[workspace.share] clipboard unavailable", err);
+    }
+  };
+
+  return (
+    <main className="ws">
+      <h1 className="home-head">Compare Workspace</h1>
+      <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
+
+      <AssumptionsBar state={state} onChange={setState} />
+
+      <section className="ws-card" aria-label="Add calculator">
+        <h2>Add to workspace {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2>
+        <div className="ws-picker">
+          {listCalculators().map((c) => (
+            <button key={c.manifest.id} type="button" disabled={full} title={c.manifest.blurb} onClick={() => setState(addInstance(state, c.manifest.id))}>
+              + {c.manifest.icon} {c.manifest.name}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <div className="ws-instances">
+        {runs.map((run, i) => (
+          <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} />
+        ))}
+      </div>
+
+      {valid.map((run) => {
+        const View = getCalculatorView(run.instance.calculatorId);
+        if (!View) return null;
+        const peers = valid.filter((x) => x !== run).map((x) => ({ name: x.instance.name, result: x.result! }));
+        return (
+          <section className="ws-card" key={run.instance.instanceId} aria-label={`${run.instance.name} results`}>
+            <h2>{run.instance.name}: results</h2>
+            <View
+              instanceName={run.instance.name}
+              inputs={run.instance.inputs}
+              globals={effectiveGlobals(state, run.instance)}
+              result={run.result!}
+              peers={peers}
+              showTax={state.assumptions.taxImpact === true}
+            />
+          </section>
+        );
+      })}
+
+      {comparison ? (
+        <section className="ws-card" aria-label="Comparison">
+          <div className="ws-head">
+            <h2>Comparison</h2>
+            <button type="button" className="ws-share" onClick={share}>
+              {copied ? "Link copied" : "Copy shareable link"}
+            </button>
+          </div>
+          {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
+          <ComparisonTable comparison={comparison} names={names} />
+          <ComparisonChart timelines={comparison.timelines} />
+          <details className="ws-cf">
+            <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
+            <div className="ws-scroll ws-cf-scroll">
+              <table className="ws-table" aria-label="Cashflow table">
+                <thead>
+                  <tr>
+                    <th scope="col">Date</th>
+                    {comparison.timelines.map((t) => (
+                      <th scope="col" key={t.instanceId}>{t.name}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {comparison.cashflowRows.map((row) => (
+                    <tr key={row.month}>
+                      <th scope="row">{row.date}</th>
+                      {comparison.timelines.map((t) => (
+                        <td key={t.instanceId}>{row.amounts[t.instanceId] === undefined ? "—" : inr(row.amounts[t.instanceId])}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </details>
+          <p className="ws-disclaimer">Planning-grade estimates, not tax advice. Returns are assumptions, not guarantees.</p>
+        </section>
+      ) : (
+        <p className="ws-sub">Add a calculator above to get started.</p>
+      )}
+    </main>
+  );
+}

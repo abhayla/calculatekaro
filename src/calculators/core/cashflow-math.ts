@@ -1,0 +1,148 @@
+/** Date + cashflow arithmetic shared by every calculator. Pure, framework-free. */
+
+import type {
+  AfterTaxLayer,
+  BreakdownItem,
+  Cashflow,
+  CashflowKind,
+  GlobalAssumptions,
+  RiskLevel,
+  StandardResult,
+  TimelinePoint,
+} from "./types";
+
+const MS_PER_DAY = 86_400_000;
+const DAYS_PER_YEAR = 365;
+
+/** ISO date `months` after `startIso`, clamping the day to the target month's length. */
+export function addMonthsIso(startIso: string, months: number): string {
+  const [y, m, d] = startIso.split("-").map(Number);
+  const total = (m - 1) + months;
+  const year = y + Math.floor(total / 12);
+  const monthIndex = ((total % 12) + 12) % 12;
+  const lastDay = new Date(Date.UTC(year, monthIndex + 1, 0)).getUTCDate();
+  const day = Math.min(d, lastDay);
+  return new Date(Date.UTC(year, monthIndex, day)).toISOString().slice(0, 10);
+}
+
+export function cashflowAt(globals: GlobalAssumptions, month: number, amount: number, label: string, kind?: CashflowKind): Cashflow {
+  const flow: Cashflow = { month, date: addMonthsIso(globals.startDate, month), amount, label };
+  return kind ? { ...flow, kind } : flow;
+}
+
+/**
+ * Month-by-month net money movement (index 0..horizonMonths), pre-tax, excluding the exit lump.
+ * Negative = you pay that month, positive = you receive. Derived for every result, so every
+ * calculator can be a funding source for another without extra work.
+ */
+export function monthlyNetSeries(result: Pick<StandardResult, "cashflows" | "horizonMonths">): number[] {
+  const series = new Array<number>(result.horizonMonths + 1).fill(0);
+  for (const c of result.cashflows) if (c.kind !== "exit") series[c.month] += c.amount;
+  return series;
+}
+
+export function timelinePoint(globals: GlobalAssumptions, month: number, value: number): TimelinePoint {
+  return { month, date: addMonthsIso(globals.startDate, month), value };
+}
+
+/** Equivalent monthly rate for an effective annual rate given in %. */
+export function monthlyRateFromAnnualPct(annualPct: number): number {
+  return Math.pow(1 + annualPct / 100, 1 / 12) - 1;
+}
+
+/**
+ * Annualised XIRR (%) over dated cashflows (Actual/365). Returns 0 when the flows
+ * have no sign change or the solver cannot converge — never NaN/Infinity.
+ */
+export function xirrPct(flows: Pick<Cashflow, "date" | "amount">[]): number {
+  const hasOut = flows.some((f) => f.amount < 0);
+  const hasIn = flows.some((f) => f.amount > 0);
+  if (!hasOut || !hasIn) return 0;
+  const t0 = Date.parse(flows[0].date);
+  const years = flows.map((f) => (Date.parse(f.date) - t0) / MS_PER_DAY / DAYS_PER_YEAR);
+  const npv = (rate: number): number =>
+    flows.reduce((sum, f, i) => sum + f.amount / Math.pow(1 + rate, years[i]), 0);
+
+  let lo = -0.99;
+  let hi = 10;
+  let fLo = npv(lo);
+  const fHi = npv(hi);
+  if (!Number.isFinite(fLo) || !Number.isFinite(fHi) || fLo * fHi > 0) return 0;
+  for (let i = 0; i < 200; i++) {
+    const mid = (lo + hi) / 2;
+    const fMid = npv(mid);
+    if (fLo * fMid <= 0) hi = mid;
+    else {
+      lo = mid;
+      fLo = fMid;
+    }
+  }
+  const rate = (lo + hi) / 2;
+  return Number.isFinite(rate) ? rate * 100 : 0;
+}
+
+/** Discount a month-indexed amount to the start date at the inflation rate. */
+export function realValueOf(amount: number, month: number, inflationPct: number): number {
+  return amount / Math.pow(1 + inflationPct / 100, month / 12);
+}
+
+export interface ResultParts {
+  calculatorId: string;
+  globals: GlobalAssumptions;
+  /** PRE-TAX monthly cashflows: these drive `summary`. */
+  cashflows: Cashflow[];
+  /** The same cashflows after income tax and exit tax at the Workspace slab: these drive `afterTax`. */
+  afterTaxCashflows: Cashflow[];
+  timeline: TimelinePoint[];
+  liquidityDays: number;
+  risk: RiskLevel;
+  breakdown: BreakdownItem[];
+  warnings?: string[];
+}
+
+function summarise(flows: Cashflow[], globals: GlobalAssumptions): AfterTaxLayer["summary"] & { totalInvested: number } {
+  const totalInvested = flows.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0);
+  const moneyReceived = flows.filter((c) => c.amount > 0).reduce((s, c) => s + c.amount, 0);
+  const realValue = flows
+    .filter((c) => c.amount > 0)
+    .reduce((s, c) => s + realValueOf(c.amount, c.month, globals.inflationPct), 0);
+  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested, xirrPct: xirrPct(flows), realValue };
+}
+
+/**
+ * Derives every SummaryMetrics field from cashflows + timeline so all calculators
+ * define the headline numbers identically (the comparison guarantee). The core summary is
+ * pre-tax; `afterTax` carries the same measures on the taxed cashflows.
+ */
+export function buildStandardResult(parts: ResultParts): StandardResult {
+  const { globals, timeline } = parts;
+  const byMonth = (a: Cashflow, b: Cashflow): number => a.month - b.month;
+  const sorted = [...parts.cashflows].sort(byMonth);
+  const taxedSorted = [...parts.afterTaxCashflows].sort(byMonth);
+  const core = summarise(sorted, globals);
+  const taxed = summarise(taxedSorted, globals);
+  const last = timeline[timeline.length - 1];
+  return {
+    calculatorId: parts.calculatorId,
+    startDate: globals.startDate,
+    horizonMonths: globals.horizonMonths,
+    cashflows: sorted,
+    timeline,
+    summary: {
+      totalInvested: core.totalInvested,
+      finalValue: last ? last.value : 0,
+      totalGain: core.totalGain,
+      xirrPct: core.xirrPct,
+      moneyReceived: core.moneyReceived,
+      realValue: core.realValue,
+      liquidityDays: parts.liquidityDays,
+      risk: parts.risk,
+    },
+    breakdown: parts.breakdown,
+    warnings: parts.warnings ?? [],
+    afterTax: {
+      cashflows: taxedSorted,
+      summary: { totalGain: taxed.totalGain, moneyReceived: taxed.moneyReceived, xirrPct: taxed.xirrPct, realValue: taxed.realValue },
+    },
+  };
+}

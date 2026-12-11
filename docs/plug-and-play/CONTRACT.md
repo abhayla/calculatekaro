@@ -1,0 +1,83 @@
+# Plug-and-play calculator contract (SSOT)
+
+Types live in `src/calculators/core/types.ts`. This doc explains the semantics; the
+types are the authority on shapes. Decision date: 2026-12-11.
+
+## Adding a calculator
+
+1. Create `src/calculators/<id>/index.ts` with a **default export** from
+   `defineCalculator({ manifest, schema, compute })` (`core/schema-validation.ts`).
+2. Add `README.md` (inputs, formula, assumptions) and `<id>.test.ts` next to it.
+3. Done. `core/registry.ts` discovers `src/calculators/*/index.ts` via `import.meta.glob`;
+   the Workspace, comparison engine and UI never import a calculator. A calculator may
+   import only from `../core/*`, never from another calculator.
+
+## compute(inputs, globals) -> StandardResult
+
+- `defineCalculator` wraps `compute`: raw inputs are validated against `schema`
+  (range, type, option, ISO date, unknown keys) and an `InputValidationError`
+  listing every problem is thrown before the formula runs. Your `compute` receives
+  validated values with defaults filled in. It must be pure and deterministic.
+- `globals` = `{ startDate, horizonMonths, inflationPct, taxSlabPct }`. Start date
+  and horizon are workspace-only so comparisons align; a Workspace instance may
+  override `inflationPct` and `taxSlabPct`.
+- Always build the result with `buildStandardResult` (`core/cashflow-math.ts`), passing both `cashflows` (pre-tax) and `afterTaxCashflows`, so
+  summary and `afterTax` are derived identically for every calculator.
+- `globals.taxSlabPct` is only used to build `afterTaxCashflows`; the core result must not change with it (registry test).
+
+## StandardResult semantics
+
+| Field | Meaning |
+|---|---|
+| `cashflows` | Dated, monthly (month 0..horizonMonths), **pre-tax** money events (owner decision 2026-12-11; supersedes the earlier "post-tax" rule). Negative = paid in, positive = received. Include the exit / liquidation at the horizon (after selling cost and loan repayment, before tax). |
+| `afterTax` | Optional tax layer, **required on every result** so a Workspace never mixes taxed and untaxed modules: `{ cashflows, summary{totalGain, moneyReceived, xirrPct, realValue} }` on the same cashflows after income tax and exit tax at the slab (new regime). Shown only when the user switches "Show tax impact" on. Never exceeds the pre-tax gain. |
+| `timeline` | Exactly `horizonMonths + 1` points: pre-tax value of the holding (liability = negative). After an early maturity, matured money stays as cash value. |
+| `summary.totalInvested` | Σ negative cashflows (positive number). |
+| `summary.moneyReceived` | Σ positive cashflows (pre-tax). |
+| `summary.totalGain` | `moneyReceived − totalInvested` (net, pre-tax). |
+| `summary.xirrPct` | XIRR of the pre-tax cashflows, Actual/365. |
+| `summary.finalValue` | Last timeline value (pre-tax). |
+| `summary.realValue` | Positive (pre-tax) cashflows discounted to the start date at `inflationPct`. |
+| `summary.liquidityDays`, `risk` | Days to cash; `low` / `medium` / `high`. |
+| `breakdown` | Free-form labelled items (`inr` / `percent` / `number` / `text`). Must be non-empty. |
+| `warnings` | Human-readable caveats (e.g. tenure ≠ horizon). |
+
+Liabilities (home loan) model repayments as negative cashflows and a negative
+timeline; the same summary derivation applies.
+
+## Workspace (`core/workspace.ts`)
+
+State = `{ version, assumptions{startDate, horizonYears, inflationPct, taxSlabPct}, instances[] }`,
+max 5 instances, same calculator addable repeatedly. `serializeWorkspace` /
+`parseWorkspace` round-trip it as a URL-safe base64 JSON string (shared via
+`#w=<string>`).
+
+## Optional result view (`<id>/view.tsx`)
+
+A calculator may add a `view.tsx` with a default React component taking `CalculatorViewProps`
+(`core/views.ts`). It is auto-discovered by folder id like the registry; the Workspace renders it
+for each instance and never imports it by name. Views only read props (inputs, globals, result,
+peers, `showTax`) and may import `../core/*` and shared `src/lib/*`, never another calculator.
+
+## Comparison (`core/comparison.ts`)
+
+`compareResults(entries, { taxImpact })` reads only `StandardResult`: metric table with
+winner-by-metric (`totalInvested` is never highlighted), overlaid timelines and a
+merged cashflow table. No pair-specific logic anywhere.
+
+## Quality gates (every PR)
+
+Reference-value unit tests · contract test (`core/registry.test.ts` runs every
+registered calculator through `standardResultViolations`) · registry test (listed,
+addable to a Workspace and comparable with FD) · folder README.
+
+## Migration status of pre-contract calculators
+
+See `docs/plug-and-play/MIGRATION.md`.
+
+## Series links (implemented 2026-12-11)
+
+- Every result exposes `monthlyNet` (`monthlyNetSeries`, `core/cashflow-math.ts`): per-month Σ of cashflows, pre-tax, excluding cashflows with `kind: "exit"`. Tag the sale / maturity / redemption lump with `kind: "exit"` (4th arg of `cashflowAt`).
+- A schema field `{ type: "series", accepts: ["monthlyNet"], replaces?: [...] }` is link-only. The Workspace stores `instance.links[inputKey] = { fromInstanceId, exportKey }`, runs sources first, injects the series, refuses cycles, and drops links when the source is removed.
+- Adding a calculator with a series input auto-links it to the first card that has no series input (a "base"); `unlinkInput` removes it. Nothing is linked when no base exists.
+- FD and SIP in funded mode (`core/funded-account.ts`): negative months are deposited, positive months withdrawn (capped at the balance, shortfall reported); exit at horizon; the gain is taxed once at the horizon in the `afterTax` layer. Own lump/SIP/tenure/payout inputs are ignored while linked (`replaces` tells the form to hide them).
