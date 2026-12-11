@@ -20,6 +20,8 @@
  * (§"v3 — FINAL"), the canonical design SSOT.
  */
 
+import { EQUITY_LTCG_PCT, EQUITY_EXEMPT } from "../calculators/core/tax-constants";
+
 export type AssetClass = "equity" | "debt" | "fd";
 
 export interface Inputs {
@@ -41,8 +43,7 @@ export interface Inputs {
 export const RETURN_DEFAULT: Record<AssetClass, number> = { equity: 12, debt: 7, fd: 6.5 };
 
 /** Equity LTCG headline rate (%) and the annual exemption (₹) applied once at exit. */
-export const EQUITY_LTCG_PCT = 12.5;
-export const EQUITY_EXEMPT = 125_000;
+export { EQUITY_LTCG_PCT, EQUITY_EXEMPT };
 
 export const DEFAULT_INPUTS: Inputs = {
   loanAmount: 2_500_000,

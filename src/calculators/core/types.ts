@@ -1,0 +1,193 @@
+/**
+ * Plug-and-play calculator contract — the ONE place these shapes are defined.
+ * Calculators, the registry, the Workspace and the comparison engine all speak
+ * only these types. Spec + rationale: docs/plug-and-play/CONTRACT.md.
+ */
+
+export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle";
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+interface FieldBase {
+  /** Unique key within the calculator; the key under which the value is passed to compute(). */
+  key: string;
+  label: string;
+  help?: string;
+  /** Hidden behind "Advanced" in the auto-generated form. */
+  advanced?: boolean;
+}
+
+export interface AmountField extends FieldBase {
+  type: "amount";
+  unit: "INR";
+  default: number;
+  min?: number;
+  max?: number;
+}
+
+export interface PercentField extends FieldBase {
+  type: "percent";
+  unit: "% p.a." | "%";
+  default: number;
+  min?: number;
+  max?: number;
+}
+
+export interface DurationField extends FieldBase {
+  type: "duration";
+  unit: "years" | "months";
+  default: number;
+  min?: number;
+  max?: number;
+}
+
+export interface DateField extends FieldBase {
+  type: "date";
+  /** ISO yyyy-mm-dd. */
+  default: string;
+}
+
+export interface SelectField extends FieldBase {
+  type: "select";
+  options: SelectOption[];
+  default: string;
+}
+
+export interface ToggleField extends FieldBase {
+  type: "toggle";
+  default: boolean;
+}
+
+export type InputField =
+  | AmountField
+  | PercentField
+  | DurationField
+  | DateField
+  | SelectField
+  | ToggleField;
+
+export type InputSchema = InputField[];
+export type InputValue = number | string | boolean;
+export type InputValues = Record<string, InputValue>;
+
+export interface InputError {
+  key: string;
+  message: string;
+}
+
+export type RiskLevel = "low" | "medium" | "high";
+
+export const CALCULATOR_CATEGORIES = ["Investing", "Property", "Loans", "Tax", "Vehicle"] as const;
+export type CalculatorCategory = (typeof CALCULATOR_CATEGORIES)[number];
+
+export interface CalculatorManifest {
+  /** Stable kebab-case id, unique across the registry (e.g. "fd", "sip"). */
+  id: string;
+  name: string;
+  category: CalculatorCategory;
+  /** Semver of this calculator's inputs/formula; bump on any behaviour change. */
+  version: string;
+  icon: string;
+  blurb: string;
+}
+
+/** Workspace-level shared assumptions. Every compute() receives the effective set. */
+export interface GlobalAssumptions {
+  /** ISO yyyy-mm-dd — month 0 of every timeline and cashflow list. */
+  startDate: string;
+  /** Common comparison horizon in whole months (every result is aligned to it). */
+  horizonMonths: number;
+  inflationPct: number;
+  /** Marginal income-tax slab (%) used for interest / debt-gain taxation. */
+  taxSlabPct: number;
+}
+
+/** Subset of the globals an individual calculator instance may override. */
+export type OverridableAssumptions = Pick<GlobalAssumptions, "inflationPct" | "taxSlabPct">;
+
+/** Money event. Negative = paid / invested, positive = received. Post-tax, monthly granularity. */
+export interface Cashflow {
+  /** 0..horizonMonths; month 0 is the start date. */
+  month: number;
+  /** ISO date of the event (derived from startDate + month). */
+  date: string;
+  amount: number;
+  label: string;
+}
+
+/** Month-by-month value of the investment (positive) or liability (negative), pre-tax. */
+export interface TimelinePoint {
+  month: number;
+  date: string;
+  value: number;
+}
+
+export type BreakdownFormat = "inr" | "percent" | "number" | "text";
+
+export interface BreakdownItem {
+  key: string;
+  label: string;
+  value: number | string;
+  format: BreakdownFormat;
+  note?: string;
+}
+
+export interface SummaryMetrics {
+  /** Σ money put in (positive number). */
+  totalInvested: number;
+  /** Pre-tax value of the holding / liability at the horizon (last timeline point). */
+  finalValue: number;
+  /** Net post-tax gain = postTaxValue − totalInvested. Negative when money was lost. */
+  totalGain: number;
+  /** Annualised post-tax XIRR (%) over the dated cashflows. */
+  xirrPct: number;
+  /** Σ money received after all taxes and exit costs (interim + terminal). */
+  postTaxValue: number;
+  /** postTaxValue discounted to the start date at the inflation rate. */
+  realValue: number;
+  /** Days needed to convert to cash. */
+  liquidityDays: number;
+  risk: RiskLevel;
+}
+
+export interface StandardResult {
+  calculatorId: string;
+  startDate: string;
+  horizonMonths: number;
+  cashflows: Cashflow[];
+  /** Exactly horizonMonths + 1 points (month 0..horizonMonths). */
+  timeline: TimelinePoint[];
+  summary: SummaryMetrics;
+  breakdown: BreakdownItem[];
+  warnings: string[];
+}
+
+/** What a calculator author writes. compute() receives already-validated values. */
+export interface CalculatorDefinition {
+  manifest: CalculatorManifest;
+  schema: InputSchema;
+  compute: (inputs: InputValues, globals: GlobalAssumptions) => StandardResult;
+}
+
+/** What the registry holds. compute() validates raw inputs against the schema first. */
+export interface CalculatorModule {
+  manifest: CalculatorManifest;
+  schema: InputSchema;
+  /** Throws InputValidationError listing every problem; otherwise returns a valid StandardResult. */
+  compute: (rawInputs: InputValues, globals: GlobalAssumptions) => StandardResult;
+}
+
+export class InputValidationError extends Error {
+  readonly errors: InputError[];
+  constructor(calculatorId: string, errors: InputError[]) {
+    super(
+      `[calculator.${calculatorId}.compute] invalid inputs: ` +
+        errors.map((e) => `${e.key}: ${e.message}`).join("; "),
+    );
+    this.name = "InputValidationError";
+    this.errors = errors;
+  }
+}

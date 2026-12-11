@@ -1,0 +1,95 @@
+import type { Cashflow, RiskLevel, StandardResult, SummaryMetrics, TimelinePoint } from "./types";
+
+export interface ComparisonEntry {
+  instanceId: string;
+  name: string;
+  result: StandardResult;
+}
+
+export type MetricFormat = "inr" | "percent" | "days" | "risk";
+
+export interface MetricSpec {
+  key: keyof SummaryMetrics;
+  label: string;
+  format: MetricFormat;
+  /** Which direction wins. "none" = shown but never highlighted (not a quality measure). */
+  better: "higher" | "lower" | "none";
+}
+
+/** The generic metric set — identical for every calculator mix. */
+export const COMPARISON_METRICS: MetricSpec[] = [
+  { key: "totalInvested", label: "Total invested", format: "inr", better: "none" },
+  { key: "finalValue", label: "Value at horizon (pre-tax)", format: "inr", better: "higher" },
+  { key: "postTaxValue", label: "Post-tax money received", format: "inr", better: "higher" },
+  { key: "totalGain", label: "Net gain (post-tax)", format: "inr", better: "higher" },
+  { key: "xirrPct", label: "XIRR (post-tax)", format: "percent", better: "higher" },
+  { key: "realValue", label: "Real value (today's ₹)", format: "inr", better: "higher" },
+  { key: "liquidityDays", label: "Liquidity (days to cash)", format: "days", better: "lower" },
+  { key: "risk", label: "Risk", format: "risk", better: "lower" },
+];
+
+const RISK_RANK: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2 };
+
+export interface MetricRow {
+  metric: MetricSpec;
+  values: { instanceId: string; value: number | RiskLevel }[];
+  /** Instances sharing the best value; empty when nothing is highlighted (better:"none" or all tied). */
+  winnerIds: string[];
+}
+
+export interface Comparison {
+  metrics: MetricRow[];
+  timelines: { instanceId: string; name: string; points: TimelinePoint[] }[];
+  cashflowRows: { month: number; date: string; amounts: Record<string, number> }[];
+}
+
+function comparable(value: number | RiskLevel): number {
+  return typeof value === "number" ? value : RISK_RANK[value];
+}
+
+function winners(spec: MetricSpec, values: MetricRow["values"]): string[] {
+  if (spec.better === "none" || values.length < 2) return [];
+  const nums = values.map((v) => comparable(v.value));
+  const best = spec.better === "higher" ? Math.max(...nums) : Math.min(...nums);
+  const tied = values.filter((_, i) => nums[i] === best);
+  return tied.length === values.length ? [] : tied.map((v) => v.instanceId);
+}
+
+function mergeCashflows(entries: ComparisonEntry[]): Comparison["cashflowRows"] {
+  const byMonth = new Map<number, { date: string; amounts: Record<string, number> }>();
+  for (const e of entries) {
+    e.result.cashflows.forEach((c: Cashflow) => {
+      const row = byMonth.get(c.month) ?? { date: c.date, amounts: {} };
+      row.amounts[e.instanceId] = (row.amounts[e.instanceId] ?? 0) + c.amount;
+      byMonth.set(c.month, row);
+    });
+  }
+  return [...byMonth.entries()]
+    .sort(([a], [b]) => a - b)
+    .map(([month, row]) => ({ month, date: row.date, amounts: row.amounts }));
+}
+
+/**
+ * Generic comparison of 2..5 StandardResults. Knows nothing about any specific
+ * calculator — it reads only the contract. Throws if results are not aligned.
+ */
+export function compareResults(entries: ComparisonEntry[]): Comparison {
+  if (entries.length === 0) throw new Error("[comparison.compareResults] no results to compare");
+  const { startDate, horizonMonths } = entries[0].result;
+  for (const e of entries) {
+    if (e.result.startDate !== startDate || e.result.horizonMonths !== horizonMonths) {
+      throw new Error(
+        `[comparison.compareResults] "${e.name}" is not aligned to the shared start date/horizon (${startDate}, ${horizonMonths}m)`,
+      );
+    }
+  }
+  const metrics = COMPARISON_METRICS.map((metric): MetricRow => {
+    const values = entries.map((e) => ({ instanceId: e.instanceId, value: e.result.summary[metric.key] as number | RiskLevel }));
+    return { metric, values, winnerIds: winners(metric, values) };
+  });
+  return {
+    metrics,
+    timelines: entries.map((e) => ({ instanceId: e.instanceId, name: e.name, points: e.result.timeline })),
+    cashflowRows: mergeCashflows(entries),
+  };
+}
