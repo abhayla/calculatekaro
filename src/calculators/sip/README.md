@@ -7,3 +7,5 @@
 **Exit tax:** equity — 12.5% LTCG above ₹1,25,000 (FY 2025-26); debt — gain at the workspace slab. Redemption is modelled as a single exit at the horizon (no staggered harvesting).
 
 **Assumptions:** constant return (no volatility), no expense-ratio drag beyond the entered return, no exit load. Liquidity 3 days; risk high (equity) / low (debt).
+
+**Verified against:** Groww SIP method (monthly rate `(1+r)^(1/12)−1`, annuity-due; ₹1,000×12 at 12% ≈ ₹12,766), and Budget 2024 s.112A (12.5%, ₹1.25 lakh). Sources are cited in `core/tax-constants.ts` and `sip.test.ts`.

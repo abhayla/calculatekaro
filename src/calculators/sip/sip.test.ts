@@ -54,4 +54,12 @@ describe("SIP calculator", () => {
     expect(Number.isFinite(r.summary.xirrPct)).toBe(true);
     expect(r.summary.totalGain).toBeCloseTo(0, 6);
   });
+
+  it("matches the published SIP method: ₹1,000/month for 12 months at 12% → ≈₹12,766 (groww.in SIP calculator: i=(1+r)^(1/12)−1, annuity-due)", () => {
+    const r = sip.compute({ monthlyAmount: 1000, sipYears: 1 }, { ...G10, horizonMonths: 12, taxSlabPct: 0 });
+    const annuityDue = annuityDueFv(1000, 12, 12);
+    expect(Math.round(annuityDue)).toBe(12_766);
+    // Instalments at months 0..11 valued at month 12 = annuity-due, the same convention.
+    expect(r.summary.finalValue).toBeCloseTo(annuityDue, 0);
+  });
 });

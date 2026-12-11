@@ -56,4 +56,26 @@ describe("FD calculator", () => {
   it("rejects an invalid rate", () => {
     expect(() => fd.compute({ ratePct: 99 }, G10)).toThrow(/ratePct/);
   });
+
+  describe("external reference values", () => {
+    it("matches a published bank-style calculator: ₹10L @ 7.1% quarterly, 5y → ₹14,21,747 (fincalculator.in, formula P(1+r/4)^4n, pre-tax)", () => {
+      const r = fd.compute({ tenureYears: 5 }, { ...G10, horizonMonths: 60, taxSlabPct: 0 });
+      expect(Math.abs(r.summary.postTaxValue - 1_421_747)).toBeLessThan(1);
+    });
+
+    it("10y value ₹20,21,364 follows from the same published convention", () => {
+      const r = fd.compute({}, { ...G10, taxSlabPct: 0 });
+      expect(Math.abs(r.summary.postTaxValue - 2_021_364)).toBeLessThan(1);
+    });
+  });
+
+  it("applies TDS only above the FY 2025-26 ₹50,000/yr threshold (Budget 2025)", () => {
+    const small = fd.compute({ principal: 100_000 }, G10).breakdown.find((b) => b.key === "tdsDeducted")!;
+    expect(small.value).toBe(0);
+    const big = fd.compute({}, G10);
+    const interest = 1_000_000 * Math.pow(1 + 0.071 / 4, 40) - 1_000_000;
+    expect(big.breakdown.find((b) => b.key === "tdsDeducted")!.value).toBeCloseTo(interest * 0.1, 4);
+    const edge = fd.compute({ principal: 650_000, ratePct: 7.1, tenureYears: 1 }, { ...G10, horizonMonths: 12 });
+    expect(edge.breakdown.find((b) => b.key === "tdsDeducted")!.value).toBe(0);
+  });
 });
