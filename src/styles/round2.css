@@ -101,23 +101,6 @@
 }
 
 /* ---------- breadcrumb + calc header ---------- */
-.crumb {
-  font-size: 12.5px;
-  color: var(--ink-faint);
-  font-weight: 700;
-  margin: 2px 2px 8px;
-}
-.crumb button {
-  background: none;
-  border: 0;
-  color: var(--ink-faint);
-  font: inherit;
-  cursor: pointer;
-  padding: 0;
-}
-.crumb button:hover {
-  color: var(--violet);
-}
 
 /* ---------- home grid (landing) ---------- */
 .home-head {
@@ -310,55 +293,6 @@
 }
 
 /* ---------- collapsible result/input sections ---------- */
-.sec {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-}
-.sec > summary.sec-sum {
-  list-style: none;
-  cursor: pointer;
-  user-select: none;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 16px 20px;
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--ink);
-  background: #fff;
-  border: 0;
-  border-radius: 0;
-}
-.sec > summary.sec-sum::-webkit-details-marker {
-  display: none;
-}
-.sec > summary.sec-sum small {
-  color: var(--ink-faint);
-  font-size: 11.5px;
-  font-weight: 600;
-}
-.sec > summary.sec-sum .caret {
-  margin-left: auto;
-  color: var(--ink-faint);
-  transition: transform 0.2s;
-}
-.sec[open] > summary.sec-sum .caret {
-  transform: rotate(180deg);
-}
-.sec .sec-body {
-  padding: 4px 20px 20px;
-}
-.sectag {
-  font-size: 10.5px;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: #d1fae5;
-  color: #047857;
-}
 
 /* ---------- top input layout (panel now full-width) ---------- */
 .grid {
@@ -367,66 +301,10 @@
 .main {
   margin-top: 18px;
 }
-.panel.panel-top {
-  position: static;
-  max-height: none;
-  overflow: visible;
-  padding: 0;
-  border: 0;
-  box-shadow: none;
-  background: transparent;
-}
-.panel-top .field {
-  margin-bottom: 0;
-}
-.picker-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin-bottom: 14px;
-}
-.fld-sel {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.fld-sel > label {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.fld-sel select {
-  border: 1.5px solid var(--line);
-  background: #f8f8ff;
-  border-radius: var(--radius-sm);
-  padding: 12px 13px;
-  font: inherit;
-  font-weight: 700;
-  color: var(--ink);
-  font-family: var(--sans);
-  cursor: pointer;
-}
-.fld-sel select:focus {
-  outline: none;
-  border-color: var(--violet);
-  background: #fff;
-}
-.panel-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
-  margin: 4px 0 16px;
-}
 
 /* assumptions (running-cost) inputs hold full ₹ amounts (up to 7 digits). Give headroom
    so the number-spinner never overlaps the last digit on focus; right-align like the
    per-actor rate fields for a consistent, never-clipped read. */
-.arow .ainput input {
-  width: 120px;
-  text-align: right;
-  padding-right: 18px;
-  font-variant-numeric: tabular-nums;
-}
 
 /* TCO breakdown: pin the Component (first) column so it stays visible while ONLY the
    actor columns scroll horizontally. Solid background so scrolled cells pass underneath. */
@@ -445,139 +323,18 @@ table.bd tbody tr.net td:first-child {
 }
 
 /* generic spec number inputs */
-.spec-in {
-  border: 1.5px solid var(--line);
-  background: #f8f8ff;
-  border-radius: var(--radius-sm);
-  padding: 12px 13px;
-  font: inherit;
-  font-weight: 700;
-  color: var(--ink);
-  font-family: var(--sans);
-  font-variant-numeric: tabular-nums;
-}
-.spec-in:focus {
-  outline: none;
-  border-color: var(--violet);
-  background: #fff;
-}
-.spec-in:disabled {
-  opacity: 0.5;
-}
 
 /* per-actor editable tax + interest rows */
-.actor-rates {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  padding: 8px 12px 0;
-}
-.rate-fld {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-faint);
-}
-.rate-fld input {
-  width: 82px; /* fits "25.17" + the number-input spinner without clipping */
-  border: 1.5px solid var(--line);
-  background: #f8f8ff;
-  border-radius: 8px;
-  padding: 5px 8px;
-  font: inherit;
-  font-size: 12.5px;
-  font-weight: 800;
-  color: var(--ink);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-.rate-fld input:focus {
-  outline: none;
-  border-color: var(--violet);
-  background: #fff;
-}
 /* the buy-price field holds a full ₹ amount (up to 8 digits) — must not truncate */
-.rate-fld.price input {
-  width: 120px;
-}
-.actor-rates {
-  flex-wrap: wrap;
-  row-gap: 6px;
-}
-.rate-na {
-  font-size: 11px;
-  color: var(--ink-faint);
-  font-weight: 600;
-}
 
 /* derived chips */
-.derived-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 2px 0 16px;
-}
-.dchip {
-  font-size: 12px;
-  font-weight: 700;
-  background: #f5f7ff;
-  border: 1px solid #e6ebff;
-  border-radius: 10px;
-  padding: 8px 11px;
-  color: var(--ink-soft);
-}
-.dchip b {
-  color: var(--violet);
-}
-.dchip.g {
-  background: #ecfdf5;
-  border-color: #bbf3da;
-}
-.dchip.g b {
-  color: #047857;
-}
-.dchip .new {
-  color: #92722a;
-  font-weight: 800;
-  font-size: 10.5px;
-}
 
 /* ---------- per-actor chips on scenario cards ---------- */
-.actor-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-.actor-meta .am {
-  font-size: 10.5px;
-  font-weight: 700;
-  background: #f5f7ff;
-  border: 1px solid #eaeefc;
-  border-radius: 7px;
-  padding: 3px 7px;
-  color: var(--ink-faint);
-}
-.actor-meta .am b {
-  color: var(--ink-soft);
-}
 
 @media (max-width: 900px) {
-  .picker-grid,
-  .panel-grid {
-    grid-template-columns: 1fr 1fr;
-  }
   .ckmega {
     left: 16px;
     grid-template-columns: repeat(2, 150px);
-  }
-}
-@media (max-width: 560px) {
-  .picker-grid,
-  .panel-grid {
-    grid-template-columns: 1fr;
   }
 }
 

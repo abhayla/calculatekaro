@@ -11,7 +11,8 @@ export const EQUITY_EXEMPT = 125_000;
 
 /**
  * TDS on bank FD interest (s.194A): 10% once a depositor's interest from one bank exceeds ₹50,000
- * per financial year (non-senior; raised from ₹40,000 by Budget 2025, effective 1-Apr-2025 = FY 2025-26).
+ * per financial year (non-senior; raised from ₹40,000 by Budget 2025, effective 1-Apr-2025). Carried over unchanged for Tax Year 2026-27 as section 393(1) of the
+ * Income-tax Act 2025: https://taxguru.in/income-tax/tds-rates-thresholds-fy-2026-27-effective-01-04-2026-income-tax-act-2025.html
  * Seniors (60+) have a ₹1 lakh threshold, not modelled. https://www.business-standard.com/amp/budget/news/fixed-depositors-your-tds-limit-hiked-to-rs-50-000-rs-1-lakh-for-seniors-125020101255_1.html
  */
 export const FD_TDS_PCT = 10;
