@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import homeLoan from "./index";
-import { buildSchedule, emiFor, summarizeLoan, type LoanParams } from "./schedule";
+import { emiFor } from "../core/loan-math";
+import { buildSchedule, summarizeLoan, type LoanParams } from "./schedule";
 import type { GlobalAssumptions } from "../core/types";
 
 const G20: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 240, inflationPct: 6, taxSlabPct: 30 };

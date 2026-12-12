@@ -1,0 +1,36 @@
+{
+  "slug": "rent-vs-buy-calculator",
+  "name": "Rent vs Buy Calculator India",
+  "title": "Rent vs Buy Calculator India — Should You Rent or Buy a Home?",
+  "description": "Free rent vs buy calculator for India: compare buying a home on a loan with renting and investing the difference, on equal monthly cash. See who is ahead and after how many years buying wins.",
+  "h1": "Rent vs Buy Calculator",
+  "intro": "Should you rent or buy your home? Both paths pay out the same cash every month: the buyer pays the EMI, the renter pays rent and invests the rest. See who has more money at the end of your stay.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Equal cash on both sides, so the comparison is fair",
+    "Counts stamp duty, upkeep, selling cost, rent rises and home price rises",
+    "Shows the number of years after which buying comes out ahead"
+  ],
+  "faq": [
+    {
+      "q": "Is it better to rent or buy a house in India?",
+      "a": "It depends on the price-to-rent ratio, how long you stay and what your savings would earn. When yearly rent is only 3% to 4% of the home's price, renting and investing the difference often comes out ahead; when rent is high compared with the price, or you stay long, buying wins."
+    },
+    {
+      "q": "How does this calculator compare renting and buying fairly?",
+      "a": "It makes both paths spend the same cash. The renter invests the buyer's down payment and stamp duty, and every month the cheaper path invests the difference. At the end the buyer sells and repays the loan, and the two amounts are compared."
+    }
+  ],
+  "related": [
+    {
+      "href": "/home-loan-emi-calculator/",
+      "text": "Home loan EMI calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "Mutual fund SIP calculator"
+    }
+  ]
+}
