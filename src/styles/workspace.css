@@ -75,6 +75,18 @@
 .apt-year th button { border: 1px solid var(--line2); background: var(--card); border-radius: 4px; width: 22px; cursor: pointer; }
 .apt-month th { padding-left: 28px; font-weight: 400; }
 
+/* Generic result-view pieces any calculator's view.tsx may use. */
+.rv-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
+.rv-view h3 { margin: 6px 0 0; font-size: 1rem; }
+.rv-headline { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+.rv-caption { margin: 0; font-size: 0.82rem; color: var(--ink-soft); }
+.rv-tiles { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.rv-tiles div { background: var(--bg); border-radius: var(--radius-sm); padding: 8px 10px; min-width: 0; }
+.rv-tiles dt { font-size: 0.75rem; color: var(--ink-soft); }
+.rv-tiles dd { margin: 2px 0 0; font-size: 1.05rem; font-weight: 700; }
+.rv-year th button { border: 1px solid var(--line2); background: var(--card); border-radius: 4px; width: 22px; cursor: pointer; }
+.rv-month th { padding-left: 28px; font-weight: 400; }
+
 .apt-peers { margin-bottom: 1rem; }
 .apt-caption { margin: 0 0 0.4rem; font-size: 0.85rem; color: #5b6477; }
 .apt-peers th:not(:first-child), .apt-peers td { text-align: right; }
@@ -107,7 +119,9 @@
   .apt-line > :last-child { margin-left: auto; text-align: right; }
   .ws-table th, .ws-table td { padding: 8px 8px; }
   .ws-cf-scroll { max-height: 300px; }
-  .apt-year th button { width: 36px; height: 36px; }
+  .apt-year th button, .rv-year th button { width: 44px; height: 44px; }
+  .rv-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rv-tiles dt, .rv-caption { font-size: 0.8rem; }
   .ws-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); white-space: normal; min-width: 96px; max-width: 120px; box-shadow: 1px 0 0 var(--line); }
   .ws-table thead th:first-child { background: var(--bg); z-index: 2; }
   .zref-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; box-sizing: border-box; }

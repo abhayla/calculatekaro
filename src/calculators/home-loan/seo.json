@@ -1,0 +1,40 @@
+{
+  "slug": "home-loan-emi-calculator",
+  "name": "Home Loan EMI Calculator India",
+  "title": "Home Loan EMI Calculator India — Prepayment & Interest Saved",
+  "description": "Free home loan EMI calculator for India with yearly prepayment, one-time prepayment and rate change: EMI, total interest, interest saved and how early the loan ends. Compare prepaying with a SIP.",
+  "h1": "Home Loan Calculator",
+  "intro": "Work out your home loan EMI and see what an extra prepayment each year does: how much sooner the loan ends and how much interest it saves. Then add a SIP to compare prepaying with investing.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "EMI on a monthly reducing balance, the way banks charge it",
+    "Yearly and one-time prepayment: shorten the loan or lower the EMI",
+    "Year-by-year schedule that opens into months"
+  ],
+  "faq": [
+    {
+      "q": "How is a home loan EMI calculated?",
+      "a": "EMI = P × r × (1 + r)^n / ((1 + r)^n − 1), where P is the loan amount, r is the yearly rate divided by 12 and n is the number of months. For ₹50 lakh at 8.75% for 20 years the EMI is ₹44,186."
+    },
+    {
+      "q": "Should a prepayment reduce the EMI or the tenure?",
+      "a": "Reducing the tenure saves more interest because the same EMI keeps paying down a smaller balance. Reducing the EMI saves less interest but frees monthly cash. The calculator shows both."
+    },
+    {
+      "q": "Is home loan interest deductible under the new tax regime?",
+      "a": "Not for a home you live in. The section 24(b) interest deduction and the 80C principal deduction for a self-occupied home are not available under the new regime, so this calculator shows no tax saving."
+    }
+  ],
+  "related": [
+    {
+      "href": "/sip-calculator/",
+      "text": "Mutual fund SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare prepaying with investing"
+    }
+  ]
+}

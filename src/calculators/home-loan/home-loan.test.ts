@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import homeLoan from "./index";
+import { buildSchedule, emiFor, type LoanParams } from "./schedule";
+import type { GlobalAssumptions } from "../core/types";
+
+const G20: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 240, inflationPct: 6, taxSlabPct: 30 };
+const PLAIN: LoanParams = {
+  loanAmount: 5_000_000, ratePct: 9, tenureMonths: 240, yearlyPrepayment: 0, mode: "tenure",
+  oneTimePrepayment: 0, oneTimePrepaymentMonth: 0, newRatePct: 9, rateChangeAfterMonths: 0,
+};
+const item = (r: ReturnType<typeof homeLoan.compute>, key: string) => r.breakdown.find((b) => b.key === key)!;
+
+describe("home loan schedule", () => {
+  describe("external reference values", () => {
+    it("matches emicalculator.net's default example: ₹50L @ 9% for 20y → EMI ₹44,986, total interest ₹57,96,711", () => {
+      const s = buildSchedule(PLAIN);
+      expect(Math.round(s.firstEmi)).toBe(44_986);
+      expect(Math.abs(s.totalInterest - 5_796_711)).toBeLessThan(5);
+      expect(s.rows).toHaveLength(240);
+      expect(s.rows.at(-1)!.closing).toBe(0);
+    });
+
+    it("matches the standard bank formula P·r·(1+r)^n/((1+r)^n−1): ₹50L @ 8.5% for 20y → ₹43,391; ₹10L @ 10% for 10y → ₹13,215", () => {
+      expect(Math.round(emiFor(5_000_000, 8.5, 240))).toBe(43_391);
+      expect(Math.round(emiFor(1_000_000, 10, 120))).toBe(13_215);
+    });
+  });
+
+  it("splits every EMI into interest on the opening balance plus principal", () => {
+    const s = buildSchedule(PLAIN);
+    expect(s.rows[0].interest).toBeCloseTo(5_000_000 * 0.09 / 12, 6);
+    expect(s.rows[0].principal).toBeCloseTo(s.firstEmi - 37_500, 6);
+    const principalPaid = s.rows.reduce((t, r) => t + r.principal + r.prepayment, 0);
+    expect(principalPaid).toBeCloseTo(5_000_000, 2);
+  });
+
+  it("a zero-rate loan is repaid in equal parts with no interest", () => {
+    const s = buildSchedule({ ...PLAIN, ratePct: 0, newRatePct: 0, tenureMonths: 100 });
+    expect(s.firstEmi).toBeCloseTo(50_000, 6);
+    expect(s.totalInterest).toBe(0);
+    expect(s.rows).toHaveLength(100);
+  });
+
+  it("tenure mode: yearly prepayment keeps the EMI, ends the loan sooner and saves interest", () => {
+    const base = buildSchedule(PLAIN);
+    const s = buildSchedule({ ...PLAIN, yearlyPrepayment: 100_000 });
+    expect(s.rows.length).toBeLessThan(base.rows.length);
+    expect(s.totalInterest).toBeLessThan(base.totalInterest);
+    expect(s.rows[12].emi).toBeCloseTo(s.firstEmi, 6);
+    expect(s.rows[11].prepayment).toBe(100_000);
+    expect(s.totalPrepaid).toBe(100_000 * Math.floor((s.rows.length - 1) / 12) + s.rows.at(-1)!.prepayment);
+    // Balance after a prepayment is exactly the opening balance less principal less the prepayment.
+    expect(s.rows[11].closing).toBeCloseTo(s.rows[10].closing - s.rows[11].principal - 100_000, 6);
+  });
+
+  it("emi mode: yearly prepayment keeps the end date and lowers the EMI", () => {
+    const s = buildSchedule({ ...PLAIN, yearlyPrepayment: 100_000, mode: "emi" });
+    expect(s.rows).toHaveLength(240);
+    expect(s.rows[12].emi).toBeLessThan(s.firstEmi);
+    expect(s.rows[12].emi).toBeCloseTo(emiFor(s.rows[11].closing, 9, 228), 6);
+    expect(s.lastEmi).toBeLessThan(s.rows[12].emi);
+  });
+
+  it("never prepays more than the balance and stops when the loan is cleared", () => {
+    const s = buildSchedule({ ...PLAIN, loanAmount: 500_000, tenureMonths: 60, yearlyPrepayment: 400_000 });
+    expect(s.rows.at(-1)!.closing).toBe(0);
+    expect(s.rows.every((r) => r.closing >= 0 && r.prepayment >= 0)).toBe(true);
+    expect(s.totalPrepaid + s.rows.reduce((t, r) => t + r.principal, 0)).toBeCloseTo(500_000, 2);
+  });
+
+  it("a one-time prepayment lands in its month only", () => {
+    const s = buildSchedule({ ...PLAIN, oneTimePrepayment: 500_000, oneTimePrepaymentMonth: 36 });
+    expect(s.rows[35].prepayment).toBe(500_000);
+    expect(s.totalPrepaid).toBe(500_000);
+  });
+
+  it("rate rise in tenure mode keeps the EMI and stretches the loan", () => {
+    const s = buildSchedule({ ...PLAIN, ratePct: 8, newRatePct: 9, rateChangeAfterMonths: 24 });
+    expect(s.rows[23].ratePct).toBe(8);
+    expect(s.rows[24].ratePct).toBe(9);
+    expect(s.rows[24].emi).toBeCloseTo(s.firstEmi, 6);
+    expect(s.rows.length).toBeGreaterThan(240);
+    expect(s.emiRaised).toBe(false);
+  });
+
+  it("rate rise in emi mode recalculates the EMI over the remaining months", () => {
+    const s = buildSchedule({ ...PLAIN, ratePct: 8, newRatePct: 9, rateChangeAfterMonths: 24, mode: "emi" });
+    expect(s.rows).toHaveLength(240);
+    expect(s.rows[24].emi).toBeCloseTo(emiFor(s.rows[23].closing, 9, 216), 6);
+  });
+
+  it("raises the EMI when the old one could never repay the loan after a big rate rise", () => {
+    const s = buildSchedule({ ...PLAIN, ratePct: 7, newRatePct: 14, rateChangeAfterMonths: 12, tenureMonths: 360 });
+    expect(s.emiRaised).toBe(true);
+    expect(s.rows).toHaveLength(360);
+    expect(s.rows.at(-1)!.closing).toBe(0);
+  });
+});
+
+describe("home loan calculator (default path)", () => {
+  it("defaults: ₹50L @ 8.75% for 20y → EMI ₹44,186, and ₹1L a year extra saves time and interest within sane bounds", () => {
+    const r = homeLoan.compute({}, G20);
+    expect(Math.round(item(r, "emi").value as number)).toBe(44_186);
+    const without = item(r, "interestWithout").value as number;
+    const withPre = item(r, "interestWith").value as number;
+    const saved = item(r, "interestSaved").value as number;
+    expect(Math.abs(without - ((item(r, "emi").value as number) * 240 - 5_000_000))).toBeLessThan(200);
+    expect(saved).toBeCloseTo(without - withPre, 4);
+    // Plausibility: prepaying ₹1L a year on ₹50L saves a meaningful part of the interest, never all of it.
+    expect(saved).toBeGreaterThan(1_000_000);
+    expect(saved).toBeLessThan(without * 0.5);
+    expect(item(r, "loanEnds").value).toBe("13 years 11 months (6 years 1 month early)");
+    expect(item(r, "outstandingAtHorizon").value).toBe(0);
+  });
+
+  it("is a liability: only money out, a negative timeline that rises to zero, and cost = interest", () => {
+    const r = homeLoan.compute({ yearlyPrepayment: 0 }, G20);
+    expect(r.cashflows.every((c) => c.amount < 0)).toBe(true);
+    expect(r.timeline[0].value).toBe(-5_000_000);
+    expect(r.timeline[240].value).toBe(0);
+    expect(r.timeline[120].value).toBeLessThan(0);
+    expect(r.timeline[120].value).toBeGreaterThan(r.timeline[60].value);
+    expect(r.summary.totalInvested).toBeCloseTo(5_000_000 + (item(r, "interestWithout").value as number), 2);
+    expect(r.summary.moneyReceived).toBe(0);
+  });
+
+  it("closes the balance at a shorter horizon so cards settle on the same date", () => {
+    const r = homeLoan.compute({ yearlyPrepayment: 0 }, { ...G20, horizonMonths: 120 });
+    const exit = r.cashflows.at(-1)!;
+    expect(exit.kind).toBe("exit");
+    expect(exit.amount).toBeCloseTo(r.timeline[120].value, 6);
+    expect(item(r, "outstandingAtHorizon").value).toBeCloseTo(-exit.amount, 6);
+    expect(r.warnings.join(" ")).toMatch(/longer than the 10 years compared here/);
+    // Paid by the horizon = principal + the interest charged in those 120 months.
+    const interest10y = buildSchedule({ ...PLAIN, ratePct: 8.75, newRatePct: 8.75 }).rows.slice(0, 120).reduce((t, x) => t + x.interest, 0);
+    expect(r.summary.totalInvested).toBeCloseTo(5_000_000 + interest10y, 2);
+  });
+
+  it("has no tax effect under the new regime: the after-tax layer equals the core", () => {
+    const r = homeLoan.compute({}, G20);
+    expect(r.afterTax.summary.totalGain).toBeCloseTo(r.summary.totalGain, 6);
+  });
+
+  it("handles a zero loan and rejects an out-of-range rate", () => {
+    const r = homeLoan.compute({ loanAmount: 0 }, G20);
+    expect(r.summary.totalInvested).toBe(0);
+    expect(() => homeLoan.compute({ ratePct: 99 }, G20)).toThrow(/ratePct/);
+  });
+});
