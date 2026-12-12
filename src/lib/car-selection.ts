@@ -4,7 +4,7 @@
  * editable inputs. No brand/model/state — state-agnostic and generic.
  */
 
-import { deriveGstPct, type CarSpec, type Fuel } from "./derive";
+import { carPerquisiteMonthly, deriveGstPct, type CarSpec, type Fuel } from "./derive";
 import type { Inputs } from "./car-finance";
 
 export interface CarSelection {
@@ -20,7 +20,7 @@ export function specOf(sel: CarSelection): CarSpec {
   return { fuel: sel.fuel, cc: sel.cc, lengthMm: sel.lengthMm };
 }
 
-/** Engine-input patch derived from the car specs — currently just the GST band. */
+/** Engine-input patch derived from the car specs: the GST band and the employer-car perquisite (by engine size). */
 export function deriveInputsFromCar(sel: CarSelection): Partial<Inputs> {
-  return { gstPct: deriveGstPct(specOf(sel)) };
+  return { gstPct: deriveGstPct(specOf(sel)), perqMonthly: carPerquisiteMonthly(sel.cc) };
 }

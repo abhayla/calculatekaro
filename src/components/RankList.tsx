@@ -19,7 +19,7 @@ export function RankList({ rows, years }: RankListProps) {
 
   const insightTail =
     winner.actor.special === "ctc"
-      ? "The employer-provided car wins because the company buys AND runs it — you pay tax only on a small perquisite."
+      ? "The employer-provided car wins because the company buys AND runs it — you pay tax only on a fixed monthly perquisite."
       : winner.result.intSaved > 0
         ? `Its loan interest is set off against income, so the effective rate is ${winner.result.effRatePct.toFixed(
             1,
