@@ -1,10 +1,12 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it } from "vitest";
 import { App } from "../App";
 import { HomeGrid } from "./HomeGrid";
 import { listCatalogue } from "../lib/catalogue";
 import { parseWorkspace } from "../calculators/core/workspace";
+
+afterEach(() => window.history.pushState({}, "", "/"));
 
 describe("HomeGrid: one list, Open and Compare", () => {
   it("shows every catalogue entry once, with no Soon label and the tax year", () => {
@@ -61,5 +63,7 @@ describe("a calculator's own page", () => {
     render(<App />);
     expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
     expect(document.head.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+    expect(document.title).toMatch(/not found/i);
+    expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });

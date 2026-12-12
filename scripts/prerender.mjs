@@ -1,7 +1,8 @@
 // Build-time prerender — NO headless browser.
 //
 // After `vite build` emits dist/index.html (the SPA shell), this script clones
-// that shell once per route defined in src/lib/seo-routes.json (the SSOT) and
+// that shell once per route defined in src/lib/seo-routes.json plus each
+// src/calculators/<id>/seo.json (together the SSOT) and
 // writes a static, crawler-ready page for each:
 //   • per-route <title>, meta description, canonical, OG/Twitter tags
 //   • per-route schema.org JSON-LD (WebApplication/WebSite + BreadcrumbList + FAQ)
@@ -38,6 +39,13 @@ for (const id of (await readdir(CALC_DIR)).sort()) {
   }
 }
 const routes = [...data.routes, ...calculatorRoutes];
+for (const key of ["slug", "view"]) {
+  const seen = new Set();
+  for (const r of routes) {
+    if (seen.has(r[key])) throw new Error(`[prerender] duplicate route ${key} "${r[key]}"`);
+    seen.add(r[key]);
+  }
+}
 
 const template = await readFile(join(DIST, "index.html"), "utf8");
 

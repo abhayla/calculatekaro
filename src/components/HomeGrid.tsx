@@ -27,7 +27,7 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
   const pickedNames = picked.map((id) => names.get(id)).join(", ");
 
   return (
-    <section className={`home ${picked.length > 0 ? "has-bar" : ""}`}>
+    <section className="home">
       <h1 className="home-head">Compare any two money decisions</h1>
       <p className="home-sub">Open one calculator, or tick up to {MAX_INSTANCES} and see them side by side. Free, no sign-up.</p>
       <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
@@ -49,7 +49,7 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
                     </span>
                   </button>
                   {e.comparable ? (
-                    <label className="home-tick">
+                    <label className="home-tick" data-track={`compare-tick-${e.id}`} data-section="home-list">
                       <input
                         type="checkbox" checked={on} aria-label={`Compare ${e.name}`}
                         disabled={!on && picked.length >= MAX_INSTANCES} onChange={() => toggle(e.id)}
@@ -67,7 +67,7 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
       ))}
 
       {picked.length > 0 ? (
-        <div className="home-bar" role="region" aria-label="Compare selection">
+        <div className="home-bar" role="region" aria-label="Compare selection" aria-live="polite">
           <span>
             {picked.length} selected: {pickedNames}
             {picked.length < MIN_TO_COMPARE ? <small> · tick one more to compare</small> : null}

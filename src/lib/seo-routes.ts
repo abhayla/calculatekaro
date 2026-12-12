@@ -1,7 +1,8 @@
 import seoRoutesData from "./seo-routes.json";
 
 /**
- * Route SSOT bridge. `seo-routes.json` is the single source of truth for the
+ * Route SSOT bridge. `seo-routes.json` (site pages and hand-built calculator pages) plus each
+ * calculator folder's `seo.json` are together the single source of truth for the
  * view↔slug mapping AND per-page SEO metadata; it is consumed by three places
  * that MUST stay in sync: the SPA router (`App.tsx`), the head manager
  * (`useSeoHead`), and the build-time prerender + sitemap script
@@ -56,7 +57,7 @@ export function canonicalFor(route: SeoRoute): string {
 /** Map a browser `location.pathname` to a view id. Unknown paths → the not-found view. */
 export function viewForPath(pathname: string): string {
   const slug = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
-  if (slug === "") return DEFAULT_VIEW;
+  if (slug === "" || slug === "index.html") return DEFAULT_VIEW;
   const match = SEO_ROUTES.find((r) => r.slug === slug);
   return match ? match.view : NOT_FOUND_VIEW;
 }

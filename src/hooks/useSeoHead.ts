@@ -3,7 +3,10 @@ import {
   DEFAULT_OG_IMAGE,
   canonicalFor,
   routeForView,
+  NOT_FOUND_VIEW,
 } from "../lib/seo-routes";
+
+const NOT_FOUND_TITLE = "Page not found | CalculateKaro";
 
 /**
  * Client-side head manager. On every view change it updates the document title,
@@ -15,6 +18,12 @@ import {
  */
 export function useSeoHead(view: string): void {
   useEffect(() => {
+    if (view === NOT_FOUND_VIEW) {
+      // No canonical for a missing page: it must not point search engines at the home URL.
+      document.title = NOT_FOUND_TITLE;
+      document.head.querySelector('link[rel="canonical"]')?.remove();
+      return;
+    }
     const route = routeForView(view);
     const canonical = canonicalFor(route);
     const ogImage = route.ogImage ?? DEFAULT_OG_IMAGE;
