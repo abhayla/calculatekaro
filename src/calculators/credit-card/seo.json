@@ -1,0 +1,36 @@
+{
+  "slug": "credit-card-interest-calculator",
+  "name": "Credit Card Interest Calculator India",
+  "title": "Credit Card Interest Calculator India — Minimum Due vs Fixed Payment",
+  "description": "Free credit card payoff calculator for India: how long paying only the minimum due takes, what the interest and GST cost, and how much a fixed monthly payment saves.",
+  "h1": "Credit Card Calculator",
+  "intro": "See what a credit card balance really costs. Enter what you owe and the monthly interest, then compare paying only the minimum due with paying a fixed amount every month.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Months to clear the card and the total interest, with 18% GST on interest",
+    "Minimum due only against a fixed monthly payment",
+    "The yearly rate you are really paying, nominal and effective"
+  ],
+  "faq": [
+    {
+      "q": "What happens if I pay only the minimum due on my credit card?",
+      "a": "You avoid a late fee, but interest of about 2.5% to 3.75% a month keeps running on the rest. The minimum due is mostly that month's interest and GST plus a small share of the balance, so ₹1 lakh at 3.5% a month takes about seven and a half years to clear and costs about ₹82,000 in interest and GST."
+    },
+    {
+      "q": "What is the yearly interest rate on a credit card?",
+      "a": "A card charging 3.5% a month costs 42% a year, or about 51% a year once monthly compounding is counted. Banks also charge 18% GST on the interest."
+    }
+  ],
+  "related": [
+    {
+      "href": "/home-loan-emi-calculator/",
+      "text": "Home loan EMI calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare side by side"
+    }
+  ]
+}
