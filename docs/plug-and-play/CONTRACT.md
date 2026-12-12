@@ -69,7 +69,10 @@ merged cashflow table. No pair-specific logic anywhere.
 
 Reference-value unit tests · contract test (`core/registry.test.ts` runs every
 registered calculator through `standardResultViolations`) · registry test (listed,
-addable to a Workspace and comparable with FD) · folder README.
+addable to a Workspace and comparable with FD) · folder README · **mobile friendly**
+(most visitors use phones): every change must work at 360px and 390px with no horizontal
+page scroll, 44px tap targets, 16px inputs and wide tables in a scroll wrapper. Enforced in
+CI by `npm run test:mobile` (`scripts/mobile-audit.mjs`); fix shared components, not one calculator.
 
 ## Migration status of pre-contract calculators
 
