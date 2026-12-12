@@ -1,7 +1,8 @@
 // Build-time prerender — NO headless browser.
 //
 // After `vite build` emits dist/index.html (the SPA shell), this script clones
-// that shell once per route defined in src/lib/seo-routes.json (the SSOT) and
+// that shell once per route defined in src/lib/seo-routes.json plus each
+// src/calculators/<id>/seo.json (together the SSOT) and
 // writes a static, crawler-ready page for each:
 //   • per-route <title>, meta description, canonical, OG/Twitter tags
 //   • per-route schema.org JSON-LD (WebApplication/WebSite + BreadcrumbList + FAQ)
@@ -14,7 +15,7 @@
 // written to dist/<slug>/index.html, which nginx's `try_files $uri $uri/
 // /index.html` serves directly for that path.
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -27,7 +28,24 @@ const data = JSON.parse(
 );
 const BASE = data.base;
 const DEFAULT_OG = data.defaultOgImage;
-const routes = data.routes;
+// Calculator folders may carry their own page record (seo.json); folder name = view id.
+const CALC_DIR = join(ROOT, "src/calculators");
+const calculatorRoutes = [];
+for (const id of (await readdir(CALC_DIR)).sort()) {
+  try {
+    calculatorRoutes.push({ ...JSON.parse(await readFile(join(CALC_DIR, id, "seo.json"), "utf8")), view: id });
+  } catch (err) {
+    if (err.code !== "ENOENT" && err.code !== "ENOTDIR") throw err;
+  }
+}
+const routes = [...data.routes, ...calculatorRoutes];
+for (const key of ["slug", "view"]) {
+  const seen = new Set();
+  for (const r of routes) {
+    if (seen.has(r[key])) throw new Error(`[prerender] duplicate route ${key} "${r[key]}"`);
+    seen.add(r[key]);
+  }
+}
 
 const template = await readFile(join(DIST, "index.html"), "utf8");
 

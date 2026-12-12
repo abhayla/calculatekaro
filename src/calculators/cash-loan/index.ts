@@ -97,7 +97,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "cash-loan", name: "Cash vs Loan", category: "Loans", version: "1.0.0", icon: "💸", blurb: "Pay cash or take a loan and invest the freed money; add the card twice to compare both paths." },
+  manifest: { id: "cash-loan", name: "Cash vs Loan", category: "Loans", version: "1.0.0", icon: "💸", blurb: "Pay cash, or borrow and invest the cash?" },
   schema,
   compute,
 });

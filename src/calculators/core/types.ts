@@ -96,7 +96,7 @@ export interface InputError {
 
 export type RiskLevel = "low" | "medium" | "high";
 
-export const CALCULATOR_CATEGORIES = ["Investing", "Property", "Loans", "Tax", "Vehicle"] as const;
+export const CALCULATOR_CATEGORIES = ["Investing", "Property", "Loans", "Vehicle", "Tax"] as const;
 export type CalculatorCategory = (typeof CALCULATOR_CATEGORIES)[number];
 
 export interface CalculatorManifest {

@@ -116,7 +116,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", securitiesExposure: true, blurb: "Monthly SIP and lump-sum growth with step-up; exit tax shown in the tax impact." },
+  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", securitiesExposure: true, blurb: "How much can a monthly SIP grow to?" },
   schema,
   compute,
 });

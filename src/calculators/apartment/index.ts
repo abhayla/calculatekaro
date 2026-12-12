@@ -5,11 +5,11 @@ import { apartmentSchema } from "./params";
 export default defineCalculator({
   manifest: {
     id: "apartment",
-    name: "Pre-leased apartment",
+    name: "Pre-leased Apartment",
     category: "Property",
     version: "1.0.0",
     icon: "🏢",
-    blurb: "Under-construction flat with optional builder rent guarantee: loan, instalments or cash, sale or buy-back.",
+    blurb: "Is a builder rent-guarantee flat worth it?",
   },
   schema: apartmentSchema,
   compute: computeApartment,

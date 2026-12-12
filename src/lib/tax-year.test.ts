@@ -19,7 +19,7 @@ function sourceFiles(dir: string): string[] {
 
 /** Labels and blurbs that reach the screen from plain .ts files. */
 function labelFiles(): string[] {
-  return ["src/lib/calculators.ts", ...readdirSync("src/calculators").map((id) => join("src/calculators", id, "index.ts"))].filter((f) => {
+  return ["src/lib/catalogue.ts", ...readdirSync("src/calculators").map((id) => join("src/calculators", id, "index.ts"))].filter((f) => {
     try {
       return statSync(f).isFile();
     } catch {

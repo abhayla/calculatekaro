@@ -2,11 +2,14 @@
 // Usage: npm run build && npm run test:mobile   (serves dist/ via `vite preview`)
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 
 const WIDTHS = [360, 390];
 const PORT = 4179;
 const BASE = `http://127.0.0.1:${PORT}`;
-const PAGES = ["/", "/car-cost-calculator/", "/salary-tax-optimizer/", "/cash-vs-loan/", "/compare-investments/"];
+// Every page the build produced (dist/sitemap.xml), so a new calculator page is audited with no change here.
+const PAGES = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+if (PAGES.length === 0) throw new Error("[mobile-audit] dist/sitemap.xml lists no pages; run `npm run build` first");
 const WORKSPACE = "/compare-investments/";
 
 const server = spawn("npx", ["vite", "preview", "--port", String(PORT), "--strictPort", "--host", "127.0.0.1"], { stdio: "ignore" });

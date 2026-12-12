@@ -87,13 +87,6 @@
 .site-foot-block { font-weight: 600; }
 .site-foot a { color: #2563eb; }
 
-.cp { margin-top: 32px; }
-.cp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
-.cp-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #d9dee7; border-radius: 10px; background: #fff; cursor: pointer; }
-.cp-item.on { border-color: #2563eb; background: #eff6ff; }
-.cp-item small { display: block; color: #667085; font-size: 12px; margin-top: 2px; }
-.cp-go { margin-top: 14px; padding: 10px 22px; border-radius: 8px; border: 0; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
-.cp-go:disabled { background: #cbd5e1; cursor: not-allowed; }
 
 /* Mobile (≤640px): single column, 16px inputs (stops iOS focus-zoom), 44px touch targets,
    legible helper text, and a scroll wrapper around every wide table. */
@@ -120,6 +113,4 @@
   .zref-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; box-sizing: border-box; }
   .site-foot { padding: 16px 12px; font-size: 0.8rem; }
   .site-foot a { display: inline-block; padding: 6px 0; }
-  .cp-item { min-width: 0; }
-  .cp-go { width: 100%; min-height: 48px; }
 }

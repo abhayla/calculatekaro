@@ -24,15 +24,19 @@ import { ComparisonTable } from "./ComparisonTable";
 import { SchemaForm } from "./SchemaForm";
 import { ZerodhaReferralButton } from "../ZerodhaReferralButton";
 import { getCalculatorView } from "../../calculators/core/views";
+import { TAX_YEAR_CONTEXT } from "../../lib/tax-year";
 
 const SHARE_PARAM = "w=";
 const STARTER_CALCULATORS = ["fd", "sip"];
 
-function initialWorkspace(): WorkspaceState {
+function initialWorkspace(calculatorId?: string): WorkspaceState {
   const shared = window.location.hash.startsWith(`#${SHARE_PARAM}`)
     ? parseWorkspace(window.location.hash.slice(SHARE_PARAM.length + 1))
     : null;
-  if (shared) return shared;
+  const ownPage = calculatorId !== undefined && getCalculator(calculatorId) !== undefined;
+  // On a calculator's own page a shared link only applies if it still contains that calculator.
+  if (shared && (!ownPage || shared.instances.some((i) => i.calculatorId === calculatorId))) return shared;
+  if (ownPage) return addInstance(createWorkspace(), calculatorId);
   return STARTER_CALCULATORS.filter((id) => getCalculator(id)).reduce(addInstance, createWorkspace());
 }
 
@@ -146,9 +150,16 @@ function InstanceCard({ run, index, state, onChange }: { run: InstanceRun; index
   );
 }
 
+interface WorkspaceViewProps {
+  /** Set on a calculator's own page: the Workspace opens with just that calculator and its name as the heading. */
+  calculatorId?: string;
+  onNavigate?: (view: string) => void;
+}
+
 /** Workspace: add any registered calculators, set shared assumptions once, compare side by side. */
-export function WorkspaceView() {
-  const [state, setState] = useState<WorkspaceState>(initialWorkspace);
+export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps = {}) {
+  const own = calculatorId ? getCalculator(calculatorId) : undefined;
+  const [state, setState] = useState<WorkspaceState>(() => initialWorkspace(calculatorId));
   const [copied, setCopied] = useState(false);
   const runs = useMemo(() => runWorkspace(state), [state]);
   const valid = runs.filter((r) => r.result);
@@ -178,29 +189,49 @@ export function WorkspaceView() {
     }
   };
 
-  return (
-    <main className="ws">
-      <h1 className="home-head">Compare Workspace</h1>
-      <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
-
-      <AssumptionsBar state={state} onChange={setState} />
-
-      <section className="ws-card" aria-label="Add calculator">
-        <h2>Add to workspace {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2>
-        <div className="ws-picker">
-          {listCalculators().map((c) => (
-            <button key={c.manifest.id} type="button" disabled={full} title={c.manifest.blurb} onClick={() => setState(addInstance(state, c.manifest.id))}>
-              + {c.manifest.icon} {c.manifest.name}
-            </button>
-          ))}
-        </div>
-      </section>
-
-      <div className="ws-instances">
-        {runs.map((run, i) => (
-          <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} />
+  const picker = (
+    <section className="ws-card" aria-label="Add calculator">
+      <h2>{own ? "Compare with another calculator" : "Add to workspace"} {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2>
+      <div className="ws-picker">
+        {listCalculators().map((c) => (
+          <button key={c.manifest.id} type="button" disabled={full} title={c.manifest.blurb} onClick={() => setState(addInstance(state, c.manifest.id))}>
+            + {c.manifest.icon} {c.manifest.name}
+          </button>
         ))}
       </div>
+    </section>
+  );
+  const instances = (
+    <div className="ws-instances">
+      {runs.map((run, i) => (
+        <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} />
+      ))}
+    </div>
+  );
+
+  return (
+    <main className="ws">
+      {own ? (
+        <>
+          <p className="ws-crumb">
+            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {own.manifest.name}
+          </p>
+          <h1 className="home-head">{own.manifest.name} Calculator</h1>
+          <p className="home-sub">{own.manifest.blurb}</p>
+        </>
+      ) : (
+        <>
+          <h1 className="home-head">Compare side by side</h1>
+          <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
+        </>
+      )}
+      <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
+
+      {/* A calculator's own page leads with its form; the Workspace leads with the shared assumptions. */}
+      {own ? instances : null}
+      <AssumptionsBar state={state} onChange={setState} />
+      {picker}
+      {own ? null : instances}
 
       {valid.map((run) => {
         const View = getCalculatorView(run.instance.calculatorId);

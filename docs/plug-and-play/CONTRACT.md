@@ -8,6 +8,7 @@ types are the authority on shapes. Decision date: 2026-12-11.
 1. Create `src/calculators/<id>/index.ts` with a **default export** from
    `defineCalculator({ manifest, schema, compute })` (`core/schema-validation.ts`).
 2. Add `README.md` (inputs, formula, assumptions) and `<id>.test.ts` next to it.
+2a. Add `seo.json` (slug, title, description, h1, intro, FAQs; shape = `SeoRoute` without `view`). It gives the calculator its own page and URL: the home list, the menu, the router, the prerender, the sitemap and the mobile audit all pick it up. `src/lib/catalogue.test.ts` fails if a registered calculator has no page.
 3. Done. `core/registry.ts` discovers `src/calculators/*/index.ts` via `import.meta.glob`;
    the Workspace, comparison engine and UI never import a calculator. A calculator may
    import only from `../core/*`, never from another calculator.
