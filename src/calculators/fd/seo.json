@@ -1,0 +1,36 @@
+{
+  "slug": "fd-calculator",
+  "name": "FD Calculator India",
+  "title": "FD Calculator India — Fixed Deposit Maturity & Interest",
+  "description": "Free fixed deposit calculator for India: maturity value, interest earned, monthly payout and an optional after-tax view. Compare your FD with a SIP or property side by side.",
+  "h1": "Fixed Deposit Calculator",
+  "intro": "See what a bank fixed deposit grows to: maturity value, interest earned and, if you want it, the after-tax figure at your slab. Then add a SIP or another option to compare on the same horizon.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Cumulative or monthly-payout interest, monthly or quarterly compounding",
+    "Pre-tax result first, optional after-tax estimate under the new regime",
+    "Compare with a mutual fund SIP or a property on one page"
+  ],
+  "faq": [
+    {
+      "q": "How is FD maturity value calculated?",
+      "a": "A cumulative FD compounds the quoted annual rate, usually every quarter, so the maturity value is the deposit multiplied by (1 + rate/4) raised to the number of quarters. A monthly-payout FD pays simple interest every month and returns the deposit at the end."
+    },
+    {
+      "q": "Is FD interest taxable?",
+      "a": "Yes. FD interest is added to your income and taxed at your slab rate. The bank also deducts TDS once interest crosses the yearly threshold; TDS is an advance against your tax, not an extra cost."
+    }
+  ],
+  "related": [
+    {
+      "href": "/sip-calculator/",
+      "text": "Mutual fund SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare FD with other investments"
+    }
+  ]
+}

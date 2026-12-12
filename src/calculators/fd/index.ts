@@ -136,7 +136,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "Bank FD growth with cumulative or monthly-payout interest." },
+  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "What will my FD be worth at maturity?" },
   schema,
   compute,
 });

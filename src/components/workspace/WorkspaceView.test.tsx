@@ -56,13 +56,13 @@ describe("WorkspaceView", () => {
     const user = userEvent.setup();
     render(<WorkspaceView />);
     const picker = within(screen.getByRole("region", { name: "Add calculator" }));
-    await user.click(picker.getByRole("button", { name: /Pre-leased apartment/ }));
-    const results = screen.getByRole("region", { name: "Pre-leased apartment results" });
+    await user.click(picker.getByRole("button", { name: /Pre-leased Apartment/ }));
+    const results = screen.getByRole("region", { name: "Pre-leased Apartment results" });
     expect(within(results).getByText("The short answer")).toBeInTheDocument();
     expect(within(results).getByText(/no builder guarantee is assumed/)).toBeInTheDocument();
     expect(within(results).getByRole("table", { name: "Stress cases" })).toBeInTheDocument();
     expect(within(results).getByText(/Check before you pay/)).toBeInTheDocument();
-    const apt = screen.getByRole("article", { name: "Pre-leased apartment" });
+    const apt = screen.getByRole("article", { name: "Pre-leased Apartment" });
     const guarantee = within(apt).getByLabelText("Builder guarantees the rent") as HTMLInputElement;
     expect(guarantee.checked).toBe(false);
     await user.click(guarantee);

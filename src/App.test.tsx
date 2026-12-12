@@ -157,7 +157,7 @@ describe("App — multi-actor TCO", () => {
   it("navigates to the home grid and back into the calculator", () => {
     render(<App />);
     fireEvent.click(screen.getByRole("button", { name: /CalculateKaro home/i }));
-    expect(screen.getByText("All calculators")).toBeInTheDocument();
+    expect(screen.getByText("Compare any two money decisions")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Car Buy/i }));
     expect(screen.getByText("Car Cost Calculator (India)")).toBeInTheDocument();
   });

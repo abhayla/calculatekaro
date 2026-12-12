@@ -30,9 +30,22 @@ export interface SeoRoute {
 
 export const SEO_BASE: string = seoRoutesData.base;
 export const DEFAULT_OG_IMAGE: string = seoRoutesData.defaultOgImage;
-export const SEO_ROUTES: SeoRoute[] = seoRoutesData.routes;
+/**
+ * A calculator folder may carry its own page record, `src/calculators/<id>/seo.json` (a SeoRoute
+ * without `view`; the folder name is the view id). Adding the folder adds the page, the URL and
+ * the sitemap entry: `scripts/prerender.mjs` reads the same files.
+ */
+const calculatorSeo = import.meta.glob<Omit<SeoRoute, "view">>("../calculators/*/seo.json", { eager: true, import: "default" });
+const CALCULATOR_ROUTES: SeoRoute[] = Object.entries(calculatorSeo).flatMap(([path, seo]) => {
+  const id = /\/calculators\/([^/]+)\/seo\.json$/.exec(path)?.[1];
+  return id ? [{ ...seo, view: id }] : [];
+});
+
+export const SEO_ROUTES: SeoRoute[] = [...seoRoutesData.routes, ...CALCULATOR_ROUTES];
 
 const DEFAULT_VIEW = "home";
+/** View shown for a URL that matches no route. */
+export const NOT_FOUND_VIEW = "not-found";
 
 /** Canonical absolute URL for a route. Trailing slash on slug routes so it matches
  *  the directory-based static output nginx serves at 200 (the no-slash form 301s here). */
@@ -40,12 +53,12 @@ export function canonicalFor(route: SeoRoute): string {
   return route.slug ? `${SEO_BASE}/${route.slug}/` : `${SEO_BASE}/`;
 }
 
-/** Map a browser `location.pathname` to a view id. Unknown paths → home. */
+/** Map a browser `location.pathname` to a view id. Unknown paths → the not-found view. */
 export function viewForPath(pathname: string): string {
   const slug = pathname.replace(/^\/+/, "").replace(/\/+$/, "");
   if (slug === "") return DEFAULT_VIEW;
   const match = SEO_ROUTES.find((r) => r.slug === slug);
-  return match ? match.view : DEFAULT_VIEW;
+  return match ? match.view : NOT_FOUND_VIEW;
 }
 
 /** Map a view id to its absolute path (with leading + trailing slash so client nav

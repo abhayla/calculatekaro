@@ -5,7 +5,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 **CalculateKaro** (`calculatekaro.in`) — a website of India personal-finance calculators.
-Three are live today (see `src/lib/calculators.ts`; the rest are seeded as "soon"):
+Car, Salary and Cash vs Loan below still have hand-built pages; FD, SIP and the pre-leased apartment are registry modules (`src/calculators/*`, listed via `src/lib/catalogue.ts`). Unbuilt calculators are never listed:
 - **Calc #1 = Car Buy Calculator** (`view: "car"`): a net-after-tax Total-Cost-of-Ownership
   (TCO) comparator showing how the real cost of the *same* car differs by buyer type
   (salaried, self-employed, company, hire/transport, …) × financing mode (loan / cash /
@@ -38,7 +38,7 @@ Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes
 - **Derivation** — `src/lib/derive.ts`: `deriveGstPct` (56th-GST-Council 2025 regime: EV 5%, small 18%, else 40%) — GST is **always derived**, never typed. `roadTaxRefPct(state)` returns a per-state **reference** the UI uses to *pre-fill* road tax %, which then stays an editable input; `onRoadPrice(...)` computes the on-road total.
 - **Car input model** — `src/lib/car-selection.ts`: the car is entered as **generic specs** (fuel + engine cc + length in mm) via `CarSpecs.tsx` — state-agnostic, no Brand→Model→Variant catalogue. `deriveInputsFromCar(sel)` bridges the specs to engine `Inputs` (currently just the GST band). (The old `car-models.ts` variant catalogue was removed.)
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
-- **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid ↔ `"car"` ↔ `"salary"` ↔ `"cash-loan"`) with NO router lib — just a `view` state matching the `calculators.ts` id. Each calculator owns its own state: `CarCalculator.tsx` (calc-1), `CtcCalculator.tsx` (calc-2), `CashLoanCalculator.tsx` (calc-3). Calc-1 components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarSpecs`, `InputPanel`, `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/calculators.ts` is the catalogue powering nav + home grid (add a calculator = one entry + a view).
+- **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid ↔ `"car"` ↔ `"salary"` ↔ `"cash-loan"`) with NO router lib — just a `view` state matching the `calculators.ts` id. Each calculator owns its own state: `CarCalculator.tsx` (calc-1), `CtcCalculator.tsx` (calc-2), `CashLoanCalculator.tsx` (calc-3). Calc-1 components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`, `CarSpecs`, `InputPanel`, `ScenarioSelector`, `KpiTiles`, `RankList`, `ScenarioCards`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/catalogue.ts` is the one list behind nav + home; it reads the plug-and-play registry (`src/calculators/*`), so add a calculator = add a folder (`index.ts` + `seo.json` for its page). See `docs/plug-and-play/CONTRACT.md`.
 - **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
 - **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (calc-1 overlay: shell, top layout, collapsible sections; intentional cascade winner) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
 
@@ -98,7 +98,7 @@ Known gotchas:
 - MUST use **npm** (package-lock.json is committed).
 - Every change to engine/derivation logic MUST add or update a test in `src/lib/*.test.ts`; run `npm test` + `npm run build` before declaring done.
 - Tax/figure changes MUST cite a source (keep `VALUE-AND-USE-CASES.md` authoritative); figures are planning-grade, surfaced in-app as "not tax advice".
-- New calculators reuse this shell: add an entry to `src/lib/calculators.ts` + a view; keep the picker→derive→engine→report structure and the light-dashboard visual language.
+- New calculators reuse this shell: add a folder under `src/calculators/` (never a hand-written list entry); keep the picker→derive→engine→report structure and the light-dashboard visual language.
 
 <!-- hub:best-practices:start -->
 

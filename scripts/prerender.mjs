@@ -14,7 +14,7 @@
 // written to dist/<slug>/index.html, which nginx's `try_files $uri $uri/
 // /index.html` serves directly for that path.
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -27,7 +27,17 @@ const data = JSON.parse(
 );
 const BASE = data.base;
 const DEFAULT_OG = data.defaultOgImage;
-const routes = data.routes;
+// Calculator folders may carry their own page record (seo.json); folder name = view id.
+const CALC_DIR = join(ROOT, "src/calculators");
+const calculatorRoutes = [];
+for (const id of (await readdir(CALC_DIR)).sort()) {
+  try {
+    calculatorRoutes.push({ ...JSON.parse(await readFile(join(CALC_DIR, id, "seo.json"), "utf8")), view: id });
+  } catch (err) {
+    if (err.code !== "ENOENT" && err.code !== "ENOTDIR") throw err;
+  }
+}
+const routes = [...data.routes, ...calculatorRoutes];
 
 const template = await readFile(join(DIST, "index.html"), "utf8");
 

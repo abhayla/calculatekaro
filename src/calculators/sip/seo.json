@@ -1,0 +1,36 @@
+{
+  "slug": "sip-calculator",
+  "name": "SIP Calculator India",
+  "title": "SIP Calculator India — Mutual Fund SIP with Step-up",
+  "description": "Free mutual fund SIP calculator for India with yearly step-up and lump sum: corpus, total invested, gain and XIRR. Compare a SIP with an FD or property side by side.",
+  "h1": "Mutual Fund SIP Calculator",
+  "intro": "Work out what a monthly SIP could grow to, with an optional yearly step-up and a starting lump sum. Returns are assumptions, not guarantees. Add an FD or a property to compare on the same horizon.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Monthly SIP, optional lump sum and yearly step-up",
+    "Pre-tax corpus first, optional exit-tax estimate",
+    "Compare with a fixed deposit or a property on one page"
+  ],
+  "faq": [
+    {
+      "q": "How is SIP maturity value calculated?",
+      "a": "Each monthly instalment is compounded at the expected return for the months it stays invested, and the instalments are added up. With a step-up, the instalment rises by the chosen percentage every year."
+    },
+    {
+      "q": "Are SIP returns guaranteed?",
+      "a": "No. Mutual fund returns depend on the market. The expected return you enter is an assumption for planning; actual results can be higher or lower."
+    }
+  ],
+  "related": [
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare SIP with other investments"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "slug": "pre-leased-apartment-calculator",
+  "name": "Pre-leased Apartment Calculator India",
+  "title": "Pre-leased Apartment Calculator — Is a Rent-Guarantee Flat Worth It?",
+  "description": "Check an under-construction flat sold with a builder rent guarantee: instalments, loan EMI, rent received, sale or buy-back, and how it compares with an FD or SIP funded by the same cash.",
+  "h1": "Pre-leased Apartment Calculator",
+  "intro": "Test a builder's rent-guarantee offer before you sign: what you pay month by month, what rent you receive, what you are left with at the end, and whether the same money in an FD or a SIP would do better.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Loan, instalment plan or cash; sale or builder buy-back",
+    "Month-by-month money out and money in",
+    "Stress cases and a pre-purchase checklist"
+  ],
+  "faq": [
+    {
+      "q": "Is a builder rent guarantee safe?",
+      "a": "A rent guarantee is only as strong as the builder who gives it and the contract behind it. The calculator never assumes the guarantee holds: you tick it on, and the stress cases show the result if the builder stops paying."
+    },
+    {
+      "q": "How do I compare a flat with an FD or SIP?",
+      "a": "Add an FD or SIP card. It is funded with the same cash the flat needs each month, so both options use equal money and the comparison is fair."
+    }
+  ],
+  "related": [
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "Mutual fund SIP calculator"
+    }
+  ]
+}

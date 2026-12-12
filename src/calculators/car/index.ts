@@ -139,7 +139,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "car", name: "Car Buy", category: "Vehicle", version: "1.0.0", icon: "🚗", blurb: "After-tax cost of owning a car by buyer type and financing; add the card twice to compare modes." },
+  manifest: { id: "car", name: "Car Buy", category: "Vehicle", version: "1.0.0", icon: "🚗", blurb: "Real cost of owning a car, by buyer type." },
   schema,
   compute,
 });
