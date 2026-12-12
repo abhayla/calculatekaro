@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { TAX_YEAR, TAX_YEAR_LABEL } from "./tax-year";
 import { DEFAULT_INPUTS } from "./car-finance";
-import { leverCaps } from "./ctc-tax";
+import { takeHome } from "../calculators/salary/take-home";
 import { carPerquisiteMonthly } from "./derive";
 import { carTaxBands } from "../calculators/car";
 
@@ -48,8 +48,8 @@ describe("tax year", () => {
     expect(carPerquisiteMonthly(1997)).toBe(7_000);
     expect(DEFAULT_INPUTS.perqMonthly).toBe(carTaxBands({}).perqMonthly);
     expect(carTaxBands({ fuel: "diesel", engineBand: "above1600", lengthBand: "over4m" }).perqMonthly).toBe(7_000);
-    const caps = leverCaps(1_000_000, "new");
-    expect(caps.carLeasePerqMonthly).toBe(5_000);
-    expect(caps.carLeasePerqMonthlyLarge).toBe(7_000);
+    const base = { ctc: 3_000_000, basicPct: 50, employerNpsPct: 0, carLeaseMonthly: 30_000, pfMode: "basic" as const, gratuityInCtc: true, professionalTax: 2_400 };
+    expect(takeHome({ ...base, carAbove1600cc: false }).carPerquisite).toBe(60_000);
+    expect(takeHome({ ...base, carAbove1600cc: true }).carPerquisite).toBe(84_000);
   });
 });

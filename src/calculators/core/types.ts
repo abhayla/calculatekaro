@@ -110,6 +110,8 @@ export interface CalculatorManifest {
   blurb: string;
   /** True when the calculator models securities-market investing; lets the Workspace show the broker referral without knowing which calculator it is. */
   securitiesExposure?: boolean;
+  /** True for a tool that answers its own question and is not an investment or liability to line up against others (salary take-home). It still returns a StandardResult, but the home list offers no Compare tick, the Workspace picker leaves it out, and its own page shows no shared assumptions or comparison. */
+  standalone?: boolean;
   /** Horizon (whole years) the calculator's own page opens with, when the usual workspace default does not suit it (a car is kept about 6 years, not 10). A shared Workspace keeps its own horizon. */
   defaultHorizonYears?: number;
 }

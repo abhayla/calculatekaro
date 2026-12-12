@@ -54,7 +54,7 @@ export default function CarView({ instanceName, inputs, globals }: CalculatorVie
       <p className="rv-caption">
         {chosen.full}. After tax, after resale, including the return given up on money locked in the car. GST inside the price: {gstPct}%, from fuel, engine size and length. Individuals are taxed at the {globals.taxSlabPct}% slab from Shared assumptions; firms and companies at their own rate. The 1% TCS on cars above ₹10 lakh is credited back, so it is left out.
       </p>
-      <dl className="car-lines">
+      <dl className="rv-lines">
         {costLines(chosen.result, actor.special === "ctc").map((line) => (
           <div key={line.label}><dt>{line.label}</dt><dd>{line.value < 0 ? `−${inr(-line.value)}` : inr(line.value)}</dd></div>
         ))}

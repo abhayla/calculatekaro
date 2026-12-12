@@ -36,7 +36,11 @@ function initialWorkspace(calculatorId?: string): WorkspaceState {
     : null;
   const ownPage = calculatorId !== undefined && getCalculator(calculatorId) !== undefined;
   // On a calculator's own page a shared link only applies if it still contains that calculator.
-  if (shared && (!ownPage || shared.instances.some((i) => i.calculatorId === calculatorId))) return shared;
+  if (shared && (!ownPage || shared.instances.some((i) => i.calculatorId === calculatorId))) {
+    // A standalone tool lives only on its own page; a link that carries one elsewhere drops it.
+    const kept = shared.instances.filter((i) => i.calculatorId === calculatorId || getCalculator(i.calculatorId)?.manifest.standalone !== true);
+    return shared.instances.filter((i) => !kept.includes(i)).reduce((s, i) => removeInstance(s, i.instanceId), shared);
+  }
   if (ownPage) return createOwnPageWorkspace(calculatorId);
   return STARTER_CALCULATORS.filter((id) => getCalculator(id)).reduce(addInstance, createWorkspace());
 }
@@ -90,7 +94,7 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
   );
 }
 
-function InstanceCard({ run, index, state, onChange }: { run: InstanceRun; index: number; state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+function InstanceCard({ run, index, state, onChange, removable }: { run: InstanceRun; index: number; state: WorkspaceState; onChange: (s: WorkspaceState) => void; removable: boolean }) {
   const { instance } = run;
   const calc = getCalculator(instance.calculatorId);
   if (!calc) return null;
@@ -108,9 +112,11 @@ function InstanceCard({ run, index, state, onChange }: { run: InstanceRun; index
           className="ws-name" aria-label={`Name for ${instance.name}`} value={instance.name}
           onChange={(e) => onChange(updateInstance(state, instance.instanceId, { name: e.target.value }))}
         />
-        <button type="button" className="ws-x" aria-label={`Remove ${instance.name}`} onClick={() => onChange(removeInstance(state, instance.instanceId))}>
-          ×
-        </button>
+        {removable ? (
+          <button type="button" className="ws-x" aria-label={`Remove ${instance.name}`} onClick={() => onChange(removeInstance(state, instance.instanceId))}>
+            ×
+          </button>
+        ) : null}
       </header>
       <SchemaForm
         schema={calc.schema}
@@ -121,17 +127,19 @@ function InstanceCard({ run, index, state, onChange }: { run: InstanceRun; index
           onChange(updateInstance(state, instance.instanceId, { inputs: { ...instance.inputs, [key]: value } }))
         }
       />
-      <details className="ws-override">
-        <summary>Override shared assumptions</summary>
-        <label>
-          Inflation %
-          <input type="number" step={0.1} placeholder={String(state.assumptions.inflationPct)} value={instance.overrides.inflationPct ?? ""} onChange={(e) => setOverride("inflationPct", e.target.value)} />
-        </label>
-        <label>
-          Tax slab %
-          <input type="number" step={1} placeholder={String(state.assumptions.taxSlabPct)} value={instance.overrides.taxSlabPct ?? ""} onChange={(e) => setOverride("taxSlabPct", e.target.value)} />
-        </label>
-      </details>
+      {calc.manifest.standalone ? null : (
+        <details className="ws-override">
+          <summary>Override shared assumptions</summary>
+          <label>
+            Inflation %
+            <input type="number" step={0.1} placeholder={String(state.assumptions.inflationPct)} value={instance.overrides.inflationPct ?? ""} onChange={(e) => setOverride("inflationPct", e.target.value)} />
+          </label>
+          <label>
+            Tax slab %
+            <input type="number" step={1} placeholder={String(state.assumptions.taxSlabPct)} value={instance.overrides.taxSlabPct ?? ""} onChange={(e) => setOverride("taxSlabPct", e.target.value)} />
+          </label>
+  </details>
+      )}
       {run.result ? (
         <>
           <dl className="ws-breakdown">
@@ -160,6 +168,8 @@ interface WorkspaceViewProps {
 /** Workspace: add any registered calculators, set shared assumptions once, compare side by side. */
 export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps = {}) {
   const own = calculatorId ? getCalculator(calculatorId) : undefined;
+  /** A standalone tool's own page is just its form and result: no shared assumptions, picker or comparison. */
+  const ownStandalone = own?.manifest.standalone === true;
   const [state, setState] = useState<WorkspaceState>(() => initialWorkspace(calculatorId));
   const [copied, setCopied] = useState(false);
   const runs = useMemo(() => runWorkspace(state), [state]);
@@ -194,7 +204,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
     <section className="ws-card" aria-label="Add calculator">
       <h2>{own ? "Compare with another calculator" : "Add to workspace"} {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2>
       <div className="ws-picker">
-        {listCalculators().map((c) => (
+        {listCalculators().filter((c) => !c.manifest.standalone).map((c) => (
           <button key={c.manifest.id} type="button" disabled={full} title={c.manifest.blurb} onClick={() => setState(addInstance(state, c.manifest.id))}>
             + {c.manifest.icon} {c.manifest.name}
           </button>
@@ -205,7 +215,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
   const instances = (
     <div className="ws-instances">
       {runs.map((run, i) => (
-        <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} />
+        <InstanceCard key={run.instance.instanceId} run={run} index={i} state={state} onChange={setState} removable={!ownStandalone} />
       ))}
     </div>
   );
@@ -230,8 +240,8 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
 
       {/* A calculator's own page leads with its form; the Workspace leads with the shared assumptions. */}
       {own ? instances : null}
-      <AssumptionsBar state={state} onChange={setState} />
-      {picker}
+      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} />}
+      {ownStandalone ? null : picker}
       {own ? null : instances}
 
       {valid.map((run) => {
@@ -258,7 +268,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         );
       })}
 
-      {comparison ? (
+      {ownStandalone ? null : comparison ? (
         <section className="ws-card" aria-label="Comparison">
           <div className="ws-head">
             <h2>Comparison</h2>

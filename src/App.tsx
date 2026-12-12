@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Nav } from "./components/Nav";
 import { HomeGrid } from "./components/HomeGrid";
-import { CtcCalculator } from "./components/CtcCalculator";
 import { NotFound } from "./components/NotFound";
 import { NOT_FOUND_VIEW, pathForView, viewForPath } from "./lib/seo-routes";
 import { WorkspaceView } from "./components/workspace/WorkspaceView";
@@ -11,20 +10,10 @@ import { getCalculator } from "./calculators/core/registry";
 
 type Navigate = (view: string) => void;
 
-/**
- * Hand-built pages that still serve a calculator's own URL. Each is replaced by the
- * calculator's registry page when its rich results move into the module
- * (docs/plug-and-play/MIGRATION.md); until then the id maps here first.
- */
-const LEGACY_PAGES: Record<string, (navigate: Navigate) => ReactNode> = {
-  salary: (navigate) => <CtcCalculator onNavigate={navigate} />,
-};
-
 function pageFor(view: string, navigate: Navigate): ReactNode {
   if (view === "home") return <HomeGrid onOpen={navigate} />;
   if (view === "workspace") return <WorkspaceView onNavigate={navigate} />;
-  if (LEGACY_PAGES[view]) return LEGACY_PAGES[view](navigate);
-  // Any registered calculator gets its own page with no code here: the Workspace opened with it alone.
+  // Every registered calculator gets its own page with no code here: the Workspace opened with it alone.
   if (getCalculator(view)) return <WorkspaceView key={view} calculatorId={view} onNavigate={navigate} />;
   return <NotFound onNavigate={navigate} />;
 }

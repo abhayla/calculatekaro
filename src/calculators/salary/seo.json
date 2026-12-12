@@ -1,0 +1,50 @@
+{
+  "slug": "salary-tax-optimizer",
+  "name": "Salary Take-home Calculator India",
+  "title": "Salary Take-home Calculator India: CTC to In-hand (New Regime)",
+  "description": "Turn your CTC into in-hand salary for Tax Year 2026-27 under the new tax regime: PF, gratuity, income tax slab by slab, and what employer NPS or a car lease would save.",
+  "h1": "Salary Take-home Calculator",
+  "intro": "Enter your CTC and see what reaches your bank account each month under the new tax regime for Tax Year 2026-27. The calculator takes out employer PF and gratuity that sit inside CTC, your own PF, professional tax and income tax, and shows the tax slab by slab.",
+  "body": [
+    "CTC is not salary. Employer provident fund and the gratuity provision are counted in your CTC but never reach your bank account, and your own PF contribution and income tax come out of what is left. This calculator walks from CTC to in-hand salary line by line so you can check an offer letter before you sign it.",
+    "It uses the new tax regime only, which is the default regime: a standard deduction of ₹75,000, slabs of 5% to 30% in steps of ₹4 lakh, and no tax when taxable income is within ₹12 lakh. Two salary levers still cut tax in the new regime, employer NPS up to 14% of basic pay and an employer car lease, and the calculator shows what each would save you and how it changes your in-hand pay."
+  ],
+  "ogImage": "https://calculatekaro.in/og-car-calculator.png",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "CTC to in-hand salary a month and a year, Tax Year 2026-27",
+    "Employer PF and gratuity inside CTC shown separately",
+    "Income tax worked out slab by slab, with rebate, surcharge and cess",
+    "What employer NPS at 14% of basic or a car lease would save"
+  ],
+  "faq": [
+    {
+      "q": "How is in-hand salary calculated from CTC?",
+      "a": "Start with CTC and take out what the employer pays elsewhere: employer provident fund (usually 12% of basic pay), the gratuity provision (about 4.81% of basic) and any employer NPS or car lease. What is left is gross salary. From that, your own PF contribution, professional tax and income tax are deducted. The rest is your in-hand salary."
+    },
+    {
+      "q": "How much salary is tax free in the new regime for Tax Year 2026-27?",
+      "a": "A salaried person pays no income tax up to ₹12.75 lakh of gross salary: the ₹75,000 standard deduction brings taxable income to ₹12 lakh, and the rebate cancels the slab tax up to that level. Just above it, marginal relief limits the tax to the income over ₹12 lakh."
+    },
+    {
+      "q": "How can I save tax under the new regime?",
+      "a": "Most deductions are gone in the new regime, including HRA, 80C, 80D and home-loan interest on a self-occupied home. Two salary levers remain: an employer contribution to NPS of up to 14% of basic pay, which is not taxed, and an employer car lease, where the lease and running cost come out of salary before tax and you are taxed on a fixed ₹5,000 or ₹7,000 a month. Both reduce cash in hand, so the calculator shows the tax saved and the in-hand change together."
+    },
+    {
+      "q": "Why is my in-hand salary lower than CTC divided by 12?",
+      "a": "Because CTC includes money that is not paid to you every month: the employer's PF contribution, the gratuity provision, and sometimes insurance or variable pay. Your own PF contribution and income tax are then deducted from the monthly gross salary."
+    }
+  ],
+  "related": [
+    {
+      "href": "/car-cost-calculator/",
+      "text": "Car Buy calculator: employer car versus buying it yourself"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator: what investing part of your in-hand salary can grow to"
+    }
+  ]
+}
