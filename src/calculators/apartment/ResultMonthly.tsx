@@ -36,8 +36,10 @@ export function ResultMonthly({ run, startDate, peers }: { run: ApartmentRun; st
     <div className="apt-block" aria-label="Month by month">
       <h3>Month by month</h3>
       {peers.length > 0 && (
+        <>
+        <p className="apt-caption">If the same monthly money went elsewhere (an FD or SIP linked to this flat puts in and takes out what the flat does; unlinked ones keep their own amounts)</p>
+        <div className="ws-scroll">
         <table className="ws-table apt-peers" aria-label="Where the same monthly money would go">
-          <caption>If the same monthly money went elsewhere (an FD or SIP linked to this flat puts in and takes out what the flat does; unlinked ones keep their own amounts)</caption>
           <thead>
             <tr><th scope="col">Option</th><th scope="col">Put in</th><th scope="col">Taken out</th><th scope="col">Value at the end</th></tr>
           </thead>
@@ -52,6 +54,8 @@ export function ResultMonthly({ run, startDate, peers }: { run: ApartmentRun; st
             ))}
           </tbody>
         </table>
+        </div>
+        </>
       )}
       <div className="ws-scroll ws-cf-scroll">
         <table className="ws-table" aria-label="Monthly money in and out">
