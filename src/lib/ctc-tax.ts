@@ -377,8 +377,8 @@ export function leverCaps(
 
   return {
     nps80CCD2,
-    carLeasePerqMonthly: 1_800,
-    carLeasePerqMonthlyLarge: 2_400,
+    carLeasePerqMonthly: 5_000,
+    carLeasePerqMonthlyLarge: 7_000,
     meal: old ? 26_400 : 0,
     hraExempt,
     sec80C: old ? 150_000 : 0,

@@ -20,3 +20,11 @@ Order (one PR each, smallest first):
 2. Car Buy → module `car` (actor and financing mode become selects; negative-value liability timeline; own breakdown view).
 3. Salary & Tax Optimizer → module `salary` (standalone results; exports `taxSlabPct`-style facts; old-regime logic removed per the new-regime-only decision, with a separate approved change to its UI).
 4. Home screen picker + one-page flow, after the owner approves a clickable mock-up (no UI code before that).
+
+## Owner decisions (2026-12-12, site consistency review)
+
+1. **One calculator list.** The registry (`src/calculators/*`) becomes the only catalogue; `src/lib/calculators.ts` is deleted. Each card has Open and a Compare tick; every calculator gets its own page and URL. Why: the two hand/auto catalogues drifted (apartment, FD, SIP missing from the home grid).
+2. **Salary** = new regime only, take-home focus; old regime and the "old vs new" title are removed. Listed, not tickable for compare.
+3. **Tax year** lives in `src/lib/tax-year.ts` (Tax Year 2026-27, Income-tax Act 2025 wording). No year selector.
+4. **Soon cards** (Home Loan, Rent vs Buy, Credit Card) are built as modules; unbuilt calculators are never listed.
+5. **Release:** the single list and the tax-year update deploy first; the three new calculators follow.

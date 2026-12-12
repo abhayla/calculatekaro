@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CALCULATORS, CATEGORY_ORDER } from "../lib/calculators";
+import { TAX_YEAR_CONTEXT } from "../lib/tax-year";
 
 interface NavProps {
   /** Currently open calculator id, or "home" for the landing grid. */
@@ -29,7 +30,7 @@ export function Nav({ current, onNavigate }: NavProps) {
       >
         Calculators ▾
       </button>
-      <span className="ckctx">India · FY 2025-26</span>
+      <span className="ckctx">{TAX_YEAR_CONTEXT}</span>
 
       {open ? (
         <div className="ckmega" role="menu">

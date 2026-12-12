@@ -18,7 +18,7 @@ over N years?" — that is the differentiated value.
 | # | Actor | Depreciation | Interest | Opex | GST ITC on car | Notes |
 |---|---|---|---|---|---|---|
 | 1 | Salaried — personal | ✗ | ✗ | ✗ | ✗ | baseline; everything is dead cost |
-| 2 | Salaried — employer/CTC car | n/a | n/a | n/a | n/a | employer owns+runs; taxed only on perquisite (₹1,800–2,400/mo now; draft 2026 → ₹5–7k) |
+| 2 | Salaried — employer/CTC car | n/a | n/a | n/a | n/a | employer owns+runs; taxed only on perquisite (₹5,000–7,000/mo from 1-Apr-2026, [Income-tax Rules 2026, effective 1-Apr-2026](https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015); was ₹1,800–2,400) |
 | 3 | Self-employed / proprietor | 15%/40%EV ×biz% | ✓ | ✓ | ✗ | **PRIMARY**; slab-rated |
 | 3a | …presumptive 44AD/44ADA | ✗ (deemed) | ✗ | ✗ | ✗ | depreciation/interest deemed included |
 | 4 | Partnership / LLP | 15%/40% | ✓ | ✓ | ✗ | flat 30% |

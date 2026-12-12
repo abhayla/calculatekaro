@@ -38,7 +38,7 @@ cash locked in EPF/NPS and multi-year NPV. Not in v1; the lever model leaves a c
 | Lever | Cap (FY25-26) | Regime | Notes |
 |---|---|---|---|
 | NPS employer 80CCD(2) | 14% of Basic | **Both** | only structural lever in the new regime |
-| Car-lease perquisite | ₹1,800/₹2,400 per month taxable | **Both** | arbitrage vs real ₹15–20k rental |
+| Car-lease perquisite | ₹5,000/₹7,000 per month taxable (Tax Year 2026-27, [Income-tax Rules 2026, effective 1-Apr-2026](https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015); was ₹1,800/₹2,400) | **Both** | arbitrage vs real ₹15–20k rental |
 | HRA exemption | min(HRA, rent−10%Basic, 50/40%Basic) | Old | renters; tune via Basic% |
 | Meal coupons | ₹26,400/yr | Old | ₹50/meal (₹200 only from FY26-27) |
 | LTA | economy fare, 2 trips / 4-yr block | Old | block 2022–25 |

@@ -22,7 +22,7 @@ export const CALCULATORS: CalcEntry[] = [
   { id: "home-loan", name: "Home Loan", icon: "🏠", category: "Loans", blurb: "EMI, prepayment & tax-benefit planner.", live: false },
   { id: "rent-vs-buy", name: "Rent vs Buy", icon: "🔁", category: "Loans", blurb: "Should you rent or buy a home?", live: false },
   { id: "workspace", name: "Compare Workspace", icon: "⚖️", category: "Investing", blurb: "Add FD, SIP and more, then compare them side by side on one horizon.", live: true },
-  { id: "salary", name: "Salary & Tax Optimizer", icon: "🧾", category: "Tax", blurb: "Tax-optimal CTC structure + HR memo, old vs new regime, FY 2025-26.", live: true },
+  { id: "salary", name: "Salary & Tax Optimizer", icon: "🧾", category: "Tax", blurb: "Tax-optimal CTC structure + HR memo, old vs new regime, Tax Year 2026-27.", live: true },
   { id: "credit-card", name: "Credit Card", icon: "💳", category: "Loans", blurb: "Interest & minimum-due trap calculator.", live: false },
 ];
 
