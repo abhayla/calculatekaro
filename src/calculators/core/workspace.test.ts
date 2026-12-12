@@ -3,6 +3,7 @@ import { compareResults } from "./comparison";
 import {
   MAX_INSTANCES,
   addInstance,
+  createOwnPageWorkspace,
   createWorkspace,
   effectiveGlobals,
   parseWorkspace,
@@ -75,6 +76,24 @@ describe("workspace", () => {
   it("removes an instance", () => {
     const ws = removeInstance(addInstance(addInstance(base(), "fd"), "sip"), "w1");
     expect(ws.instances.map((i) => i.calculatorId)).toEqual(["sip"]);
+  });
+
+  it("a calculator's own page opens on the horizon its manifest asks for, else the default", () => {
+    expect(createOwnPageWorkspace("car", new Date("2026-04-01")).assumptions.horizonYears).toBe(6);
+    const fd = createOwnPageWorkspace("fd", new Date("2026-04-01"));
+    expect(fd.assumptions.horizonYears).toBe(10);
+    expect(fd.instances.map((i) => i.calculatorId)).toEqual(["fd"]);
+  });
+
+  it("a saved link that carries inputs a calculator has since retired still opens (car v1 had gstPct and perqMonthly)", () => {
+    const ws = addInstance(base(), "car");
+    const v1 = { ...ws, instances: [{ ...ws.instances[0], inputs: { ...ws.instances[0].inputs, gstPct: 40, perqMonthly: 5000, price: 1_200_000 } }] };
+    const parsed = parseWorkspace(serializeWorkspace(v1))!;
+    expect(parsed.instances[0].inputs).not.toHaveProperty("gstPct");
+    expect(parsed.instances[0].inputs.price).toBe(1_200_000);
+    const [run] = runWorkspace(parsed);
+    expect(run.errors).toEqual([]);
+    expect(run.result).toBeDefined();
   });
 
   it("aligns different calculators on one start date and horizon", () => {

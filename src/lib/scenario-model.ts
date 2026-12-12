@@ -40,6 +40,9 @@ export const DEFAULT_ON: readonly string[] = [
   "hire:loan",
 ];
 
+/** Every (actor, mode) pair the engine supports, in ACTORS × modes order. */
+export const ALL_SCENARIO_KEYS: readonly string[] = ACTORS.flatMap((a) => a.modes.map((m) => `${a.id}:${m.key}`));
+
 /** Scenario key for an (actor, mode) pair. */
 export function scenarioKey(actorId: string, mode: Mode): string {
   return `${actorId}:${mode}`;

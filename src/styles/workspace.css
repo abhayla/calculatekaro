@@ -129,3 +129,27 @@
   .site-foot { padding: 16px 12px; font-size: 0.8rem; }
   .site-foot a { display: inline-block; padding: 6px 0; }
 }
+
+/* Car Buy result view */
+.car-lines { margin: 0; display: grid; gap: 4px; }
+.car-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line2); font-size: 0.92rem; }
+.car-lines dt { color: var(--ink-soft); min-width: 0; }
+.car-lines dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.car-others { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.car-other { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg); border-radius: var(--radius-sm); font-size: 0.92rem; min-width: 0; }
+.car-other.chosen { outline: 2px solid var(--line2); }
+.car-other .sw { flex: none; }
+.car-other-name { flex: 1; min-width: 0; }
+.car-other b { white-space: nowrap; }
+.car-pick summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 600; font-size: 0.92rem; }
+.car-pick-list { display: grid; gap: 2px; }
+.car-pick-list label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 0.9rem; min-width: 0; }
+.car-pick-list label span { flex: 1; min-width: 0; }
+.car-pick-list input { width: 20px; height: 20px; flex: none; }
+.car-view .rankrow { min-width: 0; }
+.car-view .line-svg { height: auto; }
+@media (max-width: 640px) {
+  /* Phone: the label column stays narrow and wraps so at least one buyer column is visible without scrolling. */
+  .car-view table.bd thead th:first-child, .car-view table.bd tbody td:first-child { white-space: normal; min-width: 0; width: 132px; max-width: 132px; padding-left: 8px; padding-right: 8px; font-size: 0.8rem; }
+  .car-view .line-svg { min-width: 560px; }
+}

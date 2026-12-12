@@ -5,7 +5,7 @@ import { TAX_YEAR, TAX_YEAR_LABEL } from "./tax-year";
 import { DEFAULT_INPUTS } from "./car-finance";
 import { leverCaps } from "./ctc-tax";
 import { carPerquisiteMonthly } from "./derive";
-import { INITIAL_CAR, deriveInputsFromCar } from "./car-selection";
+import { carTaxBands } from "../calculators/car";
 
 const STALE = /2025-26|FY\s?25-26|FY2025/;
 
@@ -46,8 +46,8 @@ describe("tax year", () => {
     expect(carPerquisiteMonthly(1462)).toBe(5_000);
     expect(carPerquisiteMonthly(1600)).toBe(5_000);
     expect(carPerquisiteMonthly(1997)).toBe(7_000);
-    expect(DEFAULT_INPUTS.perqMonthly).toBe(carPerquisiteMonthly(INITIAL_CAR.cc));
-    expect(deriveInputsFromCar({ fuel: "diesel", cc: 2184, lengthMm: 4700 }).perqMonthly).toBe(7_000);
+    expect(DEFAULT_INPUTS.perqMonthly).toBe(carTaxBands({}).perqMonthly);
+    expect(carTaxBands({ fuel: "diesel", engineBand: "above1600", lengthBand: "over4m" }).perqMonthly).toBe(7_000);
     const caps = leverCaps(1_000_000, "new");
     expect(caps.carLeasePerqMonthly).toBe(5_000);
     expect(caps.carLeasePerqMonthlyLarge).toBe(7_000);

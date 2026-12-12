@@ -69,3 +69,7 @@ launcher of all calculators) + a **"Calculators ▾" mega-dropdown** as the in-c
 categorized (Vehicle / Loans / Investing / Tax). Reusable shell for every future calculator.
 6 options were rendered to `docs/calc-1-car/nav-options/nav1..6.png` for selection.
 Implementation: simple view-state routing ('home' | 'car'), no router dep needed (KISS).
+
+## 2026-12-12: page served from the registry module (owner-approved mock-up v1, screen 1)
+
+The hand-built page (`CarCalculator`, `InputPanel`, `CarSpecs`, `ScenarioSelector`, `KpiTiles`, `ScenarioCards`) is deleted. `/car-cost-calculator/` is now the `car` module's own page: one buyer type and one way of paying, generic specs as selects (fuel, engine-size band, length band), result view with "Same car, other buyer types" and the unchanged ranking, chart, breakdown and depreciation tables. Why: one list and one form system for every calculator (plug-and-play contract). Dropped on purpose: per-buyer overrides and the state road-tax pre-fill; engine cc is a band, not a typed number, because the bands are the only thing tax depends on and they are easier on a phone. Engine `src/lib/car-finance.ts` is unchanged. Details: `src/calculators/car/README.md`.

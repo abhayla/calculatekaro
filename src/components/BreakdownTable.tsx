@@ -93,7 +93,7 @@ export function BreakdownTable({ rows, years, inputs }: BreakdownTableProps) {
 
   return (
     <table className="bd">
-      <thead id="thead">
+      <thead>
         <tr>
           <th>Component</th>
           {cols.map((s) => (
@@ -111,7 +111,7 @@ export function BreakdownTable({ rows, years, inputs }: BreakdownTableProps) {
           ))}
         </tr>
       </thead>
-      <tbody id="tbody">
+      <tbody>
         {lines.map((spec) => (
           <tr key={spec.key}>
             <td>{spec.name}</td>

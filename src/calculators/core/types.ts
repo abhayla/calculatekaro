@@ -110,6 +110,8 @@ export interface CalculatorManifest {
   blurb: string;
   /** True when the calculator models securities-market investing; lets the Workspace show the broker referral without knowing which calculator it is. */
   securitiesExposure?: boolean;
+  /** Horizon (whole years) the calculator's own page opens with, when the usual workspace default does not suit it (a car is kept about 6 years, not 10). A shared Workspace keeps its own horizon. */
+  defaultHorizonYears?: number;
 }
 
 /** Workspace-level shared assumptions. Every compute() receives the effective set. */
