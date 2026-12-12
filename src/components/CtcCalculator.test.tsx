@@ -133,6 +133,6 @@ describe("CtcCalculator — R8 professional view", () => {
   it("shows the planning-grade footer disclaimer", () => {
     render(<CtcCalculator onNavigate={noop} />);
     expect(screen.getByTestId("ctc-foot").textContent ?? "").toMatch(/Not tax advice/i);
-    expect(screen.getByText(/Planning-grade estimates for India FY 2025-26/i)).toBeInTheDocument();
+    expect(screen.getByText(/Planning-grade estimates for India Tax Year 2026-27/i)).toBeInTheDocument();
   });
 });

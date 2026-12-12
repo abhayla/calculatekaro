@@ -11,6 +11,7 @@ import { ScenarioCards } from "./ScenarioCards";
 import { CumulativeChart } from "./CumulativeChart";
 import { BreakdownTable } from "./BreakdownTable";
 import { DepreciationSchedule } from "./DepreciationSchedule";
+import { TAX_YEAR_LABEL } from "../lib/tax-year";
 
 interface CarCalculatorProps {
   onNavigate: (view: string) => void;
@@ -99,7 +100,7 @@ export function CarCalculator({ onNavigate }: CarCalculatorProps) {
           <div>
             <h1>Car Cost Calculator (India)</h1>
             <p>
-              Net after-tax <b>cost of owning + running</b> a car — India, FY25-26
+              Net after-tax <b>cost of owning + running</b> a car — India, {TAX_YEAR_LABEL}
             </p>
           </div>
         </div>
@@ -230,7 +231,7 @@ export function CarCalculator({ onNavigate }: CarCalculatorProps) {
               <div className="empty">Select scenarios to compare.</div>
             )}
             <div className="flag">
-              ⚠ Planning-grade estimates, India FY 2025-26. GST per the 56th GST Council reform
+              ⚠ Planning-grade estimates, India {TAX_YEAR_LABEL}. GST per the 56th GST Council reform
               (22 Sep 2025) — compensation cess abolished; 18% small / 40% large. Ex-showroom price
               <b> defaults the same for every buyer type</b> (the honest finding) — editable per actor
               if you have a real delta; what genuinely differs is the tax rate, loan rate, GST

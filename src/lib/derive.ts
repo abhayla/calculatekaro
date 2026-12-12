@@ -70,3 +70,14 @@ export function onRoadPrice(args: {
   const fees = args.feesBuffer ?? 25_000;
   return args.exShowroom + args.exShowroom * (args.roadTaxPct / 100) + fees;
 }
+
+/**
+ * Taxable perquisite (₹/month) for an employer-owned car whose running costs the employer pays.
+ * Income-tax Rules 2026, effective 1-Apr-2026: ₹5,000 up to 1.6 litres, ₹7,000 above (driver extra, not modelled).
+ * https://upstox.com/news/personal-finance/tax/final-income-tax-rules-2026-notified-hra-to-new-vs-old-regime-what-salaried-employees-must-know/article-191015
+ */
+export const CAR_PERQUISITE_CC_LIMIT = 1600;
+export const CAR_PERQUISITE_MONTHLY = { small: 5_000, large: 7_000 } as const;
+export function carPerquisiteMonthly(cc: number): number {
+  return cc > CAR_PERQUISITE_CC_LIMIT ? CAR_PERQUISITE_MONTHLY.large : CAR_PERQUISITE_MONTHLY.small;
+}

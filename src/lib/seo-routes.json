@@ -7,12 +7,12 @@
       "slug": "",
       "name": "CalculateKaro",
       "title": "Free India Personal-Finance Calculators — CalculateKaro",
-      "description": "Free, tax-aware personal-finance calculators for India, FY 2025-26: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed.",
+      "description": "Free, tax-aware personal-finance calculators for India, Tax Year 2026-27: car ownership cost, salary & CTC tax optimizer, and cash vs loan. No sign-up needed.",
       "h1": "India Personal-Finance Calculators",
-      "intro": "A growing set of free, India-specific calculators that go beyond the sticker price to the real, after-tax number. Built for FY 2025-26 — no sign-up, no spreadsheets.",
+      "intro": "A growing set of free, India-specific calculators that go beyond the sticker price to the real, after-tax number. Built for Tax Year 2026-27 — no sign-up, no spreadsheets.",
       "body": [
         "Most money tools stop at the headline figure — the EMI, the take-home, the on-road price. CalculateKaro goes one step further and nets out the tax: GST input credit, depreciation, the loan-interest set-off, the old-vs-new regime choice and long-term capital-gains treatment. The result is the number that actually lands in (or leaves) your bank account.",
-        "Every calculator here is tuned to Indian tax rules for FY 2025-26, runs entirely in your browser, and never asks you to sign up or share personal data. Pick a calculator below to get a planning-grade answer in under a minute."
+        "Every calculator here is tuned to Indian tax rules for Tax Year 2026-27, runs entirely in your browser, and never asks you to sign up or share personal data. Pick a calculator below to get a planning-grade answer in under a minute."
       ],
       "priority": "1.0",
       "changefreq": "weekly"
@@ -33,7 +33,7 @@
         "Compare loan, lease and cash on a net after-tax basis",
         "Company car vs personal for salaried, self-employed, HUF and company buyers",
         "Auto-derives GST band (5% EV / 18% small / 40% large) and per-state road tax",
-        "Year-by-year depreciation, GST input credit and interest set-off — FY 2025-26"
+        "Year-by-year depreciation, GST input credit and interest set-off — Tax Year 2026-27"
       ],
       "faq": [
         {
@@ -69,11 +69,11 @@
       "slug": "salary-tax-optimizer",
       "name": "Salary & Tax Optimizer India",
       "title": "Salary & CTC Tax Optimizer — Old vs New Regime (India)",
-      "description": "Optimize your CTC for FY 2025-26: compare the old vs new tax regime, size every allowance to its legal cap, and get an HR-ready memo of what to save.",
+      "description": "Optimize your CTC for Tax Year 2026-27: compare the old vs new tax regime, size every allowance to its legal cap, and get an HR-ready memo of what to save.",
       "h1": "Salary & Tax Optimizer",
-      "intro": "Turn your CTC into the most tax-efficient structure for FY 2025-26. The optimizer compares the old and new regimes, sizes each allowance to its legal cap, and produces an HR-ready restructuring memo — so you keep more of what you earn.",
+      "intro": "Turn your CTC into the most tax-efficient structure for Tax Year 2026-27. The optimizer compares the old and new regimes, sizes each allowance to its legal cap, and produces an HR-ready restructuring memo — so you keep more of what you earn.",
       "body": [
-        "Most salaried Indians overpay tax simply because their CTC is structured for convenience, not efficiency. The same gross package can carry very different tax bills depending on how it splits between basic pay, allowances and retirement contributions. This tool compares the old and new regimes for FY 2025-26 side by side, then sizes every eligible component to its statutory limit so you keep the most take-home.",
+        "Most salaried Indians overpay tax simply because their CTC is structured for convenience, not efficiency. The same gross package can carry very different tax bills depending on how it splits between basic pay, allowances and retirement contributions. This tool compares the old and new regimes for Tax Year 2026-27 side by side, then sizes every eligible component to its statutory limit so you keep the most take-home.",
         "It also flags the traps a plain take-home calculator misses — the ₹12.75 lakh rebate cliff, phantom CTC items like employer EPF and gratuity that never reach your bank account, and the point where extra deductions stop paying off. You walk away with an HR-ready restructuring memo you can hand to payroll, not just a number."
       ],
       "ogImage": "https://calculatekaro.in/og-car-calculator.png",
@@ -81,14 +81,14 @@
       "priority": "0.9",
       "changefreq": "monthly",
       "highlights": [
-        "Old vs new regime compared side by side for FY 2025-26",
+        "Old vs new regime compared side by side for Tax Year 2026-27",
         "Tax-optimal CTC structure with allowance caps applied automatically",
         "Full slab-by-slab breakdown of the tax you actually pay",
         "HR-ready restructuring memo you can hand to payroll"
       ],
       "faq": [
         {
-          "q": "Old vs new tax regime — which is better for FY 2025-26?",
+          "q": "Old vs new tax regime — which is better for Tax Year 2026-27?",
           "a": "The new regime is the default and, thanks to the ₹60,000 section 87A rebate plus the ₹75,000 standard deduction, a salaried person pays zero tax up to ₹12.75 lakh of income. The old regime only wins when your deductions — HRA, home-loan interest under section 24b, 80C, 80D — together outweigh the new regime's simpler, wider slabs. This optimizer computes both and shows your personal crossover point."
         },
         {
@@ -97,7 +97,7 @@
         },
         {
           "q": "What is the ₹12.75 lakh zero-tax threshold?",
-          "a": "For FY 2025-26 the new regime grants a full section 87A rebate up to ₹12 lakh of taxable income, and salaried taxpayers also get a ₹75,000 standard deduction — so income up to ₹12.75 lakh can attract zero tax. Crossing the threshold by even ₹1 can cost roughly ₹60,000, so restructuring to stay under it is one of the highest-value moves this optimizer surfaces."
+          "a": "For Tax Year 2026-27 the new regime grants a full section 87A rebate up to ₹12 lakh of taxable income, and salaried taxpayers also get a ₹75,000 standard deduction — so income up to ₹12.75 lakh can attract zero tax. Crossing the threshold by even ₹1 can cost roughly ₹60,000, so restructuring to stay under it is one of the highest-value moves this optimizer surfaces."
         },
         {
           "q": "Which allowances cut tax under the old regime?",
@@ -120,12 +120,12 @@
       "slug": "cash-vs-loan",
       "name": "Cash vs Loan Calculator India",
       "title": "Cash vs Loan Calculator India — Pay Cash or Borrow?",
-      "description": "Pay cash or take a loan and invest the difference? This tax-aware India calculator compares both on post-tax returns and interest set-off for FY 2025-26.",
+      "description": "Pay cash or take a loan and invest the difference? This tax-aware India calculator compares both on post-tax returns and interest set-off for Tax Year 2026-27.",
       "h1": "Cash vs Loan",
       "intro": "Pay cash, or take a loan and invest the difference? This calculator pits both choices against each other on a post-tax basis — factoring the loan's interest cost, any interest set-off your buyer type can claim, and the after-tax return on the capital you would otherwise deploy — so you can see which is genuinely ahead.",
       "body": [
         "Paying cash for a big purchase feels safe, but it carries a hidden cost: the money you hand over could have stayed invested and compounded. This calculator treats the choice as an opportunity-cost race. Both paths deploy the same rupees and end up owning the same asset, so the asset value cancels out — what is left is a straight contest between two investment corpuses over your loan tenure.",
-        "The honest answer hinges on tax. If your buyer type can set the loan interest off against income, borrowing carries a tax shield that a salaried personal buyer never gets — which is why the same purchase can favour cash for one person and a loan for another. The tool computes each path's after-tax corpus for FY 2025-26 and shows the break-even return at which the verdict flips."
+        "The honest answer hinges on tax. If your buyer type can set the loan interest off against income, borrowing carries a tax shield that a salaried personal buyer never gets — which is why the same purchase can favour cash for one person and a loan for another. The tool computes each path's after-tax corpus for Tax Year 2026-27 and shows the break-even return at which the verdict flips."
       ],
       "ogImage": "https://calculatekaro.in/og-car-calculator.png",
       "appCategory": "FinanceApplication",
@@ -140,7 +140,7 @@
       "faq": [
         {
           "q": "Should I pay cash or take a loan and invest the difference?",
-          "a": "It depends on two things: the gap between your expected investment return and the loan rate, and whether you can deduct the loan interest against tax. If your after-tax return beats the loan rate, keeping your cash invested and borrowing usually wins; if it does not, paying cash is safer. This calculator races both paths on a post-tax basis for FY 2025-26 and names the winner for your buyer type."
+          "a": "It depends on two things: the gap between your expected investment return and the loan rate, and whether you can deduct the loan interest against tax. If your after-tax return beats the loan rate, keeping your cash invested and borrowing usually wins; if it does not, paying cash is safer. This calculator races both paths on a post-tax basis for Tax Year 2026-27 and names the winner for your buyer type."
         },
         {
           "q": "Why does the answer differ for a business versus a salaried buyer?",
@@ -148,7 +148,7 @@
         },
         {
           "q": "How is the investment gain taxed in this comparison?",
-          "a": "Equity gains are taxed as long-term capital gains at 12.5% for FY 2025-26, with the first ₹1.25 lakh of gains exempt, regardless of who you are. Debt-fund and FD gains are taxed at your income-tax rate — your slab for individuals, 25.17% for a company, 30% for an LLP, or nil for an exempt trust. The calculator applies the correct treatment automatically for each asset class and buyer."
+          "a": "Equity gains are taxed as long-term capital gains at 12.5% for Tax Year 2026-27, with the first ₹1.25 lakh of gains exempt, regardless of who you are. Debt-fund and FD gains are taxed at your income-tax rate — your slab for individuals, 25.17% for a company, 30% for an LLP, or nil for an exempt trust. The calculator applies the correct treatment automatically for each asset class and buyer."
         },
         {
           "q": "What is the break-even return?",
@@ -171,7 +171,7 @@
       "slug": "compare-investments",
       "name": "Compare Investments Workspace India",
       "title": "Compare FD vs SIP vs More — Investment Comparison Workspace (India)",
-      "description": "Add FD, mutual fund SIP and other calculators to one workspace and compare post-tax returns, XIRR and real value side by side for India, FY 2025-26.",
+      "description": "Add FD, mutual fund SIP and other calculators to one workspace and compare post-tax returns, XIRR and real value side by side for India, Tax Year 2026-27.",
       "h1": "Compare Investments Workspace",
       "intro": "Put a fixed deposit, a mutual fund SIP and more into one workspace, set the start date, horizon, inflation and tax slab once, and compare post-tax XIRR, real value, liquidity and risk side by side.",
       "appCategory": "FinanceApplication",

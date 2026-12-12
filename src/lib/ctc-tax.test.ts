@@ -277,14 +277,14 @@ describe("leverCaps — statutory caps & regime eligibility", () => {
     expect(leverCaps(basic, "old").meal).toBeCloseTo(26_400, 0);
     expect(leverCaps(basic, "new").meal).toBe(0);
   });
-  it("car-lease perquisite ₹1,800/₹2,400 per month — BOTH regimes", () => {
+  it("car-lease perquisite ₹5,000/₹7,000 per month — BOTH regimes", () => {
     const capsNew = leverCaps(basic, "new");
     const capsOld = leverCaps(basic, "old");
-    // monthly perquisite within the small-car cap (₹1,800) — present in both
-    expect(capsNew.carLeasePerqMonthly).toBe(1_800);
-    expect(capsOld.carLeasePerqMonthly).toBe(1_800);
+    // monthly perquisite within the small-car value (₹5,000, Income-tax Rules 2026) — present in both
+    expect(capsNew.carLeasePerqMonthly).toBe(5_000);
+    expect(capsOld.carLeasePerqMonthly).toBe(5_000);
     // large-car cap option
-    expect(capsNew.carLeasePerqMonthlyLarge).toBe(2_400);
+    expect(capsNew.carLeasePerqMonthlyLarge).toBe(7_000);
   });
   it("80C ₹1.5L, 80CCD(1B) ₹50k, §24b ₹2L — OLD only (zero in new)", () => {
     const capsOld = leverCaps(basic, "old");

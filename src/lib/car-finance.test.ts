@@ -67,9 +67,9 @@ describe("actor registry", () => {
 });
 
 describe("computeScenario — CTC employer car", () => {
-  it("nets only perquisite tax (2400×12×6×30% = ₹51,840) at defaults", () => {
+  it("nets only perquisite tax (5000×12×6×30% = ₹1,08,000; default car is 1462cc) at defaults", () => {
     const r = computeScenario(actor("ctc"), "ctc", inp, inp.years);
-    expect(r.net).toBeCloseTo(51_840, 0);
+    expect(r.net).toBeCloseTo(108_000, 0);
     expect(r.acq).toBe(0);
   });
 });

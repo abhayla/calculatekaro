@@ -406,7 +406,7 @@ export const DEFAULT_INPUTS: Inputs = {
   price: 2_000_000, loan: 1_500_000, ratePct: 9.5, tenureMonths: 72, years: 6,
   slabPct: 30, bizPct: 100, fuelYr: 90_000, maintYr1: 10_000, insYr1: 40_000,
   miscYr: 12_000, gstPct: 40, roadTaxPct: 10, leasePct: 28, corpPct: 25.17,
-  oppPct: 8, resaleDropPct: 15, perqMonthly: 2_400,
+  oppPct: 8, resaleDropPct: 15, perqMonthly: 5_000,
   commercialInsUpliftPct: 35, commercialRegExtra: 15_000,
   actorTaxPct: {}, actorRatePct: {}, actorPrice: {}, actorLoan: {}, actorBizPct: {},
   firstYearFullDep: false,

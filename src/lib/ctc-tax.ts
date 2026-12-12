@@ -11,6 +11,8 @@
  * mirrors the pure-function + typed-interface convention of car-finance.ts.
  */
 
+import { CAR_PERQUISITE_MONTHLY } from "./derive";
+
 export type Regime = "new" | "old";
 
 export interface Inputs {
@@ -377,8 +379,8 @@ export function leverCaps(
 
   return {
     nps80CCD2,
-    carLeasePerqMonthly: 1_800,
-    carLeasePerqMonthlyLarge: 2_400,
+    carLeasePerqMonthly: CAR_PERQUISITE_MONTHLY.small,
+    carLeasePerqMonthlyLarge: CAR_PERQUISITE_MONTHLY.large,
     meal: old ? 26_400 : 0,
     hraExempt,
     sec80C: old ? 150_000 : 0,

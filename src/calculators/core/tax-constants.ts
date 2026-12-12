@@ -1,4 +1,5 @@
-/** India FY 2025-26 tax facts shared by calculators. Single source of truth. */
+/** India tax facts shared by calculators (Tax Year 2026-27; equity LTCG confirmed unchanged by Budget 2026:
+ * https://www.business-standard.com/budget/news/budget-2026-ltcg-tax-rates-unchanged-for-fy27-fm-sitharaman-126020100424_1.html). Single source of truth. */
 
 /**
  * Equity / equity-MF long-term capital-gains rate (%) and annual exemption (₹), applied once at exit.

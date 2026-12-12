@@ -9,6 +9,7 @@ import {
   type ActorResult,
 } from "../lib/cash-vs-loan";
 import { inr, inrShort } from "../lib/format";
+import { TAX_YEAR_LABEL } from "../lib/tax-year";
 
 interface CashLoanCalculatorProps {
   onNavigate: (view: string) => void;
@@ -118,7 +119,7 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
           </div>
           <div>
             <h1>Cash vs Loan</h1>
-            <p>Take a loan and keep your cash invested, or pay cash? · India FY 2025-26</p>
+            <p>Take a loan and keep your cash invested, or pay cash? · India {TAX_YEAR_LABEL}</p>
           </div>
         </div>
         <span className="live">
@@ -387,7 +388,7 @@ export function CashLoanCalculator({ onNavigate }: CashLoanCalculatorProps) {
       </main>
 
       <footer className="foot" data-testid="cl-foot">
-        🔒 Planning-grade estimates for India FY 2025-26. Opportunity-cost model only (no home-loan tax breaks,
+        🔒 Planning-grade estimates for India {TAX_YEAR_LABEL}. Opportunity-cost model only (no home-loan tax breaks,
         prepayment, or inflation); SIP invested start-of-month. Not tax advice — verify with a CA before deciding.
       </footer>
 

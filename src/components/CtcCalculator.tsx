@@ -12,6 +12,7 @@ import {
   type SlabRow,
 } from "../lib/ctc-tax";
 import { inr, inrShort } from "../lib/format";
+import { TAX_YEAR_LABEL } from "../lib/tax-year";
 
 interface CtcCalculatorProps {
   onNavigate: (view: string) => void;
@@ -209,7 +210,7 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
           </div>
           <div>
             <h1>Salary &amp; Tax Optimizer</h1>
-            <p>Full salary breakup · old vs new regime · take-home &amp; tax-saving — India FY 2025-26</p>
+            <p>Full salary breakup · old vs new regime · take-home &amp; tax-saving — India {TAX_YEAR_LABEL}</p>
           </div>
         </div>
         <span className="live">
@@ -218,7 +219,7 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
       </header>
 
       <p className="intro">
-        A complete income-tax &amp; salary calculator for salaried professionals in India (FY 2025-26 / AY 2026-27).
+        A complete income-tax &amp; salary calculator for salaried professionals in India ({TAX_YEAR_LABEL}).
         Enter your CTC and profile to see your full <b>CTC-to-take-home breakup</b>, slab-by-slab income tax, a
         side-by-side <b>old vs new regime</b> comparison with pros &amp; cons, surcharge handling, and the exact
         deductions (80C, HRA, NPS 80CCD(2), 80D, §24b) that cut your tax.
@@ -1009,7 +1010,7 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
           </details>
           <details className="faq">
             <summary>
-              <span className="q">Q.</span> What are the FY 2025-26 income-tax slabs (new regime)?{" "}
+              <span className="q">Q.</span> What are the {TAX_YEAR_LABEL} income-tax slabs (new regime)?{" "}
               <span className="cr" aria-hidden="true">
                 ▾
               </span>
@@ -1100,7 +1101,7 @@ export function CtcCalculator({ onNavigate }: CtcCalculatorProps) {
       </main>
 
       <footer className="foot" data-testid="ctc-foot">
-        🔒 Planning-grade estimates for India FY 2025-26 (AY 2026-27). Not tax advice. Verify with a CA before filing.
+        🔒 Planning-grade estimates for India {TAX_YEAR_LABEL}. Not tax advice. Verify with a CA before filing.
       </footer>
     </div>
   );
