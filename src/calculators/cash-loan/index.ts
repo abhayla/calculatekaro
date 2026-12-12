@@ -10,9 +10,9 @@ import {
   type AssetClass,
 } from "../../lib/cash-vs-loan";
 
-const schema: InputSchema = [
+export const cashLoanSchema: InputSchema = [
   { key: "path", label: "Path to model", type: "select", default: "loan", options: [{ value: "cash", label: "Pay cash, invest the EMI as a SIP" }, { value: "loan", label: "Take the loan, keep the cash invested" }], help: "Add this card twice to see both paths side by side." },
-  { key: "loanAmount", label: "Loan amount", type: "amount", unit: "INR", default: 2_500_000, min: 0, max: 1_000_000_000, help: "The money in question: the loan taken, or the cash kept invested." },
+  { key: "loanAmount", label: "Price of what you are buying", type: "amount", unit: "INR", default: 2_500_000, min: 0, max: 1_000_000_000, help: "The money in question: paid in cash, or borrowed while the cash stays invested. The loan runs for the horizon under Shared assumptions." },
   { key: "loanRatePct", label: "Loan interest rate", type: "percent", unit: "% p.a.", default: 9, min: 0, max: 100 },
   { key: "expectedReturnPct", label: "Expected return on invested money", type: "percent", unit: "% p.a.", default: 10, min: 0, max: 100, help: "Nominal annual rate compounded monthly, as in the original Cash vs Loan tool." },
   { key: "assetClass", label: "Invested in", type: "select", default: "equity", options: [{ value: "equity", label: "Equity (LTCG 12.5%)" }, { value: "debt", label: "Debt fund (taxed at income rate)" }, { value: "fd", label: "Fixed deposit (taxed at income rate)" }] },
@@ -98,6 +98,6 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 
 export default defineCalculator({
   manifest: { id: "cash-loan", name: "Cash vs Loan", category: "Loans", version: "1.0.0", icon: "💸", blurb: "Pay cash, or borrow and invest the cash?" },
-  schema,
+  schema: cashLoanSchema,
   compute,
 });

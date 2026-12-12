@@ -116,57 +116,6 @@
       ]
     },
     {
-      "view": "cash-loan",
-      "slug": "cash-vs-loan",
-      "name": "Cash vs Loan Calculator India",
-      "title": "Cash vs Loan Calculator India — Pay Cash or Borrow?",
-      "description": "Pay cash or take a loan and invest the difference? This tax-aware India calculator compares both on post-tax returns and interest set-off for Tax Year 2026-27.",
-      "h1": "Cash vs Loan",
-      "intro": "Pay cash, or take a loan and invest the difference? This calculator pits both choices against each other on a post-tax basis — factoring the loan's interest cost, any interest set-off your buyer type can claim, and the after-tax return on the capital you would otherwise deploy — so you can see which is genuinely ahead.",
-      "body": [
-        "Paying cash for a big purchase feels safe, but it carries a hidden cost: the money you hand over could have stayed invested and compounded. This calculator treats the choice as an opportunity-cost race. Both paths deploy the same rupees and end up owning the same asset, so the asset value cancels out — what is left is a straight contest between two investment corpuses over your loan tenure.",
-        "The honest answer hinges on tax. If your buyer type can set the loan interest off against income, borrowing carries a tax shield that a salaried personal buyer never gets — which is why the same purchase can favour cash for one person and a loan for another. The tool computes each path's after-tax corpus for Tax Year 2026-27 and shows the break-even return at which the verdict flips."
-      ],
-      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
-      "appCategory": "FinanceApplication",
-      "priority": "0.9",
-      "changefreq": "monthly",
-      "highlights": [
-        "Compares paying cash vs borrowing-and-investing on a post-tax basis",
-        "Opportunity cost of capital across equity, debt and FD",
-        "Interest set-off modelled per buyer type (salaried, self-employed, LLP, company, trust)",
-        "See the break-even return where a loan starts to win"
-      ],
-      "faq": [
-        {
-          "q": "Should I pay cash or take a loan and invest the difference?",
-          "a": "It depends on two things: the gap between your expected investment return and the loan rate, and whether you can deduct the loan interest against tax. If your after-tax return beats the loan rate, keeping your cash invested and borrowing usually wins; if it does not, paying cash is safer. This calculator races both paths on a post-tax basis for Tax Year 2026-27 and names the winner for your buyer type."
-        },
-        {
-          "q": "Why does the answer differ for a business versus a salaried buyer?",
-          "a": "A business, LLP, company or self-employed professional can deduct the loan interest against income, creating a tax shield that makes borrowing much cheaper — so the loan often wins by a wide margin. A salaried person financing a personal purchase gets no interest deduction, so cash tends to win unless investment returns are high. The tool models each buyer's applicable rate separately."
-        },
-        {
-          "q": "How is the investment gain taxed in this comparison?",
-          "a": "Equity gains are taxed as long-term capital gains at 12.5% for Tax Year 2026-27, with the first ₹1.25 lakh of gains exempt, regardless of who you are. Debt-fund and FD gains are taxed at your income-tax rate — your slab for individuals, 25.17% for a company, 30% for an LLP, or nil for an exempt trust. The calculator applies the correct treatment automatically for each asset class and buyer."
-        },
-        {
-          "q": "What is the break-even return?",
-          "a": "The break-even return is the annual investment return at which paying cash and taking a loan leave you equally wealthy. Below it cash wins; above it the loan wins. For a salaried buyer it sits just above the loan rate, but the interest tax shield pulls it well below the loan rate for deductible business buyers — and that spread is the real insight this tool surfaces."
-        }
-      ],
-      "related": [
-        {
-          "href": "/car-cost-calculator/",
-          "text": "Car Cost Calculator — compare loan, lease and cash financing modes for a car"
-        },
-        {
-          "href": "/salary-tax-optimizer/",
-          "text": "Salary & CTC Tax Optimizer — optimise the income that funds the purchase"
-        }
-      ]
-    },
-    {
       "view": "workspace",
       "slug": "compare-investments",
       "name": "Compare Investments Workspace India",

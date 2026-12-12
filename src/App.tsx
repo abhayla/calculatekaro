@@ -3,7 +3,6 @@ import { Nav } from "./components/Nav";
 import { HomeGrid } from "./components/HomeGrid";
 import { CarCalculator } from "./components/CarCalculator";
 import { CtcCalculator } from "./components/CtcCalculator";
-import { CashLoanCalculator } from "./components/CashLoanCalculator";
 import { NotFound } from "./components/NotFound";
 import { NOT_FOUND_VIEW, pathForView, viewForPath } from "./lib/seo-routes";
 import { WorkspaceView } from "./components/workspace/WorkspaceView";
@@ -21,7 +20,6 @@ type Navigate = (view: string) => void;
 const LEGACY_PAGES: Record<string, (navigate: Navigate) => ReactNode> = {
   car: (navigate) => <CarCalculator onNavigate={navigate} />,
   salary: (navigate) => <CtcCalculator onNavigate={navigate} />,
-  "cash-loan": (navigate) => <CashLoanCalculator onNavigate={navigate} />,
 };
 
 function pageFor(view: string, navigate: Navigate): ReactNode {
