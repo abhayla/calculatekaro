@@ -156,4 +156,7 @@
 .rv-lines dt { color: var(--ink-soft); min-width: 0; }
 .rv-lines dd { margin: 0; font-weight: 700; white-space: nowrap; }
 .rv-lines .total dt, .rv-lines .total dd { color: var(--ink); font-weight: 800; }
-.rv-total th, .rv-total td { font-weight: 800; }
+.ws-table .rv-total th, .ws-table .rv-total td { font-weight: 800; }
+/* Two-column label and amount table: the label column may use the width, nothing to pin. */
+.ws-table.rv-plain th:first-child { position: static; max-width: none; white-space: normal; box-shadow: none; }
+.rv-lines dd, .ws-table.rv-plain td { white-space: nowrap; }

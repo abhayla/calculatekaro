@@ -40,13 +40,29 @@ describe("salary result view", () => {
   it("offers employer NPS and a car lease with the tax saved and the in-hand change", () => {
     renderView();
     const levers = screen.getByTestId("salary-levers").textContent ?? "";
-    expect(levers).toMatch(/Employer NPS at 14% of basic: saves ₹19,656 of tax a year\. ₹1,26,000 a year moves out of cash salary, so in hand changes by −₹1,06,344 a year/);
-    expect(levers).toMatch(/Employer car lease: saves ₹46,800 of tax a year/);
+    expect(levers).toMatch(/Employer NPS at 14% of basic: saves ₹19,656 of tax a year\. ₹1,26,000 a year moves out of cash salary, so in hand falls by ₹1,06,344 a year/);
+    expect(levers).toMatch(/Employer car lease \(example: ₹30,000 a month\): saves ₹46,800 of tax a year/);
   });
 
   it("says so when no income tax is due", () => {
     renderView({ ctc: 1_200_000 });
     expect(screen.getByText(/No income tax: taxable income is within ₹12 lakh/)).toBeTruthy();
     expect(screen.getByTestId("salary-levers").textContent).toMatch(/no tax to save at this salary/);
+  });
+
+  it("shows the car perquisite, the ₹7.5 lakh excess and the surcharge when they apply", () => {
+    renderView({ ctc: 70_000_000, employerNpsPct: 14, carLeaseMonthly: 30_000 });
+    const table = within(screen.getByRole("table", { name: "Income tax working" }));
+    expect(table.getByText("Taxable value of the leased car").nextElementSibling?.textContent).toBe("₹60,000");
+    // Basic 3.5 Cr: employer PF 42,00,000 + NPS 49,00,000 − 7,50,000 = 83,50,000.
+    expect(table.getByText("Employer PF and NPS above ₹7.5 lakh").nextElementSibling?.textContent).toBe("₹83,50,000");
+    expect(table.getByText("Surcharge")).toBeTruthy();
+  });
+
+  it("inputs that do not fit together show the reason, never a negative salary", () => {
+    const { container } = renderView({ ctc: 100_000, carLeaseMonthly: 1_000_000 });
+    expect(screen.getByTestId("salary-headline").textContent).toBe("These inputs do not fit together");
+    expect(container.textContent).not.toMatch(/[−-]₹|₹-/);
+    expect(screen.queryByTestId("salary-path")).toBeNull();
   });
 });

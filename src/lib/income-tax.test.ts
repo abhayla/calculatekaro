@@ -180,6 +180,24 @@ describe("incomeTax: surcharge relief above ₹1 crore keeps the lower band's su
   });
 });
 
+describe("incomeTax: surcharge relief above ₹2 crore and where each relief ends", () => {
+  const gross = (taxable: number) => taxable + 75_000;
+  it("₹2,00,01,000: total tax rises by no more than the ₹1,000 extra income (plus cess) over the tax at ₹2 crore", () => {
+    const rise = incomeTax(gross(20_001_000), { salaried: true }).totalTax - incomeTax(gross(20_000_000), { salaried: true }).totalTax;
+    expect(rise).toBeGreaterThan(0);
+    expect(rise).toBeLessThanOrEqual(1_040);
+  });
+
+  it.each([
+    [5_000_000, 161_194],
+    [10_000_000, 196_947],
+    [20_000_000, 892_800],
+  ])("relief above ₹%i taxable still applies ₹1,000 before it ends and is gone ₹1,000 after (ends about ₹%i above)", (floor, width) => {
+    expect(incomeTax(gross(floor + width - 1_000), { salaried: true }).surchargeMarginalRelief).toBeGreaterThan(0);
+    expect(incomeTax(gross(floor + width + 1_000), { salaried: true }).surchargeMarginalRelief).toBe(0);
+  });
+});
+
 describe("slabBreakdown and guards", () => {
   it("rows add up to the slab tax across a sweep of incomes", () => {
     for (const taxable of [0, 399_999, 400_000, 950_000, 1_200_000, 1_800_000, 2_400_000, 3_100_000, 12_000_000]) {

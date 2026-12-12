@@ -1,5 +1,6 @@
 import { incomeTax, STANDARD_DEDUCTION, type TaxResult } from "../../lib/income-tax";
 import { CAR_PERQUISITE_MONTHLY } from "../../lib/derive";
+import { inr } from "../../lib/format";
 
 const MONTHS_PER_YEAR = 12;
 /** Employer and employee provident fund, each, as a share of basic pay. */
@@ -48,7 +49,9 @@ export interface TakeHome {
   retirementExcess: number;
   standardDeduction: number;
   tax: TaxResult;
-  /** In-hand salary for the year: gross less employee PF, professional tax and income tax. */
+  /** Professional tax actually deducted, ₹ a year (capped at the statutory maximum). */
+  professionalTax: number;
+  /** In-hand salary for the year: gross less employee PF, professional tax and income tax. Zero when the inputs do not fit together. */
   takeHomeYear: number;
   takeHomeMonth: number;
   /** True when the employer-paid parts exceed the CTC (inputs do not fit together). */
@@ -73,17 +76,21 @@ export function takeHome(p: SalaryParams): TakeHome {
   const grossSalary = Math.max(0, rawGross);
   const carPerquisite = carLease > 0 ? (p.carAbove1600cc ? CAR_PERQUISITE_MONTHLY.large : CAR_PERQUISITE_MONTHLY.small) * MONTHS_PER_YEAR : 0;
   const retirementExcess = Math.max(0, employerPf + employerNps - EMPLOYER_RETIREMENT_CAP);
-  const tax = incomeTax(grossSalary + carPerquisite + retirementExcess, { salaried: true });
-  const professionalTax = Math.min(Math.max(0, p.professionalTax), MAX_PROFESSIONAL_TAX);
-  const takeHomeYear = grossSalary - employerPf - professionalTax - tax.totalTax;
+  const overAllocated = rawGross < 0;
+  const taxableBeforeDeduction = grossSalary + carPerquisite + retirementExcess;
+  const tax = incomeTax(taxableBeforeDeduction, { salaried: true });
+  // No cash salary is left to deduct from when the employer-paid parts already exceed the CTC.
+  const employeePf = overAllocated ? 0 : employerPf;
+  const professionalTax = overAllocated ? 0 : Math.min(Math.max(0, p.professionalTax), MAX_PROFESSIONAL_TAX, grossSalary);
+  const takeHomeYear = overAllocated ? 0 : Math.max(0, grossSalary - employeePf - professionalTax - tax.totalTax);
   return {
-    basic, employerPf, employeePf: employerPf, gratuity, employerNps, carLease, grossSalary, carPerquisite, retirementExcess,
-    standardDeduction: Math.min(STANDARD_DEDUCTION, grossSalary + carPerquisite + retirementExcess),
-    tax, takeHomeYear, takeHomeMonth: takeHomeYear / MONTHS_PER_YEAR, overAllocated: rawGross < 0,
+    basic, employerPf, employeePf, gratuity, employerNps, carLease, grossSalary, carPerquisite, retirementExcess,
+    standardDeduction: Math.min(STANDARD_DEDUCTION, taxableBeforeDeduction),
+    tax, professionalTax, takeHomeYear, takeHomeMonth: takeHomeYear / MONTHS_PER_YEAR, overAllocated,
   };
 }
 
-export interface TaxLever {
+interface TaxLever {
   key: "nps" | "car";
   title: string;
   /** Income tax saved in a year. */
@@ -96,7 +103,7 @@ export interface TaxLever {
 }
 
 /** Car lease amount used to illustrate the lever when the user has no leased car. */
-export const SAMPLE_CAR_LEASE_MONTHLY = 30_000;
+const SAMPLE_CAR_LEASE_MONTHLY = 30_000;
 
 /** What the two new-regime salary levers would do for this person; a lever already in full use is left out. */
 export function taxLevers(p: SalaryParams): TaxLever[] {
@@ -107,13 +114,15 @@ export function taxLevers(p: SalaryParams): TaxLever[] {
     levers.push({
       key: "nps", title: `Employer NPS at ${MAX_EMPLOYER_NPS_PCT}% of basic`,
       taxSaved: now.tax.totalTax - alt.tax.totalTax, takeHomeChange: alt.takeHomeYear - now.takeHomeYear, moved: alt.employerNps - now.employerNps,
-      note: "The money goes into your NPS account and is locked until retirement. Ask HR whether the company offers it.",
+      note: now.retirementExcess > 0 || alt.retirementExcess > 0
+        ? `Employer PF and NPS above ${inr(EMPLOYER_RETIREMENT_CAP)} a year are taxed as salary, which limits this saving. The money is locked in NPS until retirement.`
+        : "The money goes into your NPS account and is locked until retirement. Ask HR whether the company offers it.",
     });
   }
   if (p.carLeaseMonthly <= 0) {
     const alt = takeHome({ ...p, carLeaseMonthly: SAMPLE_CAR_LEASE_MONTHLY });
     levers.push({
-      key: "car", title: "Employer car lease",
+      key: "car", title: `Employer car lease (example: ${inr(SAMPLE_CAR_LEASE_MONTHLY)} a month)`,
       taxSaved: now.tax.totalTax - alt.tax.totalTax, takeHomeChange: alt.takeHomeYear - now.takeHomeYear, moved: alt.carLease,
       note: "Worth it only if you would pay for a car anyway: the lease and running cost come out of salary before tax and you are taxed on a small fixed value.",
     });

@@ -124,9 +124,9 @@ function seriesFields(calculatorId: string): SeriesField[] {
   return (calc?.schema ?? []).filter((f): f is SeriesField => f.type === "series");
 }
 
-/** A base is an instance that is not itself funded from a series, so it can be a funding source. */
+/** A base is an instance that is not itself funded from a series, so it can be a funding source. A standalone tool is never one. */
 function isBase(instance: WorkspaceInstance): boolean {
-  return seriesFields(instance.calculatorId).length === 0;
+  return seriesFields(instance.calculatorId).length === 0 && getCalculator(instance.calculatorId)?.manifest.standalone !== true;
 }
 
 /**

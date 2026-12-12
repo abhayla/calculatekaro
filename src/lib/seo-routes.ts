@@ -1,7 +1,7 @@
 import seoRoutesData from "./seo-routes.json";
 
 /**
- * Route SSOT bridge. `seo-routes.json` (site pages and hand-built calculator pages) plus each
+ * Route SSOT bridge. `seo-routes.json` (site pages: home and the compare Workspace) plus each
  * calculator folder's `seo.json` are together the single source of truth for the
  * view↔slug mapping AND per-page SEO metadata; it is consumed by three places
  * that MUST stay in sync: the SPA router (`App.tsx`), the head manager

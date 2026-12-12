@@ -51,3 +51,5 @@ Reference values in `salary.test.ts` are worked by hand from these rules.
 - Just above a surcharge threshold the law taxes extra income at about 100%, so in hand can
   stall there; this is the rule, not a bug.
 - Planning estimate, not tax advice.
+- When employer PF, gratuity, NPS and the car lease exceed the CTC, the inputs do not fit together: in hand is shown as 0 with a warning, never a negative figure.
+- Not modelled: the taxable value of an employer-paid driver, yearly accretion taxed on the employer contribution above ₹7.5 lakh, and non-residents (the Section 87A rebate is for residents only).

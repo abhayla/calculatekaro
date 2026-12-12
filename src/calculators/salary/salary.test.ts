@@ -84,9 +84,29 @@ describe("salary take-home: ways to pay less tax", () => {
     for (const ctc of [600_000, 1_300_000, 1_800_000, 4_000_000, 9_000_000]) {
       for (const lever of taxLevers({ ...defaults, ctc })) {
         expect(lever.taxSaved, `${ctc}:${lever.key}`).toBeGreaterThanOrEqual(-1e-6);
-        if (lever.key === "nps") expect(lever.takeHomeChange).toBeCloseTo(lever.taxSaved - lever.moved, 4);
+        expect(lever.takeHomeChange, `${ctc}:${lever.key}`).toBeCloseTo(lever.taxSaved - lever.moved, 4);
+        if (lever.key === "car") expect(lever.moved).toBe(360_000);
       }
     }
+  });
+
+  it("inputs that do not fit together never give a negative in-hand figure", () => {
+    const t = takeHome({ ...defaults, ctc: 100_000, carLeaseMonthly: 1_000_000 });
+    expect(t.overAllocated).toBe(true);
+    expect(t.takeHomeYear).toBe(0);
+    expect(t.employeePf).toBe(0);
+    expect(t.professionalTax).toBe(0);
+    for (const ctc of [0, 1_000, 50_000, 100_000, 400_000]) {
+      for (const carLeaseMonthly of [0, 5_000, 40_000, 1_000_000]) {
+        expect(takeHome({ ...defaults, ctc, carLeaseMonthly }).takeHomeYear, `${ctc}:${carLeaseMonthly}`).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
+  it("professional tax deducted is capped at ₹2,500 and returned, so the path lines add up", () => {
+    const t = takeHome({ ...defaults, professionalTax: 9_999 });
+    expect(t.professionalTax).toBe(2_500);
+    expect(t.takeHomeYear).toBeCloseTo(t.grossSalary - t.employeePf - t.professionalTax - t.tax.totalTax, 6);
   });
 });
 

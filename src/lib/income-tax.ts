@@ -60,7 +60,7 @@ function slabTax(taxable: number): number {
   return tax;
 }
 
-export interface SlabRow {
+interface SlabRow {
   lower: number;
   /** `Infinity` for the open top slab. */
   upper: number;

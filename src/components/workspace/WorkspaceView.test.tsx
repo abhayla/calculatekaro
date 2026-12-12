@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WorkspaceView } from "./WorkspaceView";
+import { addInstance, createWorkspace, serializeWorkspace } from "../../calculators/core/workspace";
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/compare-investments/");
@@ -101,6 +102,7 @@ describe("WorkspaceView", () => {
     expect(screen.queryByRole("region", { name: "Add calculator" })).toBeNull();
     expect(screen.queryByRole("region", { name: "Comparison" })).toBeNull();
     expect(screen.queryByText("Override shared assumptions")).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Remove / })).toBeNull();
     const ctc = screen.getByLabelText("Annual CTC");
     await user.clear(ctc);
     await user.type(ctc, "1200000");
@@ -112,5 +114,16 @@ describe("WorkspaceView", () => {
     const picker = screen.getByRole("region", { name: "Add calculator" });
     expect(within(picker).getByRole("button", { name: /Fixed Deposit/ })).toBeInTheDocument();
     expect(within(picker).queryByRole("button", { name: /Salary/ })).toBeNull();
+  });
+
+  it("a hand-made share link cannot bring a standalone tool into the Workspace, where it would fund or outrank investments", () => {
+    const state = ["salary", "fd", "sip"].reduce(addInstance, createWorkspace());
+    expect(state.instances.find((x) => x.calculatorId === "sip")!.links ?? {}).toEqual({});
+    window.history.replaceState(null, "", `/compare-investments/#w=${serializeWorkspace(state)}`);
+    render(<WorkspaceView />);
+    expect(screen.queryByRole("article", { name: "Salary Take-home" })).toBeNull();
+    expect(screen.getByRole("article", { name: "Fixed Deposit" })).toBeInTheDocument();
+    expect(screen.getByRole("article", { name: "Mutual Fund SIP" })).toBeInTheDocument();
+    expect(screen.queryByText(/needed .* more than this account held/)).toBeNull();
   });
 });
