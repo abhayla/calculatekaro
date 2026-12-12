@@ -131,10 +131,6 @@
 }
 
 /* Car Buy result view */
-.car-lines { margin: 0; display: grid; gap: 4px; }
-.car-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px solid var(--line2); font-size: 0.92rem; }
-.car-lines dt { color: var(--ink-soft); min-width: 0; }
-.car-lines dd { margin: 0; font-weight: 700; white-space: nowrap; }
 .car-others { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 .car-other { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: var(--bg); border-radius: var(--radius-sm); font-size: 0.92rem; min-width: 0; }
 .car-other.chosen { outline: 2px solid var(--line2); }
@@ -153,3 +149,11 @@
   .car-view table.bd thead th:first-child, .car-view table.bd tbody td:first-child { white-space: normal; min-width: 0; width: 132px; max-width: 132px; padding-left: 8px; padding-right: 8px; font-size: 0.8rem; }
   .car-view .line-svg { min-width: 560px; }
 }
+
+/* Label and amount lines for any calculator's view (salary path, car cost lines) */
+.rv-lines { margin: 0; display: grid; gap: 0; }
+.rv-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line2); font-size: 0.92rem; }
+.rv-lines dt { color: var(--ink-soft); min-width: 0; }
+.rv-lines dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.rv-lines .total dt, .rv-lines .total dd { color: var(--ink); font-weight: 800; }
+.rv-total th, .rv-total td { font-weight: 800; }

@@ -13,8 +13,8 @@
  *
  * The same decision has a different answer
  * per buyer because loan-interest deductibility and the applicable tax rate differ.
- * No React, no I/O — pure functions + typed interfaces (mirrors car-finance.ts /
- * ctc-tax.ts). Planning-grade, not tax advice.
+ * No React, no I/O — pure functions + typed interfaces (mirrors car-finance.ts).
+ * Planning-grade, not tax advice.
  *
  * Tax/return facts are the FY2025-26 figures from docs/calc-3-cash-loan/DESIGN.md
  * (§"v3 — FINAL"), the canonical design SSOT.

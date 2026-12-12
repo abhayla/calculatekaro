@@ -80,3 +80,8 @@ explore what-ifs without ever entering an illegal value.
 Sources: ClearTax (slabs, CTC, HRA, ESI, Sodexo, car perquisite), TaxBuddy/Protean/HDFC Pension
 (80CCD(2) 14% survives new regime), EZTax/Vinod Kothari (car perquisite valuation), TaxGuru
 (professional tax), Tax2Win (LTA, meal, competitor optimizer). Full URLs in session research brief.
+
+## 2026-12-12: replaced by Salary Take-home (owner decision, mock-up v1 screen 3)
+
+Everything above describes the old "Salary & Tax Optimizer" (old vs new regime, lever solver, HR memo). The owner decided on new regime only with a take-home focus and accepted the search cost of dropping "old vs new". That tool and its engine are deleted. The live design is `src/calculators/salary/README.md`.
+

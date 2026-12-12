@@ -13,18 +13,9 @@ export interface CatalogueEntry {
   icon: string;
   category: CalculatorCategory;
   blurb: string;
-  /** Can be ticked into the compare Workspace (it returns a StandardResult). */
+  /** Can be ticked into the compare Workspace. False for a `standalone` tool (manifest flag), which is listed and opened but not compared. */
   comparable: boolean;
 }
-
-/**
- * Tools that are not registry modules yet. Salary is a take-home planner, not an
- * investment, so it is listed but never comparable; it moves into the registry when it is
- * rebuilt as a module (MIGRATION.md step 3) and this list then becomes empty.
- */
-const STANDALONE_TOOLS: CatalogueEntry[] = [
-  { id: "salary", name: "Salary Take-home", icon: "🧾", category: "Tax", blurb: "CTC to in-hand salary and tax.", comparable: false },
-];
 
 export function listCatalogue(): CatalogueEntry[] {
   const modules = listCalculators().map(({ manifest }) => ({
@@ -33,9 +24,9 @@ export function listCatalogue(): CatalogueEntry[] {
     icon: manifest.icon,
     category: manifest.category,
     blurb: manifest.blurb,
-    comparable: true,
+    comparable: manifest.standalone !== true,
   }));
-  return [...modules, ...STANDALONE_TOOLS];
+  return modules;
 }
 
 /** Catalogue grouped in the shared category order; empty categories are dropped. */

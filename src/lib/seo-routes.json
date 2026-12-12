@@ -18,57 +18,6 @@
       "changefreq": "weekly"
     },
     {
-      "view": "salary",
-      "slug": "salary-tax-optimizer",
-      "name": "Salary & Tax Optimizer India",
-      "title": "Salary & CTC Tax Optimizer — Old vs New Regime (India)",
-      "description": "Optimize your CTC for Tax Year 2026-27: compare the old vs new tax regime, size every allowance to its legal cap, and get an HR-ready memo of what to save.",
-      "h1": "Salary & Tax Optimizer",
-      "intro": "Turn your CTC into the most tax-efficient structure for Tax Year 2026-27. The optimizer compares the old and new regimes, sizes each allowance to its legal cap, and produces an HR-ready restructuring memo — so you keep more of what you earn.",
-      "body": [
-        "Most salaried Indians overpay tax simply because their CTC is structured for convenience, not efficiency. The same gross package can carry very different tax bills depending on how it splits between basic pay, allowances and retirement contributions. This tool compares the old and new regimes for Tax Year 2026-27 side by side, then sizes every eligible component to its statutory limit so you keep the most take-home.",
-        "It also flags the traps a plain take-home calculator misses — the ₹12.75 lakh rebate cliff, phantom CTC items like employer EPF and gratuity that never reach your bank account, and the point where extra deductions stop paying off. You walk away with an HR-ready restructuring memo you can hand to payroll, not just a number."
-      ],
-      "ogImage": "https://calculatekaro.in/og-car-calculator.png",
-      "appCategory": "FinanceApplication",
-      "priority": "0.9",
-      "changefreq": "monthly",
-      "highlights": [
-        "Old vs new regime compared side by side for Tax Year 2026-27",
-        "Tax-optimal CTC structure with allowance caps applied automatically",
-        "Full slab-by-slab breakdown of the tax you actually pay",
-        "HR-ready restructuring memo you can hand to payroll"
-      ],
-      "faq": [
-        {
-          "q": "Old vs new tax regime — which is better for Tax Year 2026-27?",
-          "a": "The new regime is the default and, thanks to the ₹60,000 section 87A rebate plus the ₹75,000 standard deduction, a salaried person pays zero tax up to ₹12.75 lakh of income. The old regime only wins when your deductions — HRA, home-loan interest under section 24b, 80C, 80D — together outweigh the new regime's simpler, wider slabs. This optimizer computes both and shows your personal crossover point."
-        },
-        {
-          "q": "How can I save tax under the new regime?",
-          "a": "The new regime removes most exemptions, but the employer NPS contribution under section 80CCD(2) — up to 14% of your basic salary — survives in both regimes and is the main structural lever left. Sizing your basic pay and NPS correctly, together with the ₹75,000 standard deduction, is often the only legal way to cut tax once you are on the new regime."
-        },
-        {
-          "q": "What is the ₹12.75 lakh zero-tax threshold?",
-          "a": "For Tax Year 2026-27 the new regime grants a full section 87A rebate up to ₹12 lakh of taxable income, and salaried taxpayers also get a ₹75,000 standard deduction — so income up to ₹12.75 lakh can attract zero tax. Crossing the threshold by even ₹1 can cost roughly ₹60,000, so restructuring to stay under it is one of the highest-value moves this optimizer surfaces."
-        },
-        {
-          "q": "Which allowances cut tax under the old regime?",
-          "a": "HRA exemption, LTA, meal coupons (₹26,400 a year), section 80C (₹1.5 lakh), 80CCD(1B) NPS (₹50,000), 80D medical insurance and home-loan interest under section 24b (₹2 lakh) all reduce tax — but only in the old regime. The optimizer fills each lever to its statutory cap and lists exactly what to ask payroll to restructure."
-        }
-      ],
-      "related": [
-        {
-          "href": "/car-cost-calculator/",
-          "text": "Car Cost Calculator — the true after-tax cost of owning a car in India"
-        },
-        {
-          "href": "/cash-vs-loan/",
-          "text": "Cash vs Loan calculator — pay cash for a big purchase, or borrow and invest?"
-        }
-      ]
-    },
-    {
       "view": "workspace",
       "slug": "compare-investments",
       "name": "Compare Investments Workspace India",

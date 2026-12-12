@@ -4,13 +4,14 @@ import { catalogueByCategory, listCatalogue } from "./catalogue";
 import { NOT_FOUND_VIEW, SEO_ROUTES, pathForView, viewForPath } from "./seo-routes";
 
 describe("catalogue: the one calculator list", () => {
-  it("lists every registered calculator as comparable, plus Salary as listed-only", () => {
+  it("lists every registered calculator once; a standalone tool (Salary) is listed but not comparable", () => {
     const entries = listCatalogue();
     for (const { manifest } of listCalculators()) {
-      expect(entries.find((e) => e.id === manifest.id)).toMatchObject({ name: manifest.name, comparable: true });
+      expect(entries.find((e) => e.id === manifest.id)).toMatchObject({ name: manifest.name, comparable: manifest.standalone !== true });
     }
     expect(entries.find((e) => e.id === "salary")?.comparable).toBe(false);
-    expect(entries).toHaveLength(listCalculators().length + 1);
+    expect(entries.filter((e) => !e.comparable).map((e) => e.id)).toEqual(["salary"]);
+    expect(entries).toHaveLength(listCalculators().length);
     expect(new Set(entries.map((e) => e.id)).size).toBe(entries.length);
   });
 

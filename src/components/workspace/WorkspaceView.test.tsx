@@ -90,4 +90,27 @@ describe("WorkspaceView", () => {
     expect(within(fd).getByRole("alert")).toHaveTextContent(/at most 20/);
     expect(screen.getByRole("article", { name: "Mutual Fund SIP" })).toBeInTheDocument();
   });
+
+  it("a standalone tool's own page (Salary) is just its form and result; the Workspace picker never offers it", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", "/salary-tax-optimizer/");
+    const { unmount } = render(<WorkspaceView calculatorId="salary" />);
+    expect(screen.getByRole("heading", { level: 1, name: "Salary Take-home Calculator" })).toBeInTheDocument();
+    expect(screen.getByTestId("salary-headline")).toHaveTextContent("In hand: ₹1.18L a month");
+    expect(screen.queryByRole("region", { name: "Shared assumptions" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Add calculator" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Comparison" })).toBeNull();
+    expect(screen.queryByText("Override shared assumptions")).toBeNull();
+    const ctc = screen.getByLabelText("Annual CTC");
+    await user.clear(ctc);
+    await user.type(ctc, "1200000");
+    expect(screen.getByTestId("salary-headline")).toHaveTextContent("In hand: ₹85,396 a month");
+    unmount();
+
+    window.history.replaceState(null, "", "/compare-investments/");
+    render(<WorkspaceView />);
+    const picker = screen.getByRole("region", { name: "Add calculator" });
+    expect(within(picker).getByRole("button", { name: /Fixed Deposit/ })).toBeInTheDocument();
+    expect(within(picker).queryByRole("button", { name: /Salary/ })).toBeNull();
+  });
 });

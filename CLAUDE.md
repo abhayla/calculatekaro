@@ -5,17 +5,19 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Project Overview
 
 **CalculateKaro** (`calculatekaro.in`) — a website of India personal-finance calculators.
-Salary below still has a hand-built page; every other calculator is a registry module (`src/calculators/*`, listed via `src/lib/catalogue.ts`). Unbuilt calculators are never listed:
+Every calculator is a registry module (`src/calculators/*`, listed via `src/lib/catalogue.ts`); there are no hand-built calculator pages. Unbuilt calculators are never listed:
 - **Calc #1 = Car Buy Calculator** (`view: "car"`): a net-after-tax Total-Cost-of-Ownership
   (TCO) comparator showing how the real cost of the *same* car differs by buyer type
   (salaried, self-employed, company, hire/transport, …) × financing mode (loan / cash /
   lease / CTC). Now a registry module (`src/calculators/car/`, own page
   `/car-cost-calculator/`, result `view.tsx`); the engine it replays stays in
   `src/lib/car-finance.ts`.
-- **Calc #2 = Salary & Tax Optimizer** (`view: "salary"`): decomposes a CTC into take-home
-  vs employer-borne, computes tax under old vs new regime, and solves the tax-optimal
-  allocation. Engine `src/lib/ctc-tax.ts`; UI `src/components/CtcCalculator.tsx`; styles
-  `src/styles/ctc.css`; SSOT `docs/calc-2-ctc/VALUE-AND-USE-CASES.md`.
+- **Calc #2 = Salary Take-home** (`view: "salary"`): CTC to in-hand salary under the NEW tax
+  regime only (owner decision; the old regime is not modelled anywhere), with the two levers
+  that still cut tax (employer NPS, car lease). Registry module `src/calculators/salary/`
+  (`standalone`: listed, never compared; own page `/salary-tax-optimizer/`); tax engine
+  `src/lib/income-tax.ts`. Decisions in the folder README; the old optimizer design
+  (`docs/calc-2-ctc/`) is history.
 - **Calc #3 = Cash vs Loan** (`view: "cash-loan"`): asset-agnostic opportunity-cost tool —
   pay cash vs take a loan and invest the freed cash. Now a registry module
   (`src/calculators/cash-loan/`, own page `/cash-vs-loan/`, result `view.tsx`); the engine it
@@ -34,13 +36,13 @@ More calculators (home loan, SIP, …) plug into the same shell.
 
 Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes → engine → report**.
 
-- **Engine (pure, the source of truth)** — `src/lib/car-finance.ts` (calc-1) and `src/lib/ctc-tax.ts` (calc-2). Calc-1's `computeScenario(actor, mode, inputs, years)` returns the net after-tax TCO for one (actor × mode). Actors are declared in `ACTORS`; each carries its OWN `taxBasis` (slab/corp/flat/exempt → `actorTaxRate`), `loanRatePremiumPct` (risk-tier interest → `actorLoanRatePct`), depreciation rule, GST-ITC eligibility, and `commercialReg` flag. Keep these files framework-free and fully unit-tested. `src/lib/breakdown-explain.ts` renders a plain-language per-line audit trail of an engine result.
+- **Engine (pure, the source of truth)** — `src/lib/car-finance.ts` (calc-1), `src/lib/income-tax.ts` (new-regime income tax, used by calc-2) and `src/calculators/salary/take-home.ts` (calc-2). Calc-1's `computeScenario(actor, mode, inputs, years)` returns the net after-tax TCO for one (actor × mode). Actors are declared in `ACTORS`; each carries its OWN `taxBasis` (slab/corp/flat/exempt → `actorTaxRate`), `loanRatePremiumPct` (risk-tier interest → `actorLoanRatePct`), depreciation rule, GST-ITC eligibility, and `commercialReg` flag. Keep these files framework-free and fully unit-tested. `src/lib/breakdown-explain.ts` renders a plain-language per-line audit trail of an engine result.
 - **Derivation** — `src/lib/derive.ts`: `deriveGstPct` (56th-GST-Council 2025 regime: EV 5%, small 18%, else 40%) — GST is **always derived**, never typed. Road tax is a typed % (Advanced input of the car module).
 - **Car input model** — `src/calculators/car/index.ts`: the car is entered as **generic specs** (fuel + engine-size band + length band selects) — state-agnostic, no Brand→Model→Variant catalogue. `carTaxBands(inputs)` bridges the specs to the engine's GST band and employer-car perquisite; `carEngineInputs` builds the engine `Inputs`.
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
-- **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid ↔ `"salary"`, plus one page per registry module) with NO router lib — just a `view` state matching the catalogue id (`src/lib/catalogue.ts`; any registered calculator without a hand-built page opens as its own Workspace page). The one hand-built page owns its state: `CtcCalculator.tsx` (calc-2). Shell components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`. Car report components reused by `src/calculators/car/view.tsx`: `RankList`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/catalogue.ts` is the one list behind nav + home; it reads the plug-and-play registry (`src/calculators/*`), so add a calculator = add a folder (`index.ts` + `seo.json` for its page). See `docs/plug-and-play/CONTRACT.md`.
+- **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid, the compare Workspace, plus one page per registry module) with NO router lib — just a `view` state matching the catalogue id (`src/lib/catalogue.ts`; every registered calculator opens as its own Workspace page; a `standalone` one such as Salary shows only its form and result). Shell components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`. Car report components reused by `src/calculators/car/view.tsx`: `RankList`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/catalogue.ts` is the one list behind nav + home; it reads the plug-and-play registry (`src/calculators/*`), so add a calculator = add a folder (`index.ts` + `seo.json` for its page). See `docs/plug-and-play/CONTRACT.md`.
 - **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
-- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay from the old car page: shell and the car report tables the car module's view reuses; intentional cascade winner; rules for the deleted car form are orphaned and due for removal) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
+- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay from the old car page: shell and the car report tables the car module's view reuses; intentional cascade winner; rules for the deleted car form are orphaned and due for removal). Imported via `src/index.css`.
 
 Domain terms → code: **actor** = legal/tax buyer type (`ActorConfig`); **mode** = acquisition method (`Mode`); **scenario** = one actor×mode pair, keyed `"<actorId>:<mode>"`; **net** = the headline after-tax cost (lower = cheaper). Design SSOT + sourced tax rules: `docs/calc-1-car/VALUE-AND-USE-CASES.md` and `docs/calc-1-car/DESIGN-DECISIONS-round2.md`.
 
