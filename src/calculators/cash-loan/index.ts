@@ -11,7 +11,7 @@ import {
 } from "../../lib/cash-vs-loan";
 
 export const cashLoanSchema: InputSchema = [
-  { key: "path", label: "Path to model", type: "select", default: "loan", options: [{ value: "cash", label: "Pay cash, invest the EMI as a SIP" }, { value: "loan", label: "Take the loan, keep the cash invested" }], help: "Add this card twice to see both paths side by side." },
+  { key: "path", label: "Path to model", type: "select", default: "loan", options: [{ value: "cash", label: "Pay cash, invest the EMI as a SIP" }, { value: "loan", label: "Take the loan, keep the cash invested" }], help: "The result below always compares both paths. Add this card twice to chart them together or to compare two buyers." },
   { key: "loanAmount", label: "Price of what you are buying", type: "amount", unit: "INR", default: 2_500_000, min: 0, max: 1_000_000_000, help: "The money in question: paid in cash, or borrowed while the cash stays invested. The loan runs for the horizon under Shared assumptions." },
   { key: "loanRatePct", label: "Loan interest rate", type: "percent", unit: "% p.a.", default: 9, min: 0, max: 100 },
   { key: "expectedReturnPct", label: "Expected return on invested money", type: "percent", unit: "% p.a.", default: 10, min: 0, max: 100, help: "Nominal annual rate compounded monthly, as in the original Cash vs Loan tool." },
@@ -22,7 +22,7 @@ export const cashLoanSchema: InputSchema = [
 const MONTHS_PER_YEAR = 12;
 
 /** Whole loan/investment years the workspace horizon covers (the original tool floors to ≥ 1). */
-function tenureYearsOf(globals: GlobalAssumptions): number {
+export function tenureYearsOf(globals: GlobalAssumptions): number {
   return Math.max(1, Math.round(globals.horizonMonths / MONTHS_PER_YEAR));
 }
 
@@ -67,6 +67,10 @@ function planPath(inputs: InputValues, globals: GlobalAssumptions): PathPlan {
       contributed += deposit;
       cashflows.push(cashflowAt(globals, m, -deposit, isCashPath ? "SIP of the EMI amount" : m === 0 ? "Cash kept invested" : "Interest tax-shield refund reinvested"));
     }
+    // The other leg of the same outlay: it buys the asset or services the loan, so it adds no investment value,
+    // but both paths must show the same money going out or the comparison table favours the loan.
+    if (isCashPath && m === 0 && loanAmount > 0) cashflows.push(cashflowAt(globals, 0, -loanAmount, "Paid in cash for the purchase"));
+    if (!isCashPath && m >= 1 && m <= months && emiAmount > 0) cashflows.push(cashflowAt(globals, m, -emiAmount, "EMI paid to the bank"));
     timeline.push(timelinePoint(globals, m, value));
   }
   const tax = gainTax(value - contributed, inputs.assetClass as AssetClass, actor.incomeRatePct);
@@ -88,6 +92,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
     breakdown: [
       { key: "emi", label: "Monthly EMI of the loan", value: plan.emiAmount, format: "inr" },
       { key: "contributed", label: "Money invested", value: plan.contributed, format: "inr" },
+      { key: "otherLeg", label: inputs.path === "cash" ? "Paid in cash for the purchase" : "EMIs paid to the bank", value: inputs.path === "cash" ? (inputs.loanAmount as number) : plan.emiAmount * tenureYearsOf(globals) * MONTHS_PER_YEAR, format: "inr", note: "Counted as money out so both paths spend the same; the thing you bought is the same on both paths and is left out." },
       { key: "corpusGross", label: "Corpus before gain tax", value: plan.gross, format: "inr" },
       { key: "gainTax", label: "Gain tax (tax impact)", value: plan.tax, format: "inr" },
       { key: "corpusNet", label: "Corpus after gain tax", value: plan.gross - plan.tax, format: "inr" },
@@ -97,7 +102,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "cash-loan", name: "Cash vs Loan", category: "Loans", version: "1.0.0", icon: "💸", blurb: "Pay cash, or borrow and invest the cash?" },
+  manifest: { id: "cash-loan", name: "Cash vs Loan", category: "Loans", version: "1.1.0", icon: "💸", blurb: "Pay cash, or borrow and invest the cash?" },
   schema: cashLoanSchema,
   compute,
 });

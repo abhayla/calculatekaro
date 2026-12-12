@@ -6,7 +6,7 @@ Pay cash, or take a loan and keep the cash invested? Screen approved by the owne
 
 **Formula:** replays `src/lib/cash-vs-loan.ts` month by month. Cash path: the EMI amount goes into a SIP every month. Loan path: the full amount stays invested from day one, and for a buyer who can deduct loan interest the yearly tax refund is reinvested. Return is a nominal yearly rate compounded monthly. EMI = `P·i·(1+i)^n / ((1+i)^n − 1)`.
 
-**StandardResult:** one card = one path; the corpus is cashed out at the horizon (`exit`). Core is pre-tax; `afterTax` takes the gain tax (equity 12.5% above ₹1,25,000; debt and FD at the buyer's income rate).
+**StandardResult:** one card = one path; the corpus is cashed out at the horizon (`exit`). Both paths show the same money going out: the cash card also records the purchase price at the start and the loan card the EMIs, so `totalInvested` is equal (v1.1.0). The thing bought is identical on both paths and is left out, so the gain of either card on its own is negative by about that price; only the difference between the two cards means something. Core is pre-tax; `afterTax` takes the gain tax (equity 12.5% above ₹1,25,000; debt and FD at the buyer's income rate).
 
 **Result view (`view.tsx`):** always shows both paths for the chosen buyer, after tax: who wins and by how much, both corpuses, the break-even return and the reasons. Add the card twice to chart both paths or to compare two buyers.
 

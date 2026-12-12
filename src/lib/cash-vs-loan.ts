@@ -11,7 +11,7 @@
  *  - LOAN path:  take the ₹L loan (pay EMI), keep the ₹L invested as a lump; a
  *                deductible actor additionally reinvests its yearly interest tax-shield.
  *
- * Compared for TWO buyers side by side — the same decision has a different answer
+ * The same decision has a different answer
  * per buyer because loan-interest deductibility and the applicable tax rate differ.
  * No React, no I/O — pure functions + typed interfaces (mirrors car-finance.ts /
  * ctc-tax.ts). Planning-grade, not tax advice.
