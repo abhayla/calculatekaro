@@ -30,8 +30,9 @@ car's own page opens on 6 years, not the usual 10. Tax slab = the shared slab.
 
 ## Result view (`view.tsx`)
 
-Headline net cost and cost a month, the lines that add up to it (`costLines`, tested to
-reconcile for all 22 buyer and mode pairs), then "Same car, other buyer types": the chosen pair
+Headline net cost and cost a month, the lines that add up to it (`costLines` in `cost-lines.ts`,
+tested to reconcile for all 22 buyer and mode pairs; the 1% TCS is paid and credited back, so it
+is netted out, and "Tax saved" is net of tax on a sale above written-down value), then "Same car, other buyer types": the chosen pair
 plus the ticked ones (default six), with the existing ranking, year-by-year chart, breakdown
 table and depreciation schedule. The ticks are view state only; they are not part of the
 shareable link.

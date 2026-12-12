@@ -82,7 +82,6 @@ export function CumulativeChart({ rows, inputs, horizon }: CumulativeChartProps)
 
   return (
     <svg
-      id="line"
       className="line-svg"
       width="100%"
       height="250"

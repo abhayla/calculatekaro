@@ -40,7 +40,7 @@ Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
 - **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid ↔ `"salary"`, plus one page per registry module) with NO router lib — just a `view` state matching the catalogue id (`src/lib/catalogue.ts`; any registered calculator without a hand-built page opens as its own Workspace page). The one hand-built page owns its state: `CtcCalculator.tsx` (calc-2). Shell components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`. Car report components reused by `src/calculators/car/view.tsx`: `RankList`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/catalogue.ts` is the one list behind nav + home; it reads the plug-and-play registry (`src/calculators/*`), so add a calculator = add a folder (`index.ts` + `seo.json` for its page). See `docs/plug-and-play/CONTRACT.md`.
 - **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
-- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (calc-1 overlay: shell, top layout, collapsible sections; intentional cascade winner) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
+- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay from the old car page: shell and the car report tables the car module's view reuses; intentional cascade winner; rules for the deleted car form are orphaned and due for removal) + `src/styles/ctc.css` (calc-2). Imported via `src/index.css`.
 
 Domain terms → code: **actor** = legal/tax buyer type (`ActorConfig`); **mode** = acquisition method (`Mode`); **scenario** = one actor×mode pair, keyed `"<actorId>:<mode>"`; **net** = the headline after-tax cost (lower = cheaper). Design SSOT + sourced tax rules: `docs/calc-1-car/VALUE-AND-USE-CASES.md` and `docs/calc-1-car/DESIGN-DECISIONS-round2.md`.
 
@@ -61,10 +61,10 @@ npx vitest run src/lib/derive.test.ts   # a single file (preferred for speed)
 npm run test:watch                # watch mode
 ```
 
-- Engine/domain rules live in `src/lib/*.test.ts`; UI behaviour in `src/App.test.tsx`.
+- Engine/domain rules live in `src/lib/*.test.ts`; UI behaviour in `src/App.test.tsx` and each module's `view.test.tsx`.
 - Bug-fixing is test-first: write a failing test that reproduces it, then fix.
 - `App.test.tsx` and `src/calculators/car/view.test.tsx` reach into the car view via
-  testids/classes (`car-headline`, `car-others`, `#ranks .rankrow`, `CHEAPEST`, checkbox
+  testids/classes (`car-headline`, `car-others`, `.ranks .rankrow`, `CHEAPEST`, checkbox
   aria-labels) — preserve these hooks when refactoring the UI.
 
 ## Environment Setup

@@ -27,6 +27,11 @@ describe("car module parity with the original engine (src/lib/car-finance.ts)", 
     expect(r.warnings.join(" ")).toMatch(/cannot use the chosen mode/);
   });
 
+  it("warns when the car is kept longer than 15 years (maintenance growth makes totals unreliable)", () => {
+    expect(car.compute({}, globalsFor(15, 30)).warnings.join(" ")).not.toMatch(/not reliable/);
+    expect(car.compute({}, globalsFor(16, 30)).warnings.join(" ")).toMatch(/beyond 15 years are not reliable/);
+  });
+
   it("business buyers get a tax benefit a salaried buyer does not (default path plausibility)", () => {
     const sal = car.compute({ actor: "sal", mode: "loan" }, globalsFor(6, 30));
     const co = car.compute({ actor: "co", mode: "loan" }, globalsFor(6, 30));

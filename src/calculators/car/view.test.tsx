@@ -2,7 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { getCalculatorView } from "../core/views";
 import car, { carEngineInputs, carTaxBands } from "./index";
-import { costLines } from "./view";
+import { carTaxSaved, costLines, netCostPerMonth } from "./cost-lines";
 import { ACTORS, DEFAULT_INPUTS, computeScenario } from "../../lib/car-finance";
 import { ALL_SCENARIO_KEYS, DEFAULT_ON } from "../../lib/scenario-model";
 import { inr, inrShort } from "../../lib/format";
@@ -34,15 +34,48 @@ describe("car buy result view", () => {
     expect(engine.net).toBeLessThan(4_000_000);
   });
 
-  it("the cost lines add up to the net cost for every buyer type and mode", () => {
-    const inp = carEngineInputs({}, pageGlobals());
-    for (const actor of ACTORS) {
-      for (const m of actor.modes) {
-        const r = computeScenario(actor, m.key, inp, 6);
-        const total = costLines(r, actor.special === "ctc").reduce((sum, line) => sum + line.value, 0);
-        expect(total, `${actor.id}:${m.key}`).toBeCloseTo(r.net, 4);
+  it("the cost lines add up to the net cost for every buyer type and mode, across cars, loans and hold periods", () => {
+    const variants: InputValues[] = [{}, { price: 800_000, loan: 0, engineBand: "upto1200", lengthBand: "upto4m" }, { price: 5_000_000, loan: 6_000_000, engineBand: "above1600", firstYearFullDep: true }];
+    for (const years of [1, 3, 6, 10]) {
+      const g = { ...pageGlobals(), horizonMonths: years * 12 };
+      for (const variant of variants) {
+        const inp = carEngineInputs(variant, g);
+        for (const actor of ACTORS) {
+          for (const m of actor.modes) {
+            const r = computeScenario(actor, m.key, inp, years);
+            const total = costLines(r, actor.special === "ctc").reduce((sum, line) => sum + line.value, 0);
+            expect(total, `${actor.id}:${m.key}:${years}`).toBeCloseTo(r.net, 4);
+          }
+        }
       }
     }
+  });
+
+  it("the view's headline and the card's own figures agree for a non-default buyer, a fallback mode and a different horizon", () => {
+    const g = { ...pageGlobals(), horizonMonths: 48, taxSlabPct: 20 };
+    for (const inputs of [{ actor: "hire", mode: "cash" }, { actor: "dealer", mode: "loan" }, { actor: "ctc", mode: "ctc", engineBand: "above1600" }] as InputValues[]) {
+      const result = car.compute(inputs, g);
+      const net = result.breakdown.find((b) => b.key === "netAfterTaxCost")!.value as number;
+      const { unmount } = renderView(inputs, g);
+      expect(screen.getByTestId("car-headline").textContent).toBe(`Net cost over 4 years: ${inrShort(net)} (${inr(netCostPerMonth(net, 4))} a month)`);
+      unmount();
+    }
+  });
+
+  it("the card's tax saved is the same figure the view shows, net of tax on sale and without the TCS wash", () => {
+    const g = pageGlobals();
+    const hire = ACTORS.find((a) => a.id === "hire")!;
+    const r = computeScenario(hire, "loan", carEngineInputs({}, g), 6);
+    expect(r.clawback).toBeGreaterThan(0);
+    expect(car.compute({ actor: "hire", mode: "loan" }, g).breakdown.find((b) => b.key === "taxSaved")!.value).toBeCloseTo(carTaxSaved(r), 6);
+    // A salaried personal buyer has no tax benefit: no "Tax saved" line at all.
+    const sal = computeScenario(salaried, "loan", carEngineInputs({}, g), 6);
+    expect(costLines(sal, false).map((l) => l.label)).not.toContain("Tax saved");
+  });
+
+  it("employer car on the default path: perquisite tax only, 5,000 a month at the 30% slab for 6 years", () => {
+    renderView({ actor: "ctc", mode: "ctc" });
+    expect(screen.getByTestId("car-headline").textContent).toBe("Net cost over 6 years: ₹1.08L (₹1,500 a month)");
   });
 
   it("lists the same car for other buyer types, cheapest first, with the employer car cheapest by default", () => {
@@ -53,23 +86,24 @@ describe("car buy result view", () => {
     expect(rows[0].textContent).toMatch(/Salaried · Employer-provided/);
     expect(rows[0].textContent).toMatch(/★/);
     expect(rows.filter((r) => /this card/.test(r.textContent ?? ""))).toHaveLength(1);
-    const ranked = container.querySelectorAll("#ranks .rankrow");
+    const ranked = container.querySelectorAll(".ranks .rankrow");
     expect(ranked).toHaveLength(DEFAULT_ON.length + 1);
     expect(within(ranked[0] as HTMLElement).getByText("CHEAPEST")).toBeTruthy();
   });
 
   it("ticking a buyer type adds it to the list, ranking and breakdown; the chosen one cannot be removed", () => {
     const { container } = renderView();
-    const chosen = screen.getByLabelText("Salaried — personal · Loan") as HTMLInputElement;
+    const chosen = screen.getByLabelText("Car Buy: Salaried — personal · Loan (this card, always shown)") as HTMLInputElement;
     expect(chosen.checked).toBe(true);
     expect(chosen.disabled).toBe(true);
     expect(screen.getAllByRole("checkbox")).toHaveLength(ALL_SCENARIO_KEYS.length);
-    const llp = screen.getByLabelText("Partnership / LLP · Loan") as HTMLInputElement;
+    expect(ALL_SCENARIO_KEYS).toHaveLength(22);
+    const llp = screen.getByLabelText("Car Buy: Partnership / LLP · Loan") as HTMLInputElement;
     expect(llp.checked).toBe(false);
     fireEvent.click(llp);
-    expect(container.querySelectorAll("#ranks .rankrow")).toHaveLength(DEFAULT_ON.length + 2);
-    fireEvent.click(screen.getByLabelText("Company (Pvt Ltd) · Lease"));
-    expect(container.querySelectorAll("#ranks .rankrow")).toHaveLength(DEFAULT_ON.length + 1);
+    expect(container.querySelectorAll(".ranks .rankrow")).toHaveLength(DEFAULT_ON.length + 2);
+    fireEvent.click(screen.getByLabelText("Car Buy: Company (Pvt Ltd) · Lease"));
+    expect(container.querySelectorAll(".ranks .rankrow")).toHaveLength(DEFAULT_ON.length + 1);
   });
 
   it("derives GST from fuel, engine size and length: 40% by default, 18% for a small car", () => {

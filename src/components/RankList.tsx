@@ -28,7 +28,7 @@ export function RankList({ rows, years }: RankListProps) {
 
   return (
     <>
-      <div id="ranks">
+      <div className="ranks">
         {rows.map((s, i) => {
           const w = Math.max(6, ((s.result.net - lo) / span) * 100);
           return (

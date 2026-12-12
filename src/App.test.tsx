@@ -46,7 +46,7 @@ describe("App: Car Buy page served from the registry module", () => {
 
   it("ranks the employer car as the cheapest of the default comparison", () => {
     const { container } = render(<App />);
-    const rows = container.querySelectorAll("#ranks .rankrow");
+    const rows = container.querySelectorAll(".ranks .rankrow");
     expect(within(rows[0] as HTMLElement).getByText("CHEAPEST")).toBeInTheDocument();
     expect(within(rows[0] as HTMLElement).getByText(/Salaried · Employer-provided/i)).toBeInTheDocument();
   });

@@ -9,7 +9,7 @@ per-calculator page: `dist/index.html` (home hub) plus `dist/car-cost-calculator
 `<title>`, meta description, canonical, OG tags, JSON-LD and a static `<h1>`/intro. No nginx
 change is needed: the existing SPA fallback `try_files $uri $uri/ /index.html` serves
 `dist/<slug>/index.html` directly for each route (the SPA then hydrates to the matching view via
-`location.pathname`). Routes are defined once in `src/lib/seo-routes.json` (the SSOT), which also
+`location.pathname`). Routes are defined in `src/lib/seo-routes.json` (home, salary, workspace) and each calculator folder's `seo.json` (together the SSOT), which also
 regenerates `dist/sitemap.xml`.
 
 ## Build & run locally

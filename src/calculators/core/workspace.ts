@@ -279,6 +279,14 @@ function isLinkMap(x: unknown): boolean {
   );
 }
 
+/** A saved link can carry inputs a calculator has since retired; they are dropped so the link still opens (missing ones take their defaults). Unknown calculators are left for runWorkspace to report. */
+function currentInputs(calculatorId: string, inputs: InputValues): InputValues {
+  const calc = getCalculator(calculatorId);
+  if (!calc) return inputs;
+  const known = new Set(calc.schema.map((f) => f.key));
+  return Object.fromEntries(Object.entries(inputs).filter(([key]) => known.has(key)));
+}
+
 /** Parses a shared workspace string. Returns null on anything malformed (never throws). */
 export function parseWorkspace(text: string): WorkspaceState | null {
   try {
@@ -313,7 +321,7 @@ export function parseWorkspace(text: string): WorkspaceState | null {
         instanceId: raw.instanceId,
         calculatorId: raw.calculatorId,
         name: raw.name,
-        inputs: raw.inputs as InputValues,
+        inputs: currentInputs(raw.calculatorId, raw.inputs as InputValues),
         overrides: raw.overrides as Partial<OverridableAssumptions>,
         ...(raw.links === undefined ? {} : { links: raw.links as Record<string, InputLink> }),
       });

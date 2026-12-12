@@ -85,6 +85,17 @@ describe("workspace", () => {
     expect(fd.instances.map((i) => i.calculatorId)).toEqual(["fd"]);
   });
 
+  it("a saved link that carries inputs a calculator has since retired still opens (car v1 had gstPct and perqMonthly)", () => {
+    const ws = addInstance(base(), "car");
+    const v1 = { ...ws, instances: [{ ...ws.instances[0], inputs: { ...ws.instances[0].inputs, gstPct: 40, perqMonthly: 5000, price: 1_200_000 } }] };
+    const parsed = parseWorkspace(serializeWorkspace(v1))!;
+    expect(parsed.instances[0].inputs).not.toHaveProperty("gstPct");
+    expect(parsed.instances[0].inputs.price).toBe(1_200_000);
+    const [run] = runWorkspace(parsed);
+    expect(run.errors).toEqual([]);
+    expect(run.result).toBeDefined();
+  });
+
   it("aligns different calculators on one start date and horizon", () => {
     const runs = runWorkspace(addInstance(addInstance(base(), "fd"), "sip"));
     for (const r of runs) {

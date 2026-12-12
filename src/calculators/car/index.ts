@@ -14,10 +14,13 @@ import {
   type Mode,
   type ScenarioResult,
 } from "../../lib/car-finance";
+import { carTaxSaved } from "./cost-lines";
 import { FUELS, carPerquisiteMonthly, deriveGstPct, type Fuel } from "../../lib/derive";
 
 const MONTHS_PER_YEAR = 12;
 const D = DEFAULT_INPUTS;
+/** Past this hold the engine's 25%-a-year maintenance growth dominates the result; the card warns. */
+const LONG_HOLD_YEARS = 15;
 
 const FUEL_LABELS: Record<Fuel, string> = { petrol: "Petrol", diesel: "Diesel", cng: "CNG", hybrid: "Hybrid" };
 
@@ -109,7 +112,9 @@ function planCar(inputs: InputValues, globals: GlobalAssumptions): CarPlan {
   const scenario = computeScenario(actor, mode, inp, years);
   const warnings: string[] = [];
   if (fellBack) warnings.push(`"${actor.name}" cannot use the chosen mode; modelled as ${mode}.`);
-  if (years * MONTHS_PER_YEAR !== horizon) warnings.push(`Workspace horizon (${horizon} months) is not whole years; modelled over ${years} years like the original tool.`);
+  if (years * MONTHS_PER_YEAR !== horizon) warnings.push(`Workspace horizon (${horizon} months) is not whole years; modelled over ${years} whole years.`);
+
+  if (years > LONG_HOLD_YEARS) warnings.push(`Maintenance is assumed to rise 25% a year, so totals beyond ${LONG_HOLD_YEARS} years are not reliable.`);
 
   const months = years * MONTHS_PER_YEAR;
   const at = (m: number) => Math.min(m, horizon);
@@ -168,7 +173,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
       { key: "interest", label: "Loan interest paid", value: s.interest, format: "inr" },
       { key: "opex", label: "Running costs", value: s.opex, format: "inr" },
       { key: "resale", label: "Resale value", value: s.resale, format: "inr" },
-      { key: "taxSaved", label: "Tax saved (tax impact)", value: s.depSaved + s.intSaved + s.opexSaved + s.itc + s.itcOpex, format: "inr" },
+      { key: "taxSaved", label: "Tax saved (tax impact)", value: carTaxSaved(s), format: "inr", note: "Net of tax on a sale above written-down value." },
     ],
   });
 }

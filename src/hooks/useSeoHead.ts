@@ -14,7 +14,7 @@ const NOT_FOUND_TITLE = "Page not found | CalculateKaro";
  * in-app navigation (SPA, no full reload) still presents the correct per-page
  * metadata to anything that reads the live DOM (crawlers that execute JS, link
  * unfurlers, share sheets). The build-time prerender writes the SAME values
- * into the static HTML for no-JS crawlers — both derive from `seo-routes.json`.
+ * into the static HTML for no-JS crawlers — both derive from `seo-routes.json` plus each calculator folder's `seo.json`.
  */
 export function useSeoHead(view: string): void {
   useEffect(() => {
