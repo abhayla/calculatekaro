@@ -6,7 +6,7 @@
 
 **Pre-tax core, tax layer:** `cashflows`/`summary` are pre-tax; the `afterTax` layer applies the exit tax below.
 
-**Exit tax:** equity — 12.5% LTCG above ₹1,25,000 (FY 2025-26); debt — gain at the workspace slab. Redemption is modelled as a single exit at the horizon (no staggered harvesting).
+**Exit tax:** equity — 12.5% LTCG above ₹1,25,000 (unchanged for Tax Year 2026-27); debt — gain at the workspace slab. Redemption is modelled as a single exit at the horizon (no staggered harvesting).
 
 **Assumptions:** constant return (no volatility), no expense-ratio drag beyond the entered return, no exit load. Liquidity 3 days; risk high (equity) / low (debt).
 

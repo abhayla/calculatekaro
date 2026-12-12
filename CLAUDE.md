@@ -30,7 +30,7 @@ More calculators (home loan, SIP, …) plug into the same shell.
 | **Platform** | Static SPA — Vite + React 19 + TypeScript + Tailwind v4 |
 | **Tests** | Vitest + Testing Library (jsdom) |
 | **Deploy** | Static `dist/` → Docker + nginx → Hostinger VPS, behind Cloudflare (see `DEPLOY.md`) |
-| **Locale** | India, FY 2025-26; ₹ Indian digit grouping (`src/lib/format.ts`) |
+| **Locale** | India, Tax Year 2026-27 (`src/lib/tax-year.ts`); ₹ Indian digit grouping (`src/lib/format.ts`) |
 
 ## Architecture
 
@@ -42,7 +42,7 @@ Pure client-side SPA; no backend. Calc-1 data flow: **car specs → derive taxes
 - **Selection model** — `src/lib/scenario-model.ts`: turns the input set + checked scenario keys into ordered, colour-assigned, computed rows.
 - **Shell + UI** — `src/App.tsx` is a thin view router (`"home"` grid, the compare Workspace, plus one page per registry module) with NO router lib — just a `view` state matching the catalogue id (`src/lib/catalogue.ts`; every registered calculator opens as its own Workspace page; a `standalone` one such as Salary shows only its form and result). Shell components: `Nav` (logo + "Calculators ▾" mega-dropdown), `HomeGrid`. Car report components reused by `src/calculators/car/view.tsx`: `RankList`, `CumulativeChart`, `BreakdownTable`, `DepreciationSchedule`. `src/lib/catalogue.ts` is the one list behind nav + home; it reads the plug-and-play registry (`src/calculators/*`), so add a calculator = add a folder (`index.ts` + `seo.json` for its page). See `docs/plug-and-play/CONTRACT.md`.
 - **Analytics** — GA4 (`G-59ZSS91CLL`) is wired **directly in `index.html`** (not a React lib): gtag + Consent Mode v2 (`analytics_storage` granted by default so GA4 collects; ad storage denied) + a blanket capture-phase `ui_click` listener that tracks every button/link/`[role=button]` by its visible label. To tag an element, add `data-track` / `data-section` attributes — no JS change needed.
-- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay from the old car page: shell and the car report tables the car module's view reuses; intentional cascade winner; rules for the deleted car form are orphaned and due for removal). Imported via `src/index.css`.
+- **Styles** — `src/styles/dashboard.css` (base "Combo B" light dashboard) + `src/styles/round2.css` (overlay from the old car page: shell and the car report tables the car module's view reuses; intentional cascade winner). Imported via `src/index.css`.
 
 Domain terms → code: **actor** = legal/tax buyer type (`ActorConfig`); **mode** = acquisition method (`Mode`); **scenario** = one actor×mode pair, keyed `"<actorId>:<mode>"`; **net** = the headline after-tax cost (lower = cheaper). Design SSOT + sourced tax rules: `docs/calc-1-car/VALUE-AND-USE-CASES.md` and `docs/calc-1-car/DESIGN-DECISIONS-round2.md`.
 

@@ -1,5 +1,5 @@
 /**
- * Cash-vs-Loan engine — v3 FINAL (opportunity-cost, India FY2025-26).
+ * Cash-vs-Loan engine — v3 FINAL (opportunity-cost, India, Tax Year 2026-27).
  *
  * The decision: "I need ₹L for a purchase. Pay cash (use my ₹L), or take a ₹L
  * loan and keep my ₹L invested?" Purpose-agnostic — only the LOAN AMOUNT matters,
@@ -16,7 +16,7 @@
  * No React, no I/O — pure functions + typed interfaces (mirrors car-finance.ts).
  * Planning-grade, not tax advice.
  *
- * Tax/return facts are the FY2025-26 figures from docs/calc-3-cash-loan/DESIGN.md
+ * Tax/return facts are the Tax Year 2026-27 figures (unchanged from FY 2025-26) from docs/calc-3-cash-loan/DESIGN.md
  * (§"v3 — FINAL"), the canonical design SSOT.
  */
 
@@ -39,7 +39,7 @@ export interface Inputs {
   slabPct: number;
 }
 
-/** Per-class default expected annual return (%), FY2025-26 planning figures. */
+/** Per-class default expected annual return (%), planning figures. */
 export const RETURN_DEFAULT: Record<AssetClass, number> = { equity: 12, debt: 7, fd: 6.5 };
 
 /** Equity LTCG headline rate (%) and the annual exemption (₹) applied once at exit. */

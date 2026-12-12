@@ -1,5 +1,5 @@
 /**
- * Car ownership Total-Cost-of-Ownership engine (India, FY2025-26).
+ * Car ownership Total-Cost-of-Ownership engine (India, Tax Year 2026-27; rates unchanged from FY 2025-26).
  *
  * Computes the NET AFTER-TAX cost of owning AND running a car over a holding
  * horizon, per ACTOR (legal/tax status) × MODE (loan / cash / lease / …). The
