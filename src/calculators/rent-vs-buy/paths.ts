@@ -110,11 +110,23 @@ export function simulate(p: RentBuyParams, months: number): RentBuyResult {
   };
 }
 
-/** First whole year of stay from which buying leaves more cash than renting; undefined if never within the search. */
-export function buyingAheadFromYear(p: RentBuyParams): number | undefined {
+export interface BuyingLead {
+  /** First whole year of stay at which buying leaves more cash than renting; undefined if never within the search. */
+  fromYear?: number;
+  /** Last year of that first unbroken run. Equal to BREAK_EVEN_SEARCH_YEARS when buying is still ahead at the end of the search. */
+  toYear?: number;
+}
+
+/** The first unbroken run of years in which buying is ahead. The lead can flip back once the EMI ends, so both ends are reported. */
+export function buyingLeadWindow(p: RentBuyParams): BuyingLead {
+  let fromYear: number | undefined;
+  let toYear: number | undefined;
   for (let year = 1; year <= BREAK_EVEN_SEARCH_YEARS; year++) {
     const r = simulate(p, year * MONTHS_PER_YEAR);
-    if (r.buyExit >= r.rentExit) return year;
+    const ahead = r.buyExit > r.rentExit;
+    if (ahead && fromYear === undefined) fromYear = year;
+    if (ahead && fromYear !== undefined) toYear = year;
+    if (!ahead && fromYear !== undefined) break;
   }
-  return undefined;
+  return { fromYear, toYear };
 }

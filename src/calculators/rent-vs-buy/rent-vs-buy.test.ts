@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import rentVsBuy from "./index";
 import { emiFor } from "../core/loan-math";
-import { buyingAheadFromYear, simulate, type RentBuyParams } from "./paths";
+import { buyingLeadWindow, simulate, type RentBuyParams } from "./paths";
 import type { GlobalAssumptions } from "../core/types";
 
 const G10: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 120, inflationPct: 6, taxSlabPct: 30 };
@@ -60,18 +60,33 @@ describe("rent vs buy paths", () => {
     expect(run.outflow[120]).toBeCloseTo(55_000 * Math.pow(1.07, 9), 4);
   });
 
-  it("break-even year is the first whole year buying leaves more cash", () => {
+  it("lead window starts at the first whole year buying leaves more cash", () => {
     const p = { ...DEFAULTS, monthlyRent: 45_000, investReturnPct: 8 };
-    const year = buyingAheadFromYear(p)!;
+    const year = buyingLeadWindow(p).fromYear!;
     expect(year).toBeGreaterThan(1);
     const at = simulate(p, year * 12);
     const before = simulate(p, (year - 1) * 12);
-    expect(at.buyExit).toBeGreaterThanOrEqual(at.rentExit);
-    expect(before.buyExit).toBeLessThan(before.rentExit);
+    expect(at.buyExit).toBeGreaterThan(at.rentExit);
+    expect(before.buyExit).toBeLessThanOrEqual(before.rentExit);
+  });
+
+  it("reports both ends when the lead flips back to renting after the loan is repaid", () => {
+    const p = { ...DEFAULTS, homeGrowthPct: 3, monthlyRent: 60_000, rentGrowthPct: 0, investReturnPct: 10 };
+    const { fromYear, toYear } = buyingLeadWindow(p);
+    expect([fromYear, toYear]).toEqual([5, 17]);
+    const after = simulate(p, 18 * 12);
+    expect(after.buyExit).toBeLessThanOrEqual(after.rentExit);
+  });
+
+  it("a loan shorter than the stay: interest = EMI × n − principal, then the buyer invests rent − upkeep", () => {
+    const run = simulate({ ...DEFAULTS, loanTenureMonths: 60 }, 120);
+    expect(run.loanBalance).toBe(0);
+    expect(run.interestPaid).toBeCloseTo(run.emi * 60 - 6_400_000, 2);
+    expect(run.buySideInvested).toBeGreaterThan(0);
   });
 
   it("stays finite at the edges: no loan, zero price, zero horizon, loan shorter than the stay", () => {
-    for (const p of [{ ...DEFAULTS, downPaymentPct: 100 }, { ...DEFAULTS, homePrice: 0 }, { ...DEFAULTS, loanTenureMonths: 12 }]) {
+    for (const p of [{ ...DEFAULTS, downPaymentPct: 100 }, { ...DEFAULTS, homePrice: 0 }, { ...DEFAULTS, loanTenureMonths: 12 }, { ...DEFAULTS, homeGrowthPct: -20 }]) {
       for (const months of [0, 1, 360]) {
         const run = simulate(p, months);
         expect(Number.isFinite(run.buyExit) && Number.isFinite(run.rentExit)).toBe(true);
@@ -89,6 +104,10 @@ describe("rent vs buy calculator (default path)", () => {
 
   it("defaults (₹80L home, ₹25,000 rent, 10 years): renting ahead by ₹45.62L, within sane bounds", () => {
     expect(item(buy, "verdict").value).toBe("Renting is ahead by ₹45.62L after 10 years");
+    expect(Math.round(item(buy, "buyExit").value as number)).toBe(8_388_043); // reproduced by an independent loop in review
+    expect(Math.round(item(buy, "rentExit").value as number)).toBe(12_949_616);
+    expect(item(buy, "verdictAfterTax").value).toBe("Renting is ahead by ₹41.64L after 10 years");
+    expect(item(buy, "buyingAheadFrom").label).toBe("Buying is ahead if you stay (at 12% investment return)");
     expect(item(rent, "verdict").value).toBe(item(buy, "verdict").value);
     const buyExit = item(buy, "buyExit").value as number;
     const rentExit = item(buy, "rentExit").value as number;
@@ -127,10 +146,55 @@ describe("rent vs buy calculator (default path)", () => {
   it("high rent flips the verdict to buying", () => {
     const r = rentVsBuy.compute({ monthlyRent: 60_000, investReturnPct: 7 }, { ...G10, horizonMonths: 180 });
     expect(item(r, "verdict").value).toMatch(/^Buying is ahead by ₹.* after 15 years$/);
-    expect(item(r, "buyingAheadFrom").value).toMatch(/years? or more$/);
+    expect(item(r, "buyingAheadFrom").value).toMatch(/years? or more$|^Only between/);
+  });
+
+  it("says so when the lead is only a window", () => {
+    const r = rentVsBuy.compute({ homeGrowthPct: 3, monthlyRent: 60_000, rentGrowthPct: 0, investReturnPct: 10 }, G10);
+    expect(item(r, "buyingAheadFrom").value).toBe("Only between 5 and 17 years");
+  });
+
+  it("short stays are taxed as short-term: home gain at the slab under 2 years, equity at 20% within a year", () => {
+    const g = { ...G10, horizonMonths: 12 };
+    const run = simulate({ ...DEFAULTS, homeGrowthPct: 20 }, 12);
+    const buyShort = rentVsBuy.compute({ homeGrowthPct: 20 }, g);
+    const homeGain = run.homeValue * 0.99 - 8_000_000 * 1.07;
+    expect(homeGain).toBeGreaterThan(0);
+    expect(item(buyShort, "exitTax").value).toBeCloseTo(homeGain * 0.3, 2);
+    const rentShort = rentVsBuy.compute({ path: "rent" }, g);
+    const base = simulate(DEFAULTS, 12);
+    expect(item(rentShort, "exitTax").value).toBeCloseTo((base.rentCorpus - base.rentInvested) * 0.2, 2);
+    // The slab only touches the tax layer.
+    expect(rentVsBuy.compute({ homeGrowthPct: 20 }, { ...g, taxSlabPct: 5 }).summary).toEqual(buyShort.summary);
+  });
+
+  it("warns when the sale does not cover the loan", () => {
+    const r = rentVsBuy.compute({ homeGrowthPct: -20 }, G10);
+    expect(r.warnings.join(" ")).toMatch(/sale does not cover the loan: you pay ₹/);
+    expect(r.cashflows.at(-1)!.label).toBe("Paid to close the loan after the sale");
+  });
+
+  it("taxes the buyer's side investments too", () => {
+    const run = simulate({ ...DEFAULTS, monthlyRent: 80_000 }, 120);
+    const r = rentVsBuy.compute({ monthlyRent: 80_000 }, G10);
+    const homeGain = run.homeValue * 0.99 - 8_000_000 * 1.07;
+    const sideGain = run.buySideCorpus - run.buySideInvested;
+    expect(sideGain).toBeGreaterThan(125_000);
+    expect(item(r, "exitTax").value).toBeCloseTo(homeGain * 0.125 + (sideGain - 125_000) * 0.125, 2);
+  });
+
+  it("stays valid at 1-year and 25-year horizons on both paths", () => {
+    for (const horizonMonths of [12, 300]) {
+      for (const path of ["buy", "rent"]) {
+        const r = rentVsBuy.compute({ path }, { ...G10, horizonMonths });
+        expect(r.timeline).toHaveLength(horizonMonths + 1);
+        expect(r.afterTax.summary.totalGain).toBeLessThanOrEqual(r.summary.totalGain + 1);
+      }
+    }
   });
 
   it("rejects an out-of-range input", () => {
     expect(() => rentVsBuy.compute({ downPaymentPct: 150 }, G10)).toThrow(/downPaymentPct/);
+    expect(() => rentVsBuy.compute({ homePrice: 0 }, G10)).toThrow(/homePrice/);
   });
 });

@@ -2,18 +2,18 @@
 
 "Should I rent or buy my home?" on equal cash. Design approved by the owner on 2026-12-12 (mock-up 5).
 
-**Inputs:** path (buy / rent), home price, down payment %, loan rate, rent today, rent rise, home price rise. Advanced: return on invested savings (12%), loan tenure (20y), stamp duty and registration (7%), owner's upkeep (0.5% of value a year), selling cost (1%). How long you stay is the Workspace horizon, not a separate input.
+**Inputs:** path (buy / rent), home price, down payment %, loan rate, rent today, rent rise, home price rise. Return on invested savings (12%, shown up front because it decides the answer). Advanced: loan tenure (20y), stamp duty and registration (7%), owner's upkeep (0.5% of value a year), selling cost (1%). How long you stay is the Workspace horizon, not a separate input.
 
 **Model (`paths.ts`):** both paths pay the same money every month.
 - Upfront: the buyer pays down payment + stamp duty and registration; the renter invests the same amount.
 - Each month the budget is the larger of the owner's cost (EMI + upkeep) and the rent. The buyer invests budget − owner's cost; the renter invests budget − rent.
 - Investments grow at the monthly equivalent of the yearly return; contributions at month end. Rent and upkeep step up once a year.
 - At the end the buyer sells (less selling cost), repays the loan and redeems any investments; the renter redeems the corpus.
-- "Buying is ahead if you stay N years or more" = the first whole year, up to 30, at which the buyer ends with more cash.
+- "Buying is ahead if you stay" = the first unbroken run of whole years, up to 30, in which the buyer ends with more cash (before tax). It reads "N years or more" only if buying is still ahead at year 30; otherwise "only between N and M years", because the lead can flip back once the loan is repaid. The line names the investment return it rests on.
 
 **StandardResult:** one card models one path; cashflows out are identical for both paths; the exit is the cash in hand. Timeline = buyer's home equity (value − loan + investments) or renter's corpus. The breakdown of either card shows both exits and the verdict, so one card answers the question; add the card twice (buy and rent) to chart both. Risk medium (buy) / high (rent), liquidity 90 / 3 days.
 
-**Tax layer (new regime):** buyer 12.5% on the home's gain without indexation (sale after 23 Jul 2024, Finance (No. 2) Act 2024; cost includes stamp duty; reinvestment exemptions not modelled) plus equity tax on side investments; renter 12.5% on equity gains above ₹1,25,000 (`core/tax-constants.ts`). No home-loan deductions (self-occupied, new regime). HRA is not modelled (old regime only).
+**Tax layer (new regime):** buyer 12.5% on the home's gain without indexation (sale after 23 Jul 2024, Finance (No. 2) Act 2024; cost includes stamp duty; reinvestment exemptions not modelled) plus equity tax on side investments; renter 12.5% on equity gains above ₹1,25,000 (`core/tax-constants.ts`). Short stays: a home sold within 24 months is taxed at the slab; equity redeemed within 12 months at 20% with no exemption. No home-loan deductions (self-occupied, new regime). HRA is not modelled (old regime only). Not modelled: cess and surcharge (as elsewhere on the site), set-off of a loss on the home against equity gains, and the shorter holding period of the last year's SIP units. The breakdown shows the verdict before and after tax.
 
 **Assumptions:** constant growth rates, no vacancy or moving cost, tenant's deposit ignored, society maintenance paid by whoever lives there (so it cancels out), loan EMI fixed. Planning-grade, not advice.
 
