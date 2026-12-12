@@ -93,6 +93,7 @@ Known gotchas:
 
 ## Conventions
 
+- **Mobile first, always.** Most visitors use phones. Every UI change MUST work at 360px and 390px: no horizontal page scroll, 44px tap targets, 16px inputs, wide tables inside a scroll wrapper (`.ws-scroll`), grid/flex children `min-width: 0` (`minmax(0, 1fr)`). Verify with `npm run build && npm run test:mobile` (CI gate, `scripts/mobile-audit.mjs`) and look at a 390px screenshot.
 - Always use repo-relative paths (e.g., `src/lib/`) in output — never absolute paths.
 - MUST use **npm** (package-lock.json is committed).
 - Every change to engine/derivation logic MUST add or update a test in `src/lib/*.test.ts`; run `npm test` + `npm run build` before declaring done.
