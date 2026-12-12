@@ -1,4 +1,5 @@
-.ws { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; display: grid; gap: 16px; }
+.ws { max-width: 1100px; margin: 0 auto; padding: 8px 16px 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ws > * { min-width: 0; }
 .ws-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow-sm); padding: 18px 20px; }
 .ws-card h2 { margin: 0 0 4px; font-size: 1.05rem; color: var(--ink); }
 .ws-sub { color: var(--ink-soft); font-size: 0.85rem; margin: 0 0 12px; }
@@ -10,15 +11,15 @@
 .ws-picker button, .ws-share, .wsf-adv { font: inherit; font-size: 0.85rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; color: var(--ink); cursor: pointer; }
 .ws-picker button:hover:not(:disabled), .ws-share:hover { background: var(--bg); }
 .ws-picker button:disabled { opacity: 0.45; cursor: not-allowed; }
-.ws-instances { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
-.ws-inst { border-top: 4px solid var(--indigo); display: grid; gap: 12px; align-content: start; }
+.ws-instances { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+.ws-inst { border-top: 4px solid var(--indigo); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; min-width: 0; }
 .ws-inst > header { display: flex; align-items: center; gap: 8px; }
-.ws-name { flex: 1; font-weight: 600; }
+.ws-name { flex: 1; min-width: 0; font-weight: 600; }
 .ws-x { border: 0; background: transparent; font-size: 1.4rem; line-height: 1; color: var(--ink-soft); cursor: pointer; }
-.wsf { display: grid; gap: 12px; }
-.wsf-field { display: grid; gap: 4px; }
+.wsf { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.wsf-field { display: grid; gap: 4px; min-width: 0; }
 .wsf-field label { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
-.wsf-control { display: flex; align-items: center; gap: 8px; }
+.wsf-control { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .wsf-control input[type="number"], .wsf-control select, .wsf-control input[type="date"] { flex: 1; }
 .wsf-unit, .wsf-hint { font-size: 0.75rem; color: var(--ink-soft); }
 .wsf-help { font-size: 0.72rem; color: var(--ink-faint); }
@@ -40,7 +41,7 @@
 .ws-table td.win { background: rgba(84, 199, 159, 0.16); font-weight: 700; }
 .ws-star { color: #1c8f6a; font-size: 0.7rem; }
 .ws-chart { margin: 16px 0 0; }
-.ws-chart svg { width: 100%; height: auto; }
+.ws-chart svg { width: 100%; height: auto; display: block; }
 .ws-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.8rem; color: var(--ink-soft); }
 .ws-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 .ws-cf { margin-top: 12px; font-size: 0.85rem; }
@@ -49,7 +50,7 @@
 
 .ws-check { align-content: start; }
 .ws-check small { font-size: 0.72rem; color: var(--ink-faint); }
-.apt-view { display: grid; gap: 20px; }
+.apt-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; min-width: 0; }
 .apt-block h3 { margin: 0 0 8px; font-size: 1rem; }
 .apt-block h4 { margin: 14px 0 4px; font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
 .apt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
@@ -69,13 +70,13 @@
 .apt-line.total { font-weight: 700; background: var(--bg); padding: 6px 8px; border-bottom: 0; }
 .apt-line.muted { color: var(--ink-soft); }
 .apt-neg { color: #c0394f; }
-.apt-check summary { cursor: pointer; }
+.apt-check summary { cursor: pointer; display: block; min-height: 44px; }
 .apt-check ul { margin: 8px 0; padding-left: 18px; font-size: 0.85rem; display: grid; gap: 4px; }
 .apt-year th button { border: 1px solid var(--line2); background: var(--card); border-radius: 4px; width: 22px; cursor: pointer; }
 .apt-month th { padding-left: 28px; font-weight: 400; }
 
 .apt-peers { margin-bottom: 1rem; }
-.apt-peers caption { text-align: left; font-size: 0.85rem; color: #5b6477; padding: 0 0 0.4rem; }
+.apt-caption { margin: 0 0 0.4rem; font-size: 0.85rem; color: #5b6477; }
 .apt-peers th:not(:first-child), .apt-peers td { text-align: right; }
 
 .zref { margin-top: 14px; }
@@ -87,9 +88,38 @@
 .site-foot a { color: #2563eb; }
 
 .cp { margin-top: 32px; }
-.cp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.cp-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 10px; }
 .cp-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px; border: 1px solid #d9dee7; border-radius: 10px; background: #fff; cursor: pointer; }
 .cp-item.on { border-color: #2563eb; background: #eff6ff; }
 .cp-item small { display: block; color: #667085; font-size: 12px; margin-top: 2px; }
 .cp-go { margin-top: 14px; padding: 10px 22px; border-radius: 8px; border: 0; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
 .cp-go:disabled { background: #cbd5e1; cursor: not-allowed; }
+
+/* Mobile (≤640px): single column, 16px inputs (stops iOS focus-zoom), 44px touch targets,
+   legible helper text, and a scroll wrapper around every wide table. */
+@media (max-width: 640px) {
+  .ws { padding: 8px 12px 40px; gap: 12px; }
+  .ws-card { padding: 14px; }
+  .ws input, .ws select { font-size: 16px; min-height: 44px; }
+  .ws input[type="checkbox"] { min-height: 0; width: 20px; height: 20px; }
+  .ws-picker button, .ws-share, .wsf-adv { min-height: 44px; }
+  .ws-x { min-width: 44px; min-height: 44px; font-size: 1.6rem; }
+  .ws-instances { grid-template-columns: minmax(0, 1fr); }
+  .ws-assume { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wsf-help, .wsf-hint, .wsf-unit, .ws-sub, .ws-warn, .ws-disclaimer, .ws-check small, .apt-ts, .apt-line small, .apt-note, .apt-block h4, .apt-strip b { font-size: 0.8rem; }
+  .ws-head { flex-wrap: wrap; }
+  .apt-tiles { grid-template-columns: minmax(0, 1fr); }
+  .apt-strip { grid-template-columns: minmax(0, 1fr); }
+  .apt-line { flex-wrap: wrap; }
+  .apt-line > :last-child { margin-left: auto; text-align: right; }
+  .ws-table th, .ws-table td { padding: 8px 8px; }
+  .ws-cf-scroll { max-height: 300px; }
+  .apt-year th button { width: 36px; height: 36px; }
+  .ws-table th:first-child { position: sticky; left: 0; z-index: 1; background: var(--card); white-space: normal; min-width: 96px; max-width: 120px; box-shadow: 1px 0 0 var(--line); }
+  .ws-table thead th:first-child { background: var(--bg); z-index: 2; }
+  .zref-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; width: 100%; box-sizing: border-box; }
+  .site-foot { padding: 16px 12px; font-size: 0.8rem; }
+  .site-foot a { display: inline-block; padding: 6px 0; }
+  .cp-item { min-width: 0; }
+  .cp-go { width: 100%; min-height: 48px; }
+}
