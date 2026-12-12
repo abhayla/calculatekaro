@@ -33,6 +33,19 @@ describe("cash-loan module parity with the original engine (src/lib/cash-vs-loan
     }
   });
 
+  it("both paths show the same money going out, so the comparison table is like for like", () => {
+    const g = globalsFor(5, 30);
+    const cash = cashLoan.compute({ path: "cash" }, g);
+    const loan = cashLoan.compute({ path: "loan" }, g);
+    const emiTotal = (cash.breakdown.find((b) => b.key === "emi")!.value as number) * 60;
+    expect(cash.summary.totalInvested).toBeCloseTo(2_500_000 + emiTotal, 4);
+    expect(loan.summary.totalInvested).toBeCloseTo(2_500_000 + emiTotal, 4); // salaried: no refunds
+    expect(loan.cashflows.filter((c) => c.label === "EMI paid to the bank")).toHaveLength(60);
+    // Same outlay, so the after-tax gain gap is exactly the after-tax corpus gap the verdict reports.
+    const netGap = (loan.breakdown.find((b) => b.key === "corpusNet")!.value as number) - (cash.breakdown.find((b) => b.key === "corpusNet")!.value as number);
+    expect(loan.afterTax.summary.totalGain - cash.afterTax.summary.totalGain).toBeCloseTo(netGap, 4);
+  });
+
   it("uses the workspace tax slab for slab-based buyers", () => {
     const base = { loanAmount: 2_500_000, loanRatePct: 9, expectedReturnPct: 10, assetClass: "debt", actor: "se", path: "loan" };
     const low = cashLoan.compute(base, globalsFor(5, 5));
@@ -40,9 +53,10 @@ describe("cash-loan module parity with the original engine (src/lib/cash-vs-loan
     expect(high.afterTax.summary.totalGain).toBeLessThan(low.afterTax.summary.totalGain);
   });
 
-  it("stays plausible on the default path: 5-year equity corpus is a sane multiple of money in", () => {
+  it("stays plausible on the default path: 5-year equity corpus is a sane multiple of the money invested", () => {
     const r = cashLoan.compute({ path: "loan" }, globalsFor(5, 30));
-    expect(r.summary.finalValue / r.summary.totalInvested).toBeGreaterThan(1.3);
-    expect(r.summary.finalValue / r.summary.totalInvested).toBeLessThan(2.2);
+    const invested = r.breakdown.find((b) => b.key === "contributed")!.value as number;
+    expect(r.summary.finalValue / invested).toBeGreaterThan(1.3);
+    expect(r.summary.finalValue / invested).toBeLessThan(2.2);
   });
 });

@@ -305,3 +305,12 @@ the derivation · §4 grouped who-wins **bar chart** + company **why-waterfall**
   company→loan). Plausibility bounds + finite guards.
 - Component: 2 buyers → 4 columns; A≠B enforced; tooltip content matches engine; winner highlight correct.
 - `npm test` + `npm run build` green; drive the live UI at 390/1280.
+
+## 2026-12-12: page moved to the registry module
+
+Owner approved mock-up 2 (one buyer type, verdict, both paths, break-even). The hand-built page
+`CashLoanCalculator.tsx` and `cash-loan.css` are deleted; `/cash-vs-loan/` is now the module's own
+page (`src/calculators/cash-loan/`: `index.ts`, `view.tsx`, `seo.json`, README). The engine in
+`src/lib/cash-vs-loan.ts` is unchanged and still the source of the numbers. The two-buyer grid,
+grouped bars and waterfall are retired: to compare two buyers, add the card twice. The loan runs
+for the shared Workspace horizon. Sections above that describe the old component are history.
