@@ -28,3 +28,5 @@ Order (one PR each, smallest first):
 3. **Tax year** lives in `src/lib/tax-year.ts` (Tax Year 2026-27, Income-tax Act 2025 wording). No year selector.
 4. **Soon cards** (Home Loan, Rent vs Buy, Credit Card) are built as modules; unbuilt calculators are never listed.
 5. **Release:** the single list and the tax-year update deploy first; the three new calculators follow.
+6. **Six calculator screens approved (mock-up v1, 2026-12-12):** Car Buy, Cash vs Loan, Salary Take-home, Home Loan, Rent vs Buy, Credit Card; one PR each. Per-module decisions live in each folder's README.
+7. **Home Loan (`home-loan`)** is a liability: EMIs and prepayments out, timeline = minus the balance, no disbursal inflow; a loan longer than the horizon is closed at the horizon with an `exit` cashflow so cards settle on the same date. No tax effect (new regime, self-occupied). Generic `.rv-*` classes in `workspace.css` are for any calculator's `view.tsx`.
