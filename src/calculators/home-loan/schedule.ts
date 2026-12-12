@@ -4,6 +4,8 @@ const MONTHS_PER_YEAR = 12;
 /** Banks rarely let a home loan run past this; a rate rise in "keep the EMI" mode is capped here. */
 export const MAX_LOAN_MONTHS = 480;
 const PAISA = 0.005;
+/** Balances below this share of the loan are float residue, not money owed. */
+const RESIDUE_SHARE = 1e-9;
 
 export type PrepaymentMode = "tenure" | "emi";
 
@@ -41,8 +43,8 @@ export interface LoanSchedule {
   lastEmi: number;
   totalInterest: number;
   totalPrepaid: number;
-  /** True when a rate rise forced the EMI up because the old EMI could no longer repay the loan in time. */
-  emiRaised: boolean;
+  /** The EMI a rate rise forced, when the old EMI could no longer repay the loan within MAX_LOAN_MONTHS; undefined otherwise. */
+  raisedEmi?: number;
 }
 
 /** EMI = P·r·(1+r)^n / ((1+r)^n − 1), r = monthly rate; P/n when the rate is zero. */
@@ -63,19 +65,24 @@ function monthsToClear(balance: number, monthlyRate: number, emi: number): numbe
   return -Math.log(1 - interest / emi) / Math.log(1 + monthlyRate);
 }
 
-export function buildSchedule(p: LoanParams): LoanSchedule {
+/**
+ * `floorEmiAfterRateChange`: an EMI the lender already demands after the rate change (see summarizeLoan),
+ * so a prepaid loan and its no-prepayment yardstick are held to the same EMI.
+ */
+export function buildSchedule(p: LoanParams, floorEmiAfterRateChange?: number): LoanSchedule {
   const tenureMonths = Math.max(1, Math.round(p.tenureMonths));
   const rateAt = (month: number): number =>
     p.rateChangeAfterMonths > 0 && month > p.rateChangeAfterMonths ? p.newRatePct : p.ratePct;
   const rows: ScheduleRow[] = [];
+  const residue = Math.max(PAISA, p.loanAmount * RESIDUE_SHARE);
   let balance = Math.max(0, p.loanAmount);
   let emi = emiFor(balance, p.ratePct, tenureMonths);
   const firstEmi = emi;
-  let emiRaised = false;
+  let raisedEmi: number | undefined;
   let totalInterest = 0;
   let totalPrepaid = 0;
 
-  for (let month = 1; balance > PAISA && month <= MAX_LOAN_MONTHS; month++) {
+  for (let month = 1; balance > 0 && month <= MAX_LOAN_MONTHS; month++) {
     const ratePct = rateAt(month);
     const monthlyRate = ratePct / 100 / MONTHS_PER_YEAR;
     const remainingOriginal = Math.max(1, tenureMonths - (month - 1));
@@ -83,9 +90,11 @@ export function buildSchedule(p: LoanParams): LoanSchedule {
     if (p.rateChangeAfterMonths > 0 && month === p.rateChangeAfterMonths + 1) {
       const lastAllowed = MAX_LOAN_MONTHS - (month - 1);
       if (p.mode === "emi") emi = emiFor(balance, ratePct, remainingOriginal);
+      else if (floorEmiAfterRateChange !== undefined) emi = Math.max(emi, floorEmiAfterRateChange);
       else if (monthsToClear(balance, monthlyRate, emi) > lastAllowed) {
-        emi = emiFor(balance, ratePct, remainingOriginal);
-        emiRaised = true;
+        // Raise it only as far as needed to finish at the cap, so the result moves smoothly with the rate.
+        emi = emiFor(balance, ratePct, lastAllowed);
+        raisedEmi = emi;
       }
     }
 
@@ -93,13 +102,14 @@ export function buildSchedule(p: LoanParams): LoanSchedule {
     const principal = Math.min(balance, Math.max(0, emi - interest));
     const paidEmi = interest + principal;
     balance -= principal;
+    if (balance <= residue) balance = 0;
 
     let wanted = 0;
     if (p.yearlyPrepayment > 0 && month % MONTHS_PER_YEAR === 0) wanted += p.yearlyPrepayment;
     if (p.oneTimePrepayment > 0 && month === p.oneTimePrepaymentMonth) wanted += p.oneTimePrepayment;
     const prepayment = Math.min(balance, wanted);
     balance -= prepayment;
-    if (balance <= PAISA) balance = 0;
+    if (balance <= residue) balance = 0;
 
     rows.push({ month, ratePct, emi: paidEmi, interest, principal, prepayment, closing: balance });
     totalInterest += interest;
@@ -110,12 +120,34 @@ export function buildSchedule(p: LoanParams): LoanSchedule {
     }
   }
 
-  return { rows, firstEmi, lastEmi: emi, totalInterest, totalPrepaid, emiRaised };
+  return { rows, firstEmi, lastEmi: emi, totalInterest, totalPrepaid, raisedEmi };
 }
 
-/** The same loan with no prepayments at all (the rate change still applies): the "do nothing" yardstick. */
-export function withoutPrepayments(p: LoanParams): LoanParams {
+function withoutPrepayments(p: LoanParams): LoanParams {
   return { ...p, yearlyPrepayment: 0, oneTimePrepayment: 0, oneTimePrepaymentMonth: 0 };
+}
+
+export interface LoanSummary {
+  plan: LoanSchedule;
+  /** The same loan with no prepayments at all (the rate change still applies): the "do nothing" yardstick. */
+  baseline: LoanSchedule;
+  interestSaved: number;
+  monthsSaved: number;
+}
+
+/**
+ * The loan and its yardstick, built so they differ only by the prepayments: if a rate rise forces the
+ * yardstick's EMI up, the prepaid loan pays that same EMI. Prepaying therefore never shows a loss.
+ */
+export function summarizeLoan(p: LoanParams): LoanSummary {
+  const baseline = buildSchedule(withoutPrepayments(p));
+  const plan = buildSchedule(p, baseline.raisedEmi);
+  return {
+    plan,
+    baseline,
+    interestSaved: baseline.totalInterest - plan.totalInterest,
+    monthsSaved: baseline.rows.length - plan.rows.length,
+  };
 }
 
 /** "14 years 10 months" style text for a month count. */

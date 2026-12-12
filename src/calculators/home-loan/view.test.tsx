@@ -22,7 +22,7 @@ describe("home loan result view", () => {
     const table = screen.getByRole("table", { name: "Loan repayment schedule" });
     expect(within(table).getAllByRole("row")).toHaveLength(1 + 15); // header + calendar years 2026..2040
     expect(within(table).queryByText("May 2026")).toBeNull();
-    fireEvent.click(within(table).getByRole("button", { name: "Show months of 2026" }));
+    fireEvent.click(within(table).getByRole("button", { name: "Months of 2026" }));
     const may = within(table).getByText("May 2026").closest("tr")!;
     expect(within(may).getByText("₹44,186")).toBeTruthy();
     expect(within(may).getByText("₹36,458")).toBeTruthy(); // first month's interest = 50L × 8.75% / 12

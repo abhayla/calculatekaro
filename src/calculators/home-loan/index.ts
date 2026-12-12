@@ -1,7 +1,7 @@
 import { buildStandardResult, cashflowAt, timelinePoint } from "../core/cashflow-math";
 import { defineCalculator } from "../core/schema-validation";
 import type { BreakdownItem, Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
-import { buildSchedule, durationText, withoutPrepayments, type LoanParams, type PrepaymentMode } from "./schedule";
+import { MAX_LOAN_MONTHS, durationText, summarizeLoan, type LoanParams, type PrepaymentMode } from "./schedule";
 
 const MONTHS_PER_YEAR = 12;
 
@@ -37,14 +37,13 @@ export function toLoanParams(inputs: InputValues): LoanParams {
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
   const params = toLoanParams(inputs);
-  const plan = buildSchedule(params);
-  const baseline = buildSchedule(withoutPrepayments(params));
+  const { plan, baseline, interestSaved, monthsSaved } = summarizeLoan(params);
   const horizon = globals.horizonMonths;
   const loanMonths = plan.rows.length;
   const warnings: string[] = [];
 
   const cashflows: Cashflow[] = [];
-  const timeline: TimelinePoint[] = [timelinePoint(globals, 0, -params.loanAmount)];
+  const timeline: TimelinePoint[] = [timelinePoint(globals, 0, params.loanAmount > 0 ? -params.loanAmount : 0)];
   for (let m = 1; m <= horizon; m++) {
     const row = plan.rows[m - 1];
     if (row) {
@@ -53,26 +52,32 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
     }
     timeline.push(timelinePoint(globals, m, row && row.closing > 0 ? -row.closing : 0));
   }
-  const outstanding = loanMonths > horizon ? plan.rows[horizon - 1].closing : 0;
+  const outstanding = loanMonths > horizon ? (horizon > 0 ? plan.rows[horizon - 1].closing : params.loanAmount) : 0;
   if (outstanding > 0) {
     cashflows.push(cashflowAt(globals, horizon, -outstanding, "Outstanding loan closed at horizon", "exit"));
     warnings.push(`The loan runs ${durationText(loanMonths)}, longer than the ${durationText(horizon)} compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan.`);
   }
   if (cashflows.length === 0) cashflows.push(cashflowAt(globals, 0, 0, "No loan"));
-  if (plan.emiRaised) warnings.push("After the rate rise the old EMI could not repay the loan within 40 years, so the EMI was raised to finish on the original date.");
+  if (baseline.raisedEmi !== undefined) warnings.push(`After the rate rise the old EMI could not repay the loan within ${durationText(MAX_LOAN_MONTHS)}, so the EMI was raised to finish by then.`);
+  else if (loanMonths > params.tenureMonths) warnings.push(`The rate rise stretches the loan to ${durationText(loanMonths)} because the EMI stays the same.`);
 
-  const monthsSaved = baseline.rows.length - loanMonths;
   const endsText = monthsSaved > 0 ? `${durationText(loanMonths)} (${durationText(monthsSaved)} early)` : durationText(loanMonths);
+  const prepaid = plan.totalPrepaid > 0;
+  const inrItem = (key: string, label: string, value: number): BreakdownItem => ({ key, label, value, format: "inr" });
   const breakdown: BreakdownItem[] = [
-    { key: "emi", label: "Monthly EMI", value: plan.firstEmi, format: "inr" },
-    ...(Math.abs(plan.lastEmi - plan.firstEmi) > 1 ? [{ key: "lastEmi", label: "EMI at the end", value: plan.lastEmi, format: "inr" } as BreakdownItem] : []),
+    inrItem("emi", "Monthly EMI", plan.firstEmi),
+    ...(Math.abs(plan.lastEmi - plan.firstEmi) > 1 ? [inrItem("lastEmi", "EMI at the end", plan.lastEmi)] : []),
     { key: "loanEnds", label: "Loan is cleared in", value: endsText, format: "text" },
-    { key: "interestWithout", label: "Total interest without prepayment", value: baseline.totalInterest, format: "inr" },
-    { key: "interestWith", label: "Total interest with prepayment", value: plan.totalInterest, format: "inr" },
-    { key: "interestSaved", label: "Interest saved", value: baseline.totalInterest - plan.totalInterest, format: "inr" },
-    { key: "totalPrepaid", label: "Total prepaid", value: plan.totalPrepaid, format: "inr" },
-    { key: "outstandingAtHorizon", label: "Balance at the compare horizon", value: outstanding, format: "inr" },
-    { key: "tax", label: "Tax impact", value: "None under the new regime", format: "text", note: "A self-occupied home gets no interest deduction (section 24b) or principal deduction (80C) under the new tax regime." },
+    ...(prepaid
+      ? [
+          inrItem("interestWithout", "Total interest without prepayment", baseline.totalInterest),
+          inrItem("interestWith", "Total interest with prepayment", plan.totalInterest),
+          inrItem("interestSaved", "Interest saved", interestSaved),
+          inrItem("totalPrepaid", "Total prepaid", plan.totalPrepaid),
+        ]
+      : [inrItem("totalInterest", "Total interest", plan.totalInterest)]),
+    ...(outstanding > 0 ? [inrItem("outstandingAtHorizon", "Balance at the compare horizon", outstanding)] : []),
+    { key: "tax", label: "Tax impact", value: "None under the new regime", format: "text", note: "The interest and principal deductions for a home you live in exist only in the old tax regime." },
   ];
 
   return buildStandardResult({

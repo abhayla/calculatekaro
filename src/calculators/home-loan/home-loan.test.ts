@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import homeLoan from "./index";
-import { buildSchedule, emiFor, type LoanParams } from "./schedule";
+import { buildSchedule, emiFor, summarizeLoan, type LoanParams } from "./schedule";
 import type { GlobalAssumptions } from "../core/types";
 
 const G20: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 240, inflationPct: 6, taxSlabPct: 30 };
@@ -80,7 +80,8 @@ describe("home loan schedule", () => {
     expect(s.rows[24].ratePct).toBe(9);
     expect(s.rows[24].emi).toBeCloseTo(s.firstEmi, 6);
     expect(s.rows.length).toBeGreaterThan(240);
-    expect(s.emiRaised).toBe(false);
+    expect(s.raisedEmi).toBeUndefined();
+    expect(s.rows).toHaveLength(285); // hand check: balance ₹47.80L after 24 EMIs; ₹41,822 at 9% clears it in 261 more months
   });
 
   it("rate rise in emi mode recalculates the EMI over the remaining months", () => {
@@ -91,9 +92,40 @@ describe("home loan schedule", () => {
 
   it("raises the EMI when the old one could never repay the loan after a big rate rise", () => {
     const s = buildSchedule({ ...PLAIN, ratePct: 7, newRatePct: 14, rateChangeAfterMonths: 12, tenureMonths: 360 });
-    expect(s.emiRaised).toBe(true);
-    expect(s.rows).toHaveLength(360);
+    expect(s.raisedEmi).toBeGreaterThan(s.firstEmi);
+    expect(s.rows).toHaveLength(480); // raised only as far as needed to finish at the 40-year cap
     expect(s.rows.at(-1)!.closing).toBe(0);
+  });
+});
+
+describe("prepaying never shows a loss (yardstick differs only by the prepayments)", () => {
+  it("interest saved ≥ 0 and the loan never runs longer, across rate rises around the 40-year cap", () => {
+    for (const mode of ["tenure", "emi"] as const) {
+      for (let newRatePct = 8.75; newRatePct <= 14; newRatePct += 0.05) {
+        for (const yearlyPrepayment of [10_000, 50_000, 100_000, 500_000]) {
+          const s = summarizeLoan({ ...PLAIN, ratePct: 8.75, newRatePct, rateChangeAfterMonths: 12, yearlyPrepayment, mode });
+          expect(s.interestSaved, `${mode} ${newRatePct} ${yearlyPrepayment}`).toBeGreaterThanOrEqual(0);
+          expect(s.monthsSaved).toBeGreaterThanOrEqual(0);
+          expect(s.plan.rows.at(-1)!.closing).toBe(0);
+        }
+      }
+    }
+  });
+
+  it("ignores a one-time prepayment or rate change dated after the loan is over", () => {
+    const s = summarizeLoan({ ...PLAIN, tenureMonths: 60, oneTimePrepayment: 100_000, oneTimePrepaymentMonth: 120, newRatePct: 12, rateChangeAfterMonths: 120 });
+    expect(s.plan.totalPrepaid).toBe(0);
+    expect(s.interestSaved).toBe(0);
+    expect(s.plan.rows).toHaveLength(60);
+  });
+
+  it("clears exactly on time at extreme sizes (no float-residue month)", () => {
+    const s = buildSchedule({ ...PLAIN, loanAmount: 1_000_000_000, ratePct: 0.01, newRatePct: 0.01 });
+    expect(s.rows).toHaveLength(240);
+    expect(s.rows.at(-1)!.closing).toBe(0);
+    const capped = buildSchedule({ ...PLAIN, loanAmount: 1_000_000_000, ratePct: 30, newRatePct: 30, tenureMonths: 480 });
+    expect(capped.rows).toHaveLength(480);
+    expect(capped.rows.at(-1)!.closing).toBe(0);
   });
 });
 
@@ -110,18 +142,19 @@ describe("home loan calculator (default path)", () => {
     expect(saved).toBeGreaterThan(1_000_000);
     expect(saved).toBeLessThan(without * 0.5);
     expect(item(r, "loanEnds").value).toBe("13 years 11 months (6 years 1 month early)");
-    expect(item(r, "outstandingAtHorizon").value).toBe(0);
+    expect(r.breakdown.some((b) => b.key === "outstandingAtHorizon")).toBe(false);
   });
 
-  it("is a liability: only money out, a negative timeline that rises to zero, and cost = interest", () => {
+  it("is a liability: only money out, a negative timeline that rises to zero, and total paid = principal + interest", () => {
     const r = homeLoan.compute({ yearlyPrepayment: 0 }, G20);
     expect(r.cashflows.every((c) => c.amount < 0)).toBe(true);
     expect(r.timeline[0].value).toBe(-5_000_000);
     expect(r.timeline[240].value).toBe(0);
     expect(r.timeline[120].value).toBeLessThan(0);
     expect(r.timeline[120].value).toBeGreaterThan(r.timeline[60].value);
-    expect(r.summary.totalInvested).toBeCloseTo(5_000_000 + (item(r, "interestWithout").value as number), 2);
+    expect(r.summary.totalInvested).toBeCloseTo(5_000_000 + (item(r, "totalInterest").value as number), 2);
     expect(r.summary.moneyReceived).toBe(0);
+    expect(r.breakdown.some((b) => /prepa/i.test(b.label))).toBe(false);
   });
 
   it("closes the balance at a shorter horizon so cards settle on the same date", () => {
@@ -139,6 +172,14 @@ describe("home loan calculator (default path)", () => {
   it("has no tax effect under the new regime: the after-tax layer equals the core", () => {
     const r = homeLoan.compute({}, G20);
     expect(r.afterTax.summary.totalGain).toBeCloseTo(r.summary.totalGain, 6);
+  });
+
+  it("a loan that ends before the horizon leaves a zero tail and no exit payment", () => {
+    const r = homeLoan.compute({}, { ...G20, horizonMonths: 300 });
+    expect(r.timeline[167].value).toBe(0);
+    expect(r.timeline[300].value).toBe(0);
+    expect(r.cashflows.some((c) => c.kind === "exit")).toBe(false);
+    expect(r.cashflows.at(-1)!.month).toBe(167);
   });
 
   it("handles a zero loan and rejects an out-of-range rate", () => {

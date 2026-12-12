@@ -6,12 +6,12 @@ A liability module: EMI, yearly and one-time prepayments, and one rate change. D
 
 **Formula:** `EMI = P·r·(1+r)^n / ((1+r)^n − 1)`, `r` = yearly rate / 12, monthly reducing balance (interest = opening balance × `r`). The first EMI is one month after disbursal. A yearly prepayment is paid with the 12th, 24th, ... EMI; it is never more than the balance.
 
-- **Tenure mode (default):** the EMI stays, the loan ends sooner. After a rate change the EMI also stays and the tenure moves; if the old EMI could not clear the loan within 40 years of the start, the EMI is raised to finish on the original date and a warning is shown.
+- **Tenure mode (default):** the EMI stays, the loan ends sooner. After a rate change the EMI also stays and the tenure moves; if the old EMI could not clear the loan within 40 years of the start, the EMI is raised just enough to finish at 40 years and a warning is shown. The prepaid loan and its no-prepayment yardstick are held to the same raised EMI (`summarizeLoan`), so prepaying never shows a loss.
 - **EMI mode:** the end date stays; after each prepayment or rate change the EMI is recalculated on the balance over the remaining months.
 
-**StandardResult:** EMIs and prepayments are negative cashflows; the timeline is minus the outstanding balance (rises to 0). No disbursal inflow is recorded (the money goes to the seller), so `totalInvested` = everything paid and XIRR is 0. If the loan outlives the Workspace horizon, the balance is closed with an `exit` cashflow at the horizon so every card settles on the same date; the breakdown ("interest saved", "cleared in") always covers the whole loan. "Interest without prepayment" is the same loan with both prepayments removed and the rate change kept.
+**StandardResult:** EMIs and prepayments are negative cashflows; the timeline is minus the outstanding balance (rises to 0). No disbursal inflow is recorded (the money goes to the seller), so `totalInvested` = everything paid (principal + interest), `totalGain` is minus that and XIRR is 0; the cost of borrowing is the interest shown in the breakdown. If the loan outlives the Workspace horizon, the balance is closed with an `exit` cashflow at the horizon so every card settles on the same date; the breakdown ("interest saved", "cleared in") always covers the whole loan. "Interest without prepayment" is the same loan with both prepayments removed and the rate change kept.
 
-**Tax:** new regime only (owner decision 2026-12-11). A self-occupied home gets no section 24(b) interest or 80C principal deduction there, so the `afterTax` layer equals the core.
+**Tax:** new regime only (owner decision 2026-12-11). The interest and principal deductions for a home you live in exist only in the old regime (Income Tax Department, new tax regime FAQs: interest on a housing loan for a self-occupied property is not allowed), so the `afterTax` layer equals the core. A let-out home is out of scope.
 
 **Assumptions:** monthly rests, no processing fee, no prepayment penalty (floating-rate home loans to individuals carry none under RBI rules), EMI not rounded to the rupee. Liquidity 0 days, risk low.
 
