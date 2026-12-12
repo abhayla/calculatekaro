@@ -110,6 +110,15 @@ export function addInstance(state: WorkspaceState, calculatorId: string): Worksp
   return autoLinkNewInstance(next, instance);
 }
 
+/** The Workspace a calculator's own page opens with: that one calculator, on the horizon its manifest asks for (else the usual default). */
+export function createOwnPageWorkspace(calculatorId: string, today?: Date): WorkspaceState {
+  const base = createWorkspace(today);
+  const years = getCalculator(calculatorId)?.manifest.defaultHorizonYears;
+  const fits = years !== undefined && Number.isInteger(years) && years >= MIN_HORIZON_YEARS && years <= MAX_HORIZON_YEARS;
+  const sized = fits ? { ...base, assumptions: { ...base.assumptions, horizonYears: years } } : base;
+  return addInstance(sized, calculatorId);
+}
+
 function seriesFields(calculatorId: string): SeriesField[] {
   const calc = getCalculator(calculatorId);
   return (calc?.schema ?? []).filter((f): f is SeriesField => f.type === "series");

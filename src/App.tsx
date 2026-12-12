@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Nav } from "./components/Nav";
 import { HomeGrid } from "./components/HomeGrid";
-import { CarCalculator } from "./components/CarCalculator";
 import { CtcCalculator } from "./components/CtcCalculator";
 import { NotFound } from "./components/NotFound";
 import { NOT_FOUND_VIEW, pathForView, viewForPath } from "./lib/seo-routes";
@@ -18,7 +17,6 @@ type Navigate = (view: string) => void;
  * (docs/plug-and-play/MIGRATION.md); until then the id maps here first.
  */
 const LEGACY_PAGES: Record<string, (navigate: Navigate) => ReactNode> = {
-  car: (navigate) => <CarCalculator onNavigate={navigate} />,
   salary: (navigate) => <CtcCalculator onNavigate={navigate} />,
 };
 

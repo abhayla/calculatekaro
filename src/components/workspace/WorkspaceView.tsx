@@ -6,6 +6,7 @@ import {
   MAX_INSTANCES,
   MIN_HORIZON_YEARS,
   addInstance,
+  createOwnPageWorkspace,
   createWorkspace,
   effectiveGlobals,
   parseWorkspace,
@@ -36,7 +37,7 @@ function initialWorkspace(calculatorId?: string): WorkspaceState {
   const ownPage = calculatorId !== undefined && getCalculator(calculatorId) !== undefined;
   // On a calculator's own page a shared link only applies if it still contains that calculator.
   if (shared && (!ownPage || shared.instances.some((i) => i.calculatorId === calculatorId))) return shared;
-  if (ownPage) return addInstance(createWorkspace(), calculatorId);
+  if (ownPage) return createOwnPageWorkspace(calculatorId);
   return STARTER_CALCULATORS.filter((id) => getCalculator(id)).reduce(addInstance, createWorkspace());
 }
 
