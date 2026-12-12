@@ -8,20 +8,20 @@ const GST_ON_INTEREST_PCT = 18;
 
 const schema: InputSchema = [
   { key: "outstanding", label: "Outstanding amount", type: "amount", unit: "INR", default: 100_000, min: 0, max: 100_000_000, help: "What you owe on the card today. No new spends are assumed." },
-  { key: "monthlyRatePct", label: "Interest a month", type: "percent", unit: "%", default: 3.5, min: 0, max: 10, help: "The finance charge on your statement, per month. Most Indian cards charge 3% to 3.75%." },
+  { key: "monthlyRatePct", label: "Interest a month", type: "percent", unit: "%", default: 3.5, min: 0, max: 10, help: "The finance charge on your statement, per month. Indian cards mostly charge about 2.5% to 3.75%." },
   {
     key: "plan", label: "How you pay", type: "select", default: "fixed",
     options: [{ value: "fixed", label: "A fixed amount every month" }, { value: "minimum", label: "Only the minimum due" }],
     help: "Add this card twice to see both side by side.",
   },
   { key: "fixedPayment", label: "Fixed payment a month", type: "amount", unit: "INR", default: 10_000, min: 0, max: 100_000_000, help: "Used when you pay a fixed amount. Never less than the minimum due." },
-  { key: "minimumDuePct", label: "Minimum due", type: "percent", unit: "%", default: 5, min: 1, max: 100, help: "Share of the balance the bank asks for each month." },
+  { key: "minimumDuePct", label: "Minimum due", type: "percent", unit: "%", default: 5, min: 1, max: 100, help: "Banks bill the month's interest and GST in full, plus this share of the balance. Many use 5%; some large issuers now use 2%." },
   { key: "minimumDueFloor", label: "Smallest minimum due", type: "amount", unit: "INR", default: 200, min: 0, max: 100_000, advanced: true },
   { key: "gstOnInterest", label: "Add 18% GST on interest", type: "toggle", default: true, advanced: true, help: "Banks charge GST on the interest; it is part of what the debt costs you." },
 ];
 
 function clearText(plan: Payoff): string {
-  return plan.cleared ? durationText(plan.rows.length) : `Not cleared even after ${durationText(MAX_PAYOFF_MONTHS)}`;
+  return plan.cleared ? durationText(plan.rows.length) : `More than ${durationText(MAX_PAYOFF_MONTHS)}`;
 }
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
@@ -41,18 +41,24 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 
   const cashflows: Cashflow[] = [];
   const timeline: TimelinePoint[] = [timelinePoint(globals, 0, params.outstanding > 0 ? -params.outstanding : 0)];
+  // Balance after month m: from the schedule, or whatever is still left once the schedule has stopped.
+  const balanceAfter = (m: number): number => (m <= 0 ? params.outstanding : m <= plan.rows.length ? plan.rows[m - 1].closing : plan.closing);
   for (let m = 1; m <= horizon; m++) {
     const row = plan.rows[m - 1];
     if (row) cashflows.push(cashflowAt(globals, m, -row.payment, "Card payment"));
-    timeline.push(timelinePoint(globals, m, row && row.closing > 0 ? -row.closing : 0));
+    const balance = balanceAfter(m);
+    timeline.push(timelinePoint(globals, m, balance > 0 ? -balance : 0));
   }
-  const outstandingAtHorizon = plan.rows.length > horizon ? (horizon > 0 ? plan.rows[horizon - 1].closing : params.outstanding) : 0;
+  const outstandingAtHorizon = balanceAfter(horizon);
   if (outstandingAtHorizon > 0) {
     cashflows.push(cashflowAt(globals, horizon, -outstandingAtHorizon, "Balance paid off at horizon", "exit"));
-    warnings.push(`The card is still unpaid after the ${durationText(horizon)} compared here; the balance is treated as paid off at that point so every card is settled on the same date.`);
+    warnings.push(`The card is still unpaid after the ${durationText(horizon)} compared here; the balance is treated as paid off at that point so every card is settled on the same date. The figures below cover the whole payoff.`);
   }
   if (cashflows.length === 0) cashflows.push(cashflowAt(globals, 0, 0, "Nothing owed"));
-  if (!plan.cleared) warnings.push("This payment barely covers the interest, so the debt is never cleared. Pay more each month.");
+  if (!plan.cleared) warnings.push(`At this pace the card is still not cleared after ${durationText(MAX_PAYOFF_MONTHS)}; the figures below stop there. Pay more each month.`);
+  if (!payingMinimum && fixed.monthsBelowMinimum > 0) {
+    warnings.push(`Your fixed payment is below the minimum due in ${fixed.monthsBelowMinimum} month${fixed.monthsBelowMinimum === 1 ? "" : "s"}; the minimum due is paid in those months, because paying less brings a late fee.`);
+  }
 
   const rates = yearlyRates(params.monthlyRatePct);
   const cost = (p: Payoff): number => p.totalInterest + p.totalGst;
@@ -68,7 +74,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
           inrItem("minimumInterest", "Minimum only would cost", cost(minimumOnly)),
           inrItem("interestSaved", "Saved against minimum only", cost(minimumOnly) - cost(fixed)),
         ]),
-    { key: "yearlyRate", label: "Yearly rate you are paying", value: `${rates.nominalPct.toFixed(1)}% (${rates.effectivePct.toFixed(1)}% effective)`, format: "text", note: "Monthly rate × 12, and the effective rate with monthly compounding, before GST." },
+    { key: "yearlyRate", label: "Card interest for a year", value: `${rates.nominalPct.toFixed(1)}% (${rates.effectivePct.toFixed(1)}% effective)`, format: "text", note: "Monthly rate × 12, and the effective rate with monthly compounding. GST on the interest comes on top." },
     ...(outstandingAtHorizon > 0 ? [inrItem("outstandingAtHorizon", "Balance at the compare horizon", outstandingAtHorizon)] : []),
   ];
 

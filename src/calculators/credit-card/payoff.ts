@@ -1,15 +1,17 @@
 /** Credit-card payoff on a revolving balance with no new spends. Pure, framework-free. */
 
 const MONTHS_PER_YEAR = 12;
-/** A plan still unpaid after this long is reported as "never clears" (50 years). */
+/** Schedules stop here (50 years); a balance still left is reported as not cleared. */
 export const MAX_PAYOFF_MONTHS = 600;
 const PAISA = 0.005;
+/** A balance under one rupee is written off as settled. */
+const SETTLED_BELOW = 1;
 
 export interface CardParams {
   outstanding: number;
   /** Finance charge, % per month. */
   monthlyRatePct: number;
-  /** Minimum amount due as % of the month's balance. */
+  /** Share of the balance billed as minimum due, on top of the month's interest and GST. */
   minimumDuePct: number;
   /** Banks never bill less than this as the minimum due. */
   minimumDueFloor: number;
@@ -21,6 +23,8 @@ export interface PayoffRow {
   month: number;
   interest: number;
   gst: number;
+  /** What the bank bills as minimum due this month. */
+  minimumDue: number;
   payment: number;
   closing: number;
 }
@@ -30,16 +34,17 @@ export interface Payoff {
   totalInterest: number;
   totalGst: number;
   totalPaid: number;
-  /** False when the balance is still unpaid at MAX_PAYOFF_MONTHS. */
+  /** False when a balance is still left at MAX_PAYOFF_MONTHS. */
   cleared: boolean;
-}
-
-function minimumDue(balance: number, p: CardParams): number {
-  return Math.min(balance, Math.max(p.minimumDueFloor, (balance * p.minimumDuePct) / 100));
+  /** Balance left when the schedule stops (0 when cleared). */
+  closing: number;
+  /** Months in which the fixed payment was below the minimum due, so the minimum due was paid instead. */
+  monthsBelowMinimum: number;
 }
 
 /**
- * Each month: interest (and GST on it) is added to the balance, then the payment is taken.
+ * Each month the bank bills the interest and the GST on it in full, plus a share of the balance
+ * (RBI's card directions bar a minimum due that lets the debt grow). So the debt falls every month.
  * `fixedPayment` undefined = pay only the minimum due; otherwise pay the fixed amount, never less than the minimum due.
  */
 export function buildPayoff(p: CardParams, fixedPayment?: number): Payoff {
@@ -48,20 +53,23 @@ export function buildPayoff(p: CardParams, fixedPayment?: number): Payoff {
   let totalInterest = 0;
   let totalGst = 0;
   let totalPaid = 0;
-  for (let month = 1; balance > PAISA && month <= MAX_PAYOFF_MONTHS; month++) {
+  let monthsBelowMinimum = 0;
+  for (let month = 1; balance >= SETTLED_BELOW && month <= MAX_PAYOFF_MONTHS; month++) {
     const interest = (balance * p.monthlyRatePct) / 100;
     const gst = (interest * p.gstOnInterestPct) / 100;
-    balance += interest + gst;
-    const due = minimumDue(balance, p);
-    const payment = Math.min(balance, fixedPayment === undefined ? due : Math.max(fixedPayment, due));
-    balance -= payment;
-    if (balance <= PAISA) balance = 0;
-    rows.push({ month, interest, gst, payment, closing: balance });
+    const owed = balance + interest + gst;
+    const minimumDue = Math.min(owed, Math.max(p.minimumDueFloor, interest + gst + (balance * p.minimumDuePct) / 100));
+    if (fixedPayment !== undefined && fixedPayment < minimumDue) monthsBelowMinimum++;
+    const payment = Math.min(owed, fixedPayment === undefined ? minimumDue : Math.max(fixedPayment, minimumDue));
+    balance = owed - payment;
+    if (balance < PAISA) balance = 0;
+    rows.push({ month, interest, gst, minimumDue, payment, closing: balance });
     totalInterest += interest;
     totalGst += gst;
     totalPaid += payment;
   }
-  return { rows, totalInterest, totalGst, totalPaid, cleared: balance === 0 };
+  const cleared = balance < SETTLED_BELOW;
+  return { rows, totalInterest, totalGst, totalPaid, cleared, closing: cleared ? 0 : balance, monthsBelowMinimum };
 }
 
 /** Nominal yearly rate (monthly × 12) and the effective yearly rate with monthly compounding, both in %. */
