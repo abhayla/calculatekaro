@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { GlobalAssumptions, InputValues, StandardResult } from "./types";
 
 /** What the Workspace hands an optional per-calculator result view. The view never sees other calculators' code. */
@@ -12,6 +12,8 @@ export interface CalculatorViewProps {
   /** The user's "Show tax impact" switch. */
   showTax: boolean;
   /** Re-runs the whole Workspace with this instance's inputs replaced and returns the OTHER instances' results (funded peers follow the change). */
+  /** Overlay chart of every calculator in the Workspace; a view that sets manifest.chartInResults places it where it wants. */
+  chart?: ReactNode;
   whatIf: (inputs: InputValues) => { name: string; result: StandardResult }[];
 }
 

@@ -108,10 +108,7 @@ function InstanceCard({ run, index, state, onChange, removable }: { run: Instanc
     <article className="ws-card ws-inst" aria-label={instance.name} style={{ borderTopColor: SERIES_COLORS[index % SERIES_COLORS.length] }}>
       <header>
         <span aria-hidden="true">{calc.manifest.icon}</span>
-        <input
-          className="ws-name" aria-label={`Name for ${instance.name}`} value={instance.name}
-          onChange={(e) => onChange(updateInstance(state, instance.instanceId, { name: e.target.value }))}
-        />
+        <h2 className="ws-name">{instance.name}</h2>
         {removable ? (
           <button type="button" className="ws-x" aria-label={`Remove ${instance.name}`} onClick={() => onChange(removeInstance(state, instance.instanceId))}>
             ×
@@ -140,7 +137,7 @@ function InstanceCard({ run, index, state, onChange, removable }: { run: Instanc
           </label>
   </details>
       )}
-      {run.result ? (
+      {run.result && !getCalculatorView(instance.calculatorId) ? (
         <>
           <dl className="ws-breakdown">
             {run.result.breakdown.map((b) => (
@@ -183,6 +180,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
   );
   const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
   const full = state.instances.length >= MAX_INSTANCES;
+  const chartInResults = valid.some((r) => getCalculator(r.instance.calculatorId)?.manifest.chartInResults);
   const hasSecuritiesExposure = valid.some((r) => getCalculator(r.instance.calculatorId)?.manifest.securitiesExposure);
 
   useEffect(() => {
@@ -251,6 +249,9 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         return (
           <section className="ws-card" key={run.instance.instanceId} aria-label={`${run.instance.name} results`}>
             <h2>{run.instance.name}: results</h2>
+            {run.result!.warnings.map((w) => (
+              <p className="ws-warn" key={w}>⚠ {w}</p>
+            ))}
             <View
               instanceName={run.instance.name}
               inputs={run.instance.inputs}
@@ -258,6 +259,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
               result={run.result!}
               peers={peers}
               showTax={state.assumptions.taxImpact === true}
+              chart={comparison ? <ComparisonChart timelines={comparison.timelines} /> : null}
               whatIf={(inputs) =>
                 runWorkspace(updateInstance(state, run.instance.instanceId, { inputs }))
                   .filter((x) => x.instance.instanceId !== run.instance.instanceId && x.result)
@@ -278,7 +280,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           </div>
           {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
           <ComparisonTable comparison={comparison} names={names} />
-          <ComparisonChart timelines={comparison.timelines} />
+          {chartInResults ? null : <ComparisonChart timelines={comparison.timelines} />}
           <details className="ws-cf">
             <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
             <div className="ws-scroll ws-cf-scroll">

@@ -18,6 +18,10 @@ interface FieldBase {
   help?: string;
   /** Hidden behind "Advanced" in the auto-generated form. */
   advanced?: boolean;
+  /** Never rendered in the form: validated and defaulted like any input, set only by code (stress cases). */
+  hidden?: boolean;
+  /** Rendered only while another input has this value (or one of these values). Data, so it serialises like the rest of the schema. */
+  showWhen?: { key: string; equals: string | boolean | (string | boolean)[] };
 }
 
 export interface AmountField extends FieldBase {
@@ -114,6 +118,8 @@ export interface CalculatorManifest {
   standalone?: boolean;
   /** Horizon (whole years) the calculator's own page opens with, when the usual workspace default does not suit it (a car is kept about 6 years, not 10). A shared Workspace keeps its own horizon. */
   defaultHorizonYears?: number;
+  /** True when this calculator's result view draws the overlay chart of every calculator itself (`CalculatorViewProps.chart`), so the Comparison card does not draw it a second time. */
+  chartInResults?: boolean;
 }
 
 /** Workspace-level shared assumptions. Every compute() receives the effective set. */

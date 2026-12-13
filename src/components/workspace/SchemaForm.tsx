@@ -57,7 +57,8 @@ function FieldControl({ field, value, id, onChange }: { field: Exclude<InputFiel
 /** Auto-generates a form from a calculator's declarative input schema. No per-calculator UI. */
 export function SchemaForm({ schema, values, errors, idPrefix, onChange }: SchemaFormProps) {
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const typed = schema.filter((f) => f.type !== "series");
+  const applies = (f: InputField) => !f.hidden && (!f.showWhen || [f.showWhen.equals].flat().includes(values[f.showWhen.key] as string | boolean));
+  const typed = schema.filter((f) => f.type !== "series" && applies(f));
   const basic = typed.filter((f) => !f.advanced);
   const advanced = typed.filter((f) => f.advanced);
   const errorFor = (key: string) => errors.find((e) => e.key === key)?.message;

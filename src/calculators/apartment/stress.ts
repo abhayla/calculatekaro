@@ -3,7 +3,7 @@ import type { GlobalAssumptions, InputValues } from "../core/types";
 import apartment from "./index";
 import { apartmentSchema } from "./params";
 
-export type StressId = "base" | "late" | "noGrowth" | "slowGrowth" | "empty" | "stop12" | "stop36" | "worst";
+export type StressId = "base" | "late" | "paidPrice" | "lowExit" | "lowRent" | "stop12" | "stop36" | "worst";
 
 export interface StressCase {
   id: StressId;
@@ -13,6 +13,11 @@ export interface StressCase {
 }
 
 const MAX_DELAY_MONTHS = 120;
+const LATE_MONTHS = 12;
+/** Bad-case sizes. They test the user's numbers; they are not predictions of the market. */
+const EXIT_SHORTFALL = 0.2;
+const RENT_CUT = 0.3;
+const RENT_AFTER_BUILDER_STOPS_PCT = 50;
 
 interface CaseDef {
   id: StressId;
@@ -21,24 +26,35 @@ interface CaseDef {
   change: (v: InputValues) => InputValues;
 }
 
+const num = (v: InputValues, key: string): number => v[key] as number;
+
 const later = (v: InputValues): InputValues => ({
   ...v,
-  delayMonths: Math.min(MAX_DELAY_MONTHS, (v.delayMonths as number) + 12),
-  rentPayout: v.rentPayout === "cash" ? "after" : v.rentPayout,
+  delayMonths: Math.min(MAX_DELAY_MONTHS, num(v, "delayMonths") + LATE_MONTHS),
+  rentStart: "possession",
+});
+
+const builderStopsAfter = (v: InputValues, months: number): InputValues => ({
+  ...v,
+  guaranteeYears: months / 12,
+  rentAfterPct: RENT_AFTER_BUILDER_STOPS_PCT,
 });
 
 const CASES: CaseDef[] = [
   { id: "base", label: "Your inputs", change: (v) => v },
-  { id: "late", label: "Possession 12 months late (guaranteed rent starts only at possession)", change: later },
-  { id: "noGrowth", label: "Flat price does not grow at all", change: (v) => ({ ...v, priceGrowthPct: 0 }) },
-  { id: "slowGrowth", label: "Flat price grows only 3% a year", change: (v) => ({ ...v, priceGrowthPct: 3 }) },
-  { id: "empty", label: "Flat is empty 3 months every year", when: (g) => !g, change: (v) => ({ ...v, emptyMonths: 3 }) },
-  { id: "stop12", label: "Builder stops paying in month 12", when: (g) => g, change: (v) => ({ ...v, builderStopMonth: 12 }) },
-  { id: "stop36", label: "Builder stops paying in month 36", when: (g) => g, change: (v) => ({ ...v, builderStopMonth: 36 }) },
+  { id: "late", label: "Possession 12 months late", change: later },
+  { id: "paidPrice", label: "Flat sells for just what you paid", change: (v) => ({ ...v, exitPrice: num(v, "price") }) },
+  { id: "lowExit", label: "Flat sells 20% below your exit price", change: (v) => ({ ...v, exitPrice: num(v, "exitPrice") * (1 - EXIT_SHORTFALL) }) },
+  { id: "lowRent", label: "Rent is 30% lower than you expect", when: (g) => !g, change: (v) => ({ ...v, rent: num(v, "rent") * (1 - RENT_CUT) }) },
+  { id: "stop12", label: "Builder stops paying in month 12, rent then halves", when: (g) => g, change: (v) => builderStopsAfter(v, 12) },
+  { id: "stop36", label: "Builder stops paying in month 36, rent then halves", when: (g) => g, change: (v) => builderStopsAfter(v, 36) },
   {
     id: "worst",
-    label: "Worst mix: 12 months late, 3% growth, empty months, builder stops in month 36",
-    change: (v) => ({ ...later(v), priceGrowthPct: 3, emptyMonths: 3, builderStopMonth: v.rentGuaranteed ? 36 : v.builderStopMonth }),
+    label: "Worst mix: 12 months late, flat sells for what you paid, rent 30% lower or builder stops in month 36",
+    change: (v) => {
+      const bad = { ...later(v), exitPrice: num(v, "price") };
+      return v.rentGuaranteed ? builderStopsAfter(bad, 36) : { ...bad, rent: num(v, "rent") * (1 - RENT_CUT) };
+    },
   },
 ];
 

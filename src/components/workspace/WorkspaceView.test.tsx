@@ -60,15 +60,37 @@ describe("WorkspaceView", () => {
     await user.click(picker.getByRole("button", { name: /Pre-leased Apartment/ }));
     const results = screen.getByRole("region", { name: "Pre-leased Apartment results" });
     expect(within(results).getByText("The short answer")).toBeInTheDocument();
-    expect(within(results).getByText(/no builder guarantee is assumed/)).toBeInTheDocument();
+    expect(within(results).getByText(/No builder guarantee is assumed/)).toBeInTheDocument();
     expect(within(results).getByRole("table", { name: "Stress cases" })).toBeInTheDocument();
     expect(within(results).getByText(/Check before you pay/)).toBeInTheDocument();
     const apt = screen.getByRole("article", { name: "Pre-leased Apartment" });
     const guarantee = within(apt).getByLabelText("Builder guarantees the rent") as HTMLInputElement;
     expect(guarantee.checked).toBe(false);
     await user.click(guarantee);
-    expect(within(results).getByText(/builder guarantee of ₹20,000 a month/)).toBeInTheDocument();
-    expect(within(results).getByText("Builder stops paying in month 12")).toBeInTheDocument();
+    expect(within(results).getByText(/guaranteed for 15 years/)).toBeInTheDocument();
+    expect(within(results).getByText("Builder stops paying in month 12, rent then halves")).toBeInTheDocument();
+  });
+
+  it("keeps the apartment form simple: fixed name, fields only when they apply, no stress-only fields, no figure list under the inputs, chart in the results", async () => {
+    const user = userEvent.setup();
+    render(<WorkspaceView />);
+    const picker = within(screen.getByRole("region", { name: "Add calculator" }));
+    await user.click(picker.getByRole("button", { name: /Pre-leased Apartment/ }));
+    const apt = within(screen.getByRole("article", { name: "Pre-leased Apartment" }));
+    expect(apt.queryByRole("textbox", { name: /Name for/ })).toBeNull();
+    expect(apt.queryByLabelText("Rent starts")).toBeNull();
+    expect(apt.queryByLabelText("Guarantee lasts")).toBeNull();
+    expect(apt.queryByLabelText("Possession delay")).toBeNull();
+    expect(apt.queryByLabelText(/GST/)).toBeNull();
+    await user.click(apt.getByLabelText("Builder guarantees the rent"));
+    expect(apt.getByLabelText("Rent starts")).toBeInTheDocument();
+    expect(apt.getByLabelText("Guarantee lasts")).toBeInTheDocument();
+    await user.selectOptions(apt.getByLabelText("How you pay"), "cash");
+    expect(apt.queryByLabelText("Loan amount")).toBeNull();
+    expect(screen.getByRole("article", { name: "Pre-leased Apartment" }).querySelector(".ws-breakdown")).toBeNull();
+    const results = screen.getByRole("region", { name: "Pre-leased Apartment results" });
+    expect(results.querySelector("figure")).not.toBeNull();
+    expect(screen.getByRole("region", { name: "Comparison" }).querySelector("figure")).toBeNull();
   });
 
   it("restores a shared workspace from the URL hash", async () => {
