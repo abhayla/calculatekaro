@@ -88,3 +88,8 @@ See `docs/plug-and-play/MIGRATION.md`.
 - A schema field `{ type: "series", accepts: ["monthlyNet"], replaces?: [...] }` is link-only. The Workspace stores `instance.links[inputKey] = { fromInstanceId, exportKey }`, runs sources first, injects the series, refuses cycles, and drops links when the source is removed.
 - Adding a calculator with a series input auto-links it to the first card that has no series input (a "base"); `unlinkInput` removes it. Nothing is linked when no base exists.
 - FD and SIP in funded mode (`core/funded-account.ts`): negative months are deposited, positive months withdrawn (capped at the balance, shortfall reported); exit at horizon; the gain is taxed once at the horizon in the `afterTax` layer. Own lump/SIP/tenure/payout inputs are ignored while linked (`replaces` tells the form to hide them).
+
+
+## Simplicity (2026-12-13)
+
+Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Every calculator follows `docs/plug-and-play/SIMPLICITY.md`.
