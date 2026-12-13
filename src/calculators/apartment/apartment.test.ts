@@ -240,7 +240,7 @@ describe("apartment: schema stays simple", () => {
       expect(visible(over).length).toBeLessThanOrEqual(14);
     }
   });
-  it("shows 12 fields at the defaults (loan, no guarantee), the limit in the simplicity rules", () => {
+  it("shows 12 fields at the defaults (loan, no guarantee)", () => {
     expect(visible({}).length).toBe(12);
   });
 });

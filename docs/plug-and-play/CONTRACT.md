@@ -92,4 +92,4 @@ See `docs/plug-and-play/MIGRATION.md`.
 
 ## Simplicity (2026-12-13)
 
-Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Every calculator follows `docs/plug-and-play/SIMPLICITY.md`.
+Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Simplicity rules (draft, owner to confirm): `docs/plug-and-play/SIMPLICITY.md`.
