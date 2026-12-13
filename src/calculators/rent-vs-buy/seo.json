@@ -10,7 +10,7 @@
   "changefreq": "monthly",
   "highlights": [
     "Equal cash on both sides, so the comparison is fair",
-    "Counts stamp duty, upkeep, selling cost, rent rises and home price rises",
+    "Counts upkeep, rent rises and home price rises",
     "Shows for which lengths of stay buying comes out ahead"
   ],
   "faq": [
@@ -20,7 +20,7 @@
     },
     {
       "q": "How does this calculator compare renting and buying fairly?",
-      "a": "It makes both paths spend the same cash. The renter invests the buyer's down payment and stamp duty, and every month the cheaper path invests the difference. At the end the buyer sells and repays the loan, and the two amounts are compared."
+      "a": "It makes both paths spend the same cash. The renter invests the buyer's down payment, and every month the cheaper path invests the difference. At the end the buyer sells and repays the loan, and the two amounts are compared."
     }
   ],
   "related": [
