@@ -30,8 +30,8 @@ describe("apartment: loan reference values", () => {
 
   it("pre-EMI is interest only on the amount the bank has paid out so far", () => {
     const r = run({});
-    expect(r.A.pre[1]).toBeCloseTo((4_000_000 / 36) * (0.0875 / 12), 6); // ₹810.19
-    expect(r.A.pre[36]).toBeCloseTo(4_000_000 * (0.0875 / 12), 6); // ₹29,166.67
+    expect(r.A.pre[1]).toBeCloseTo((4_000_000 / 36) * (0.0875 / 12), 6);
+    expect(r.A.pre[36]).toBeCloseTo(4_000_000 * (0.0875 / 12), 6);
     expect(r.A.emi[36]).toBe(0);
     expect(r.A.emi[37]).toBeCloseTo(r.emi, 6);
   });
@@ -44,39 +44,45 @@ describe("apartment: loan reference values", () => {
     expect(Math.round(r.A.bal[180] / 1000)).toBe(2434);
   });
 
-  it("own money at booking = down payment + GST + stamp duty (₹16L)", () => {
+  it("own money at booking is the total price less the loan (₹16L)", () => {
     const r = run({});
-    expect(r.own0).toBe(1_000_000 + 250_000 + 350_000);
+    expect(r.own0).toBe(1_600_000);
     expect(r.cost).toBe(5_600_000);
+  });
+
+  it("a loan larger than the price is capped at the price", () => {
+    const r = run({ loanAmount: 99_000_000 });
+    expect(r.loan).toBe(5_600_000);
+    expect(r.own0).toBe(0);
   });
 });
 
-describe("apartment: rent rules", () => {
-  it("assumes NO guarantee by default: no rent before possession, then market rent less empty months", () => {
+describe("apartment: rent rules (the user's number is used as typed)", () => {
+  it("assumes NO guarantee by default: no rent before possession, then exactly the typed rent", () => {
     const r = run({});
     expect(r.A.rentG.slice(0, 37).every((x) => x === 0)).toBe(true);
-    expect(r.A.rentG[37]).toBeCloseTo((20_000 * 11) / 12, 6);
-  });
-
-  it("guarantee ticked: rent from month 1 for the guarantee years, flat, then market rent", () => {
-    const r = run({ rentGuaranteed: true, guaranteeYears: 10 });
-    expect(r.A.rentG[1]).toBe(20_000);
-    expect(r.A.rentG[120]).toBe(20_000);
-    expect(r.A.rentG[121]).toBeCloseTo((20_000 * 11) / 12, 6);
-  });
-
-  it("guaranteed rent that starts after possession pays nothing before it", () => {
-    const r = run({ rentGuaranteed: true, rentPayout: "after" });
-    expect(r.A.rentG[36]).toBe(0);
     expect(r.A.rentG[37]).toBe(20_000);
   });
 
-  it("builder stopping in month 12 ends guaranteed rent; the owner can only let it after possession", () => {
-    const r = run({ rentGuaranteed: true, builderStopMonth: 12 });
-    expect(r.A.rentG[11]).toBe(20_000);
-    expect(r.A.rentG[12]).toBe(0);
+  it("guarantee ticked: rent from month 1 and the same rent carries on after the guarantee ends", () => {
+    const r = run({ rentGuaranteed: true, guaranteeYears: 10 });
+    expect(r.A.rentG[1]).toBe(20_000);
+    expect(r.A.rentG[120]).toBe(20_000);
+    expect(r.A.guaranteed[120]).toBe(1);
+    expect(r.A.rentG[121]).toBe(20_000);
+    expect(r.A.guaranteed[121]).toBe(0);
+  });
+
+  it("the stress-only rentAfterPct field scales rent after the guarantee ends", () => {
+    const r = run({ rentGuaranteed: true, guaranteeYears: 10, rentAfterPct: 50 });
+    expect(r.A.rentG[120]).toBe(20_000);
+    expect(r.A.rentG[121]).toBe(10_000);
+  });
+
+  it("rent starting after possession pays nothing before it", () => {
+    const r = run({ rentGuaranteed: true, rentStart: "possession" });
     expect(r.A.rentG[36]).toBe(0);
-    expect(r.A.rentG[37]).toBeCloseTo((20_000 * 11) / 12, 6);
+    expect(r.A.rentG[37]).toBe(20_000);
   });
 
   it("rent growth steps up once a year", () => {
@@ -86,80 +92,69 @@ describe("apartment: rent rules", () => {
     expect(r.A.rentG[25]).toBeCloseTo(24_200, 6);
   });
 
-  it("guaranteed fields are ignored when the guarantee is not ticked", () => {
-    const a = run({ rentGuaranteed: false, guaranteedRent: 99_999, builderStopMonth: 5 });
-    const b = run({});
-    expect(a.A.rentG).toEqual(b.A.rentG);
-  });
-
-  it("instalment mode: rent adjusted against instalments reduces what you pay, not what the flat earns", () => {
-    const r = run({ payMode: "instalments", rentGuaranteed: true, rentPayout: "adjust" });
-    const inst = (0.9 * 5_000_000) / 36;
-    expect(r.A.adj[1]).toBeCloseTo(20_000, 6);
-    expect(r.A.inst[1]).toBeCloseTo(inst - 20_000, 6);
-    expect(r.A.rec[1]).toBe(0);
+  it("guarantee fields are ignored when the guarantee is not ticked", () => {
+    const a = run({ rentGuaranteed: false, rentStart: "possession", guaranteeYears: 2, rentAfterPct: 10 });
+    expect(a.A.rentG).toEqual(run({}).A.rentG);
   });
 });
 
-describe("apartment: all-cash identities (pre-tax)", () => {
-  it("no growth, no rent, no maintenance: you lose exactly GST + stamp duty + selling cost", () => {
-    const r = apartment.compute(
-      { payMode: "cash", priceGrowthPct: 0, marketRent: 0, maintenance: 0 },
-      G15,
-    );
-    expect(r.summary.totalGain).toBeCloseTo(-(250_000 + 350_000) - 0.01 * 5_000_000, 4);
+describe("apartment: exit price", () => {
+  it("cash, no rent, no maintenance, exit at the price paid: you end exactly where you started", () => {
+    const r = apartment.compute({ payMode: "cash", exitPrice: 5_600_000, rent: 0, maintenance: 0 }, G15);
+    expect(r.summary.totalGain).toBeCloseTo(0, 6);
     expect(flow(r, 0)).toBe(-5_600_000);
+    expect(flow(r, 180)).toBe(5_600_000);
   });
 
-  it("post-tax equals pre-tax when the slab is 0 and the gain is a loss", () => {
-    const r = apartment.compute({ payMode: "cash", priceGrowthPct: 0, maintenance: 0 }, G15_TAXED);
-    expect(bd(r, "capitalGainsTax")).toBe(0);
+  it("the exit price is received in full, less only the loan still owed", () => {
+    const r = run({ exitPrice: 9_000_000 });
+    expect(r.saleNet).toBe(9_000_000);
+    expect(r.proceedsNet).toBeCloseTo(9_000_000 - r.A.bal[180], 6);
+  });
+
+  it("the yearly growth it implies is shown against the total price", () => {
+    expect(run({ exitPrice: 5_600_000 }).impliedGrowthPct).toBeCloseTo(0, 9);
+    expect(run({}).impliedGrowthPct).toBeCloseTo((Math.pow(9_000_000 / 5_600_000, 1 / 15) - 1) * 100, 9);
+  });
+
+  it("the value timeline ends on the exit price less the loan owed", () => {
+    const r = apartment.compute({}, G15);
+    expect(r.timeline[180].value).toBeCloseTo(9_000_000 - run({}).A.bal[180], 4);
   });
 });
 
 describe("apartment: tax layer (new regime, slab + 4% cess)", () => {
-  it("long-term capital gains tax is 12.5% (+ cess) of sale proceeds minus total cost, no indexation", () => {
-    const r = apartment.compute({ payMode: "cash", maintenance: 0, marketRent: 0 }, G15_TAXED);
-    const sale = 5_000_000 * Math.pow(1.05, 15) * 0.99;
-    expect(bd(r, "capitalGainsTax")).toBeCloseTo(0.125 * 1.04 * (sale - 5_600_000), 2);
+  it("long-term capital gains tax is 12.5% (+ cess) of exit price minus the total price, no indexation", () => {
+    const r = apartment.compute({ payMode: "cash", maintenance: 0, rent: 0 }, G15_TAXED);
+    expect(bd(r, "capitalGainsTax")).toBeCloseTo(0.125 * 1.04 * (9_000_000 - 5_600_000), 2);
+  });
+
+  it("no capital gains tax on a loss", () => {
+    const r = apartment.compute({ payMode: "cash", exitPrice: 4_000_000, maintenance: 0 }, G15_TAXED);
+    expect(bd(r, "capitalGainsTax")).toBe(0);
   });
 
   it("let-out rent: 30% standard deduction, taxed at slab + cess once the financial year ends", () => {
-    // Possession in month 23 so rent starts April 2028 = month 24 = first month of FY 2028-29.
-    const r = apartment.compute(
-      { payMode: "cash", possessionMonths: 23, marketRent: 20_000, emptyMonths: 0, maintenance: 0, priceGrowthPct: 0 },
-      G15_TAXED,
-    );
+    const r = apartment.compute({ payMode: "cash", possessionMonths: 23, maintenance: 0, exitPrice: 5_600_000 }, G15_TAXED);
     const taxForYear = 240_000 * 0.7 * 0.3 * 1.04;
-    expect(taxedFlow(r, 35)).toBeCloseTo(20_000 - taxForYear, 4); // March 2029: that month's rent, minus the whole year's tax
+    expect(taxedFlow(r, 35)).toBeCloseTo(20_000 - taxForYear, 4);
     expect(taxedFlow(r, 24)).toBeCloseTo(20_000, 6);
-    expect(flow(r, 35)).toBeCloseTo(20_000, 6); // the core flow is pre-tax
+    expect(flow(r, 35)).toBeCloseTo(20_000, 6);
   });
 
   it("guaranteed rent before possession is taxed in full at the slab (no standard deduction)", () => {
-    const r = apartment.compute(
-      { payMode: "cash", rentGuaranteed: true, possessionMonths: 36, maintenance: 0, priceGrowthPct: 0 },
-      G15_TAXED,
-    );
-    // Months 1..11 of FY 2026-27 (Apr 2026 = month 0 has no rent) → 11 × 20,000 taxed at 31.2%.
+    const r = apartment.compute({ payMode: "cash", rentGuaranteed: true, maintenance: 0, exitPrice: 5_600_000 }, G15_TAXED);
     expect(taxedFlow(r, 11)).toBeCloseTo(20_000 - 11 * 20_000 * 0.3 * 1.04, 4);
   });
 
   it("a house-property loss is not set off against other income in the new regime", () => {
-    const r = apartment.compute({ marketRent: 5_000, emptyMonths: 0 }, G15_TAXED);
+    const r = apartment.compute({ rent: 5_000 }, G15_TAXED);
     expect(bd(r, "incomeTaxOnRent")).toBeGreaterThanOrEqual(0);
     expect(r.cashflows.every((c) => Number.isFinite(c.amount))).toBe(true);
   });
 });
 
-describe("apartment: exits and horizons", () => {
-  it("builder buy-back: nothing moves after the buy-back month and the cash is held on the timeline", () => {
-    const r = apartment.compute({ exitMode: "buyback", buyBackMonth: 120, buyBackPrice: 7_000_000 }, G15);
-    expect(r.cashflows.at(-1)!.month).toBe(120);
-    expect(r.timeline[121].value).toBeCloseTo(r.timeline[180].value, 6);
-    expect(r.timeline[180].value).toBeGreaterThan(0);
-  });
-
+describe("apartment: horizons and validation", () => {
   it("a flat not yet handed over at the horizon still returns a valid result with a warning", () => {
     const r = apartment.compute({}, { ...G15, horizonMonths: 24 });
     expect(standardResultViolations(r)).toEqual([]);
@@ -173,14 +168,15 @@ describe("apartment: exits and horizons", () => {
     }
   });
 
-  it("rejects invalid input with the key named", () => {
+  it("rejects invalid input with the key named, and the retired keys", () => {
     expect(() => apartment.compute({ price: -5 }, G15)).toThrow(/price/);
     expect(() => apartment.compute({ payMode: "barter" }, G15)).toThrow(/payMode/);
+    expect(() => apartment.compute({ gstPct: 5 }, G15)).toThrow(/gstPct/);
   });
 });
 
 describe("apartment: money in and out are consistent", () => {
-  it("pre-tax gain = sum of monthly nets + sale proceeds, and total paid − rent = net out of pocket", () => {
+  it("pre-tax gain = sum of monthly nets + exit proceeds, and total paid − rent = net out of pocket", () => {
     const r = run({ rentGuaranteed: true });
     const sumNet = r.A.net.reduce((a, b) => a + b, 0);
     expect(r.gainPreTax).toBeCloseTo(sumNet + r.proceedsNet, 4);
@@ -204,25 +200,47 @@ describe("apartment: money in and out are consistent", () => {
     const r = apartment.compute({}, G15);
     expect(r.summary.xirrPct).toBeGreaterThan(0);
     expect(r.summary.xirrPct).toBeLessThan(12);
-    expect(r.summary.totalInvested).toBeGreaterThan(4_000_000);
-    expect(r.summary.totalInvested).toBeLessThan(8_000_000);
+    expect(r.summary.totalInvested).toBeGreaterThan(1_600_000);
+    expect(r.summary.totalInvested).toBeLessThan(12_000_000);
   });
 });
 
 describe("apartment: stress cases", () => {
   it("lists the generic cases without the guarantee and adds builder-stop cases with it", () => {
     const plain = stressCases({}, G15).map((c) => c.id);
-    expect(plain).toEqual(expect.arrayContaining(["base", "late", "noGrowth", "slowGrowth", "empty", "worst"]));
+    expect(plain).toEqual(expect.arrayContaining(["base", "late", "paidPrice", "lowExit", "lowRent", "worst"]));
     expect(plain).not.toContain("stop12");
     const guar = stressCases({ rentGuaranteed: true }, G15).map((c) => c.id);
     expect(guar).toEqual(expect.arrayContaining(["stop12", "stop36"]));
-    expect(guar).not.toContain("empty");
+    expect(guar).not.toContain("lowRent");
   });
 
-  it("the worst mix is no better than the base case and no growth loses money", () => {
-    const cases = stressCases({ rentGuaranteed: true }, G15);
-    const base = cases.find((c) => c.id === "base")!;
-    expect(cases.find((c) => c.id === "worst")!.totalGain).toBeLessThan(base.totalGain);
-    expect(cases.find((c) => c.id === "noGrowth")!.totalGain).toBeLessThan(0);
+  it("every bad case is no better than the base case, and the worst mix is the worst", () => {
+    for (const inputs of [{}, { rentGuaranteed: true }] as InputValues[]) {
+      const cases = stressCases(inputs, G15);
+      const base = cases.find((c) => c.id === "base")!.totalGain;
+      for (const c of cases) expect(c.totalGain).toBeLessThanOrEqual(base + 1e-6);
+      const worst = cases.find((c) => c.id === "worst")!.totalGain;
+      for (const c of cases) expect(worst).toBeLessThanOrEqual(c.totalGain + 1e-6);
+    }
+  });
+
+  it("selling for what you paid loses money on the default loan path", () => {
+    expect(stressCases({}, G15).find((c) => c.id === "paidPrice")!.totalGain).toBeLessThan(0);
+  });
+});
+
+describe("apartment: schema stays simple", () => {
+  const visible = (over: InputValues) => {
+    const v = { ...defaultsFor(apartment.schema), ...over };
+    return apartment.schema.filter((f) => !f.hidden && f.type !== "series" && (!f.showWhen || [f.showWhen.equals].flat().includes(v[f.showWhen.key] as string | boolean)));
+  };
+  it("shows at most 14 fields in any combination of choices", () => {
+    for (const over of [{}, { rentGuaranteed: true }, { payMode: "cash" }, { payMode: "instalments", rentGuaranteed: true }] as InputValues[]) {
+      expect(visible(over).length).toBeLessThanOrEqual(14);
+    }
+  });
+  it("shows 12 fields at the defaults (loan, no guarantee)", () => {
+    expect(visible({}).length).toBe(12);
   });
 });

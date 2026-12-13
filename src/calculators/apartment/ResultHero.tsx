@@ -24,10 +24,10 @@ export function ResultHero({ run, instanceName, result, peers, showTax }: Pick<C
   const better = peers.filter((x) => x.result.summary.totalGain > result.summary.totalGain).map((x) => x.name);
   const building = bounds(run.A.net.slice(1, Math.min(run.possession, run.exitMonth) + 1));
   const after = bounds(run.A.net.slice(run.possession + 1, run.exitMonth + 1));
-  const emiAfter = run.emi + p.otherEmis;
-  const share = p.monthlyIncome > 0 ? emiAfter / p.monthlyIncome : 0;
+  const share = p.takeHome > 0 ? run.emi / p.takeHome : 0;
   const firstAfter = run.A.net[Math.min(run.possession + 1, run.horizon)];
-  const emptyText = p.emptyMonths === 1 ? "1 empty month" : `${p.emptyMonths} empty months`;
+  const atPossession = Math.min(run.possession, run.horizon);
+  const paidByPossession = run.A.pay.slice(0, atPossession + 1).reduce((a, b) => a + b, 0);
 
   return (
     <div className="apt-block" aria-label="The short answer">
@@ -58,20 +58,22 @@ export function ResultHero({ run, instanceName, result, peers, showTax }: Pick<C
         <div><b>Months 1 to {Math.min(run.possession, run.exitMonth)} (building)</b>each month you {rangeText(...building)}</div>
         <div><b>After possession</b>{run.possession < run.exitMonth ? `each month you ${rangeText(...after)}` : "possession is after the end of the horizon"}</div>
       </div>
-      {p.monthlyIncome > 0 ? (
+      <p className="apt-note">
+        <b>If the builder fails before possession:</b> by month {atPossession} you have paid {inr(paidByPossession)} from your pocket, the builder has received {inr(run.A.paidForFlat[atPossession])} in all, and you still owe the bank {inr(run.A.bal[atPossession])}. A calculator cannot price that risk; the checklist below is how you reduce it.
+      </p>
+      {p.takeHome > 0 && run.loan > 0 ? (
         <p className={share > EMI_SHARE_WARN ? "apt-note warn" : "apt-note"}>
-          <b>Can you afford it?</b> EMIs after possession ({p.otherEmis > 0 ? "this loan plus your other EMIs" : "this loan"}) are {inr(emiAfter)}, which is{" "}
-          <b>{(share * 100).toFixed(0)}%</b> of your monthly income of {inr(p.monthlyIncome)}. Banks usually like total EMIs to stay under about 40 to 50% of income, so a larger loan may be refused or cut. This is a rule of thumb, not your bank&apos;s decision.
-          {firstAfter < 0 ? ` Rent does not cover it, so about ${inr(-firstAfter)} a month comes out of your income.` : ""}
+          <b>Can you afford it?</b> The EMI after possession is {inr(run.emi)}, which is <b>{(share * 100).toFixed(0)}%</b> of your monthly take-home pay of {inr(p.takeHome)}.
+          {firstAfter < 0 ? ` Rent does not cover it, so about ${inr(-firstAfter)} a month comes out of your pay.` : ""}
         </p>
-      ) : (
-        <p className="apt-note"><b>Can you afford it?</b> Enter your monthly income and any EMIs you already pay (under Advanced) to see the EMI as a share of income.</p>
-      )}
+      ) : run.loan > 0 ? (
+        <p className="apt-note"><b>Can you afford it?</b> Enter your monthly take-home pay (under Advanced) to see the EMI as a share of it.</p>
+      ) : null}
       <p className="apt-note">
         <b>Rent:</b>{" "}
         {p.rentGuaranteed
-          ? `a builder guarantee of ${inr(p.guaranteedRent)} a month for ${p.guaranteeYears} years is switched on. Make sure it is in your registered agreement.`
-          : `no builder guarantee is assumed. You find the tenants and the flat can sit empty about ${emptyText} a year.`}
+          ? `${inr(p.rent)} a month${p.rentStart === "possession" ? " after possession" : " from booking"}, guaranteed for ${p.guaranteeYears} years. Make sure it is in your registered agreement. After that the same rent is assumed to continue.`
+          : `${inr(p.rent)} a month after possession. No builder guarantee is assumed; you find the tenants.`}
       </p>
       {firstAfter < 0 && run.loan > 0 ? (
         <p className="apt-note warn">

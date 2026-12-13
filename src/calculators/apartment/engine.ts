@@ -16,7 +16,6 @@ export interface MonthlySeries {
   rentG: number[];
   /** 1 where the month's rent is the builder's guaranteed rent, else 0. */
   guaranteed: number[];
-  adj: number[];
   rec: number[];
   net: number[];
   bal: number[];
@@ -42,8 +41,6 @@ export interface ApartmentRun {
   params: ApartmentParams;
   horizon: number;
   price: number;
-  gst: number;
-  stamp: number;
   cost: number;
   possession: number;
   loan: number;
@@ -51,7 +48,8 @@ export interface ApartmentRun {
   emi: number;
   own0: number;
   exitMonth: number;
-  buyBack: boolean;
+  /** Yearly growth implied by the typed exit price against the total price, over the horizon. */
+  impliedGrowthPct: number;
   saleNet: number;
   loanRepaid: number;
   proceedsNet: number;
@@ -75,36 +73,30 @@ function emiFor(loan: number, monthlyRate: number, months: number): number {
 export function runApartment(p: ApartmentParams, g: GlobalAssumptions): ApartmentRun {
   const H = g.horizonMonths;
   const price = p.price;
-  const gst = (p.gstPct / 100) * price;
-  const stamp = (p.stampPct / 100) * price;
-  const cost = price + gst + stamp;
+  const cost = price;
   const possession = Math.max(1, Math.round(p.possessionMonths + p.delayMonths));
   const loanOn = p.payMode === "loan";
   const instOn = p.payMode === "instalments";
-  const down = loanOn ? (price * p.downPct) / 100 : 0;
-  const loan = loanOn ? price - down : 0;
+  const loan = loanOn ? clamp(p.loanAmount, 0, price) : 0;
+  const down = loanOn ? price - loan : 0;
   const monthlyRate = p.loanRatePct / 100 / 12;
   const emiMonths = Math.max(1, Math.round(p.loanTenureYears * 12));
   const emi = emiFor(loan, monthlyRate, emiMonths);
-  const buyBack = p.exitMode === "buyback";
-  const exitMonth = buyBack ? clamp(Math.round(p.buyBackMonth), 1, H) : H;
-  const growth = p.priceGrowthPct / 100;
-  const sellCost = p.sellingCostPct / 100;
+  const exitMonth = H;
   const inflation = g.inflationPct / 100;
   const guaranteeMonths = p.rentGuaranteed ? Math.round(p.guaranteeYears * 12) : 0;
-  const stop = Math.round(p.builderStopMonth);
-  const occupied = 1 - clamp(p.emptyMonths, 0, 12) / 12;
+  const afterGuarantee = p.rentAfterPct / 100;
 
   const A: MonthlySeries = {
     own: [], pre: [], inst: [], emi: [], emiInt: [], emiPrin: [], main: [], pay: [], rentG: [], guaranteed: [],
-    adj: [], rec: [], net: [], bal: [], val: [], paidForFlat: [],
+    rec: [], net: [], bal: [], val: [], paidForFlat: [],
   };
   let balance = 0;
   for (let m = 0; m <= H; m++) {
     let own = 0, pre = 0, inst = 0, emiPaid = 0, main = 0, interest = 0, principal = 0;
     if (m <= exitMonth) {
       if (m === 0) {
-        own = loanOn ? down + gst + stamp : instOn ? 0.1 * price + gst + stamp : cost;
+        own = loanOn ? down : instOn ? 0.1 * price : cost;
         balance = 0;
       } else if (m <= possession) {
         if (loanOn) {
@@ -127,18 +119,11 @@ export function runApartment(p: ApartmentParams, g: GlobalAssumptions): Apartmen
     let guaranteed = false;
     if (m >= 1 && m <= exitMonth) {
       const step = Math.pow(1 + p.rentGrowthPct / 100, Math.floor((m - 1) / 12));
-      guaranteed =
-        p.rentGuaranteed && m <= guaranteeMonths && !(stop > 0 && m >= stop) && !(p.rentPayout === "after" && m <= possession);
-      if (guaranteed) rent = p.guaranteedRent * step;
-      else if (m > possession) rent = p.marketRent * occupied * step;
+      guaranteed = p.rentGuaranteed && m <= guaranteeMonths && !(p.rentStart === "possession" && m <= possession);
+      if (guaranteed) rent = p.rent * step;
+      else if (m > possession) rent = p.rent * (p.rentGuaranteed ? afterGuarantee : 1) * step;
     }
-    let adj = 0;
-    let received = rent;
-    if (p.rentPayout === "adjust" && instOn && guaranteed && m <= possession) {
-      adj = Math.min(inst, rent);
-      inst -= adj;
-      received = rent - adj;
-    }
+    const received = rent;
     const pay = own + pre + inst + emiPaid + main;
     const fraction = instOn
       ? (0.1 * price + (0.9 * price * Math.min(m, possession)) / possession) / price
@@ -156,15 +141,19 @@ export function runApartment(p: ApartmentParams, g: GlobalAssumptions): Apartmen
     A.pay.push(pay);
     A.rentG.push(rent);
     A.guaranteed.push(guaranteed ? 1 : 0);
-    A.adj.push(adj);
     A.rec.push(received);
     A.net.push(received - pay);
     A.bal.push(balance);
     A.paidForFlat.push(fraction * price);
-    A.val.push(m <= exitMonth ? fraction * price * Math.pow(1 + growth, m / 12) : 0);
+    A.val.push(0);
   }
+  // The flat's value climbs from what has been paid to the typed exit price, at one steady yearly rate.
+  const paidAtExit = A.paidForFlat[exitMonth];
+  const monthlyGrowth = paidAtExit > 0 && p.exitPrice > 0 ? Math.pow(p.exitPrice / paidAtExit, 1 / exitMonth) : 1;
+  for (let m = 0; m <= exitMonth; m++) A.val[m] = p.exitPrice > 0 ? A.paidForFlat[m] * Math.pow(monthlyGrowth, m) : 0;
+  const impliedGrowthPct = (Math.pow(Math.max(p.exitPrice, 0) / price, 12 / exitMonth) - 1) * 100;
 
-  const saleNet = buyBack ? p.buyBackPrice : A.val[exitMonth] * (1 - sellCost);
+  const saleNet = p.exitPrice;
   const loanRepaid = A.bal[exitMonth];
   const proceedsNet = saleNet - loanRepaid;
   const totals: ApartmentTotals = {
@@ -185,7 +174,7 @@ export function runApartment(p: ApartmentParams, g: GlobalAssumptions): Apartmen
   }
   const gainPreTax = A.net.reduce((a, b) => a + b, 0) + proceedsNet;
   const base = {
-    params: p, horizon: H, price, gst, stamp, cost, possession, loan, down, emi, own0: A.own[0], exitMonth, buyBack,
+    params: p, horizon: H, price, cost, possession, loan, down, emi, own0: A.own[0], exitMonth, impliedGrowthPct,
     saleNet, loanRepaid, proceedsNet, A, totals, gainPreTax,
   };
   const dates = Array.from({ length: H + 1 }, (_, m) => addMonthsIso(g.startDate, m));

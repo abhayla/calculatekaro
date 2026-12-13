@@ -9,6 +9,7 @@ export default defineCalculator({
     category: "Property",
     version: "1.0.0",
     icon: "🏢",
+    chartInResults: true,
     blurb: "Is a builder rent-guarantee flat worth it?",
   },
   schema: apartmentSchema,

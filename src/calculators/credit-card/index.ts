@@ -15,7 +15,7 @@ const schema: InputSchema = [
     help: "Add this card twice to see both side by side.",
   },
   { key: "fixedPayment", label: "Fixed payment a month", type: "amount", unit: "INR", default: 10_000, min: 0, max: 100_000_000, help: "Used when you pay a fixed amount. Never less than the minimum due." },
-  { key: "minimumDuePct", label: "Minimum due", type: "percent", unit: "%", default: 5, min: 1, max: 100, help: "Banks bill the month's interest and GST in full, plus this share of the balance. Many use 5%; some large issuers now use 2%." },
+  { key: "minimumDuePct", label: "Minimum due", type: "percent", unit: "%", default: 5, min: 1, max: 100, help: "Banks bill the month's interest and GST in full, plus this share of the balance. Use the figure on your card statement." },
   { key: "minimumDueFloor", label: "Smallest minimum due", type: "amount", unit: "INR", default: 200, min: 0, max: 100_000, advanced: true },
   { key: "gstOnInterest", label: "Add 18% GST on interest", type: "toggle", default: true, advanced: true, help: "Banks charge GST on the interest; it is part of what the debt costs you." },
 ];

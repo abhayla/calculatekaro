@@ -9,16 +9,17 @@ import { ResultMonthly } from "./ResultMonthly";
 import { ResultStress } from "./ResultStress";
 
 /** Result page for the apartment: verdict first, then the story, the bad cases, the checklist and the month-by-month table. */
-export default function ApartmentView({ instanceName, inputs, globals, result, peers, showTax, whatIf }: CalculatorViewProps) {
+export default function ApartmentView({ instanceName, inputs, globals, result, peers, showTax, chart }: CalculatorViewProps) {
   const full = { ...defaultsFor(apartmentSchema), ...inputs };
   const run = runApartment(toParams(full), globals);
   return (
     <div className="apt-view">
       <ResultHero run={run} instanceName={instanceName} result={result} peers={peers} showTax={showTax} />
+      {chart}
       <ResultGlance run={run} horizonYears={globals.horizonMonths / 12} />
-      <ResultStress inputs={full} globals={globals} whatIf={whatIf} />
+      <ResultStress inputs={full} globals={globals} />
       <ResultChecklist />
-      <ResultMonthly run={run} startDate={globals.startDate} peers={peers} />
+      <ResultMonthly run={run} startDate={globals.startDate} />
     </div>
   );
 }

@@ -14,12 +14,8 @@ export interface RentBuyParams {
   downPaymentPct: number;
   loanRatePct: number;
   loanTenureMonths: number;
-  /** Stamp duty + registration, % of price, paid upfront and never recovered. */
-  buyingCostPct: number;
   /** Owner-only yearly costs (repairs, property tax), % of the home's current value. */
   upkeepPct: number;
-  /** Brokerage and other selling costs, % of the sale price. */
-  sellingCostPct: number;
   homeGrowthPct: number;
   monthlyRent: number;
   rentGrowthPct: number;
@@ -43,7 +39,6 @@ export interface RentBuyResult extends PathSeries {
   loanAmount: number;
   homeValue: number;
   loanBalance: number;
-  sellingCost: number;
   /** Buyer's side investments (months when rent would have cost more than owning). */
   buySideCorpus: number;
   buySideInvested: number;
@@ -60,7 +55,7 @@ export function simulate(p: RentBuyParams, months: number): RentBuyResult {
   const horizon = Math.max(0, Math.round(months));
   const downPayment = (p.homePrice * p.downPaymentPct) / 100;
   const loanAmount = Math.max(0, p.homePrice - downPayment);
-  const upfront = downPayment + (p.homePrice * p.buyingCostPct) / 100;
+  const upfront = downPayment;
   const emi = emiFor(loanAmount, p.loanRatePct, p.loanTenureMonths);
   const loanRate = p.loanRatePct / 100 / MONTHS_PER_YEAR;
   const investRate = monthlyRateFromAnnualPct(p.investReturnPct);
@@ -100,12 +95,11 @@ export function simulate(p: RentBuyParams, months: number): RentBuyResult {
   }
 
   const homeValue = homeValueAt(horizon);
-  const sellingCost = (homeValue * p.sellingCostPct) / 100;
   return {
     months: horizon, emi, upfront, loanAmount, outflow, buyNetWorth, rentNetWorth,
-    homeValue, loanBalance: balance, sellingCost,
+    homeValue, loanBalance: balance,
     buySideCorpus, buySideInvested, rentCorpus, rentInvested, rentPaid, interestPaid,
-    buyExit: homeValue - sellingCost - balance + buySideCorpus,
+    buyExit: homeValue - balance + buySideCorpus,
     rentExit: rentCorpus,
   };
 }
