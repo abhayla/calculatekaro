@@ -21,7 +21,7 @@ const schema: InputSchema = [
     options: [{ value: "buy", label: "Buy the home with a loan" }, { value: "rent", label: "Rent it and invest the difference" }],
     help: "Both paths pay out the same cash every month. The result always shows both; add this card twice to chart them together.",
   },
-  { key: "homePrice", label: "Home price", type: "amount", unit: "INR", default: 8_000_000, min: MIN_HOME_PRICE, max: 1_000_000_000 },
+  { key: "homePrice", label: "Total price of the home", type: "amount", unit: "INR", default: 8_000_000, min: MIN_HOME_PRICE, max: 1_000_000_000, help: "Everything you pay for the home, including stamp duty and registration." },
   { key: "downPaymentPct", label: "Down payment", type: "percent", unit: "%", default: 20, min: 0, max: 100 },
   { key: "loanRatePct", label: "Loan rate", type: "percent", unit: "% p.a.", default: 8.75, min: 0, max: 30 },
   { key: "monthlyRent", label: "Rent today, a month", type: "amount", unit: "INR", default: 25_000, min: 0, max: 100_000_000, help: "For the same or a similar home." },
@@ -29,9 +29,7 @@ const schema: InputSchema = [
   { key: "homeGrowthPct", label: "Home price rise a year", type: "percent", unit: "%", default: 5, min: -20, max: 30, help: "How long you stay is the horizon under Shared assumptions." },
   { key: "investReturnPct", label: "Return on invested savings", type: "percent", unit: "% p.a.", default: 12, min: -20, max: 30, help: "What the renter earns on the money not spent on the home (equity mutual fund). Not guaranteed, and it decides the answer: try 8% to 10% too." },
   { key: "loanTenureYears", label: "Loan tenure", type: "duration", unit: "years", default: 20, min: 1, max: 40, advanced: true },
-  { key: "buyingCostPct", label: "Stamp duty and registration", type: "percent", unit: "%", default: 7, min: 0, max: 20, advanced: true },
   { key: "upkeepPct", label: "Owner's upkeep a year", type: "percent", unit: "%", default: 0.5, min: 0, max: 10, advanced: true, help: "Repairs and property tax that only an owner pays, as % of the home's value." },
-  { key: "sellingCostPct", label: "Selling cost", type: "percent", unit: "%", default: 1, min: 0, max: 10, advanced: true, help: "Brokerage when you sell." },
 ];
 
 function toParams(inputs: InputValues): RentBuyParams {
@@ -40,9 +38,7 @@ function toParams(inputs: InputValues): RentBuyParams {
     downPaymentPct: inputs.downPaymentPct as number,
     loanRatePct: inputs.loanRatePct as number,
     loanTenureMonths: Math.round((inputs.loanTenureYears as number) * MONTHS_PER_YEAR),
-    buyingCostPct: inputs.buyingCostPct as number,
     upkeepPct: inputs.upkeepPct as number,
-    sellingCostPct: inputs.sellingCostPct as number,
     homeGrowthPct: inputs.homeGrowthPct as number,
     monthlyRent: inputs.monthlyRent as number,
     rentGrowthPct: inputs.rentGrowthPct as number,
@@ -86,13 +82,13 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
   const netWorth = buying ? run.buyNetWorth : run.rentNetWorth;
   const exit = buying ? run.buyExit : run.rentExit;
 
-  const homeGain = run.homeValue - run.sellingCost - params.homePrice * (1 + params.buyingCostPct / 100);
+  const homeGain = run.homeValue - params.homePrice;
   const buyTax = homeTax(homeGain, horizon, globals.taxSlabPct) + equityTax(run.buySideCorpus - run.buySideInvested, horizon);
   const rentTax = equityTax(run.rentCorpus - run.rentInvested, horizon);
   const exitTax = buying ? buyTax : rentTax;
 
   const paid: Cashflow[] = run.outflow.flatMap((amount, m) =>
-    amount > 0 ? [cashflowAt(globals, m, -amount, m === 0 ? (buying ? "Down payment, stamp duty and registration" : "Same upfront money, invested") : buying ? "EMI, upkeep and savings invested" : "Rent and savings invested")] : [],
+    amount > 0 ? [cashflowAt(globals, m, -amount, m === 0 ? (buying ? "Down payment" : "Same upfront money, invested") : buying ? "EMI, upkeep and savings invested" : "Rent and savings invested")] : [],
   );
   const underwater = buying && exit < 0;
   const exitLabel = underwater ? "Paid to close the loan after the sale" : buying ? "Home sold, loan repaid, savings redeemed" : "Investments redeemed";
@@ -104,7 +100,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
   const breakdown: BreakdownItem[] = [
     { key: "verdict", label: "Before tax", value: leadText(run.rentExit - run.buyExit, horizon), format: "text", note: returnNote },
     { key: "verdictAfterTax", label: "After tax", value: leadText(run.rentExit - rentTax - (run.buyExit - buyTax), horizon), format: "text", note: returnNote },
-    inrItem("buyExit", "Buy: cash after selling and repaying the loan", run.buyExit, "Home value less selling cost and loan balance, plus anything the buyer invested."),
+    inrItem("buyExit", "Buy: cash after selling and repaying the loan", run.buyExit, "Home value less the loan balance, plus anything the buyer invested."),
     inrItem("rentExit", "Rent: invested savings", run.rentExit, "The buyer's upfront money and every monthly difference, invested."),
     { key: "buyingAheadFrom", label: `Buying is ahead if you stay (at ${params.investReturnPct}% investment return)`, value: leadWindowText(buyingLeadWindow(params)), format: "text", note: "Whole years of stay, before tax, at which buying leaves more cash than renting. The lead can flip back once the loan is repaid." },
     inrItem("upfront", "Upfront money (both paths)", run.upfront),
