@@ -1,0 +1,145 @@
+name: Deploy
+
+# Manual, approval-gated deploy of main to the VPS behind calculatekaro.in.
+# Actions tab, Deploy, Run workflow. The deploy and rollback jobs use the
+# "production" environment, so they wait for the required reviewer and only
+# then receive the DEPLOY_* secrets. Setup: docs/deploy/AUTO-DEPLOY.md
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Deploy the current main, or roll back to the previous build
+        type: choice
+        options: [deploy, rollback]
+        default: deploy
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SITE_URL: https://calculatekaro.in
+  SSH_OPTS: -i /home/runner/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes
+
+jobs:
+  build:
+    # No secrets here: tests and the build run before anyone is asked to approve.
+    if: inputs.action == 'deploy' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm test -- --run
+      - run: npm run build
+      - name: Check dist contents
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
+          test -f dist/sitemap.xml || { echo "::error::dist/sitemap.xml missing"; exit 1; }
+          count=$(grep -o '<loc>' dist/sitemap.xml | wc -l)
+          [ "$count" -ge 11 ] || { echo "::error::sitemap lists only $count routes, expected at least 11"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist
+          if-no-files-found: error
+          retention-days: 3
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Prepare ssh
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+      - name: Server check
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: ssh $SSH_OPTS "$TARGET" check
+      - name: Upload and activate build
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: tar -C dist -czf - . | ssh $SSH_OPTS "$TARGET" deploy
+      - name: Smoke check every route
+        id: smoke
+        run: |
+          routes=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed -E 's#<loc>https?://[^/]+(.*)</loc>#\1#')
+          count=$(echo "$routes" | wc -l)
+          echo "Checking $count routes from dist/sitemap.xml"
+          fail=0
+          for r in $routes; do
+            file="dist${r%/}/index.html"; [ "$r" = "/" ] && file="dist/index.html"
+            want=$(grep -o '<title>[^<]*</title>' "$file" | head -1)
+            body=$(mktemp)
+            code=$(curl -s -o "$body" -w '%{http_code}' --max-time 20 "$SITE_URL$r?deploy=$GITHUB_SHA")
+            if [ "$code" != "200" ] || ! grep -qF "$want" "$body"; then
+              echo "FAIL $r (status $code, expected $want)"; fail=1
+            else
+              echo "ok   $r"
+            fi
+          done
+          live_count=$(curl -s --max-time 20 "$SITE_URL/sitemap.xml?deploy=$GITHUB_SHA" | grep -o '<loc>' | wc -l)
+          [ "$live_count" = "$count" ] || { echo "FAIL live sitemap lists $live_count routes, expected $count"; fail=1; }
+          exit $fail
+      - name: Roll back after failed smoke check
+        if: failure() && steps.smoke.conclusion == 'failure'
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh $SSH_OPTS "$TARGET" rollback
+          echo "::error::Smoke check failed, the previous site was restored"
+      - name: Remove ssh key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
+
+  rollback:
+    if: inputs.action == 'rollback' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Prepare ssh
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+      - name: Roll back to the previous build
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: ssh $SSH_OPTS "$TARGET" rollback
+      - name: Smoke check live routes
+        run: |
+          routes=$(curl -s --max-time 20 "$SITE_URL/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed -E 's#<loc>https?://[^/]+(.*)</loc>#\1#')
+          [ -n "$routes" ] || { echo "::error::could not read live sitemap"; exit 1; }
+          fail=0
+          for r in $routes; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$SITE_URL$r")
+            [ "$code" = "200" ] && echo "ok   $r" || { echo "FAIL $r ($code)"; fail=1; }
+          done
+          exit $fail
+      - name: Remove ssh key
+        if: always()
+        run: rm -f ~/.ssh/deploy_key
