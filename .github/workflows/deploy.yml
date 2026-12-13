@@ -1,0 +1,142 @@
+name: Deploy
+
+# Deploys main to the Hostinger VPS behind calculatekaro.in. Mirrors the manual
+# recipe in docs/process-report/index.html. Setup steps: docs/deploy/AUTO-DEPLOY.md
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'docs/**'
+  workflow_dispatch:
+
+# One deploy at a time; a newer merge waits instead of cancelling a deploy mid-swap.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  LIVE_DIR: /var/www/calculatekaro
+  SITE_URL: https://calculatekaro.in
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check deploy secrets
+        id: cfg
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          USER_NAME: ${{ secrets.DEPLOY_USER }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          if [ -n "$KEY" ] && [ -n "$HOST" ] && [ -n "$USER_NAME" ] && [ -n "$KNOWN" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Deploy secrets are not all set (DEPLOY_SSH_KEY, DEPLOY_HOST, DEPLOY_USER, DEPLOY_KNOWN_HOSTS). Skipping deploy. See docs/deploy/AUTO-DEPLOY.md"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cfg.outputs.ready == 'true'
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install, test, build
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
+
+      - name: Prepare ssh
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$KNOWN" > ~/.ssh/known_hosts
+
+      - name: Upload and swap live folder
+        id: swap
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes"
+          # Stage in the deploy user's home; the swap below moves it into place.
+          $SSH "$TARGET" 'rm -rf "$HOME/calculatekaro-stage" && mkdir -p "$HOME/calculatekaro-stage"'
+          tar -C dist -czf - . | $SSH "$TARGET" 'tar -xzf - -C "$HOME/calculatekaro-stage"'
+          echo "swapped=started" >> "$GITHUB_OUTPUT"
+          $SSH "$TARGET" bash -s -- "$LIVE_DIR" <<'REMOTE'
+          set -euo pipefail
+          LIVE="$1"; STAGE="$HOME/calculatekaro-stage"
+          SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo -n"
+          $SUDO rm -rf "$LIVE.prev"
+          [ -d "$LIVE" ] && $SUDO mv "$LIVE" "$LIVE.prev"
+          $SUDO mv "$STAGE" "$LIVE"
+          [ -d "$LIVE.prev" ] && $SUDO chown -R --reference="$LIVE.prev" "$LIVE"
+          if ! $SUDO nginx -t; then
+            echo "nginx -t failed, restoring previous folder" >&2
+            $SUDO rm -rf "$LIVE"
+            $SUDO mv "$LIVE.prev" "$LIVE"
+            exit 1
+          fi
+          $SUDO systemctl reload nginx
+          REMOTE
+
+      - name: Smoke check every route
+        if: steps.cfg.outputs.ready == 'true'
+        run: |
+          routes=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed -E 's#<loc>https?://[^/]+(.*)</loc>#\1#')
+          count=$(echo "$routes" | wc -l)
+          echo "Checking $count routes from dist/sitemap.xml"
+          [ "$count" -ge 11 ] || { echo "::error::sitemap lists only $count routes, expected at least 11"; exit 1; }
+          fail=0
+          for r in $routes; do
+            file="dist${r%/}/index.html"; [ "$r" = "/" ] && file="dist/index.html"
+            want=$(grep -o '<title>[^<]*</title>' "$file" | head -1)
+            body=$(mktemp)
+            code=$(curl -s -o "$body" -w '%{http_code}' --max-time 20 "$SITE_URL$r?deploy=$GITHUB_SHA")
+            if [ "$code" != "200" ] || ! grep -qF "$want" "$body"; then
+              echo "FAIL $r (status $code, expected $want)"; fail=1
+            else
+              echo "ok   $r"
+            fi
+          done
+          live_count=$(curl -s --max-time 20 "$SITE_URL/sitemap.xml?deploy=$GITHUB_SHA" | grep -o '<loc>' | wc -l)
+          [ "$live_count" = "$count" ] || { echo "FAIL live sitemap lists $live_count routes, expected $count"; fail=1; }
+          exit $fail
+
+      - name: Roll back to previous folder
+        if: failure() && steps.swap.outputs.swapped == 'started'
+        env:
+          TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+        run: |
+          ssh -i "$HOME/.ssh/deploy_key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes "$TARGET" bash -s -- "$LIVE_DIR" <<'REMOTE'
+          set -euo pipefail
+          LIVE="$1"
+          SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo -n"
+          [ -d "$LIVE.prev" ] || { echo "no $LIVE.prev, the swap already restored itself"; exit 0; }
+          $SUDO rm -rf "$LIVE.failed"
+          [ -d "$LIVE" ] && $SUDO mv "$LIVE" "$LIVE.failed"
+          $SUDO mv "$LIVE.prev" "$LIVE"
+          $SUDO nginx -t && $SUDO systemctl reload nginx
+          echo "Rolled back. Failed build kept at $LIVE.failed"
+          REMOTE
+          echo "::error::Smoke check failed, the previous site was restored"
+
+      - name: Remove ssh key
+        if: always() && steps.cfg.outputs.ready == 'true'
+        run: rm -f ~/.ssh/deploy_key
