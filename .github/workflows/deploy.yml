@@ -22,7 +22,7 @@ permissions:
 
 env:
   SITE_URL: https://calculatekaro.in
-  SSH_OPTS: -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes
+  SSH_OPTS: -i /home/runner/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes
 
 jobs:
   build:
