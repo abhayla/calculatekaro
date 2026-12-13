@@ -31,7 +31,7 @@ describe("cash-loan module parity with the original engine (src/lib/cash-vs-loan
       expect(net(loan), tag).toBeCloseTo(engine.corpusLoanNet, 4);
       expect(net(loan) - net(cash), tag).toBeCloseTo(engine.deltaAfterTax, 4);
     }
-  });
+  }, 30_000); // 405 grid points: takes ~3s alone but over 5s when the full suite runs in parallel
 
   it("both paths show the same money going out, so the comparison table is like for like", () => {
     const g = globalsFor(5, 30);
