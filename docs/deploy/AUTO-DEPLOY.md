@@ -23,8 +23,5 @@ The deploy key is locked by a forced command to `/usr/local/sbin/calculatekaro-d
 
 Host key is pinned from `DEPLOY_KNOWN_HOSTS` (`ssh-keyscan -t ed25519 <host>`); a changed server fails the deploy.
 
-## Undo the network opening
-The VPS firewall rule that opens port 22 to GitHub runners (Hostinger rule 2938055) is wide open by necessity (runner IPs change). Delete it and the "github-actions calculatekaro deploy" line in `authorized_keys` to switch this off.
-
 ## Limits
 Cloud sessions cannot ssh to the VPS, so the first real run is the end-to-end proof. The owner keeps a rule of one production deploy per day; the approval step is where to enforce it.
