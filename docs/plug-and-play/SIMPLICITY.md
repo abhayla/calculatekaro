@@ -1,8 +1,8 @@
 # Simplicity rules
 
-Status: **draft for owner agreement.** The owner asked for rules that every calculator follows, "based on ... our final agreement" (2026-12-13). Only the General rules below can apply beyond the apartment calculator, and only once the owner confirms each. Nothing here is a cap on the number of fields.
+Status: the five General rules are **confirmed by the owner (2026-12-13)** and apply to every calculator. The apartment-only rules apply to the apartment calculator alone. Nothing here is a cap on the number of fields.
 
-## General (pending owner confirmation)
+## General (confirmed by the owner)
 1. Use the user's numbers as typed; no benchmarks or "typical" ranges ("If the user is saying 4% or 5% or 2% or 3%, just go with it").
 2. No duplicate fields: one field per fact ("they both are duplicate").
 3. Do not show the same figures twice on a page unless the duplicate is justified.
