@@ -67,3 +67,18 @@ describe("rows fields", () => {
     expect(run([{ name: "a", due: "", pct: Number.NaN }])).toMatch(/Share must be a number/);
   });
 });
+
+describe("fields hidden by showWhen", () => {
+  const gated: InputSchema = [
+    { key: "on", label: "On", type: "toggle", default: false },
+    { key: "n", label: "N", type: "amount", unit: "INR", default: 5, min: 1, showWhen: { key: "on", equals: true } },
+  ];
+  it("does not report a bad value the form is not showing, but still reports it once shown", () => {
+    expect(validateInputs(gated, { on: false, n: Number.NaN }).errors).toEqual([]);
+    expect(validateInputs(gated, { n: Number.NaN }).errors).toEqual([]);
+    expect(validateInputs(gated, { on: true, n: Number.NaN }).errors.map((e) => e.key)).toEqual(["n"]);
+  });
+  it("keeps a valid hidden value as typed", () => {
+    expect(validateInputs(gated, { on: false, n: 9 }).values.n).toBe(9);
+  });
+});

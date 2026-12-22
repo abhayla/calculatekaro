@@ -255,7 +255,7 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
     buyerInterestToPossession,
     buyerInterestTotal,
     loanAtPossession: (months[possession - 1]?.closing ?? 0) + (loanAt.get(possession + 1) ?? 0),
-    costAtPossession: totalPaid + stampDuty + buyerInterestToPossession,
-    costAtLoanEnd: totalPaid + stampDuty + buyerInterestTotal,
+    costAtPossession: p.price + stampDuty + buyerInterestToPossession,
+    costAtLoanEnd: p.price + stampDuty + buyerInterestTotal,
   };
 }

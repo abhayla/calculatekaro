@@ -21,7 +21,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 
   const cashflows: Cashflow[] = [];
   if (plan.stampDuty > 0) cashflows.push(cashflowAt(globals, 0, -plan.stampDuty, "Stamp duty and registration"));
-  for (const own of plan.ownPayments) if (own.month < horizon) cashflows.push(cashflowAt(globals, own.month, -own.amount, own.label));
+  for (const own of plan.ownPayments) if (Math.min(own.month + 1, loanMonths) <= horizon) cashflows.push(cashflowAt(globals, own.month, -own.amount, own.label));
   for (const row of plan.months) {
     if (row.month > horizon || row.payment <= 0) continue;
     cashflows.push(cashflowAt(globals, row.month, -row.payment, row.phase === "emi" || params.mode === "full-emi" ? "EMI" : "Pre-EMI"));

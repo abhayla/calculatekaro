@@ -62,7 +62,7 @@ export function SchemaForm({ schema, values, errors, idPrefix, onChange }: Schem
   const typed = schema.filter((f) => f.type !== "series" && applies(f));
   const basic = typed.filter((f) => !f.advanced);
   const advanced = typed.filter((f) => f.advanced);
-  const errorFor = (key: string) => errors.find((e) => e.key === key)?.message;
+  const errorFor = (key: string): string | undefined => errors.filter((e) => e.key === key).map((e) => e.message).join(" ") || undefined;
 
   const renderField = (field: InputField) => {
     if (field.type === "series") return null;

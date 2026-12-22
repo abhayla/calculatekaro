@@ -53,14 +53,14 @@ export function RowsEditor({ field, rows, idPrefix, error, onChange }: RowsEdito
           const open = openIndex === index;
           return (
             <li key={index} className={open ? "wsf-row open" : "wsf-row"}>
-              <button type="button" className="wsf-row-head" aria-expanded={open} aria-label={`Row ${index + 1}: ${summary.label}`} onClick={() => setOpenIndex(open ? null : index)}>
-                <span className="wsf-row-n">{index + 1}</span>
-                <span className="wsf-row-label">{summary.label}</span>
-                <span className="wsf-row-date">{summary.date}</span>
+              <button type="button" className="wsf-row-head" aria-expanded={open} onClick={() => setOpenIndex(open ? null : index)}>
+                <span className="wsf-row-n">{index + 1}</span>{" "}
+                <span className="wsf-row-label">{summary.label}</span>{" "}
+                <span className="wsf-row-date">{summary.date}</span>{" "}
                 <span className="wsf-row-figure">{summary.figure}</span>
               </button>
               {open ? (
-                <div className="wsf-row-body">
+                <div className="wsf-row-body" role="group" aria-label={`Row ${index + 1}`}>
                   {field.columns.map((column) => {
                     const id = `${idPrefix}-${index}-${column.key}`;
                     const value = row[column.key];

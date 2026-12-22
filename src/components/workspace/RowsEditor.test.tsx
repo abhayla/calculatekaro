@@ -31,17 +31,17 @@ describe("RowsEditor", () => {
 
   it("shows each row on one line with its date and the running total", () => {
     render(<Harness initial={initial} />);
-    expect(screen.getByRole("button", { name: "Row 1: On booking" }).textContent).toContain("Jan 2027");
-    expect(screen.getByRole("button", { name: "Row 1: On booking" }).textContent).toContain("10% → 10%");
-    expect(screen.getByRole("button", { name: "Row 2: Plinth" }).textContent).toContain("20% → 30%");
+    expect(screen.getByRole("button", { name: /On booking/ }).textContent).toContain("Jan 2027");
+    expect(screen.getByRole("button", { name: /On booking/ }).textContent).toContain("10% → 10%");
+    expect(screen.getByRole("button", { name: /Plinth/ }).textContent).toContain("20% → 30%");
   });
 
   it("opens a row for editing and updates the running total as the percentage is typed", () => {
     render(<Harness initial={initial} />);
-    fireEvent.click(screen.getByRole("button", { name: "Row 2: Plinth" }));
+    fireEvent.click(screen.getByRole("button", { name: /Plinth/ }));
     fireEvent.change(screen.getByLabelText("This stage's %"), { target: { value: "25" } });
     expect(rowsOut()[1].pct).toBe(25);
-    expect(screen.getByRole("button", { name: "Row 2: Plinth" }).textContent).toContain("25% → 35%");
+    expect(screen.getByRole("button", { name: /Plinth/ }).textContent).toContain("25% → 35%");
   });
 
   it("adds a blank row, opens it, and deletes a row", () => {
@@ -50,7 +50,7 @@ describe("RowsEditor", () => {
     expect(rowsOut()).toHaveLength(3);
     expect(rowsOut()[2]).toEqual({ stage: "", date: "", pct: 0 });
     expect(screen.getByLabelText("Stage")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Row 3: Untitled" }).textContent).toContain("No date");
+    expect(screen.getByRole("button", { name: /Untitled/ }).textContent).toContain("No date");
     fireEvent.click(screen.getByRole("button", { name: "Delete row 3" }));
     expect(rowsOut()).toHaveLength(2);
   });

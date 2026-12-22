@@ -12,6 +12,8 @@ What a flat bought before it is built really costs once loan interest is counted
 - **Real cost** = price + stamp duty and registration + the interest the buyer pays. EMI principal repays the price, so it is never added again. Shown twice on purpose: at possession (interest paid so far) and when the loan ends (all interest). Stamp duty is a deliberate exception to the "one all-in price" rule (owner decision 2026-12-22): one amount, outside the builder's 100%, paid at booking from the buyer's pocket, never loan-funded.
 - Without a loan every payment is from own money and the cost is the price (plus stamp duty).
 
+**Dates in the result:** the year table labels a row by the month it covers (interest accrues over that month); its cash leaves at the end of that month, so a cashflow carries the next month's date. Your own payments to the builder carry the due month.
+
 **StandardResult:** cashflows are everything the buyer pays (stamp duty, own payments to the builder, pre-EMI/EMI), negative; timeline = minus the price still owed (loan balance + builder payments not yet made); a purchase longer than the horizon is settled with an `exit` cashflow so cards end on the same date. No flat resale value is assumed (as in Home Loan), so XIRR is 0 and the comparison is about cost. New tax regime: no deduction for a home you live in, so `afterTax` equals the core.
 
 **Left out on purpose:** rent paid while waiting, possession delay, GST/stamp-duty rules by state, processing fees, loan top-ups.

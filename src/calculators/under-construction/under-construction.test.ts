@@ -135,6 +135,30 @@ describe("custom payment plan", () => {
   });
 });
 
+describe("a payment due in the possession month", () => {
+  const plan: RowValue[] = [stage("On booking", "2027-01-10", 50), stage("Possession", "2032-01-01", 50)];
+  it("is never dropped when there is no loan, at any horizon (cashflows always add up to the price)", () => {
+    for (const horizonMonths of [12, 59, 60, 61, 120]) {
+      const r = underConstruction.compute({ hasLoan: false, customPlan: true, paymentPlan: plan }, { ...G, horizonMonths });
+      expect(r.cashflows.reduce((sum, c) => sum + c.amount, 0)).toBeCloseTo(-10_000_000, 2);
+    }
+  });
+  it("with a loan, cashflows plus the exit settle to price + interest paid within the horizon", () => {
+    for (const horizonMonths of [12, 60, 61, 300]) {
+      const r = underConstruction.compute({ customPlan: true, paymentPlan: plan }, { ...G, horizonMonths });
+      const total = -r.cashflows.reduce((sum, c) => sum + c.amount, 0);
+      expect(total).toBeGreaterThanOrEqual(10_000_000 - 1);
+      expect(total).toBeLessThanOrEqual(21_000_000);
+    }
+  });
+});
+
+describe("hidden fields", () => {
+  it("a stale invalid plan never blocks the result while the checkbox is off", () => {
+    expect(() => underConstruction.compute({ customPlan: false, paymentPlan: [{ stage: "A", date: "", pct: Number.NaN }] }, G)).not.toThrow();
+  });
+});
+
 describe("compare horizon", () => {
   it("a 10-year horizon settles what is still owed so every card ends on the same date", () => {
     const r = underConstruction.compute({}, { ...G, horizonMonths: 120 });

@@ -87,6 +87,13 @@ export function validateInputs(
 ): { values: InputValues; errors: InputError[] } {
   const values: InputValues = {};
   const errors: InputError[] = [];
+  const shown = (field: InputField): boolean => {
+    if (!field.showWhen) return true;
+    const { key, equals } = field.showWhen;
+    const controller = schema.find((f) => f.key === key);
+    const current = key in raw ? raw[key] : controller && "default" in controller ? controller.default : undefined;
+    return [equals].flat().includes(current as string | boolean);
+  };
   for (const field of schema) {
     if (!(field.key in raw)) {
       if (field.type !== "series") values[field.key] = field.default;
@@ -94,7 +101,8 @@ export function validateInputs(
     }
     const checked = checkField(field, raw[field.key]);
     if (checked.value !== undefined) values[field.key] = checked.value;
-    if (checked.error) errors.push({ key: field.key, message: checked.error });
+    // A field the form is not showing cannot be fixed by the user, so a bad leftover value never blocks the result.
+    if (checked.error && shown(field)) errors.push({ key: field.key, message: checked.error });
   }
   const known = new Set(schema.map((f) => f.key));
   for (const key of Object.keys(raw)) {
