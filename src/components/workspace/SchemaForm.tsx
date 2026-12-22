@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { inrShort } from "../../lib/format";
-import type { InputError, InputField, InputSchema, InputValue, InputValues } from "../../calculators/core/types";
+import { RowsEditor } from "./RowsEditor";
+import type { InputError, InputField, InputSchema, InputValue, InputValues, RowValue } from "../../calculators/core/types";
 
 interface SchemaFormProps {
   schema: InputSchema;
@@ -22,7 +23,7 @@ function suffixFor(field: InputField): string {
   }
 }
 
-function FieldControl({ field, value, id, onChange }: { field: Exclude<InputField, { type: "series" }>; value: InputValue; id: string; onChange: (v: InputValue) => void }) {
+function FieldControl({ field, value, id, onChange }: { field: Exclude<InputField, { type: "series" | "rows" }>; value: InputValue; id: string; onChange: (v: InputValue) => void }) {
   switch (field.type) {
     case "select":
       return (
@@ -61,10 +62,15 @@ export function SchemaForm({ schema, values, errors, idPrefix, onChange }: Schem
   const typed = schema.filter((f) => f.type !== "series" && applies(f));
   const basic = typed.filter((f) => !f.advanced);
   const advanced = typed.filter((f) => f.advanced);
-  const errorFor = (key: string) => errors.find((e) => e.key === key)?.message;
+  const errorFor = (key: string): string | undefined => errors.filter((e) => e.key === key).map((e) => e.message).join(" ") || undefined;
 
   const renderField = (field: InputField) => {
     if (field.type === "series") return null;
+    if (field.type === "rows") {
+      return (
+        <RowsEditor key={field.key} field={field} rows={(values[field.key] as RowValue[] | undefined) ?? field.default} idPrefix={`${idPrefix}-${field.key}`} error={errorFor(field.key)} onChange={(rows) => onChange(field.key, rows)} />
+      );
+    }
     const id = `${idPrefix}-${field.key}`;
     const value = values[field.key];
     const err = errorFor(field.key);

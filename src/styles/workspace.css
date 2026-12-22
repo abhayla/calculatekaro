@@ -25,6 +25,20 @@
 .wsf-help { font-size: 0.72rem; color: var(--ink-faint); }
 .wsf-error { font-size: 0.75rem; color: #c0394f; }
 .wsf-adv { justify-self: start; }
+.wsf-rows { gap: 8px; }
+.wsf-rows-title { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.wsf-rowlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.wsf-row { border-top: 1px solid var(--line2); min-width: 0; }
+.wsf-row.open { border: 1px solid var(--indigo); border-radius: var(--radius-sm); background: var(--bg); margin: 4px 0; }
+.wsf-row-head { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 6px 4px; border: 0; background: transparent; font: inherit; font-size: 0.85rem; color: var(--ink); text-align: left; cursor: pointer; }
+.wsf-row-n { color: var(--ink-faint); font-weight: 700; font-size: 0.75rem; }
+.wsf-row-label { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wsf-row-date { color: var(--ink-soft); font-size: 0.78rem; white-space: nowrap; }
+.wsf-row-figure { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wsf-row-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 4px 10px 12px; }
+.wsf-row-body input { width: 100%; box-sizing: border-box; }
+.wsf-row-delete { justify-self: start; font: inherit; font-size: 0.85rem; min-height: 44px; padding: 8px 14px; border: 1px solid #e7b4bd; border-radius: 999px; background: #fff; color: #c0394f; cursor: pointer; }
+.wsf-row-add { min-height: 44px; }
 .ws-override { font-size: 0.8rem; color: var(--ink-soft); display: grid; gap: 8px; }
 .ws-override summary { cursor: pointer; }
 .ws-breakdown { margin: 0; display: grid; gap: 4px; font-size: 0.82rem; }

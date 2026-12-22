@@ -94,7 +94,7 @@ function computeFunded(funding: number[], inputs: InputValues, globals: GlobalAs
 }
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
-  if (Array.isArray(inputs.funding)) return computeFunded(inputs.funding, inputs, globals);
+  if (Array.isArray(inputs.funding)) return computeFunded(inputs.funding as number[], inputs, globals);
   const plan = planSip(inputs, globals);
   const isEquity = inputs.fundType === "equity";
   return buildStandardResult({

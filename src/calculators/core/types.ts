@@ -4,7 +4,7 @@
  * only these types. Spec + rationale: docs/plug-and-play/CONTRACT.md.
  */
 
-export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle" | "series";
+export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle" | "series" | "rows";
 
 export interface SelectOption {
   value: string;
@@ -80,6 +80,36 @@ export interface SeriesField extends FieldBase {
   replaces?: string[];
 }
 
+/** One column of a repeating-rows input. `date` values are ISO yyyy-mm-dd, or "" while the user has not picked one. */
+export type RowColumn =
+  | { key: string; label: string; type: "text"; default: string }
+  | { key: string; label: string; type: "date" }
+  | {
+      key: string;
+      label: string;
+      type: "percent";
+      default: number;
+      min?: number;
+      max?: number;
+      /** Show the running total of this column beside each row (for lists where each row adds to a whole, such as payment stages). */
+      runningTotal?: boolean;
+    };
+
+export type RowValue = Record<string, string | number>;
+
+/**
+ * A list of rows the user adds and removes (a builder's payment stages, for example). Every row has the same
+ * columns. Data, so it serialises into a shared Workspace link like any other input.
+ */
+export interface RowsField extends FieldBase {
+  type: "rows";
+  columns: RowColumn[];
+  /** The rows a new calculator starts with. */
+  default: RowValue[];
+  maxRows: number;
+  addLabel: string;
+}
+
 export type InputField =
   | AmountField
   | PercentField
@@ -87,10 +117,11 @@ export type InputField =
   | DateField
   | SelectField
   | ToggleField
-  | SeriesField;
+  | SeriesField
+  | RowsField;
 
 export type InputSchema = InputField[];
-export type InputValue = number | string | boolean | number[];
+export type InputValue = number | string | boolean | number[] | RowValue[];
 export type InputValues = Record<string, InputValue>;
 
 export interface InputError {

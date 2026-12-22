@@ -1,0 +1,40 @@
+{
+  "slug": "under-construction-home-calculator",
+  "name": "Under-construction Home Cost Calculator India",
+  "title": "Under-construction Flat Cost Calculator India — Pre-EMI & Real Cost",
+  "description": "Free calculator for an under-construction flat in India: pre-EMI on each payment to the builder, EMI after possession, loan owed at possession and the real cost of the flat with all the interest.",
+  "h1": "Under-construction Home Calculator",
+  "intro": "The builder's price is not what an under-construction flat costs you. Enter the price, your upfront payment and the builder's payment plan to see the pre-EMI you pay while it is built, the EMI after possession and the real cost by possession and when the loan ends.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Pre-EMI worked out on each amount the bank pays the builder, month by month",
+    "Even quarterly payments, or type the builder's own stage-wise plan with dates",
+    "Year-by-year table that opens into months with loan, EMI, principal and interest"
+  ],
+  "faq": [
+    {
+      "q": "What is pre-EMI on an under-construction flat?",
+      "a": "The bank pays the builder in stages as construction progresses, and until the flat is ready you pay interest only on the amount paid out so far. That interest is the pre-EMI. Once the loan is fully disbursed and you take possession, the regular EMI starts."
+    },
+    {
+      "q": "Why does the flat cost more than the builder's price?",
+      "a": "Because the interest is extra. For a ₹1 crore flat with ₹20 lakh paid upfront, 8.5% interest, possession in 5 years and a 20-year EMI, the pre-EMI comes to about ₹17.85 lakh and the EMI to about ₹69,426 a month, so the real cost is about ₹1.18 crore by possession and about ₹2.04 crore when the loan ends. The EMI principal is not added again, because it repays the price."
+    },
+    {
+      "q": "Can I pay a full EMI instead of pre-EMI while it is being built?",
+      "a": "Some lenders let you start the full EMI from the first payment to the builder, so principal is repaid early and total interest is lower. Check the options with your bank. The calculator shows both, and also the case where the builder pays the pre-EMI until possession."
+    }
+  ],
+  "related": [
+    {
+      "href": "/home-loan-emi-calculator/",
+      "text": "Home loan EMI calculator"
+    },
+    {
+      "href": "/rent-vs-buy-calculator/",
+      "text": "Rent vs buy calculator"
+    }
+  ]
+}

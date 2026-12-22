@@ -148,4 +148,23 @@ describe("WorkspaceView", () => {
     expect(screen.getByRole("article", { name: "Mutual Fund SIP" })).toBeInTheDocument();
     expect(screen.queryByText(/needed .* more than this account held/)).toBeNull();
   });
+
+  it("shows the default for every input a shared link leaves out, so the form matches the result", () => {
+    const base = addInstance(createWorkspace(new Date("2026-04-01")), "under-construction");
+    const partial = { ...base, instances: base.instances.map((i) => ({ ...i, inputs: { stampDuty: 600000 } })) };
+    window.history.replaceState(null, "", `/under-construction-home-calculator/#w=${serializeWorkspace(partial)}`);
+    render(<WorkspaceView />);
+    const card = screen.getByRole("article", { name: /Under-construction Home/ });
+    expect((within(card).getByLabelText(/Flat price/) as HTMLInputElement).value).not.toBe("");
+    expect((within(card).getByLabelText(/Upfront/i) as HTMLInputElement).value).not.toBe("");
+  });
+
+  it("shows n/a, not 0.00%, for the rate of return of a purchase that pays money out only", () => {
+    const ws = ["fd", "under-construction"].reduce(addInstance, createWorkspace(new Date("2026-04-01")));
+    window.history.replaceState(null, "", `/compare-investments/#w=${serializeWorkspace(ws)}`);
+    render(<WorkspaceView />);
+    const cells = [...document.querySelectorAll('td[data-metric="xirrPct"]')].map((c) => c.textContent);
+    expect(cells).toContain("n/a");
+    expect(cells.some((c) => c === "0.00%")).toBe(false);
+  });
 });
