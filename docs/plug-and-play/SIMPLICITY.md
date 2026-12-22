@@ -17,6 +17,9 @@ Status: the five General rules are **confirmed by the owner (2026-12-13)** and a
 - A5. No possession delay, months empty or price growth inputs.
 - A6. Keep the what-if table and the month-by-month table; the graph shows every option the user added.
 
+## Under-construction home only
+- U1. Stamp duty and registration is one separate amount outside the builder's price (owner decision 2026-12-22): the flat price is what the builder charges, GST included. See `src/calculators/under-construction/README.md`.
+
 ## Other calculators
 Review each against the General rules; the field list is shown to the owner before any change.
 

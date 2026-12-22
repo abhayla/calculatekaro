@@ -40,3 +40,30 @@ describe("defineCalculator", () => {
     expect(ran).toBe(false);
   });
 });
+
+describe("rows fields", () => {
+  const rowsSchema: InputSchema = [
+    {
+      key: "plan", label: "Plan", type: "rows", maxRows: 3, addLabel: "+ Add",
+      columns: [
+        { key: "name", label: "Name", type: "text", default: "" },
+        { key: "due", label: "Due", type: "date" },
+        { key: "pct", label: "Share", type: "percent", default: 0, min: 0, max: 100 },
+      ],
+      default: [{ name: "First", due: "", pct: 50 }],
+    },
+  ];
+  it("defaults to the declared rows and accepts valid rows, including a date that is not picked yet", () => {
+    expect(defaultsFor(rowsSchema)).toEqual({ plan: [{ name: "First", due: "", pct: 50 }] });
+    expect(validateInputs(rowsSchema, { plan: [{ name: "A", due: "2027-01-05", pct: 10 }, { name: "B", due: "", pct: 90 }] }).errors).toEqual([]);
+  });
+  it("reports a non-list, too many rows, a bad cell and out-of-range numbers, naming the row", () => {
+    const run = (plan: unknown) => validateInputs(rowsSchema, { plan: plan as never }).errors[0]?.message;
+    expect(run("x")).toMatch(/list of rows/);
+    expect(run([{}, {}, {}, {}])).toMatch(/at most 3 rows/);
+    expect(run([{ name: 5, due: "", pct: 1 }])).toMatch(/row 1: Name must be text/);
+    expect(run([{ name: "a", due: "soon", pct: 1 }])).toMatch(/row 1: Due must be a date/);
+    expect(run([{ name: "a", due: "", pct: 1 }, { name: "b", due: "", pct: 101 }])).toMatch(/row 2: Share must be at most 100/);
+    expect(run([{ name: "a", due: "", pct: Number.NaN }])).toMatch(/Share must be a number/);
+  });
+});

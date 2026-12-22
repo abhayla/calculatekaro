@@ -104,3 +104,21 @@ describe("workspace", () => {
     }
   });
 });
+
+describe("workspace link with repeating rows", () => {
+  it("keeps every row of a builder's plan through a shared link and computes the same result from it", () => {
+    const rows = [
+      { stage: "On booking", date: "2026-04-10", pct: 10 },
+      { stage: "Plinth", date: "2026-10-01", pct: 40 },
+      { stage: "Possession", date: "2031-04-01", pct: 50 },
+    ];
+    let ws = addInstance(base(), "under-construction");
+    ws = updateInstance(ws, ws.instances[0].instanceId, { inputs: { customPlan: true, paymentPlan: rows } });
+    const restored = parseWorkspace(serializeWorkspace(ws))!;
+    expect(restored.instances[0].inputs.paymentPlan).toEqual(rows);
+    const [before] = runWorkspace(ws);
+    const [after] = runWorkspace(restored);
+    expect(before.errors).toEqual([]);
+    expect(after.result).toEqual(before.result);
+  });
+});

@@ -6,6 +6,8 @@ import {
   type InputField,
   type InputSchema,
   type InputValues,
+  type RowColumn,
+  type RowValue,
 } from "./types";
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -14,8 +16,34 @@ export function defaultsFor(schema: InputSchema): InputValues {
   return Object.fromEntries(schema.flatMap((f) => (f.type === "series" ? [] : [[f.key, f.default]])));
 }
 
+function checkRowCell(column: RowColumn, raw: unknown): string | undefined {
+  if (column.type === "text") return typeof raw === "string" ? undefined : `${column.label} must be text`;
+  if (column.type === "date") {
+    return raw === "" || (typeof raw === "string" && ISO_DATE.test(raw) && !Number.isNaN(Date.parse(raw))) ? undefined : `${column.label} must be a date`;
+  }
+  if (typeof raw !== "number" || !Number.isFinite(raw)) return `${column.label} must be a number`;
+  if (column.min !== undefined && raw < column.min) return `${column.label} must be at least ${column.min}`;
+  if (column.max !== undefined && raw > column.max) return `${column.label} must be at most ${column.max}`;
+  return undefined;
+}
+
+function checkRows(field: Extract<InputField, { type: "rows" }>, raw: unknown): { value?: RowValue[]; error?: string } {
+  if (!Array.isArray(raw)) return { value: field.default, error: "must be a list of rows" };
+  if (raw.length > field.maxRows) return { value: field.default, error: `can have at most ${field.maxRows} rows` };
+  for (const [i, row] of raw.entries()) {
+    if (typeof row !== "object" || row === null || Array.isArray(row)) return { value: field.default, error: `row ${i + 1} is not a row` };
+    for (const column of field.columns) {
+      const problem = checkRowCell(column, (row as Record<string, unknown>)[column.key]);
+      if (problem) return { value: field.default, error: `row ${i + 1}: ${problem}` };
+    }
+  }
+  return { value: raw as RowValue[] };
+}
+
 function checkField(field: InputField, raw: unknown): { value?: InputValues[string]; error?: string } {
   switch (field.type) {
+    case "rows":
+      return checkRows(field, raw);
     case "series": {
       const ok = Array.isArray(raw) && raw.every((n) => typeof n === "number" && Number.isFinite(n));
       return ok ? { value: raw as number[] } : { error: "must be a numeric monthly series (link it to another calculator)" };

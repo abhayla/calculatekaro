@@ -90,6 +90,10 @@ See `docs/plug-and-play/MIGRATION.md`.
 - FD and SIP in funded mode (`core/funded-account.ts`): negative months are deposited, positive months withdrawn (capped at the balance, shortfall reported); exit at horizon; the gain is taxed once at the horizon in the `afterTax` layer. Own lump/SIP/tenure/payout inputs are ignored while linked (`replaces` tells the form to hide them).
 
 
+## Repeating rows (2026-12-22)
+
+A schema field `{ type: "rows", columns, default, maxRows, addLabel }` is a list the user adds to and deletes from (a builder's payment stages). It is generic: every row has the same `columns` (`text`, `date` as ISO yyyy-mm-dd or "" until picked, `percent` with optional `min`/`max` and `runningTotal` to show the running sum beside each row). Values are `RowValue[]`, validated cell by cell by `validateInputs` (`core/schema-validation.ts`) with the row number in the message, serialised into the shared Workspace link like any input, and drawn by `components/workspace/RowsEditor.tsx` (one compact line per row, the tapped row opens full-size inputs). Combine with `showWhen` to open the list from a checkbox. First user: `under-construction` (Calc: pre-EMI on a builder's stage-wise plan).
+
 ## Simplicity (2026-12-13)
 
 Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Simplicity rules (general rules confirmed by the owner): `docs/plug-and-play/SIMPLICITY.md`.

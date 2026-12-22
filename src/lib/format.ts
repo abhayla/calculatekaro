@@ -24,3 +24,11 @@ export function inrShort(value: number): string {
   if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)}L`;
   return `${sign}₹${abs.toLocaleString("en-IN")}`;
 }
+
+const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** "2027-01-15" -> "Jan 2027"; "" when the date is missing or malformed. */
+export function monthYear(iso: string): string {
+  const match = /^(\d{4})-(\d{2})/.exec(iso);
+  return match ? `${MONTH_ABBREVIATIONS[Number(match[2]) - 1] ?? ""} ${match[1]}`.trim() : "";
+}
