@@ -4,6 +4,8 @@ import { InputValidationError, type BreakdownItem, type Cashflow, type GlobalAss
 import { monthLabel, planView, underConstructionSchema } from "./plan-input";
 
 const MONTHS_PER_YEAR = 12;
+/** A flat under construction cannot be sold quickly or at a known price; same figure as the pre-leased apartment. */
+const LIQUIDITY_DAYS = 180;
 
 function yearsText(months: number): string {
   const years = Math.floor(months / MONTHS_PER_YEAR);
@@ -35,9 +37,8 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
   if (cashflows.length === 0) cashflows.push(cashflowAt(globals, 0, 0, "Nothing to pay"));
 
   const totalDue = parsed.payments.reduce((sum, p) => sum + p.amount, 0);
-  const dueAtBooking = parsed.payments.filter((p) => p.month === 0).reduce((sum, p) => sum + p.amount, 0);
   const owed = (amount: number): number => (amount > 0 ? -amount : 0);
-  const timeline: TimelinePoint[] = [timelinePoint(globals, 0, owed(totalDue - dueAtBooking))];
+  const timeline: TimelinePoint[] = [timelinePoint(globals, 0, owed(plan.months[0]?.unpaidPrice ?? totalDue))];
   for (let m = 1; m <= horizon; m++) timeline.push(timelinePoint(globals, m, owed(plan.months[m - 1]?.unpaidPrice ?? 0)));
 
   const inrItem = (key: string, label: string, value: number, note?: string): BreakdownItem => ({ key, label, value, format: "inr", ...(note ? { note } : {}) });
@@ -65,8 +66,8 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
     cashflows,
     afterTaxCashflows: cashflows,
     timeline,
-    liquidityDays: 0,
-    risk: "low",
+    liquidityDays: LIQUIDITY_DAYS,
+    risk: "high",
     warnings,
     breakdown,
   });

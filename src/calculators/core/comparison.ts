@@ -40,7 +40,7 @@ const RISK_RANK: Record<RiskLevel, number> = { low: 0, medium: 1, high: 2 };
 
 export interface MetricRow {
   metric: MetricSpec;
-  values: { instanceId: string; value: number | RiskLevel }[];
+  values: { instanceId: string; value: number | RiskLevel; notApplicable?: boolean }[];
   /** Instances sharing the best value; empty when nothing is highlighted (better:"none" or all tied). */
   winnerIds: string[];
 }
@@ -57,12 +57,24 @@ function metricValue(result: StandardResult, key: MetricKey): number | RiskLevel
   return result.summary[key] as number | RiskLevel;
 }
 
+const RETURN_RATE_KEYS: MetricKey[] = ["xirrPct", "afterTaxXirrPct"];
+
+/** A rate of return only exists when money goes out AND comes back; otherwise "0.00%" would be a lie. */
+function isNotApplicable(result: StandardResult, key: MetricKey): boolean {
+  if (!RETURN_RATE_KEYS.includes(key)) return false;
+  const hasOutflow = result.cashflows.some((c) => c.amount < 0);
+  const hasInflow = result.cashflows.some((c) => c.amount > 0);
+  return !(hasOutflow && hasInflow);
+}
+
 function comparable(value: number | RiskLevel): number {
   return typeof value === "number" ? value : RISK_RANK[value];
 }
 
 function winners(spec: MetricSpec, values: MetricRow["values"]): string[] {
-  if (spec.better === "none" || values.length < 2) return [];
+  if (spec.better === "none") return [];
+  values = values.filter((v) => !v.notApplicable);
+  if (values.length < 2) return [];
   const nums = values.map((v) => comparable(v.value));
   const best = spec.better === "higher" ? Math.max(...nums) : Math.min(...nums);
   const tied = values.filter((_, i) => nums[i] === best);
@@ -99,7 +111,11 @@ export function compareResults(entries: ComparisonEntry[], options: { taxImpact?
   }
   const specs = options.taxImpact ? [...COMPARISON_METRICS, ...TAX_IMPACT_METRICS] : COMPARISON_METRICS;
   const metrics = specs.map((metric): MetricRow => {
-    const values = entries.map((e) => ({ instanceId: e.instanceId, value: metricValue(e.result, metric.key) }));
+    const values = entries.map((e) => ({
+      instanceId: e.instanceId,
+      value: metricValue(e.result, metric.key),
+      ...(isNotApplicable(e.result, metric.key) ? { notApplicable: true } : {}),
+    }));
     return { metric, values, winnerIds: winners(metric, values) };
   });
   return {

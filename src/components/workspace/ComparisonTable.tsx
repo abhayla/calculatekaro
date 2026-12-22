@@ -45,7 +45,7 @@ export function ComparisonTable({ comparison, names }: ComparisonTableProps) {
                 const win = row.winnerIds.includes(v.instanceId);
                 return (
                   <td key={v.instanceId} className={win ? "win" : ""} data-metric={row.metric.key}>
-                    {formatMetric(row.metric.format, v.value)}
+                    {v.notApplicable ? "n/a" : formatMetric(row.metric.format, v.value)}
                     {win ? <span className="ws-star"> ★ best</span> : null}
                   </td>
                 );

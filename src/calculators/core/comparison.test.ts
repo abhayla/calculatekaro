@@ -43,4 +43,17 @@ describe("compareResults", () => {
     const twins = compareResults([entries[0], { ...entries[2], instanceId: "x", name: "twin" }]);
     expect(twins.metrics.find((m) => m.metric.key === "xirrPct")!.winnerIds).toEqual([]);
   });
+
+  it("marks a rate of return as not applicable when no money ever comes back, and never crowns it", () => {
+    const outOnly = (id: string) => ({
+      instanceId: id,
+      name: id,
+      result: { ...entries[0].result, cashflows: entries[0].result.cashflows.filter((c) => c.amount < 0) },
+    });
+    const cmp = compareResults([entries[0], outOnly("w9")]);
+    const xirr = cmp.metrics.find((m) => m.metric.key === "xirrPct")!;
+    expect(xirr.values.find((v) => v.instanceId === "w9")!.notApplicable).toBe(true);
+    expect(xirr.values.find((v) => v.instanceId === entries[0].instanceId)!.notApplicable).toBeUndefined();
+    expect(xirr.winnerIds).toEqual([]);
+  });
 });

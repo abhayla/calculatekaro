@@ -35,8 +35,10 @@ describe("under-construction home: default ₹1 crore example (zero stamp duty)"
     expect(end).toBeGreaterThan(10_000_000);
     expect(end).toBeLessThan(30_000_000);
   });
-  it("pays money out only: what is still owed starts at ₹76L after the day-0 payments and the last timeline point is 0", () => {
-    expect(result.timeline[0].value).toBeCloseTo(-7_600_000, 0);
+  it("pays money out only: what is still owed is ₹80L from booking (flat while the bank pays the builder) and the last timeline point is 0", () => {
+    expect(result.timeline[0].value).toBeCloseTo(-8_000_000, 0);
+    expect(result.timeline[1].value).toBeCloseTo(-8_000_000, 0);
+    expect(result.summary.liquidityDays).toBeGreaterThanOrEqual(90);
     expect(result.timeline[result.timeline.length - 1].value).toBe(0);
     expect(result.cashflows.every((c) => c.amount <= 0)).toBe(true);
   });

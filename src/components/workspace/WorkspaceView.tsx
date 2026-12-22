@@ -18,6 +18,7 @@ import {
   type WorkspaceState,
 } from "../../calculators/core/workspace";
 import type { BreakdownItem, InputValue } from "../../calculators/core/types";
+import { defaultsFor } from "../../calculators/core/schema-validation";
 import { getCalculator } from "../../calculators/core/registry";
 import { inr } from "../../lib/format";
 import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
@@ -117,7 +118,7 @@ function InstanceCard({ run, index, state, onChange, removable }: { run: Instanc
       </header>
       <SchemaForm
         schema={calc.schema}
-        values={instance.inputs}
+        values={{ ...defaultsFor(calc.schema), ...instance.inputs }}
         errors={run.errors}
         idPrefix={instance.instanceId}
         onChange={(key: string, value: InputValue) =>
