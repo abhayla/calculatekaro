@@ -147,16 +147,30 @@ export function planProblems(rows: PlanRow[], possessionMonths: number, nameMont
   return problems;
 }
 
+export interface PaymentSplit extends BuilderPayment {
+  /** Part paid from the buyer's own upfront money. */
+  fromOwn: number;
+  /** Part the bank pays. */
+  fromLoan: number;
+}
+
+/** How each builder payment is funded, in the order given: own upfront money is used first, the bank pays the rest. */
+export function splitEachPayment(payments: BuilderPayment[], upfront: number, hasLoan: boolean): PaymentSplit[] {
+  let pool = hasLoan ? Math.max(0, upfront) : Infinity;
+  return payments.map((p) => {
+    const fromOwn = Math.min(pool, p.amount);
+    pool -= fromOwn;
+    return { ...p, fromOwn, fromLoan: p.amount - fromOwn };
+  });
+}
+
 /** Splits each builder payment between own money (used first) and the loan. */
 function splitPayments(payments: BuilderPayment[], upfront: number, hasLoan: boolean): { own: OwnPayment[]; loan: Map<number, number> } {
   const own: OwnPayment[] = [];
   const loan = new Map<number, number>();
-  let pool = hasLoan ? Math.max(0, upfront) : Infinity;
-  for (const p of payments) {
-    const fromOwn = Math.min(pool, p.amount);
-    pool -= fromOwn;
-    if (fromOwn > 0) own.push({ month: p.month, amount: fromOwn, label: p.label });
-    if (p.amount - fromOwn > 0) loan.set(p.month, (loan.get(p.month) ?? 0) + p.amount - fromOwn);
+  for (const p of splitEachPayment(payments, upfront, hasLoan)) {
+    if (p.fromOwn > 0) own.push({ month: p.month, amount: p.fromOwn, label: p.label });
+    if (p.fromLoan > 0) loan.set(p.month, (loan.get(p.month) ?? 0) + p.fromLoan);
   }
   return { own, loan };
 }

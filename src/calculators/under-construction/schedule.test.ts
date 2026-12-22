@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlan, evenPlan, monthsFromStart, planFromRows, planProblems, runningTotals, type PlanRow, type UnderConstructionParams } from "./schedule";
+import { buildPlan, evenPlan, monthsFromStart, splitEachPayment, planFromRows, planProblems, runningTotals, type PlanRow, type UnderConstructionParams } from "./schedule";
 
 const CRORE = 10_000_000;
 const LAKH = 100_000;
@@ -213,6 +213,22 @@ describe("custom payment plan (each row = that stage's own % of the price)", () 
     const atPossession = buildPlan({ ...BASE, hasLoan: false, payments: planFromRows(CRORE, [{ stage: "All", month: 60, pct: 100 }]) });
     expect(atPossession.months.at(-1)!.ownToBuilder).toBeCloseTo(CRORE, 4);
     expect(atPossession.months.at(-1)!.unpaidPrice).toBeCloseTo(0, 4);
+  });
+
+  it("splits each row between own money and the bank: row 2 straddles the point where the ₹20L upfront runs out, row 3 is all bank", () => {
+    const split = splitEachPayment(planFromRows(CRORE, rows), 20 * LAKH, true);
+    expect(split.slice(0, 4).map((p) => [p.label, p.fromOwn / LAKH, p.fromLoan / LAKH])).toEqual([
+      ["On booking", 10, 0],
+      ["Agreement", 10, 5],
+      ["Plinth", 0, 20],
+      ["1st slab", 0, 5],
+    ]);
+    expect(split.reduce((s, p) => s + p.fromOwn, 0)).toBeCloseTo(20 * LAKH, 6);
+    expect(split.reduce((s, p) => s + p.fromLoan, 0)).toBeCloseTo(80 * LAKH, 6);
+  });
+
+  it("without a loan every row is paid from own money", () => {
+    expect(splitEachPayment(planFromRows(CRORE, rows), 20 * LAKH, false).every((p) => p.fromLoan === 0)).toBe(true);
   });
 
   it("flags a missing date, a total that is not 100%, dates out of order and rows after possession — never adjusts them", () => {
