@@ -19,10 +19,11 @@ export interface BuilderPayment {
   label: string;
 }
 
-/** One row of a custom plan: a stage, the month it is expected, and the TOTAL share of the price paid by then (a running total, not this stage's slice). */
+/** One row of a custom plan, as a builder lists it: a stage, the month it falls due (0 = booking month) and the share of the price demanded at that stage. */
 export interface PlanRow {
   stage: string;
   month: number;
+  /** This stage's own share of the price, as printed in the builder's list (not a running total). */
   pct: number;
 }
 
@@ -58,6 +59,8 @@ export interface ScheduleMonth {
   payment: number;
   /** Interest the builder pays instead of the buyer. */
   paidByBuilder: number;
+  /** Own money paid to the builder at the start of this month (never part of the loan). */
+  ownToBuilder: number;
   /** Loan outstanding at month end. */
   closing: number;
   /** Price not yet paid to the builder at month end, funded by the loan or by own money. */
@@ -102,30 +105,42 @@ export function evenPlan(price: number, upfront: number, possessionMonths: numbe
   return [{ month: 0, amount: own, label: "Upfront payment" }, ...slices].filter((p) => p.amount > 0);
 }
 
-const byMonth = (a: PlanRow, b: PlanRow): number => a.month - b.month;
-
-/** The amount due at each stage: the rise in the running total since the row before it. */
+/** The amount due at each stage. */
 export function planFromRows(price: number, rows: PlanRow[]): BuilderPayment[] {
-  let paidPct = 0;
-  return [...rows].sort(byMonth).flatMap((r, i) => {
-    const slicePct = r.pct - paidPct;
-    paidPct = Math.max(paidPct, r.pct);
-    return slicePct > 0 ? [{ month: Math.round(r.month), amount: (price * slicePct) / 100, label: r.stage.trim() || `Stage ${i + 1}` }] : [];
-  });
+  return rows
+    .map((r, i) => ({ month: Math.round(r.month), amount: (price * r.pct) / 100, label: r.stage.trim() || `Stage ${i + 1}` }))
+    .filter((payment) => payment.amount > 0)
+    .sort((a, b) => a.month - b.month);
+}
+
+/** Running total of the price demanded after each row, in the order the rows are listed. */
+export function runningTotals(rows: PlanRow[]): number[] {
+  let total = 0;
+  return rows.map((r) => (total += r.pct));
+}
+
+/** Whole calendar months from the plan's start to a row's date (day of month ignored); NaN when the date is missing or malformed. */
+export function monthsFromStart(startIso: string, dateIso: string): number {
+  const start = /^(\d{4})-(\d{2})/.exec(startIso);
+  const date = /^(\d{4})-(\d{2})/.exec(dateIso);
+  if (!start || !date) return NaN;
+  return (Number(date[1]) - Number(start[1])) * MONTHS_PER_YEAR + (Number(date[2]) - Number(start[2]));
 }
 
 /** Plain-language problems with a custom plan; empty when it is usable. Never adjusts the rows. */
-export function planProblems(rows: PlanRow[], possessionMonths: number): string[] {
+export function planProblems(rows: PlanRow[], possessionMonths: number, nameMonth: (offset: number) => string = (m) => `month ${m}`): string[] {
   if (rows.length === 0) return ["Add at least one payment row."];
   const problems: string[] = [];
-  const ordered = [...rows].sort(byMonth);
-  if (rows.some((r) => r.month < 0)) problems.push("A month cannot be negative.");
-  const late = rows.filter((r) => r.month > possessionMonths);
-  if (late.length > 0) problems.push(`${late.length === 1 ? "A row falls" : `${late.length} rows fall`} after possession (month ${possessionMonths}). Move ${late.length === 1 ? "it" : "them"} to month ${possessionMonths} or earlier.`);
-  if (rows.some((r) => r.pct < 0 || r.pct > 100 + PCT_TOLERANCE)) problems.push("Each percentage is the total paid by then, so it must be between 0% and 100%.");
-  if (ordered.some((r, i) => i > 0 && r.pct < ordered[i - 1].pct)) problems.push("The total paid cannot go down from one date to the next. Each row's % is everything paid so far, not just that stage.");
-  const last = ordered[ordered.length - 1].pct;
-  if (Math.abs(last - 100) > PCT_TOLERANCE && last < 100) problems.push(`The last row reaches ${Number(last.toFixed(2))}%; the plan must reach 100% of the price.`);
+  const missing = rows.map((r, i) => (Number.isFinite(r.month) ? 0 : i + 1)).filter(Boolean);
+  if (missing.length > 0) problems.push(`Row ${missing.join(", ")} ${missing.length === 1 ? "has" : "have"} no date. Interest cannot be worked out without one.`);
+  const dated = rows.filter((r) => Number.isFinite(r.month));
+  if (dated.some((r) => r.month < 0)) problems.push("A row is dated before booking. Booking is the first month of the plan.");
+  const late = dated.filter((r) => r.month > possessionMonths);
+  if (late.length > 0) problems.push(`${late.length === 1 ? "A row falls" : `${late.length} rows fall`} after possession (${nameMonth(possessionMonths)}). Move ${late.length === 1 ? "it" : "them"} to ${nameMonth(possessionMonths)} or earlier.`);
+  if (dated.some((r, i) => i > 0 && r.month < dated[i - 1].month)) problems.push("The dates must run in order, earliest first, so the running total adds up as the building goes up.");
+  if (rows.some((r) => !(r.pct >= 0))) problems.push("Each stage's % must be 0 or more.");
+  const total = rows.reduce((sum, r) => sum + (r.pct >= 0 ? r.pct : 0), 0);
+  if (Math.abs(total - 100) > PCT_TOLERANCE) problems.push(`The stages add up to ${Number(total.toFixed(2))}% of the price; they must add up to 100%.`);
   return problems;
 }
 
@@ -143,6 +158,17 @@ function splitPayments(payments: BuilderPayment[], upfront: number, hasLoan: boo
   return { own, loan };
 }
 
+/** The schedule row (1-based) in which a builder payment due `month` months after booking is paid; the last row takes anything later. */
+function rowOf(month: number, lastRow: number): number {
+  return Math.min(month + 1, lastRow);
+}
+
+function sumByRow(items: { month: number; amount: number }[], lastRow: number): Map<number, number> {
+  const byRow = new Map<number, number>();
+  for (const item of items) byRow.set(rowOf(item.month, lastRow), (byRow.get(rowOf(item.month, lastRow)) ?? 0) + item.amount);
+  return byRow;
+}
+
 export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
   const possession = Math.max(1, Math.round(p.possessionMonths));
   const tenure = p.hasLoan ? Math.max(1, Math.round(p.tenureMonths)) : 0;
@@ -152,6 +178,9 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
   const totalPaid = payments.reduce((a, b) => a + b.amount, 0);
   const rate = monthlyRate(p.ratePct);
   const totalMonths = possession + tenure;
+  const dueAt = sumByRow(payments, totalMonths);
+  const ownAt = sumByRow(own, totalMonths);
+  const loanAt = sumByRow([...loanPayments].map(([month, amount]) => ({ month, amount })), totalMonths);
 
   const months: ScheduleMonth[] = [];
   let balance = 0;
@@ -161,13 +190,11 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
   let buyerInterestToPossession = 0;
   let buyerInterestTotal = 0;
 
-  for (let month = 1; month <= Math.max(totalMonths, possession); month++) {
+  for (let month = 1; month <= totalMonths; month++) {
     const phase: Phase = month <= possession ? "construction" : "emi";
-    const dueThisMonth = payments.filter((x) => x.month === month - 1).reduce((a, b) => a + b.amount, 0);
-    paidToBuilder += dueThisMonth;
-    const disbursed = loanPayments.get(month - 1) ?? 0;
-    balance += disbursed;
-    if (p.hasLoan && disbursed > 0 && p.mode === "full-emi") emi = emiFor(balance, p.ratePct, totalMonths - month + 1);
+    paidToBuilder += dueAt.get(month) ?? 0;
+    balance += loanAt.get(month) ?? 0;
+    if (p.hasLoan && (loanAt.get(month) ?? 0) > 0 && p.mode === "full-emi") emi = emiFor(balance, p.ratePct, totalMonths - month + 1);
     if (p.hasLoan && month === possession + 1 && p.mode !== "full-emi") emi = emiFor(balance, p.ratePct, tenure);
 
     const loanAmount = balance;
@@ -194,13 +221,12 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
       principal,
       payment,
       paidByBuilder,
+      ownToBuilder: ownAt.get(month) ?? 0,
       closing,
       unpaidPrice: closing + (totalPaid - paidToBuilder),
     });
   }
 
-  const atPossession = months[possession - 1];
-  const dueAtPossession = loanPayments.get(possession) ?? 0;
   return {
     months,
     ownPayments: own,
@@ -209,7 +235,7 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
     constructionInterest,
     buyerInterestToPossession,
     buyerInterestTotal,
-    loanAtPossession: (atPossession?.closing ?? 0) + dueAtPossession,
+    loanAtPossession: (months[possession - 1]?.closing ?? 0) + (loanAt.get(possession + 1) ?? 0),
     costAtPossession: totalPaid + buyerInterestToPossession,
     costAtLoanEnd: totalPaid + buyerInterestTotal,
   };

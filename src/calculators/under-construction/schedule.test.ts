@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPlan, evenPlan, planFromRows, planProblems, type UnderConstructionParams } from "./schedule";
+import { buildPlan, evenPlan, monthsFromStart, planFromRows, planProblems, runningTotals, type PlanRow, type UnderConstructionParams } from "./schedule";
 
 const CRORE = 10_000_000;
 const LAKH = 100_000;
@@ -131,65 +131,100 @@ describe("zero-rate and edge cases", () => {
   });
 });
 
-describe("custom payment plan (each row = total % of the price paid by then)", () => {
-  const rows = [
-    { stage: "Booking", month: 0, pct: 10 },
-    { stage: "Foundation", month: 6, pct: 20 },
-    { stage: "First floor", month: 18, pct: 40 },
-    { stage: "Fifth floor", month: 36, pct: 70 },
-    { stage: "Finishing", month: 54, pct: 90 },
-    { stage: "Possession", month: 60, pct: 100 },
+describe("custom payment plan (each row = that stage's own % of the price)", () => {
+  /** Shaped like a typical builder list: 10% booking, 15% agreement, 20% plinth, then 5% stages. */
+  const rows: PlanRow[] = [
+    { stage: "On booking", month: 0, pct: 10 },
+    { stage: "Agreement", month: 1, pct: 15 },
+    { stage: "Plinth", month: 6, pct: 20 },
+    { stage: "1st slab", month: 12, pct: 5 },
+    { stage: "2nd slab", month: 18, pct: 5 },
+    { stage: "3rd slab", month: 24, pct: 5 },
+    { stage: "4th slab", month: 30, pct: 5 },
+    { stage: "5th slab", month: 36, pct: 5 },
+    { stage: "6th slab", month: 42, pct: 5 },
+    { stage: "7th slab", month: 46, pct: 5 },
+    { stage: "Brick work", month: 50, pct: 5 },
+    { stage: "Plaster", month: 54, pct: 5 },
+    { stage: "Tiling", month: 57, pct: 5 },
+    { stage: "Possession", month: 60, pct: 5 },
   ];
   const plan = buildPlan({ ...BASE, payments: planFromRows(CRORE, rows) });
 
-  it("turns running totals into amounts due: 20% by foundation after 10% at booking means 10% is demanded then", () => {
-    expect(planFromRows(CRORE, rows).map((p) => [p.month, p.amount / LAKH])).toEqual([[0, 10], [6, 10], [18, 20], [36, 30], [54, 20], [60, 10]]);
-    expect(planFromRows(CRORE, [{ stage: "x", month: 12, pct: 20 }, { stage: "y", month: 30, pct: 50 }, { stage: "z", month: 60, pct: 100 }]).map((p) => p.amount / LAKH)).toEqual([20, 30, 50]);
+  it("turns each row into the amount due and shows the running total beside it", () => {
+    expect(planFromRows(CRORE, rows).map((p) => p.amount / LAKH).slice(0, 4)).toEqual([10, 15, 20, 5]);
+    expect(runningTotals(rows)).toEqual([10, 25, 45, 50, 55, 60, 65, 70, 75, 80, 85, 90, 95, 100]);
   });
 
   it("uses the buyer's ₹20L against the first rows before the bank pays anything", () => {
-    expect(plan.ownPayments.map((p) => [p.month, p.amount])).toEqual([[0, 10 * LAKH], [6, 10 * LAKH]]);
+    expect(plan.ownPayments.map((p) => [p.month, p.amount])).toEqual([[0, 10 * LAKH], [1, 10 * LAKH]]);
+    expect(plan.months[0].ownToBuilder).toBe(10 * LAKH);
+    expect(plan.months[1].ownToBuilder).toBe(10 * LAKH);
+    expect(plan.months[1].loanAmount).toBe(5 * LAKH);
     expect(plan.months[0].loanAmount).toBe(0);
-    expect(plan.months[5].loanAmount).toBe(0);
-    expect(plan.months[18].loanAmount).toBeCloseTo(20 * LAKH, 4);
   });
 
-  it("interest follows the months in the plan: the bank pays ₹20L at month 18, ₹50L in all at 36, ₹70L at 54, the last ₹10L at possession", () => {
-    expect(plan.months[35].loanAmount).toBeCloseTo(20 * LAKH, 4);
-    expect(plan.months[36].loanAmount).toBeCloseTo(50 * LAKH, 4);
-    expect(plan.months[54].loanAmount).toBeCloseTo(70 * LAKH, 4);
-    const expected = (20 * LAKH * 18 + 50 * LAKH * 18 + 70 * LAKH * 6) * 0.085 / 12;
-    expect(plan.constructionInterest).toBeCloseTo(expected, 2);
+  it("interest follows the months in the plan: ₹5L from month 2, ₹25L from month 7, up to the full ₹80L at possession", () => {
+    expect(plan.months[1].loanAmount).toBeCloseTo(5 * LAKH, 4);
+    expect(plan.months[5].loanAmount).toBeCloseTo(5 * LAKH, 4);
+    expect(plan.months[6].loanAmount).toBeCloseTo(25 * LAKH, 4);
     expect(plan.loanTotal).toBe(80 * LAKH);
     expect(plan.loanAtPossession).toBeCloseTo(80 * LAKH, 4);
+    expect(plan.months.reduce((s, m) => s + m.principal, 0)).toBeCloseTo(80 * LAKH, 2);
   });
 
-  it("a plan that pays later costs less interest than the default even spread of the same price", () => {
-    expect(plan.constructionInterest).toBeLessThan(buildPlan(BASE).constructionInterest);
+  it("a plan that front-loads payments costs more pre-EMI than the even spread", () => {
+    expect(plan.constructionInterest).toBeGreaterThan(buildPlan(BASE).constructionInterest);
   });
 
-  it("a plan that asks for more money early costs more in pre-EMI than the even spread", () => {
-    const early = planFromRows(CRORE, [{ stage: "Booking", month: 0, pct: 20 }, { stage: "Slab", month: 3, pct: 90 }, { stage: "Possession", month: 60, pct: 100 }]);
-    expect(buildPlan({ ...BASE, payments: early }).constructionInterest).toBeGreaterThan(buildPlan(BASE).constructionInterest);
+  it("an even plan typed in as custom rows gives exactly the default result", () => {
+    const evenRows: PlanRow[] = [{ stage: "Upfront", month: 0, pct: 20 }, ...Array.from({ length: 20 }, (_, k) => ({ stage: `Q${k + 1}`, month: k * 3, pct: 4 }))];
+    const typed = buildPlan({ ...BASE, payments: planFromRows(CRORE, evenRows) });
+    const byDefault = buildPlan(BASE);
+    expect(typed.constructionInterest).toBeCloseTo(byDefault.constructionInterest, 4);
+    expect(typed.costAtLoanEnd).toBeCloseTo(byDefault.costAtLoanEnd, 4);
+    expect(typed.months.map((m) => Math.round(m.loanAmount))).toEqual(byDefault.months.map((m) => Math.round(m.loanAmount)));
   });
 
-  it("flags rows that never reach 100%, go down, fall after possession, or are empty — never adjusts them", () => {
+  it("shows the buyer's own payments to the builder in their own column, apart from principal", () => {
+    expect(plan.months.reduce((s, m) => s + m.ownToBuilder, 0)).toBeCloseTo(20 * LAKH, 4);
+    expect(plan.months.every((m) => m.phase === "emi" || m.principal === 0)).toBe(true);
+    const noLoan = buildPlan({ ...BASE, hasLoan: false });
+    expect(noLoan.months.reduce((s, m) => s + m.ownToBuilder, 0)).toBeCloseTo(CRORE, 4);
+    const atPossession = buildPlan({ ...BASE, hasLoan: false, payments: planFromRows(CRORE, [{ stage: "All", month: 60, pct: 100 }]) });
+    expect(atPossession.months.at(-1)!.ownToBuilder).toBeCloseTo(CRORE, 4);
+    expect(atPossession.months.at(-1)!.unpaidPrice).toBeCloseTo(0, 4);
+  });
+
+  it("flags a missing date, a total that is not 100%, dates out of order and rows after possession — never adjusts them", () => {
     expect(planProblems(rows, 60)).toEqual([]);
-    expect(planProblems([{ stage: "A", month: 0, pct: 90 }], 60)[0]).toMatch(/last row reaches 90%/);
-    expect(planProblems([{ stage: "A", month: 0, pct: 50 }, { stage: "B", month: 10, pct: 30 }, { stage: "C", month: 20, pct: 100 }], 60)[0]).toMatch(/cannot go down/);
+    expect(planProblems([{ stage: "A", month: 0, pct: 90 }], 60)[0]).toMatch(/add up to 90%.*100%/);
+    expect(planProblems([{ stage: "A", month: 0, pct: 50 }, { stage: "B", month: NaN, pct: 50 }], 60)[0]).toMatch(/Row 2 has no date/);
+    expect(planProblems([{ stage: "A", month: 10, pct: 50 }, { stage: "B", month: 5, pct: 50 }], 60)[0]).toMatch(/in order/);
     expect(planProblems([{ stage: "A", month: 61, pct: 100 }], 60)[0]).toMatch(/after possession/);
     expect(planProblems([], 60).join(" ")).toMatch(/at least one/);
     expect(planProblems([{ stage: "A", month: 0, pct: 100.004 }], 60)).toEqual([]);
+    expect(planProblems([{ stage: "A", month: -1, pct: 100 }], 60)[0]).toMatch(/before booking/);
   });
 
-  it("rows typed out of date order are read in date order", () => {
-    const shuffled = [rows[3], rows[0], rows[5], rows[2], rows[1], rows[4]];
-    expect(planFromRows(CRORE, shuffled)).toEqual(planFromRows(CRORE, rows));
-    expect(planProblems(shuffled, 60)).toEqual([]);
+  it("names months with the formatter it is given", () => {
+    expect(planProblems([{ stage: "A", month: 61, pct: 100 }], 60, (m) => `Jan ${2027 + Math.floor(m / 12)}`)[0]).toContain("Jan 2032");
   });
 
   it("a blank stage name gets a numbered label", () => {
     expect(planFromRows(CRORE, [{ stage: " ", month: 0, pct: 100 }])[0].label).toBe("Stage 1");
+  });
+});
+
+describe("monthsFromStart", () => {
+  it("counts calendar months between the start date and a row's date, ignoring the day", () => {
+    expect(monthsFromStart("2027-01-15", "2027-01-31")).toBe(0);
+    expect(monthsFromStart("2027-01-15", "2027-03-01")).toBe(2);
+    expect(monthsFromStart("2027-11-10", "2032-01-05")).toBe(50);
+    expect(monthsFromStart("2027-01-01", "2026-12-31")).toBe(-1);
+  });
+  it("is NaN for a missing date", () => {
+    expect(monthsFromStart("2027-01-01", "")).toBeNaN();
   });
 });
 
