@@ -106,6 +106,25 @@ describe("buying without a loan", () => {
   });
 });
 
+describe("stamp duty and registration", () => {
+  it("is zero by default, so the ₹1 crore check figures above stand", () => {
+    expect(buildPlan(BASE).stampDuty).toBe(0);
+  });
+  it("adds to both costs once, outside the builder's price, and is not funded by the loan or the upfront payment", () => {
+    const plain = buildPlan(BASE);
+    const withDuty = buildPlan({ ...BASE, stampDuty: 6 * LAKH });
+    expect(withDuty.costAtPossession).toBeCloseTo(plain.costAtPossession + 6 * LAKH, 4);
+    expect(withDuty.costAtLoanEnd).toBeCloseTo(plain.costAtLoanEnd + 6 * LAKH, 4);
+    expect(withDuty.loanTotal).toBe(80 * LAKH);
+    expect(withDuty.constructionInterest).toBeCloseTo(plain.constructionInterest, 6);
+    expect(withDuty.emiAfterPossession).toBeCloseTo(plain.emiAfterPossession, 6);
+  });
+  it("counts without a loan too, and a negative amount is ignored", () => {
+    expect(buildPlan({ ...BASE, hasLoan: false, stampDuty: 6 * LAKH }).costAtLoanEnd).toBeCloseTo(CRORE + 6 * LAKH, 4);
+    expect(buildPlan({ ...BASE, stampDuty: -5 }).stampDuty).toBe(0);
+  });
+});
+
 describe("zero-rate and edge cases", () => {
   it("a 0% loan has no interest and an EMI of loan ÷ months", () => {
     const plan = buildPlan({ ...BASE, ratePct: 0 });

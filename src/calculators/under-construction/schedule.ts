@@ -38,6 +38,8 @@ export interface UnderConstructionParams {
   /** Months of EMI after possession. */
   tenureMonths: number;
   mode: ConstructionMode;
+  /** Stamp duty and registration: one amount paid from own pocket at booking, outside the builder's 100% and never funded by the loan. Default 0. */
+  stampDuty?: number;
   /** The builder's payment plan; defaults to `evenPlan`. */
   payments?: BuilderPayment[];
 }
@@ -78,15 +80,16 @@ export interface UnderConstructionPlan {
   /** Own money paid to the builder, dated by when the builder is paid. */
   ownPayments: OwnPayment[];
   loanTotal: number;
+  stampDuty: number;
   /** First EMI after possession (0 without a loan). */
   emiAfterPossession: number;
   constructionInterest: number;
   buyerInterestToPossession: number;
   buyerInterestTotal: number;
   loanAtPossession: number;
-  /** Price + interest the buyer has paid by possession. */
+  /** Price + stamp duty and registration + interest the buyer has paid by possession. */
   costAtPossession: number;
-  /** Price + all interest the buyer pays. */
+  /** Price + stamp duty and registration + all interest the buyer pays. */
   costAtLoanEnd: number;
 }
 
@@ -176,6 +179,7 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
   const { own, loan: loanPayments } = splitPayments(payments, p.upfront, p.hasLoan);
   const loanTotal = [...loanPayments.values()].reduce((a, b) => a + b, 0);
   const totalPaid = payments.reduce((a, b) => a + b.amount, 0);
+  const stampDuty = Math.max(0, p.stampDuty ?? 0);
   const rate = monthlyRate(p.ratePct);
   const totalMonths = possession + tenure;
   const dueAt = sumByRow(payments, totalMonths);
@@ -231,12 +235,13 @@ export function buildPlan(p: UnderConstructionParams): UnderConstructionPlan {
     months,
     ownPayments: own,
     loanTotal,
+    stampDuty,
     emiAfterPossession: months[possession]?.payment ?? 0,
     constructionInterest,
     buyerInterestToPossession,
     buyerInterestTotal,
     loanAtPossession: (months[possession - 1]?.closing ?? 0) + (loanAt.get(possession + 1) ?? 0),
-    costAtPossession: totalPaid + buyerInterestToPossession,
-    costAtLoanEnd: totalPaid + buyerInterestTotal,
+    costAtPossession: totalPaid + stampDuty + buyerInterestToPossession,
+    costAtLoanEnd: totalPaid + stampDuty + buyerInterestTotal,
   };
 }
