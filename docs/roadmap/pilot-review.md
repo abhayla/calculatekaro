@@ -16,3 +16,9 @@ Written by the SWP thread, 23 Dec 2026, while SWP is still in progress. Gratuity
 ## Cross-cutting findings handed to the setup threads
 - Compare auto-link makes an FD added to an income-paying card a funded FD (SWP page).
 - The result sits below shared assumptions and the picker on every calculator page.
+
+## Result of the pilot (2026-12-23)
+- Both cross-cutting findings were fixed in PR 44 and re-checked on SWP at 390px: an FD added next to SWP keeps its own typed inputs (total invested ₹10,00,000), and the answer sits right after the form.
+- **New miss 8: any change to shared code resets step 7.** `scenarios.json` is tied to the code tree hash, so merging the integration branch (or a comment-only edit in `core/`) forces a full re-run (about 2 minutes, 162 results). Run step 7 last, after the final merge from the integration branch.
+- **New miss 9: the step-11 reviewer could not run the competitor calculators either.** Their calculators are JavaScript and the sandbox blocks them, so the side-by-side uses each page's printed worked example, not live runs. The gap (Groww 0.5%, nominal vs effective rate; Finnovate "about 17 years" vs 16y 5m) is explained but not live-verified. Abhay or a normal browser should spot-check the three sample inputs once before deploy.
+- Reviewer Low findings left as accepted: table labels differ slightly from spec wording; cess and surcharge not modelled (disclosed on the page).
