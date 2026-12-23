@@ -94,6 +94,7 @@ describe("RowsEditor inline mode", () => {
     expect((screen.getByLabelText("Price per share, row 1") as HTMLInputElement).value).toBe("250.5");
     expect((screen.getByLabelText("Price per share, row 2") as HTMLInputElement).value).toBe("275");
     expect(screen.queryByRole("button", { name: /expand/i })).toBeNull();
+    expect(screen.getAllByText("shares")).toHaveLength(2);
   });
 
   it("keeps paise as typed, uses a decimal step, and turns a cleared cell into null", () => {

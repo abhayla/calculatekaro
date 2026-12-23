@@ -216,3 +216,5 @@
 .wsf-choice-opt:focus-within { outline: 2px solid var(--indigo); outline-offset: 1px; }
 .wsf-choice-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .wsf-row-card .wsf-row-delete { grid-column: 2; }
+.wsf-cell-has-unit input { padding-right: 64px; }
+.wsf-cell-unit { position: absolute; right: 12px; bottom: 0; height: 44px; display: flex; align-items: center; font-size: 0.75rem; color: var(--ink-soft); pointer-events: none; }
