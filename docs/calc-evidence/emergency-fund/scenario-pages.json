@@ -2,7 +2,7 @@
   "S1": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months.",
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months.",
       "₹2,40,000",
       "1.3 months",
       "₹1,90,000"
@@ -16,7 +16,7 @@
       "alreadySaved": 0
     },
     "expect": [
-      "You will have 6 months of cover in 1 year 11 months.",
+      "You will reach your ₹2,40,000 emergency fund in 1 year 11 months.",
       "0 months"
     ],
     "expectCompare": [
@@ -28,7 +28,7 @@
       "alreadySaved": 300000
     },
     "expect": [
-      "You already have enough for 6 months of cover.",
+      "You already have your ₹2,40,000 emergency fund.",
       "7.5 months"
     ],
     "expectCompare": [
@@ -40,7 +40,7 @@
       "monthlySaving": 0
     },
     "expect": [
-      "Without saving more, you will have 6 months of cover in 27 years.",
+      "Without saving more, you will reach your ₹2,40,000 emergency fund in 27 years.",
       "The fund is not complete within the 24 months you are looking at."
     ],
     "expectCompare": [
@@ -53,7 +53,7 @@
       "monthlySaving": 0
     },
     "expect": [
-      "You are not saving anything, so you do not reach 6 months of cover."
+      "You are not saving anything, so you will not reach your ₹2,40,000 emergency fund."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -64,7 +64,7 @@
       "returnPct": 0
     },
     "expect": [
-      "You will have 6 months of cover in 1 year 7 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 7 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -75,7 +75,7 @@
       "monthlySaving": 1000
     },
     "expect": [
-      "You will have 6 months of cover in 9 years 7 months.",
+      "You will reach your ₹2,40,000 emergency fund in 9 years 7 months.",
       "The fund is not complete within the 24 months you are looking at."
     ],
     "expectCompare": [
@@ -90,7 +90,7 @@
       "monthlySaving": 1000
     },
     "expect": [
-      "You will not reach 36 months of cover within 50 years at this saving."
+      "You will not reach your ₹3,60,00,000 emergency fund within 50 years at this saving."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -102,7 +102,7 @@
       "alreadySaved": 0
     },
     "expect": [
-      "You will have 1 month of cover in 4 months."
+      "You will reach your ₹40,000 emergency fund in 4 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -124,7 +124,7 @@
       "coverMonths": 4.5
     },
     "expect": [
-      "You will have 4.5 months of cover in 1 year 1 month."
+      "You will reach your ₹1,80,000 emergency fund in 1 year 1 month."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -157,7 +157,7 @@
       "alreadySaved": 240000
     },
     "expect": [
-      "You already have enough for 6 months of cover."
+      "You already have your ₹2,40,000 emergency fund."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -181,7 +181,7 @@
       "monthlySaving": 9999.75
     },
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months.",
+      "You will reach your ₹2,40,003 emergency fund in 1 year 6 months.",
       "₹2,40,003"
     ],
     "expectCompare": [
@@ -196,7 +196,7 @@
       "returnPct": 12
     },
     "expect": [
-      "You will have 6 months of cover in 3 months."
+      "You will reach your ₹60,000 emergency fund in 3 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -209,7 +209,7 @@
       "returnPct": 12
     },
     "expect": [
-      "You will have 6 months of cover in 1 year."
+      "You will reach your ₹2,40,000 emergency fund in 1 year."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -221,7 +221,7 @@
       "returnPct": 0
     },
     "expect": [
-      "You will have 6 months of cover in 2 years."
+      "You will reach your ₹2,40,000 emergency fund in 2 years."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -230,7 +230,7 @@
   "S20": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -239,7 +239,7 @@
   "S21": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -248,7 +248,7 @@
   "S22": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -257,7 +257,7 @@
   "S23": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -266,7 +266,7 @@
   "S24": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -275,7 +275,7 @@
   "S26": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -284,7 +284,7 @@
   "S28": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -293,7 +293,7 @@
   "S29": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -302,7 +302,7 @@
   "S30": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -311,7 +311,7 @@
   "S31": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -320,7 +320,7 @@
   "S32": {
     "inputs": {},
     "expect": [
-      "You will have 6 months of cover in 1 year 6 months."
+      "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -344,7 +344,7 @@
       "returnPct": 20
     },
     "expect": [
-      "You already have enough for 36 months of cover."
+      "You already have your ₹36,00,00,000 emergency fund."
     ],
     "expectCompare": [
       "Emergency fund"
@@ -358,7 +358,7 @@
       "returnPct": 0
     },
     "expect": [
-      "You will have 6 months of cover in 50 years."
+      "You will reach your ₹6,00,000 emergency fund in 50 years."
     ],
     "expectCompare": [
       "Emergency fund"
