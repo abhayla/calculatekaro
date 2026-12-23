@@ -11,7 +11,7 @@ export const GOLDEN_GLOBALS = toGlobals({ startDate: "2027-01-01", horizonYears:
 const round = (n: number): number => Math.round(n * 100) / 100;
 
 function scaled(field: InputField, factor: number): number | undefined {
-  if (field.type !== "amount" && field.type !== "percent" && field.type !== "duration") return undefined;
+  if (field.type !== "amount" && field.type !== "quantity" && field.type !== "percent" && field.type !== "duration") return undefined;
   if (field.default === null) return undefined;
   let v = field.default * factor;
   if (field.min !== undefined) v = Math.max(field.min, v);
