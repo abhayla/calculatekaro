@@ -1,0 +1,40 @@
+{
+  "slug": "gratuity-calculator",
+  "name": "Gratuity Calculator India",
+  "title": "Gratuity Calculator India 2026 — New Labour Code Rules",
+  "description": "Free gratuity calculator for India: enter your basic + DA and years of service to see your gratuity under the Payment of Gratuity Act and the new labour codes, with the ₹20 lakh limit and tax.",
+  "h1": "Gratuity Calculator",
+  "intro": "Enter your monthly basic + DA and how long you have worked. The answer is the gratuity you get when you leave. It follows the labour codes in force since 21 Nov 2025: wages are at least half of your total pay, and fixed-term employees get gratuity after 1 year.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Works for 10 or more employees (÷26) and fewer than 10 (÷30)",
+    "Applies the new labour code: at least half of total pay counts as wages",
+    "Fixed-term contract: gratuity after 1 year",
+    "Shows the ₹20 lakh legal maximum and an estimate of the tax"
+  ],
+  "faq": [
+    {
+      "q": "How is gratuity calculated?",
+      "a": "Gratuity = last monthly wages × 15 ÷ 26 × completed years of service for an employer covered by the Act. Wages are basic + DA. Where the Act does not cover the employer, 30 replaces 26. A part year of more than 6 months counts as a full year for covered employers."
+    },
+    {
+      "q": "How many years of service do I need?",
+      "a": "5 years for a permanent employee. Under the Code on Social Security, a fixed-term employee gets gratuity after 1 year, pro rata. Gratuity is also paid on death or disablement without a minimum, which this calculator does not cover."
+    },
+    {
+      "q": "What is the maximum gratuity?",
+      "a": "₹20 lakh under the Labour ministry FAQs. An employer may pay more, but that extra is the employer's choice and may be taxable."
+    },
+    {
+      "q": "Is gratuity taxable?",
+      "a": "Private employees get an exemption on the amount from basic + DA, up to ₹20 lakh across all employers (Income-tax Act 2025, section 19). Government employees' gratuity is fully exempt."
+    }
+  ],
+  "related": [
+    { "href": "/fd-calculator/", "text": "Fixed deposit calculator" },
+    { "href": "/swp-calculator/", "text": "SWP calculator" },
+    { "href": "/compare-investments/", "text": "Compare gratuity with other investments" }
+  ]
+}

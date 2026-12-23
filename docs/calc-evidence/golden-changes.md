@@ -12,5 +12,6 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - sip 47eb53c2 2026-12-23 initial saved reference results before the build loop starts
 - under-construction 5cfd1bcb 2026-12-23 initial saved reference results before the build loop starts
 - swp d8c5fb35 2026-12-23 first saved reference for the new SWP calculator (spec reviewed, version 2.0.0)
+- gratuity b617a835 2026-12-23 first saved reference for the new Gratuity calculator (spec reviewed, version 1.0.0)
 - eighth-pay 69554087 2026-12-23 first saved reference for the new 8th Pay calculator (spec reviewed, version 1.0.0)
 - cagr 271598d6 2026-12-23 first saved reference for the new CAGR calculator (spec reviewed, version 1.0.0)

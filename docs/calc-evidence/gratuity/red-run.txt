@@ -1,0 +1,82 @@
+RED-EXIT: 1
+TESTS: 53
+- S1 default inputs: 10 years of service at exit, ₹3,46,153.85, one exit cashflow at month 60
+- S2 sample A: ₹60,000, 20 years, covered: ₹6,92,307.69 at month 0 on the start date
+- S3 sample B: ₹1,00,000, 10 years, covered: ₹5,76,923.08
+- S4 covered, 7 years 6 months: counted as 7 years, ₹4,03,846.15 on ₹1,00,000
+- S5 covered, 7 years 7 months: counted as 8 years, ₹4,61,538.46
+- S6 not covered, ₹70,000, 8 years: ₹2,80,000 (divisor 30); covered gives ₹3,23,076.92
+- S7 not covered, ₹70,000, service rounding to 95 months: 7 completed years, ₹2,45,000
+- S8 cap binds: ₹3,00,000, 40 years, covered: ₹20,00,000 with a warning and the formula amount in the breakdown only
+- S9 the cap binds only when the formula is above ₹20,00,000 by more than half a paisa
+- S10 not eligible (permanent, 4 years at exit): ₹0, a headline that says what is missing, a zero cashflow row
+- S11 exactly 60 months at exit is eligible and 59 months is not
+- S12 fixed-term: 1 year at exit is eligible (₹57,692.31 on ₹1,00,000), 11 months is not
+- S13 fixed-term on, 4 years: eligible, ₹2,30,769.23; with 5 years or more it equals fixed-term off
+- S14 fixed-term off, 3 years: not eligible and the headline needs 5 years; fixed-term on with no service says 1 year
+- S15 gross pay ₹2,00,000 on basic ₹60,000: wages ₹1,00,000 (the 50% rule wins), ₹5,76,923.08
+- S16 gross pay ₹1,00,000 on basic ₹60,000: half of gross is lower, so wages stay ₹60,000
+- S17 gross pay blank and 0 give identical results
+- S18 raise 10% a year, 5 so far and 5 to go: wages ₹96,630.60 at exit, gratuity ₹5,57,484.23
+- S19 raise at the maximum 50% over 40 years: finite, capped at ₹20,00,000
+- S20 raise blank and 0 give identical results
+- S21 still to work 0: the cashflow is at month 0 and the headline says if you leave now
+- S22 service 0 so far and 0 to go: not eligible, no NaN anywhere
+- S23 leaving after the horizon: the inflow at month H is Gratuity(H), the headline uses the real exit, a warning is shown
+- S24 leaving exactly at the horizon: the inflow at month H with the plain label and no horizon warning
+- S25 timeline is 0 until eligible, jumps with the first eligible value, never decreases and stays flat after exit
+- S26 basic pay 0 with no gross: ₹0 and an enter-pay headline; with gross ₹1,00,000 wages are ₹50,000
+- S27 maximum inputs: finite and equal to the cap
+- S28 values outside the limits are rejected with a message naming the field
+- S29 a blank required field is rejected, blank optional fields are valid
+- S30 decimals are used as typed: ₹52,500.50 and 6.25 years is 6 completed years, ₹1,81,732.50
+- S31 tax: with gross blank the tax line is ₹0 and after-tax equals pre-tax; with gross ₹2,00,000 on basic ₹60,000 the excess over the basic-based exemption is taxed at the slab
+- S32 return shows n/a beside an FD: nothing invested, XIRR not applicable, not highlighted; money received is still compared
+- S33 two Gratuity cards in one Workspace, then with four others (five in all): the table fills and nothing is NaN
+- S34 a shared link restores a Gratuity card including the advanced fields
+- S35 the page shows the table by year and a year opens into at most 12 months with the received amount in the exit month
+- S36 a start date on the 31st or 29 February: month dates clamp to the month length and raise steps follow the start date
+- S37 beside an FD of ₹6,92,308 the FD received more, so Money received highlights the FD and the gratuity XIRR is n/a
+- S38 mobile: the form is generated from the schema only (field types the shared form already styles at 16px and 44px)
+- S39 the page says the rules and the field helps say what the numbers mean
+- S40 a mechanical combination: not covered, fixed-term, the 50% rule and a raise together give ₹1,81,500
+- S41 leaving one month after the horizon: the inflow is Gratuity(H), the headline is Gratuity(E), the cap and formula are judged at E
+- S42 eligible at exit but not at the horizon (to go 20, horizon 1 year): the headline gives the real gratuity, the cashflow row is 0
+- S43 every field at its minimum and maximum gives finite numbers
+- S44 gross exactly twice basic + DA: wages are basic + DA (tie)
+- S45 an invalid value in an Advanced field is rejected as well, collapsed or not
+- S46 service months come from decimals: 7.58333 is 91 months, 4.9999 is 60 (eligible), 4.9583 is 59 (not eligible)
+- S47 tax, not covered: basic ₹60,000, gross ₹2,00,000, 10 years: received ₹5,00,000, exempt ₹3,00,000, tax ₹60,000
+- S48 tax with a raise: wages ₹1,61,051, received ₹9,29,140.38, exempt ₹5,57,484.23, tax ₹1,11,496.85
+- S49 tax when the cap sits inside the exemption: received ₹20,00,000, exempt ₹20,00,000, tax 0
+- S50 tax when leaving after the horizon: the after-tax cashflow uses tax(H) and the breakdown line tax(E)
+- S51 the tax line and every pre-tax figure are the same with the tax impact view on or off; only the after-tax rows are added
+- S52 not eligible with the formula above the cap: ₹0, no cap warning, no formula line, years counted 4, tax 0
+- S53 beside an FD the money-received, net gain, value at horizon and real value rows are compared; XIRR is n/a and never highlighted
+
+--- last lines of the run ---
+   ╭─[ vite.config.ts:4:25 ]
+   │
+ 4 │ import tailwindcss from "@tailwindcss/vite";
+   │                         ─────────┬─────────  
+   │                                  ╰─────────── Module not found, treating it as an external dependency
+───╯
+
+failed to load config from /home/claude/calculatekaro/vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite' imported from /home/claude/calculatekaro/vite.config.ts.timestamp-1798031289473-f33c5de580a0e.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    at packageResolve (node:internal/modules/esm/resolve:772:81)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+
+
+
