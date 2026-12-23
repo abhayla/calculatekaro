@@ -26,7 +26,7 @@ const schema: InputSchema = [
   { key: "loanRatePct", label: "Loan rate", type: "percent", unit: "% p.a.", default: 8.75, min: 0, max: 30 },
   { key: "monthlyRent", label: "Rent today, a month", type: "amount", unit: "INR", default: 25_000, min: 0, max: 100_000_000, help: "For the same or a similar home." },
   { key: "rentGrowthPct", label: "Rent rise a year", type: "percent", unit: "%", default: 7, min: 0, max: 30 },
-  { key: "homeGrowthPct", label: "Home price rise a year", type: "percent", unit: "%", default: 5, min: -20, max: 30, help: "How long you stay is the horizon under Shared assumptions." },
+  { key: "homeGrowthPct", label: "Home price rise a year", type: "percent", unit: "%", default: 5, min: -20, max: 30, help: "How long you stay is the 'Years to look ahead' box." },
   { key: "investReturnPct", label: "Return on invested savings", type: "percent", unit: "% p.a.", default: 12, min: -20, max: 30, help: "What the renter earns on the money not spent on the home (equity mutual fund). Not guaranteed, and it decides the answer: try 8% to 10% too." },
   { key: "loanTenureYears", label: "Loan tenure", type: "duration", unit: "years", default: 20, min: 1, max: 40, advanced: true },
   { key: "upkeepPct", label: "Owner's upkeep a year", type: "percent", unit: "%", default: 0.5, min: 0, max: 10, advanced: true, help: "Repairs and property tax that only an owner pays, as % of the home's value." },
