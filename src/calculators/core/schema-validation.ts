@@ -51,6 +51,7 @@ function checkField(field: InputField, raw: unknown): { value?: InputValues[stri
     case "amount":
     case "percent":
     case "duration": {
+      if (raw === null && field.optional) return { value: null };
       if (typeof raw !== "number" || !Number.isFinite(raw)) {
         return { value: field.default, error: "must be a finite number" };
       }

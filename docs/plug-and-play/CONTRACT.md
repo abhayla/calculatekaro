@@ -97,3 +97,7 @@ A schema field `{ type: "rows", columns, default, maxRows, addLabel }` is a list
 ## Simplicity (2026-12-13)
 
 Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Simplicity rules (general rules confirmed by the owner): `docs/plug-and-play/SIMPLICITY.md`.
+
+## Optional numbers (blank is not zero)
+
+An `amount`, `percent` or `duration` field may set `optional: true` with `default: null`. The form shows an empty box; clearing it gives `null`, typing 0 gives 0, and the two mean different things to `compute()`. `null` is valid only on optional fields (any other field rejects it), a typed value is range-checked as usual, and `null` survives the shared Workspace link (`#w=`) because it is plain JSON. Use it only when "no value" is a real answer (for example "no expected sale price"), never to hide a default. First user: under-construction home, expected yearly price growth.

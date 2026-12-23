@@ -27,25 +27,34 @@ interface FieldBase {
 export interface AmountField extends FieldBase {
   type: "amount";
   unit: "INR";
-  default: number;
+  /** `null` only on an `optional` field: left blank, no value. */
+  default: number | null;
   min?: number;
   max?: number;
+  /** The user may leave it blank; compute() then receives `null`, which a typed 0 never is. Set `default: null`. */
+  optional?: boolean;
 }
 
 export interface PercentField extends FieldBase {
   type: "percent";
   unit: "% p.a." | "%";
-  default: number;
+  /** `null` only on an `optional` field: left blank, no value. */
+  default: number | null;
   min?: number;
   max?: number;
+  /** The user may leave it blank; compute() then receives `null`, which a typed 0 never is. Set `default: null`. */
+  optional?: boolean;
 }
 
 export interface DurationField extends FieldBase {
   type: "duration";
   unit: "years" | "months";
-  default: number;
+  /** `null` only on an `optional` field: left blank, no value. */
+  default: number | null;
   min?: number;
   max?: number;
+  /** The user may leave it blank; compute() then receives `null`, which a typed 0 never is. Set `default: null`. */
+  optional?: boolean;
 }
 
 export interface DateField extends FieldBase {
@@ -121,7 +130,7 @@ export type InputField =
   | RowsField;
 
 export type InputSchema = InputField[];
-export type InputValue = number | string | boolean | number[] | RowValue[];
+export type InputValue = number | string | boolean | null | number[] | RowValue[];
 export type InputValues = Record<string, InputValue>;
 
 export interface InputError {

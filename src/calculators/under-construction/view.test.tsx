@@ -73,7 +73,7 @@ describe("under-construction result view", () => {
   });
 
   it("lists the expected sale price in the breakdown only when a sale is counted", () => {
-    const sold = underConstruction.compute({ sellAtEnd: true, growthPct: 6 }, { ...globals, horizonMonths: 120 });
+    const sold = underConstruction.compute({ growthPct: 6 }, { ...globals, horizonMonths: 120 });
     expect(sold.breakdown.find((b) => b.key === "salePrice")?.value).toBeCloseTo(17_908_477, -1);
     expect(underConstruction.compute({}, globals).breakdown.find((b) => b.key === "salePrice")).toBeUndefined();
   });

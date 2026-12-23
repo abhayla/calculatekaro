@@ -177,13 +177,17 @@ describe("compare horizon", () => {
 
 describe("under-construction home: expected sale at the end of the compare period", () => {
   const sellAt = (years: number, growthPct: number, extra: InputValues = {}) =>
-    underConstruction.compute({ stampDuty: 600_000, sellAtEnd: true, growthPct, ...extra }, { ...G, horizonMonths: years * 12 });
+    underConstruction.compute({ stampDuty: 600_000, growthPct, ...extra }, { ...G, horizonMonths: years * 12 });
   const sale = (r: ReturnType<typeof underConstruction.compute>) => r.cashflows.find((c) => c.label === "Sale of the flat");
 
-  it("counts no sale and no return when the box is not ticked (today's behaviour)", () => {
-    const r = underConstruction.compute({ stampDuty: 600_000, growthPct: 6 }, G);
+  it("counts no sale and no return when the field is blank (today's behaviour)", () => {
+    const r = underConstruction.compute({ stampDuty: 600_000, growthPct: null }, G);
     expect(sale(r)).toBeUndefined();
     expect(r.summary.moneyReceived).toBe(0);
+  });
+  it("a typed 0 sells at the builder's price, which is different from leaving it blank", () => {
+    expect(Math.round(sale(sellAt(10, 0))!.amount)).toBe(10_000_000);
+    expect(sale(underConstruction.compute({ growthPct: null }, { ...G, horizonMonths: 120 }))).toBeUndefined();
   });
   it("sells at the builder's price grown yearly: 10 years at 6% is ₹1.79 Cr, and the ₹70.5L still owed is repaid out of it", () => {
     const r = sellAt(10, 6);
