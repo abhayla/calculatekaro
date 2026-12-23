@@ -86,9 +86,15 @@ See `docs/plug-and-play/MIGRATION.md`.
 
 - Every result exposes `monthlyNet` (`monthlyNetSeries`, `core/cashflow-math.ts`): per-month Σ of cashflows, pre-tax, excluding cashflows with `kind: "exit"`. Tag the sale / maturity / redemption lump with `kind: "exit"` (4th arg of `cashflowAt`).
 - A schema field `{ type: "series", accepts: ["monthlyNet"], replaces?: [...] }` is link-only. The Workspace stores `instance.links[inputKey] = { fromInstanceId, exportKey }`, runs sources first, injects the series, refuses cycles, and drops links when the source is removed.
-- Adding a calculator with a series input auto-links it to the first card that has no series input (a "base"); `unlinkInput` removes it. Nothing is linked when no base exists.
+- Adding a calculator with a series input auto-links it to the first card that has no series input AND pays money out every month after day one (`paysOutEveryMonth`: Σ monthlyNet of months ≥1 is negative, e.g. EMIs, SIP instalments, rent). A card that pays income to the user (a withdrawal plan such as SWP) or has only an opening and closing lump is never a funding source, so adding FD next to it compares both on their own inputs. General rule, never per pair (2026-12-23).
+- Why auto-link exists: "put the money I'd otherwise spend on this EMI / rent into an FD or SIP" is the natural reading of adding an FD next to a loan or a home. Pairs that rely on it: apartment, under-construction, home-loan, car, rent-vs-buy, cash-loan, credit-card with FD or SIP.
+- The card always says it: a line "Funded from <card>. The inputs below are not used." with a **Use its own inputs** button; when unlinked and a source exists, **Fund from <card>** puts it back (`fundingSourceFor`, `linkInput`, `unlinkInput`).
 - FD and SIP in funded mode (`core/funded-account.ts`): negative months are deposited, positive months withdrawn (capped at the balance, shortfall reported); exit at horizon; the gain is taxed once at the horizon in the `afterTax` layer. Own lump/SIP/tenure/payout inputs are ignored while linked (`replaces` tells the form to hide them).
 
+
+## Answer position (2026-12-23)
+
+On a calculator's own page the order is: form, answer (the module's results), then shared assumptions, the add-a-calculator picker and the comparison. The Workspace page keeps assumptions, picker, cards, results, comparison. Move, never duplicate: no figure appears twice.
 
 ## Repeating rows (2026-12-22)
 
