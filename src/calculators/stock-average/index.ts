@@ -185,7 +185,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 export default defineCalculator({
   manifest: {
     id: "stock-average", name: "Stock average price", category: "Investing", version: "1.0.0", icon: "📊", securitiesExposure: true,
-    blurb: "What is the average price of your shares?", defaultHorizonYears: 1,
+    blurb: "What is my average buy price across all purchases?", defaultHorizonYears: 1,
   },
   schema,
   compute,

@@ -67,3 +67,28 @@ describe("a calculator's own page", () => {
     expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
 });
+
+describe("HomeGrid: search", () => {
+  it("filters the list as the visitor types and says so when nothing matches", async () => {
+    const user = userEvent.setup();
+    render(<HomeGrid onOpen={() => {}} />);
+    const box = screen.getByRole("searchbox", { name: /search calculators/i });
+    await user.type(box, "pension");
+    expect(screen.getByText("NPS")).toBeInTheDocument();
+    expect(screen.queryByText("Fixed Deposit")).toBeNull();
+    await user.clear(box);
+    await user.type(box, "qqqq");
+    expect(screen.getByText(/no calculator matches/i)).toBeInTheDocument();
+    await user.clear(box);
+    expect(screen.getAllByRole("checkbox").length).toBeGreaterThan(5);
+  });
+  it("keeps a ticked calculator ticked while the visitor searches for another", async () => {
+    const user = userEvent.setup();
+    render(<HomeGrid onOpen={() => {}} />);
+    await user.click(screen.getByRole("checkbox", { name: "Compare Fixed Deposit" }));
+    await user.type(screen.getByRole("searchbox"), "ppf");
+    await user.click(screen.getByRole("checkbox", { name: "Compare PPF" }));
+    expect(screen.getByRole("region", { name: "Compare selection" })).toHaveTextContent("2 selected");
+  });
+});
+

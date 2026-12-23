@@ -7,7 +7,15 @@
 .ws-assume { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .ws-assume label, .ws-override label { display: grid; gap: 4px; font-size: 0.8rem; color: var(--ink-soft); }
 .ws input, .ws select { font: inherit; padding: 8px 10px; border: 1px solid var(--line2); border-radius: var(--radius-sm); background: #fff; color: var(--ink); min-width: 0; }
-.ws-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.ws-picker-fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; }
+.ws-picker-fold > summary::-webkit-details-marker { display: none; }
+.ws-picker-fold > summary h2 { margin: 0; }
+.ws-picker-fold > summary::after { content: "▾"; font-size: 1.1rem; color: var(--ink-soft); }
+.ws-picker-fold[open] > summary::after { content: "▴"; }
+.ws-picker-fold[open] > summary { margin-bottom: 8px; }
+.ws-picker { display: grid; gap: 12px; }
+.ws-picker-group h3 { margin: 0 0 6px; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.ws-picker-row { display: flex; flex-wrap: wrap; gap: 8px; }
 .ws-picker button, .ws-share, .wsf-adv { font: inherit; font-size: 0.85rem; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line2); background: #fff; color: var(--ink); cursor: pointer; }
 .ws-picker button:hover:not(:disabled), .ws-share:hover { background: var(--bg); }
 .ws-picker button:disabled { opacity: 0.45; cursor: not-allowed; }

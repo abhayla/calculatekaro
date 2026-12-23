@@ -141,7 +141,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 export default defineCalculator({
   manifest: {
     id: "eighth-pay", name: "8th Pay Commission", category: "Tax", version: "1.0.0", icon: "🏛️",
-    blurb: "How much more pay and arrears the 8th Pay Commission could bring (estimate).", defaultHorizonYears: 10,
+    blurb: "How much more pay could the 8th Pay Commission bring? (estimate)", defaultHorizonYears: 10,
   },
   schema,
   compute,
