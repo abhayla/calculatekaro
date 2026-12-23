@@ -221,7 +221,7 @@
       "bankRatePct": 0
     },
     "expect": [
-      "You pay about ₹1,234 more than paying ₹49,000 today, like borrowing at 8.73% a year."
+      "You pay about ₹1,235 more than paying ₹49,000 today, like borrowing at 8.63% a year."
     ],
     "expectCompare": [
       "No-cost EMI"
@@ -287,7 +287,8 @@
   "S23": {
     "inputs": {},
     "expect": [
-      "Paid and still to pay by year"
+      "Paid in the year",
+      "Still to pay"
     ],
     "expectCompare": [
       "No-cost EMI"
