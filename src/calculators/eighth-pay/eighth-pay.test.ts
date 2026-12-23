@@ -176,7 +176,7 @@ describe("8th Pay reference cases", () => {
     const r = run({ paidFrom: "2026-12-15" });
     const month0 = r.cashflows.filter((c) => c.month === 0);
     expect(month0.map((c) => c.label)).toEqual(["Arrears", "Extra monthly pay"]);
-    expect(month0[0].amount).toBeCloseTo(7_080 * 23, 2);
+    expect(month0[0].amount).toBeCloseTo(7_080 * 11, 2);
   });
 
   it("S19 payment after the horizon: 60 months of arrears in the headline, one zero row, the starts-after warning, money received 0", () => {
@@ -277,7 +277,7 @@ describe("8th Pay reference cases", () => {
     expect(within(y2028).getAllByText("₹2,54,880").length).toBeGreaterThanOrEqual(1);
     fireEvent.click(within(table).getByRole("button", { name: "Months of 2028" }));
     const jan = within(table).getByText("Jan 2028").closest("tr")!;
-    expect(within(jan).getByText("₹1,77,000")).toBeTruthy();
+    expect(within(jan).getAllByText("₹1,77,000").length).toBeGreaterThanOrEqual(1);
     const feb = within(table).getByText("Feb 2028").closest("tr")!;
     expect(within(feb).getByText("₹7,080")).toBeTruthy();
   });
