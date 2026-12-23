@@ -49,3 +49,12 @@ Pages that rank (web search 2026-12-23): "SWP Calculator - Systematic Withdrawal
 ## Differences
 - Withdrawal timing. Groww and Finnovate take the money at the start of the month; we adopt the same.
 - Return convention. Groww uses 10%/12 a month (nominal); ClearTax's table sample fits an effective rate, and Finnovate's page text says effective (its static cards fit a nominal rate better; unresolved, see row B). For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages. This is chosen for that reason alone, not to match any site; the return field says "10 means 10% a year" so the 0.5% gap to Groww is understood.
+
+## Live runs (added 2026-12-23, real browser)
+Run in a normal Chrome browser on the live sites. Each row says "live run"; the earlier "Sample inputs" table above is from printed examples.
+| # | Site | Inputs typed | Live result | Ours | Verdict |
+|---|---|---|---|---|---|
+| A | Groww (live run) | ₹50,000, ₹1,000 a month, 10%, 1 year | total withdrawal ₹12,000, final value ₹42,459 | ₹42,359 | Groww now uses an effective rate with the withdrawal at the END of the month (₹42,459.46 reproduced by hand). The printed ₹42,565 example is older (nominal rate, start of month) and is not what the live page shows. We differ only by timing: we take the money at the start of the month, so ours is exactly one month's growth on each withdrawal lower. |
+| B | Finnovate (live run) | ₹50,00,000, ₹50,000 a month flat, 10% | "deplete in 16 years 6 months"; total withdrawn ₹98,57,903; ending corpus ₹0 | 197 full withdrawals then ₹7,903 in month 198; total withdrawn ₹98,57,903 | Same money to the rupee. The gap is wording: Finnovate counts the last part-month, we say 16 years 5 months of full withdrawals. The "about 17 years" card is just a rounding of 16 years 6 months. Resolved. |
+| C | Finnovate (live run) | ₹50,00,000, ₹40,000 a month, 6% yearly increase, 10% | "deplete in 13 years 8 months"; total withdrawn ₹96,61,620 | 163 full months (13 years 7 months), total ₹96,61,620 | Same money to the rupee; same wording gap. The "about 14 years" card is a rounding. Resolved. |
+Conclusion: both live sites use an effective monthly rate, like us. Finnovate also takes the money at the start of the month, like us, and matches to the rupee. Only Groww differs, by taking the money at month end. Not run live: Motilal Oswal (sample E is a two-phase plan we do not model) and ClearTax (inputs of its sample were never stated).
