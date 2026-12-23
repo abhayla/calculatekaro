@@ -1,0 +1,995 @@
+{
+  "codeTree": "449da299e10ef4ac",
+  "results": [
+    {
+      "id": "S1",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "2 test(s): S1 defaults: 100 @ 250 and 200 @ 275, current 300; S33 no advice wording on the page for S1, S16 and S13, and the arithmetic-only line is there"
+    },
+    {
+      "id": "S2",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S2 one purchase: average is exactly its price"
+    },
+    {
+      "id": "S3",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "2 test(s): S3 twenty purchases: shares i x 10 at 100 + 5i give 2,100 shares and the hand-summed average; S45 the S3 reference is the hand sum, not a copy of the code"
+    },
+    {
+      "id": "S4",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S4 a fully blank row is left out silently"
+    },
+    {
+      "id": "S5",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "2 test(s): S5 half-filled rows are left out with a warning that names them, in plain English; S5 eight half-filled rows are listed with commas and one final and"
+    },
+    {
+      "id": "S6",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S6 no counted purchase gives an error under the purchases rows and no result"
+    },
+    {
+      "id": "S7",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S7 a purchase with 0 shares and a price is left out with a warning, not an error"
+    },
+    {
+      "id": "S8",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S8 free shares: 10 @ 500 and 5 @ 0 average 333.33"
+    },
+    {
+      "id": "S9",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S9 fractional shares: 0.5 @ 1,000.50 and 2.5 @ 800 average 833.42, money spent 2,500.25"
+    },
+    {
+      "id": "S10",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S10 sample D: 7 @ 123.45 and 13 @ 98.76 average 107.40"
+    },
+    {
+      "id": "S11",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S11 every row counts; deleting rows and the empty state follow the rows contract"
+    },
+    {
+      "id": "S12",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S12 no current price: value equals what was paid, a warning, no profit"
+    },
+    {
+      "id": "S13",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "2 test(s): S13 current price 0: total loss, XIRR stored as -100, finite everywhere; huge gain is capped; S33 no advice wording on the page for S1, S16 and S13, and the arithmetic-only line is there"
+    },
+    {
+      "id": "S14",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S14 current price below the average: a loss in rupees and percent"
+    },
+    {
+      "id": "S15",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S15 profit of exactly zero reads ₹0 with no sign or percent"
+    },
+    {
+      "id": "S16",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "2 test(s): S16 buy more at the current price: new average 275.00, and the cashflows do not change; S33 no advice wording on the page for S1, S16 and S13, and the arithmetic-only line is there"
+    },
+    {
+      "id": "S17",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S17 buy more at a typed price: Fermor example E gives 250.00"
+    },
+    {
+      "id": "S18",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S18 extra shares with no extra price and no current price: an error under the extra price"
+    },
+    {
+      "id": "S19",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S19 an extra price without extra shares is ignored: no error, no caption"
+    },
+    {
+      "id": "S20",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S20 0 extra shares is ignored like a blank"
+    },
+    {
+      "id": "S21",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S21 extra buy at price 0 lowers the average; extra at a current price of 0 reads ₹0.00; C = 0 stays finite"
+    },
+    {
+      "id": "S22",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S22 number boundaries: 0 accepted, -1 rejected, maximum accepted, one above rejected, text rejected"
+    },
+    {
+      "id": "S23",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S23 a blank in any one optional number never gives NaN or a blank headline"
+    },
+    {
+      "id": "S24",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S24 horizon of 5 years: exit at month 60, flat timeline, lower XIRR; 1 and 40 years are valid"
+    },
+    {
+      "id": "S25",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S25 beside an FD: both fill every metric and neither funds the other"
+    },
+    {
+      "id": "S26",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S26 five cards of FD, SIP, SWP and two stocks all appear; an all-free stock shows n/a XIRR and is not highlighted"
+    },
+    {
+      "id": "S27",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S27 and S44 a share link with typed rows and blank (null) cells round-trips"
+    },
+    {
+      "id": "S28",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S28 the year table has 2 year rows for the default page and opens into months"
+    },
+    {
+      "id": "S29",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S29 the phone page run has an entry with the default rows, checked at 390px by the scenario runner and at 360 and 390px by test:mobile"
+    },
+    {
+      "id": "S30",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S30 extreme values stay finite and the headline is the plain case"
+    },
+    {
+      "id": "S31",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S31 plausibility: the average lies between the lowest and highest price and equals spent / shares"
+    },
+    {
+      "id": "S32",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S32 the order of purchases does not change anything"
+    },
+    {
+      "id": "S33",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S33 no advice wording on the page for S1, S16 and S13, and the arithmetic-only line is there"
+    },
+    {
+      "id": "S34",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S34 the manifest asks for the shared Zerodha account button and writes no wording of its own"
+    },
+    {
+      "id": "S35",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S35 Fermor example E and Groww sample A agree with this page"
+    },
+    {
+      "id": "S36",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S36 a month-end start date puts the exit on the same day a year later"
+    },
+    {
+      "id": "S37",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S37 tax: a gain under the exemption is untaxed; ₹10,00,000 gain pays 12.5% over 1.25 lakh; a loss pays none"
+    },
+    {
+      "id": "S38",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S38 both warnings together keep their order and print once"
+    },
+    {
+      "id": "S39",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S39 a bad cell in a row is reported with its row number and blocks the result"
+    },
+    {
+      "id": "S40",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S40 the page copy for search engines has no advice wording"
+    },
+    {
+      "id": "S41",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S41 the default rows are 100 @ 250 and 200 @ 275, and a price of 250.55 keeps its paise"
+    },
+    {
+      "id": "S42",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S42 rounding of profit text: −₹0.30 on ₹1,000, a loss under half a paisa reads ₹0"
+    },
+    {
+      "id": "S43",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S43 a blank first row with a second row filled counts only the second; shares show up to 4 decimals; no worth with no current price"
+    },
+    {
+      "id": "S44",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S27 and S44 a share link with typed rows and blank (null) cells round-trips"
+    },
+    {
+      "id": "S45",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S45 the S3 reference is the hand sum, not a copy of the code"
+    },
+    {
+      "id": "S46",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S46 exactly three left out: rows 2, 3 and 5"
+    },
+    {
+      "id": "S47",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S47 a start on 2027-03-01 with a 1-year horizon spans a leap day: 366 days in the exact XIRR"
+    },
+    {
+      "id": "S48",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S48 two errors at once come back together, each under its own field"
+    },
+    {
+      "id": "S49",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S49 five stock cards serialise to a link under 16,000 characters that parses back to five cards"
+    },
+    {
+      "id": "S50",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S50 exactly 12 months counts as long-term (12.5%, not 20%)"
+    },
+    {
+      "id": "S51",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S51 0 shares with a blank price, or with price 0, is left out with the warning"
+    },
+    {
+      "id": "S52",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S52 twenty rows are one scenario entry, recorded as a fact in usability.md, not a pass or fail bar"
+    },
+    {
+      "id": "S53",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S53 tiny money with a huge value: finite, capped XIRR, percent with lakh grouping"
+    },
+    {
+      "id": "S54",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S54 page identity: slug, title and heading come from seo.json"
+    },
+    {
+      "id": "S55",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S55 every spec scenario has a page and Compare entry in scenario-pages.json"
+    },
+    {
+      "id": "S1",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S1",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S2",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S2",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S3",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S3",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S4",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S4",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S5",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S5",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S6",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S6",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S7",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S7",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S8",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S8",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S9",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S9",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S10",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S10",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S11",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S11",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S12",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S12",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S13",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S13",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S14",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S14",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S15",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S15",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S16",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S16",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S17",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S17",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S18",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S18",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S19",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S19",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S20",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S20",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S21",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S21",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S22",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S22",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S23",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S23",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S24",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S24",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S25",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S25",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S26",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S26",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S27",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S27",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S28",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S28",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S29",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S29",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S30",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S30",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S31",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S31",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S32",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S32",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S33",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S33",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S34",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S34",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S35",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S35",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S36",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S36",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S37",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S37",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S38",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S38",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S39",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S39",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S40",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S40",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S41",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S41",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S42",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S42",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S43",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S43",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S44",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S44",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S45",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S45",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S46",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S46",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S47",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S47",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S48",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S48",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S49",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S49",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S50",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S50",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S51",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S51",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S52",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S52",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S53",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S53",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S54",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S54",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S55",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S55",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    }
+  ]
+}

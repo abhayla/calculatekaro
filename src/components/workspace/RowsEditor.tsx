@@ -156,7 +156,7 @@ function InlineCell({ column, value, index, id, onChange }: { column: RowColumn;
   const numeric = column.type === "amount" || column.type === "quantity" || column.type === "percent";
   const shown = numeric ? (typeof value === "number" && Number.isFinite(value) ? String(value) : "") : String(value ?? "");
   return (
-    <div className="wsf-field wsf-cell">
+    <div className={column.type === "quantity" ? "wsf-field wsf-cell wsf-cell-has-unit" : "wsf-field wsf-cell"}>
       <label htmlFor={id}>{column.label}</label>
       <input
         id={id}
@@ -169,7 +169,7 @@ function InlineCell({ column, value, index, id, onChange }: { column: RowColumn;
         value={shown}
         onChange={(e) => onChange(numeric ? numberOrNull(e.target.value) : e.target.value)}
       />
-      {column.type === "quantity" ? <span className="wsf-unit">{column.unit}</span> : null}
+      {column.type === "quantity" ? <span className="wsf-cell-unit">{column.unit}</span> : null}
     </div>
   );
 }
