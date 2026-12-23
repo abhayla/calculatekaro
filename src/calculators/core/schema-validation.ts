@@ -52,6 +52,7 @@ function checkField(field: InputField, raw: unknown): { value?: InputValues[stri
       return ok ? { value: raw as number[] } : { error: "must be a numeric monthly series (link it to another calculator)" };
     }
     case "amount":
+    case "quantity":
     case "percent":
     case "duration": {
       if (raw === null && field.optional) return { value: null };

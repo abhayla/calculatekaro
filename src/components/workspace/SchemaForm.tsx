@@ -15,6 +15,8 @@ function suffixFor(field: InputField): string {
   switch (field.type) {
     case "amount":
       return "₹";
+    case "quantity":
+      return field.unit;
     case "percent":
     case "duration":
       return field.unit;
@@ -48,7 +50,7 @@ function FieldControl({ field, value, id, onChange }: { field: Exclude<InputFiel
           value={Number.isFinite(value as number) ? (value as number) : ""}
           min={field.min}
           max={field.max}
-          step={field.type === "amount" ? 1000 : field.type === "duration" ? 0.25 : 0.1}
+          step={field.type === "quantity" || (field.type === "amount" && field.fractional) ? "any" : field.type === "amount" ? 1000 : field.type === "duration" ? 0.25 : 0.1}
           onChange={(e) => onChange(e.target.value === "" ? (field.optional ? null : Number.NaN) : Number(e.target.value))}
         />
       );
@@ -81,7 +83,7 @@ export function SchemaForm({ schema, values, errors, idPrefix, onChange }: Schem
           <FieldControl field={field} value={value} id={id} onChange={(v) => onChange(field.key, v)} />
           <span className="wsf-unit">{suffixFor(field)}</span>
         </div>
-        {field.type === "amount" && typeof value === "number" && Number.isFinite(value) ? (
+        {field.type === "amount" && !field.fractional && typeof value === "number" && Number.isFinite(value) ? (
           <span className="wsf-hint">{inrShort(value)}</span>
         ) : null}
         {field.help ? <span className="wsf-help">{field.help}</span> : null}

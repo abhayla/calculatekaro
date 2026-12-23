@@ -4,7 +4,7 @@
  * only these types. Spec + rationale: docs/plug-and-play/CONTRACT.md.
  */
 
-export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle" | "series" | "rows";
+export type FieldType = "amount" | "quantity" | "percent" | "duration" | "date" | "select" | "toggle" | "series" | "rows";
 
 export interface SelectOption {
   value: string;
@@ -32,6 +32,19 @@ export interface AmountField extends FieldBase {
   min?: number;
   max?: number;
   /** The user may leave it blank; compute() then receives `null`, which a typed 0 never is. Set `default: null`. */
+  optional?: boolean;
+  /** A per-unit price typed with paise (98.76): any decimal step, and no rounded-rupee hint under the box. */
+  fractional?: boolean;
+}
+
+/** A plain count with a unit named by the schema (shares, units); decimals as typed. */
+export interface QuantityField extends FieldBase {
+  type: "quantity";
+  unit: string;
+  /** `null` only on an `optional` field: left blank, no value. */
+  default: number | null;
+  min?: number;
+  max?: number;
   optional?: boolean;
 }
 
@@ -140,6 +153,7 @@ export interface RowsField extends FieldBase {
 
 export type InputField =
   | AmountField
+  | QuantityField
   | PercentField
   | DurationField
   | DateField

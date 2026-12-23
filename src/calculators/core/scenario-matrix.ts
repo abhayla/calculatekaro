@@ -22,7 +22,7 @@ function showing(schema: InputSchema, field: InputField): InputValues {
   return { [controller.key]: wanted as string | boolean };
 }
 
-function numberCases(schema: InputSchema, field: Extract<InputField, { type: "amount" | "percent" | "duration" }>): MatrixCase[] {
+function numberCases(schema: InputSchema, field: Extract<InputField, { type: "amount" | "quantity" | "percent" | "duration" }>): MatrixCase[] {
   const base = showing(schema, field);
   const accepted = (name: string, value: number | null): MatrixCase => ({ label: `${field.key}: ${name}`, inputs: { ...base, [field.key]: value }, expect: "accepted" });
   const rejected = (name: string, value: number | string): MatrixCase => ({ label: `${field.key}: ${name}`, inputs: { ...base, [field.key]: value as number }, expect: "rejected", rejectedKey: field.key });
