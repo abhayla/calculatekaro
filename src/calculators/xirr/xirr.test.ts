@@ -336,6 +336,9 @@ describe("XIRR scenarios in compute", () => {
       expect(text).not.toContain("All your dates fall on one day");
       expect(text.length).toBeGreaterThan(0);
     }
+    const sameDay = messages(errorsOf(inputsOf([R("2026-01-10", "in", 1_000), { date: "", kind: "in", amount: 1_000 }], 1_100, "2026-01-10"))).join(" ");
+    expect(sameDay).toContain("Row 2: pick a date.");
+    expect(sameDay).not.toContain("All your dates fall on one day");
   });
 
   it("S13 a row dated after As on names the row", () => {
