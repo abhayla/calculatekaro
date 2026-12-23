@@ -82,8 +82,9 @@ function moduleProblems({ rows, worthDate }: Typed): InputError[] {
   if (worthState === "outside") problems.push({ key: "worthDate", message: "The date must be between 1 Jan 1980 and 31 Dec 2100." });
   if (worthState === "ok") {
     rows.forEach((r, i) => { if (stateOf(r.date) === "ok" && r.date > worthDate) rowProblems.push(`Row ${i + 1} is dated after the As on date. Move As on to your latest date.`); });
-    const dates = new Set([worthDate, ...rows.filter((r) => stateOf(r.date) === "ok").map((r) => r.date)]);
-    if (dates.size === 1) problems.push({ key: "worthDate", message: ONE_DAY });
+    const everyRowDated = rows.every((r) => stateOf(r.date) === "ok");
+    const dates = new Set([worthDate, ...rows.map((r) => r.date)]);
+    if (everyRowDated && dates.size === 1) problems.push({ key: "worthDate", message: ONE_DAY });
   }
   const shown = rowProblems.slice(0, SHOWN_ROW_PROBLEMS).map((message) => ({ key: "flows", message }));
   if (rowProblems.length > SHOWN_ROW_PROBLEMS) shown.push({ key: "flows", message: `and ${rowProblems.length - SHOWN_ROW_PROBLEMS} more row problems` });

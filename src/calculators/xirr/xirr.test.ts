@@ -330,6 +330,14 @@ describe("XIRR scenarios in compute", () => {
     expect(messages(errs, "worthDate")).toEqual(["All your dates fall on one day, so a yearly return cannot be worked out. Pick an As on date after your first date."]);
   });
 
+  it("S12 extra: the one-day message never appears beside a row-date message (blank, not real, or outside the limits)", () => {
+    for (const bad of ["", "2023-02-31", "1979-12-31"]) {
+      const text = messages(errorsOf(inputsOf([{ date: bad, kind: "in", amount: 1_000 }], 1_100, "2026-01-10"))).join(" ");
+      expect(text).not.toContain("All your dates fall on one day");
+      expect(text.length).toBeGreaterThan(0);
+    }
+  });
+
   it("S13 a row dated after As on names the row", () => {
     const rows = [...DEFAULT_ROWS.slice(0, 2), R("2026-02-01", "out", 15_000)];
     expect(messages(errorsOf(inputsOf(rows, 85_000, "2026-01-10")), "flows")).toContain("Row 3 is dated after the As on date. Move As on to your latest date.");
