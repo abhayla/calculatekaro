@@ -1,0 +1,643 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "You get ₹3,46,154 gratuity when you leave."
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "serviceSoFarYears": 20,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹6,92,308 gratuity if you leave now"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "basicPay": 100000,
+      "serviceSoFarYears": 10,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹5,76,923"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "basicPay": 100000,
+      "serviceSoFarYears": 7.5,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹4,03,846"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "basicPay": 100000,
+      "serviceSoFarYears": 7.58333,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹4,61,538"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "basicPay": 70000,
+      "serviceSoFarYears": 8,
+      "yearsToStay": 0,
+      "employer": "small"
+    },
+    "expect": [
+      "₹2,80,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "basicPay": 70000,
+      "serviceSoFarYears": 7.91667,
+      "yearsToStay": 0,
+      "employer": "small"
+    },
+    "expect": [
+      "₹2,45,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "basicPay": 300000,
+      "serviceSoFarYears": 20,
+      "yearsToStay": 20
+    },
+    "expect": [
+      "₹20,00,000",
+      "legal maximum of ₹20 lakh"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "basicPay": 400000,
+      "serviceSoFarYears": 10,
+      "yearsToStay": 0,
+      "employer": "small"
+    },
+    "expect": [
+      "₹20,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "serviceSoFarYears": 2,
+      "yearsToStay": 2
+    },
+    "expect": [
+      "No gratuity if you leave then: you will have 4 years of service and need 5 years."
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "serviceSoFarYears": 2,
+      "yearsToStay": 3
+    },
+    "expect": [
+      "₹1,73,077"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "basicPay": 100000,
+      "fixedTerm": true,
+      "serviceSoFarYears": 0,
+      "yearsToStay": 1
+    },
+    "expect": [
+      "₹57,692"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "basicPay": 100000,
+      "fixedTerm": true,
+      "serviceSoFarYears": 2,
+      "yearsToStay": 2
+    },
+    "expect": [
+      "₹2,30,769"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "serviceSoFarYears": 1,
+      "yearsToStay": 2
+    },
+    "expect": [
+      "need 5 years"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "grossPay": 200000
+    },
+    "expect": [
+      "₹5,76,923"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "grossPay": 100000
+    },
+    "expect": [
+      "₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "grossPay": 0
+    },
+    "expect": [
+      "₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "raisePct": 10
+    },
+    "expect": [
+      "₹5,57,484"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "raisePct": 50,
+      "serviceSoFarYears": 5,
+      "yearsToStay": 40
+    },
+    "expect": [
+      "₹20,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "raisePct": 0
+    },
+    "expect": [
+      "₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "serviceSoFarYears": 8,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹2,76,923 gratuity if you leave now"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "serviceSoFarYears": 0,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "you have no service yet and need 5 years"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "serviceSoFarYears": 5,
+      "yearsToStay": 20
+    },
+    "expect": [
+      "₹8,65,385",
+      "after the horizon"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S24": {
+    "inputs": {
+      "serviceSoFarYears": 5,
+      "yearsToStay": 10
+    },
+    "expect": [
+      "₹5,19,231"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "serviceSoFarYears": 2,
+      "yearsToStay": 6
+    },
+    "expect": [
+      "₹2,76,923 gratuity when you leave"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "basicPay": 0
+    },
+    "expect": [
+      "Enter your monthly basic + DA to see your gratuity"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S27": {
+    "inputs": {
+      "basicPay": 10000000,
+      "grossPay": 10000000,
+      "serviceSoFarYears": 50,
+      "yearsToStay": 50,
+      "raisePct": 50
+    },
+    "expect": [
+      "₹20,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S28": {
+    "inputs": {
+      "basicPay": 10000000,
+      "serviceSoFarYears": 50,
+      "yearsToStay": 50
+    },
+    "expect": [
+      "₹20,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S29": {
+    "inputs": {
+      "grossPay": null,
+      "raisePct": null
+    },
+    "expect": [
+      "₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "basicPay": 52500.5,
+      "serviceSoFarYears": 6.25,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹1,81,733"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "grossPay": 200000
+    },
+    "expect": [
+      "₹5,76,923"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S32": {
+    "inputs": {
+      "serviceSoFarYears": 20,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹6,92,308"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "You get ₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "fixedTerm": true,
+      "grossPay": 200000,
+      "raisePct": 7,
+      "employer": "small"
+    },
+    "expect": [
+      "You get ₹"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S35": {
+    "inputs": {},
+    "expect": [
+      "Gratuity received"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S36": {
+    "inputs": {},
+    "expect": [
+      "You get ₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "serviceSoFarYears": 20,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹6,92,308"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "Years of service so far"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S39": {
+    "inputs": {},
+    "expect": [
+      "Rates as of 23 Dec 2026",
+      "Ministry of Labour"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S40": {
+    "inputs": {
+      "grossPay": 200000,
+      "employer": "small",
+      "fixedTerm": true,
+      "raisePct": 10,
+      "serviceSoFarYears": 1,
+      "yearsToStay": 2
+    },
+    "expect": [
+      "₹1,81,500"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "serviceSoFarYears": 5.5,
+      "yearsToStay": 10.0833
+    },
+    "expect": [
+      "₹5,53,846"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "serviceSoFarYears": 0,
+      "yearsToStay": 20
+    },
+    "expect": [
+      "₹6,92,308"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "basicPay": 0,
+      "serviceSoFarYears": 0,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "Enter your monthly basic + DA"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S44": {
+    "inputs": {
+      "grossPay": 120000
+    },
+    "expect": [
+      "₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S45": {
+    "inputs": {
+      "raisePct": 7
+    },
+    "expect": [
+      "You get ₹"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S46": {
+    "inputs": {
+      "serviceSoFarYears": 4.9583,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "you have 4 years 11 months of service and need 5 years"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S47": {
+    "inputs": {
+      "grossPay": 200000,
+      "employer": "small",
+      "serviceSoFarYears": 5,
+      "yearsToStay": 5
+    },
+    "expect": [
+      "₹5,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S48": {
+    "inputs": {
+      "grossPay": 200000,
+      "raisePct": 10
+    },
+    "expect": [
+      "₹9,29,140"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S49": {
+    "inputs": {
+      "basicPay": 300000,
+      "grossPay": 800000,
+      "serviceSoFarYears": 40,
+      "yearsToStay": 0
+    },
+    "expect": [
+      "₹20,00,000"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S50": {
+    "inputs": {
+      "grossPay": 200000,
+      "serviceSoFarYears": 5,
+      "yearsToStay": 20
+    },
+    "expect": [
+      "₹8,65,385"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S51": {
+    "inputs": {
+      "grossPay": 200000
+    },
+    "expect": [
+      "₹5,76,923"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S52": {
+    "inputs": {
+      "basicPay": 10000000,
+      "serviceSoFarYears": 2,
+      "yearsToStay": 2
+    },
+    "expect": [
+      "No gratuity if you leave then"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  },
+  "S53": {
+    "inputs": {},
+    "expect": [
+      "You get ₹3,46,154"
+    ],
+    "expectCompare": [
+      "Gratuity"
+    ]
+  }
+}
