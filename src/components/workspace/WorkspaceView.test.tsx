@@ -257,4 +257,36 @@ describe("WorkspaceView", () => {
     expect(screen.queryByTestId("answer-bar")).toBeNull();
     vi.unstubAllGlobals();
   });
+
+  it("the answer bar for a calculator with no headline says it in plain words: 'After 10 years you have ₹…'", () => {
+    let notify: (visible: boolean) => void = () => {};
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { notify = (v) => cb([{ isIntersecting: v }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/sip-calculator/");
+    render(<WorkspaceView calculatorId="sip" />);
+    act(() => notify(false));
+    const bar = screen.getByTestId("answer-bar");
+    expect(bar).toHaveTextContent(/^After 10 years you have ₹56,00,897$/);
+    expect(bar.textContent).not.toMatch(/horizon/i);
+    vi.unstubAllGlobals();
+  });
+
+  it("a calculator whose 'value at horizon' is not its answer (credit card) gets no fallback bar", () => {
+    let fired = false;
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { fired = true; cb([{ isIntersecting: false }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/credit-card-interest-calculator/");
+    render(<WorkspaceView calculatorId="credit-card" />);
+    expect(fired).toBe(false);
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    vi.unstubAllGlobals();
+  });
 });

@@ -20,7 +20,7 @@ export function inrShort(value: number): string {
   const n = Math.round(value);
   const abs = Math.abs(n);
   const sign = n < 0 ? "−" : "";
-  if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)}Cr`;
+  if (abs >= 1e7 || Math.round(abs / 1e3) / 100 >= 100) return `${sign}₹${(abs / 1e7).toFixed(2)}Cr`;
   if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)}L`;
   return `${sign}₹${abs.toLocaleString("en-IN")}`;
 }
