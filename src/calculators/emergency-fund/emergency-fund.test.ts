@@ -82,6 +82,25 @@ describe("Emergency fund reference cases", () => {
   });
 });
 
+describe("Emergency fund hand-derived cases", () => {
+  it("extra with no return the months are the amount still to save divided by the saving, rounded up", () => {
+    const ref = { source: "hand-derived: months = ceil((spending × cover − saved) ÷ saving); (2,40,000 − 50,000) ÷ 10,000 = 19; (2,40,000 − 0) ÷ 7,000 = 34.29 so 35" };
+    expect(ref.source).toBeTruthy();
+    expect(reachedAt({ returnPct: 0 })).toBe(19);
+    expect(reachedAt({ returnPct: 0, alreadySaved: 0, monthlySaving: 7_000 })).toBe(35);
+  });
+
+  it("extra with a return the fund after n months is the saving times the annuity-due factor of the monthly rate", () => {
+    const ref = { source: "hand-derived: B(n) = s × ((1+i)^n − 1) ÷ i × (1+i), with i = 1.06^(1/12) − 1; for s = 10,000 and n = 12 that is 1,23,865.28" };
+    expect(ref.source).toBeTruthy();
+    const i = Math.pow(1.06, 1 / 12) - 1;
+    const byFormula = 10_000 * ((Math.pow(1 + i, 12) - 1) / i) * (1 + i);
+    const r = run({ alreadySaved: 0, coverMonths: 36, monthlySpend: 40_000 }, G(12));
+    expect(r.timeline[12].value).toBeCloseTo(byFormula, 6);
+    expect(byFormula).toBeCloseTo(123_865.28, 1);
+  });
+});
+
 describe("Emergency fund scenarios in compute", () => {
   it("S1 defaults: needed ₹2,40,000, reached after 18 months, balance ₹2,50,312 at month 24, 18 deposits, 25 timeline points, no warning", () => {
     const r = run();
