@@ -21,13 +21,13 @@ Limit, stated plainly: this cloud session cannot open the sites in a browser (th
 | Yearly increase in withdrawal (%) | no | yes ("inflation / step-up") | yes (2% to 13%) | no (text only) | **keep, advanced** | 2 of 4 have it; retirees need withdrawals to keep up with prices |
 | Fund type (equity / debt) | no | no (tax described only) | no | no (tax described only) | **keep** | Tax is the biggest hidden cost; only we show the tax in the result |
 | Withdrawal frequency | no | no | no | monthly, quarterly, half-yearly, yearly | **drop** | Monthly is the question being searched; 3 of 4 sites have monthly only |
-| Start delay before SWP | no | no | yes | no | **drop** | A second phase; can be done by a SIP card plus an SWP card in Compare |
+| Start delay before SWP | no | no | yes | no | **drop** | A second phase; out of scope, noted so it can be added if users ask |
 | Annual expenses today / in final year | no | output | no | no | **drop** | Second figure for the same idea; the increase field already shows it |
 
 Outputs seen: invested, total withdrawn, final value / ending corpus, total returns (Groww, ClearTax); depletion message "Corpus will deplete in X years Y months", year-by-year table (opening, growth, withdrawal, closing), withdrawal rate (Finnovate); "withdrawn for 12 years & 1 month" (Motilal Oswal); amortization schedule (ClearTax). None applies tax inside the number.
 
 ## Sample inputs and outputs
-Printed worked examples. "Ours" is filled in step 6.
+Printed worked examples. Our results are in scenarios and the "Differences" section.
 | # | Site | Inputs | Site result | How they compute |
 |---|---|---|---|---|
 | A | Groww | ₹50,000, ₹1,000 a month, 10%, 1 year | total return ₹4,565, so ending value ₹42,565 | Reproduces exactly with nominal 10%/12 a month and withdrawal at the start of the month (₹42,565.37). |
@@ -47,6 +47,5 @@ Printed worked examples. "Ours" is filled in step 6.
 Pages that rank (web search 2026-12-23): "SWP Calculator - Systematic Withdrawal Plan Calculator" (ClearTax), "SWP Calculator with Inflation" (Finnovate), "SWP Calculator" (FundsIndia, Motilal Oswal MF, Anand Rathi). Ours: "SWP Calculator India — How Long Will My Money Last" with the monthly-income angle and the FD comparison.
 
 ## Differences
-Filled after step 6.
 - Withdrawal timing. Groww and Finnovate take the money at the start of the month; we adopt the same.
 - Return convention. Groww uses 10%/12 a month (nominal); Finnovate, ClearTax and this site use an effective annual rate. For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages. This is chosen for that reason alone, not to match any site; the return field says "10 means 10% a year" so the 0.5% gap to Groww is understood.
