@@ -47,6 +47,11 @@ export function plannedIssues(todayIso, constantsFiles, trackerRows) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = "src/calculators/core";
   const files = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith("-constants.ts")).map((f) => [`${dir}/${f}`, readFileSync(`${dir}/${f}`, "utf8")]));
+  // Rules that live inside one calculator's folder register their date in that folder's rule-checks.ts.
+  for (const folder of readdirSync("src/calculators")) {
+    const path = `src/calculators/${folder}/rule-checks.ts`;
+    if (existsSync(path)) files[path] = readFileSync(path, "utf8");
+  }
   const tracker = existsSync("docs/roadmap/tracker.json") ? loadTracker((path) => (existsSync(path) ? readFileSync(path, "utf8") : null)).calculators : [];
   console.log(JSON.stringify(plannedIssues(new Date().toISOString().slice(0, 10), files, tracker), null, 2));
 }
