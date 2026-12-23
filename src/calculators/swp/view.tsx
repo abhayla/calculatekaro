@@ -1,7 +1,20 @@
 import { defaultsFor } from "../core/schema-validation";
 import type { CalculatorViewProps } from "../core/views";
+import { YearMonthTable } from "../../components/YearMonthTable";
 import { inrShort } from "../../lib/format";
+import { monthRowAtOffset, type MonthRow, type YearMonthColumn } from "../../lib/year-month-table";
 import swp, { headlineFor, moneyLasts } from "./index";
+
+const COLUMNS: YearMonthColumn[] = [
+  { key: "withdrawn", label: "Withdrawn", kind: "flow" },
+  { key: "balance", label: "Balance left", kind: "balance" },
+];
+
+/** One row per month: what was withdrawn and the balance after that month's withdrawal and growth. */
+function monthRows(result: CalculatorViewProps["result"], startDate: string): MonthRow[] {
+  const paid = new Map(result.cashflows.filter((c) => c.kind !== "exit" && c.amount > 0).map((c) => [c.month, c.amount]));
+  return result.timeline.slice(0, -1).map((_, m) => monthRowAtOffset(m, startDate, m, { withdrawn: paid.get(m) ?? 0, balance: result.timeline[m + 1].value }));
+}
 
 /** The answer first: how long the money lasts, then what was withdrawn and the tax on the gain. */
 export default function SwpView({ inputs, globals, result }: CalculatorViewProps) {
@@ -21,6 +34,7 @@ export default function SwpView({ inputs, globals, result }: CalculatorViewProps
       ) : null}
       {hasInvestment && tax?.note ? <p className="rv-caption">{tax.note}</p> : null}
       {result.warnings.map((w) => <p key={w} className="rv-caption" role="status">{w}</p>)}
+      {hasInvestment ? <YearMonthTable ariaLabel="Withdrawals and balance by year" columns={COLUMNS} months={monthRows(result, globals.startDate)} /> : null}
     </div>
   );
 }
