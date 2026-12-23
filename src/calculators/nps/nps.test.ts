@@ -308,7 +308,7 @@ describe("NPS limits and blanks", () => {
       { monthlyContribution: null },
     ];
     for (const over of bad) expect(() => run(over)).toThrow(InputValidationError);
-    for (const ok of [{ ageNow: 18 }, { ageNow: 59 }, { exitAge: 60 }, { exitAge: 85 }, { annuityPct: 0 }, { annuityPct: 100 }, { returnPct: -50 }, { returnPct: 50 }, { monthlyContribution: 0 }, { monthlyContribution: 100_000_000 }, { annuityRatePct: 0 }, { annuityRatePct: 30 }, { stepUpPct: 0 }, { stepUpPct: 50 }]) {
+    for (const ok of <InputValues[]>[{ ageNow: 18 }, { ageNow: 59 }, { exitAge: 60 }, { exitAge: 85 }, { annuityPct: 0 }, { annuityPct: 100 }, { returnPct: -50 }, { returnPct: 50 }, { monthlyContribution: 0 }, { monthlyContribution: 100_000_000 }, { annuityRatePct: 0 }, { annuityRatePct: 30 }, { stepUpPct: 0 }, { stepUpPct: 50 }]) {
       expect(() => run(ok, G(40))).not.toThrow();
     }
   });

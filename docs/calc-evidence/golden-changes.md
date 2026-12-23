@@ -14,3 +14,4 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - swp d8c5fb35 2026-12-23 first saved reference for the new SWP calculator (spec reviewed, version 2.0.0)
 - eighth-pay 69554087 2026-12-23 first saved reference for the new 8th Pay calculator (spec reviewed, version 1.0.0)
 - cagr 271598d6 2026-12-23 first saved reference for the new CAGR calculator (spec reviewed, version 1.0.0)
+- nps 38855da2 2026-12-23 first saved reference for the new NPS calculator (spec reviewed, version 1.0.0)

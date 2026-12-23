@@ -1,0 +1,312 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 1200000,
+      "finalValue": 2014575.99,
+      "totalGain": -1200000,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 10950,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1200000,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 120,
+    "cashflowNet": -1200000,
+    "timelineEveryYear": [
+      0,
+      126405.37,
+      265451.27,
+      418401.76,
+      586647.3,
+      771717.4,
+      975294.51,
+      1199229.32,
+      1445557.62,
+      1716518.75,
+      2014575.99
+    ],
+    "breakdown": [
+      [
+        "Corpus at exit",
+        20792927.16
+      ],
+      [
+        "Lump sum at exit",
+        16634341.73
+      ],
+      [
+        "Put into annuity",
+        4158585.43
+      ],
+      [
+        "Monthly pension before tax",
+        20792.93
+      ],
+      [
+        "Tax on the lump sum",
+        1247575.63
+      ],
+      [
+        "Tax on the monthly pension",
+        6237.88
+      ]
+    ],
+    "warnings": [
+      "NPS pays out only from age 60. This period ends before that, so only the balance still locked in is shown and nothing is received. Extend the years to look ahead to see the payout."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 1800000,
+      "finalValue": 3945272.78,
+      "totalGain": -1800000,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 14600,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1800000,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 120,
+    "cashflowNet": -1800000,
+    "timelineEveryYear": [
+      0,
+      194312.82,
+      417772.57,
+      674751.27,
+      970276.79,
+      1310131.13,
+      1700963.62,
+      2150420.98,
+      2667296.95,
+      3261704.31,
+      3945272.78
+    ],
+    "breakdown": [
+      [
+        "Corpus at exit",
+        345700057.91
+      ],
+      [
+        "Lump sum at exit",
+        276560046.33
+      ],
+      [
+        "Put into annuity",
+        69140011.58
+      ],
+      [
+        "Monthly pension before tax",
+        518550.09
+      ],
+      [
+        "Tax on the lump sum",
+        20742003.47
+      ],
+      [
+        "Tax on the monthly pension",
+        155565.03
+      ]
+    ],
+    "warnings": [
+      "NPS pays out only from age 85. This period ends before that, so only the balance still locked in is shown and nothing is received. Extend the years to look ahead to see the payout."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 600000,
+      "finalValue": 774960.28,
+      "totalGain": -600000,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 15330,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -600000,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 120,
+    "cashflowNet": -600000,
+    "timelineEveryYear": [
+      0,
+      61612.89,
+      126306.42,
+      194234.63,
+      265559.25,
+      340450.1,
+      419085.49,
+      501652.65,
+      588348.17,
+      679378.47,
+      774960.28
+    ],
+    "breakdown": [
+      [
+        "Corpus at exit",
+        8332018.69
+      ],
+      [
+        "Lump sum at exit",
+        6665614.95
+      ],
+      [
+        "Put into annuity",
+        1666403.74
+      ],
+      [
+        "Monthly pension before tax",
+        4166.01
+      ],
+      [
+        "Tax on the lump sum",
+        499921.12
+      ],
+      [
+        "Tax on the monthly pension",
+        1249.8
+      ]
+    ],
+    "warnings": [
+      "NPS pays out only from age 60, more than 40 years ahead, which is further than this tool can look, so the payout is not shown."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 1200000,
+      "finalValue": 2014575.99,
+      "totalGain": -1200000,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 10950,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1200000,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 120,
+    "cashflowNet": -1200000,
+    "timelineEveryYear": [
+      0,
+      126405.37,
+      265451.27,
+      418401.76,
+      586647.3,
+      771717.4,
+      975294.51,
+      1199229.32,
+      1445557.62,
+      1716518.75,
+      2014575.99
+    ],
+    "breakdown": [
+      [
+        "Corpus at exit",
+        20792927.16
+      ],
+      [
+        "Lump sum at exit",
+        12475756.3
+      ],
+      [
+        "Put into annuity",
+        8317170.87
+      ],
+      [
+        "Monthly pension before tax",
+        41585.85
+      ],
+      [
+        "Tax on the lump sum",
+        0
+      ],
+      [
+        "Tax on the monthly pension",
+        12475.76
+      ]
+    ],
+    "warnings": [
+      "NPS pays out only from age 60. This period ends before that, so only the balance still locked in is shown and nothing is received. Extend the years to look ahead to see the payout."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 1200000,
+      "finalValue": 2014575.99,
+      "totalGain": -1200000,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 10950,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1200000,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 120,
+    "cashflowNet": -1200000,
+    "timelineEveryYear": [
+      0,
+      126405.37,
+      265451.27,
+      418401.76,
+      586647.3,
+      771717.4,
+      975294.51,
+      1199229.32,
+      1445557.62,
+      1716518.75,
+      2014575.99
+    ],
+    "breakdown": [
+      [
+        "Corpus at exit",
+        20792927.16
+      ],
+      [
+        "Lump sum at exit",
+        16634341.73
+      ],
+      [
+        "Put into annuity",
+        4158585.43
+      ],
+      [
+        "Monthly pension before tax",
+        20792.93
+      ],
+      [
+        "Tax on the lump sum",
+        1247575.63
+      ],
+      [
+        "Tax on the monthly pension",
+        6237.88
+      ]
+    ],
+    "warnings": [
+      "NPS pays out only from age 60. This period ends before that, so only the balance still locked in is shown and nothing is received. Extend the years to look ahead to see the payout."
+    ]
+  }
+}
