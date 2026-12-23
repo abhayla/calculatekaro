@@ -343,7 +343,7 @@
     "inputs": {},
     "expect": [
       "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
-      "Extra pay by year"
+      "Extra pay received"
     ],
     "expectCompare": [
       "8th Pay Commission"
