@@ -1,0 +1,69 @@
+RED-EXIT: 1
+TESTS: 40
+- S33 sample A: ₹1,00,000 to ₹2,00,000 in 5 years is 14.87%
+- S33 sample B: a loss from ₹50,000 to ₹40,000 in 3 years is −7.17%
+- S33 sample C: ₹10,00,000 to ₹15,00,000 in 1.5 years is 31.04%
+- S33 two-year cases from the live sites
+- S10 period of exactly 1 year: the CAGR equals the total growth
+- S7 period under a year (6 months, ₹1,00,000 to ₹1,20,000): 44.00% annualised, the cashflow ends on month 6 and the under-a-year line shows
+- S1 default inputs: 14.87%, two cashflows, 61 timeline points, total growth 100% and gain ₹1,00,000
+- S2 a loss (₹50,000 to ₹40,000 in 3 years): headline says shrank 7.17%, gain −₹10,000
+- S3 period 1.5 years: the cashflow end sits on month 18 and the CAGR is 31.04%
+- S4 equal start and end: 0%, did not grow, gain 0, no sign on the zero
+- S5 end value 0: −100%, fell to zero, the exit row is kept at 0, XIRR −100 in both layers, a straight line down
+- S6 a rate that rounds to −0.00% reads did not grow, with no minus zero in the headline, tiles or year table
+- S8 period at the minimum 0.25 years is accepted and ends on month 3
+- S9 period 0.24 and the other boundaries are rejected, the exact limits are accepted
+- S11 period 50 years longer than the 5-year horizon: 8.14%, exit on the line at month 60 (₹1,47,876), warning in plain words
+- S12 period 3 years shorter than the 5-year horizon: end value at month 36 held to month 60, warning, flat timeline
+- S13 period equal to the horizon: no warning and the exit lands on the last month
+- S14 period 10 longer than the 5-year horizon: 7.18%, exit ₹1,41,421 at month 60, Gain tile ₹1,00,000, summary gain ₹41,421
+- S15 a start value of 0 is rejected naming the field
+- S16 start ₹1 and end ₹1,000 crore over 5 years: 9,900.00% shown with grouping and no exponent
+- S17 the huge case (₹1 to ₹1,000 crore in 0.25 years): headline over 10,00,000%, XIRR capped at 10,00,000, all numbers finite
+- S18 start ₹100 crore, end ₹1,000 crore in 1 year: 900% shown normally
+- S19 a blank field is rejected, never replaced by its default
+- S20 values outside the limits are rejected with a message and no result
+- S21 a non-number in a number field is rejected like a blank
+- S22 decimals are accepted and used as typed
+- S23 a period that is not a whole number of months (1.04 years, ₹1,00,000 to ₹1,10,000): headline 9.60%, cashflow on month 12, XIRR near 10.0%
+- S24 year-by-month table: 60 rows touch 6 calendar years, the first and last partial, each opens into at most 12 months, value ends at the end value
+- S25 a start on 15 November 2026: the first year row holds 2 months, the last holds 10, labels run Nov 2026 to Oct 2031
+- S26 two CAGR cards with different inputs both run and keep their own inputs (14.87% and 8.45%)
+- S27 CAGR next to an FD of the same start, period and equivalent rate: the FD matures to the CAGR end value within ₹1
+- S28 five cards: the table fills, the FD wins on risk, and the return winner is the card with the highest XIRR
+- S29 a shared link with a CAGR card restores its inputs
+- S30 with Show tax impact the after-tax figures equal the pre-tax ones and nothing throws
+- S31 with 6% inflation the real value of the end value is below the nominal end value
+- S32 mobile: the page shows the headline above the detail (the phone audit and the scenario runner check 360px and 390px)
+- S1 the page shows the CAGR once: only in the headline, with the two tiles and no breakdown list
+- S2 the headline cases are checked in order: end 0, huge, rounds to zero, positive, negative, and 99.99% is the floor for a near-total loss
+- S3 the labels, units and help texts are plain and present
+- S4 the contract fields: risk medium, liquidity 3 days, opens at a 5-year horizon, no securities flag, not standalone, non-empty breakdown
+
+--- last lines of the run ---
+   ╭─[ vite.config.ts:4:25 ]
+   │
+ 4 │ import tailwindcss from "@tailwindcss/vite";
+   │                         ─────────┬─────────  
+   │                                  ╰─────────── Module not found, treating it as an external dependency
+───╯
+
+failed to load config from /home/claude/calculatekaro/vite.config.ts
+
+⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
+Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite' imported from /home/claude/calculatekaro/vite.config.ts.timestamp-1798030890009-6d96fcd8b7316.mjs
+    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
+    at packageResolve (node:internal/modules/esm/resolve:772:81)
+    at moduleResolve (node:internal/modules/esm/resolve:859:18)
+    at defaultResolve (node:internal/modules/esm/resolve:989:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
+    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
+    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
+  code: 'ERR_MODULE_NOT_FOUND'
+}
+
+
+
+
