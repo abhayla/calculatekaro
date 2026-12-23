@@ -1,0 +1,355 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 8300629.26,
+      "finalValue": -1998365.01,
+      "totalGain": -8300629.26,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8300629.26,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 131,
+    "cashflowNet": -8300629.26,
+    "timelineEveryYear": [
+      -5000000,
+      -4803462.97,
+      -4589022.24,
+      -4355046.86,
+      -4099757.3,
+      -3821211.92,
+      -3517292.23,
+      -3185686.72,
+      -2823873.33,
+      -2429100.26,
+      -1998365.01
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI",
+        44185.54
+      ],
+      [
+        "Loan is cleared in",
+        "13 years 11 months (6 years 1 month early)"
+      ],
+      [
+        "Total interest without prepayment",
+        5604528.51
+      ],
+      [
+        "Total interest with prepayment",
+        3668883.71
+      ],
+      [
+        "Interest saved",
+        1935644.8
+      ],
+      [
+        "Total prepaid",
+        1300000
+      ],
+      [
+        "Balance at the compare horizon",
+        1998365.01
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 13 years 11 months, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 16268403.09,
+      "finalValue": -4378036,
+      "totalGain": -16268403.09,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -16268403.09,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 131,
+    "cashflowNet": -16268403.09,
+    "timelineEveryYear": [
+      -7500000,
+      -7328769.72,
+      -7151460.66,
+      -6947913.51,
+      -6714245.55,
+      -6445999.54,
+      -6138058.63,
+      -5784548.78,
+      -5378726.73,
+      -4912851.36,
+      -4378036
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI",
+        83727.73
+      ],
+      [
+        "EMI at the end",
+        86904.02
+      ],
+      [
+        "Loan is cleared in",
+        "15 years 4 months (24 years 8 months early)"
+      ],
+      [
+        "Total interest without prepayment",
+        34175814.82
+      ],
+      [
+        "Total interest with prepayment",
+        10615571.17
+      ],
+      [
+        "Interest saved",
+        23560243.66
+      ],
+      [
+        "Total prepaid",
+        2250000
+      ],
+      [
+        "Balance at the compare horizon",
+        4378036
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 15 years 4 months, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan.",
+      "After the rate rise the old EMI could not repay the loan within 40 years, so the EMI was raised to finish by then."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 3025448.76,
+      "finalValue": 0,
+      "totalGain": -3025448.76,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -3025448.76,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 110,
+    "cashflowNet": -3025448.76,
+    "timelineEveryYear": [
+      -2500000,
+      -2246259.4,
+      -1986667.81,
+      -1714798.78,
+      -1430071.62,
+      -1131878.21,
+      -819581.67,
+      -492514.97,
+      -149979.57,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI",
+        25765.23
+      ],
+      [
+        "Loan is cleared in",
+        "8 years 6 months (1 year 8 months early)"
+      ],
+      [
+        "Total interest without prepayment",
+        628564.64
+      ],
+      [
+        "Total interest with prepayment",
+        525448.76
+      ],
+      [
+        "Interest saved",
+        103115.87
+      ],
+      [
+        "Total prepaid",
+        400000
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 8473490.44,
+      "finalValue": -2695499.07,
+      "totalGain": -8473490.44,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8473490.44,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 131,
+    "cashflowNet": -8473490.44,
+    "timelineEveryYear": [
+      -5000000,
+      -4803462.97,
+      -4600279.92,
+      -4390092.56,
+      -4172545.15,
+      -3947291.51,
+      -3714004.47,
+      -3472388.55,
+      -3222197.32,
+      -2963256.96,
+      -2695499.07
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI",
+        44185.54
+      ],
+      [
+        "EMI at the end",
+        6602.94
+      ],
+      [
+        "Loan is cleared in",
+        "20 years"
+      ],
+      [
+        "Total interest without prepayment",
+        5604528.51
+      ],
+      [
+        "Total interest with prepayment",
+        4613661.22
+      ],
+      [
+        "Interest saved",
+        990867.29
+      ],
+      [
+        "Total prepaid",
+        1900000
+      ],
+      [
+        "Balance at the compare horizon",
+        2695499.07
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 20 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 8300629.26,
+      "finalValue": -1998365.01,
+      "totalGain": -8300629.26,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8300629.26,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 131,
+    "cashflowNet": -8300629.26,
+    "timelineEveryYear": [
+      -5000000,
+      -4803462.97,
+      -4589022.24,
+      -4355046.86,
+      -4099757.3,
+      -3821211.92,
+      -3517292.23,
+      -3185686.72,
+      -2823873.33,
+      -2429100.26,
+      -1998365.01
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI",
+        44185.54
+      ],
+      [
+        "Loan is cleared in",
+        "13 years 11 months (6 years 1 month early)"
+      ],
+      [
+        "Total interest without prepayment",
+        5604528.51
+      ],
+      [
+        "Total interest with prepayment",
+        3668883.71
+      ],
+      [
+        "Interest saved",
+        1935644.8
+      ],
+      [
+        "Total prepaid",
+        1300000
+      ],
+      [
+        "Balance at the compare horizon",
+        1998365.01
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 13 years 11 months, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  }
+}

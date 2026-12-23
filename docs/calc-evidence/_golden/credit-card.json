@@ -1,0 +1,316 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 131663.93,
+      "finalValue": 0,
+      "totalGain": -131663.93,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -131663.93,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 14,
+    "cashflowNet": -131663.93,
+    "timelineEveryYear": [
+      -100000,
+      -11137.94,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Your fixed payment clears it in",
+        "1 year 2 months"
+      ],
+      [
+        "Interest and GST you pay",
+        31663.93
+      ],
+      [
+        "Total you pay back",
+        131663.93
+      ],
+      [
+        "Minimum only would take",
+        "7 years 6 months"
+      ],
+      [
+        "Minimum only would cost",
+        81575.6
+      ],
+      [
+        "Saved against minimum only",
+        49911.68
+      ],
+      [
+        "Card interest for a year",
+        "42.0% (51.1% effective)"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 224171.74,
+      "finalValue": 0,
+      "totalGain": -224171.74,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -224171.74,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 15,
+    "cashflowNet": -224171.74,
+    "timelineEveryYear": [
+      -150000,
+      -28054.92,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Your fixed payment clears it in",
+        "1 year 3 months"
+      ],
+      [
+        "Interest and GST you pay",
+        74171.74
+      ],
+      [
+        "Total you pay back",
+        224171.74
+      ],
+      [
+        "Minimum only would take",
+        "5 years 5 months"
+      ],
+      [
+        "Minimum only would cost",
+        122905.38
+      ],
+      [
+        "Saved against minimum only",
+        48733.64
+      ],
+      [
+        "Card interest for a year",
+        "63.0% (84.8% effective)"
+      ]
+    ],
+    "warnings": [
+      "Your fixed payment is below the minimum due in 5 months; the minimum due is paid in those months, because paying less brings a late fee."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 56592.61,
+      "finalValue": 0,
+      "totalGain": -56592.61,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -56592.61,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 12,
+    "cashflowNet": -56592.61,
+    "timelineEveryYear": [
+      -50000,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Your fixed payment clears it in",
+        "1 year"
+      ],
+      [
+        "Interest and GST you pay",
+        6592.61
+      ],
+      [
+        "Total you pay back",
+        56592.61
+      ],
+      [
+        "Minimum only would take",
+        "12 years 9 months"
+      ],
+      [
+        "Minimum only would cost",
+        40245.63
+      ],
+      [
+        "Saved against minimum only",
+        33653.01
+      ],
+      [
+        "Card interest for a year",
+        "21.0% (23.1% effective)"
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 181575.6,
+      "finalValue": 0,
+      "totalGain": -181575.6,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -181575.6,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 90,
+    "cashflowNet": -181575.6,
+    "timelineEveryYear": [
+      -100000,
+      -54036.01,
+      -29198.9,
+      -15777.92,
+      -8525.76,
+      -4606.98,
+      -2489.43,
+      -944.36,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Paying only the minimum clears it in",
+        "7 years 6 months"
+      ],
+      [
+        "Interest and GST you pay",
+        81575.6
+      ],
+      [
+        "Total you pay back",
+        181575.6
+      ],
+      [
+        "First minimum due",
+        9130
+      ],
+      [
+        "Card interest for a year",
+        "42.0% (51.1% effective)"
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 125265.3,
+      "finalValue": 0,
+      "totalGain": -125265.3,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -125265.3,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 13,
+    "cashflowNet": -125265.3,
+    "timelineEveryYear": [
+      -100000,
+      -5087.25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Your fixed payment clears it in",
+        "1 year 1 month"
+      ],
+      [
+        "Interest you pay",
+        25265.3
+      ],
+      [
+        "Total you pay back",
+        125265.3
+      ],
+      [
+        "Minimum only would take",
+        "7 years 5 months"
+      ],
+      [
+        "Minimum only would cost",
+        69085.48
+      ],
+      [
+        "Saved against minimum only",
+        43820.18
+      ],
+      [
+        "Card interest for a year",
+        "42.0% (51.1% effective)"
+      ]
+    ],
+    "warnings": []
+  }
+}

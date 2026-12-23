@@ -1,0 +1,344 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 14176287.69,
+      "totalGain": 14176287.69,
+      "xirrPct": 0,
+      "moneyReceived": 14176287.69,
+      "realValue": 10717784.04,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 14176287.69,
+      "moneyReceived": 14176287.69,
+      "xirrPct": 0,
+      "realValue": 10717784.04
+    },
+    "cashflowRows": 120,
+    "cashflowNet": 14176287.69,
+    "timelineEveryYear": [
+      0,
+      1417628.77,
+      2835257.54,
+      4252886.31,
+      5670515.08,
+      7088143.85,
+      8505772.62,
+      9923401.38,
+      11341030.15,
+      12758658.92,
+      14176287.69
+    ],
+    "breakdown": [
+      [
+        "In hand a month",
+        118135.73
+      ],
+      [
+        "In hand a year",
+        1417628.77
+      ],
+      [
+        "Gross salary (CTC less employer PF, gratuity, NPS, car lease)",
+        1648730.77
+      ],
+      [
+        "Taxable income after the standard deduction",
+        1573730.77
+      ],
+      [
+        "Income tax and cess",
+        120702
+      ],
+      [
+        "Your PF contribution",
+        108000
+      ],
+      [
+        "Going into PF and NPS a year (yours and employer's)",
+        216000
+      ],
+      [
+        "Tax as a share of taxable salary",
+        7.32
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 18321367.31,
+      "totalGain": 18321367.31,
+      "xirrPct": 0,
+      "moneyReceived": 18321367.31,
+      "realValue": 13851613.5,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 18321367.31,
+      "moneyReceived": 18321367.31,
+      "xirrPct": 0,
+      "realValue": 13851613.5
+    },
+    "cashflowRows": 120,
+    "cashflowNet": 18321367.31,
+    "timelineEveryYear": [
+      0,
+      1832136.73,
+      3664273.46,
+      5496410.19,
+      7328546.92,
+      9160683.65,
+      10992820.38,
+      12824957.12,
+      14657093.85,
+      16489230.58,
+      18321367.31
+    ],
+    "breakdown": [
+      [
+        "In hand a month",
+        152678.06
+      ],
+      [
+        "In hand a year",
+        1832136.73
+      ],
+      [
+        "Gross salary (CTC less employer PF, gratuity, NPS, car lease)",
+        2359644.23
+      ],
+      [
+        "Taxable income after the standard deduction",
+        2284644.23
+      ],
+      [
+        "Income tax and cess",
+        282007.5
+      ],
+      [
+        "Your PF contribution",
+        243000
+      ],
+      [
+        "Going into PF and NPS a year (yours and employer's)",
+        486000
+      ],
+      [
+        "Tax as a share of taxable salary",
+        11.95
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 8339826.92,
+      "totalGain": 8339826.92,
+      "xirrPct": 0,
+      "moneyReceived": 8339826.92,
+      "realValue": 6305209.5,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 8339826.92,
+      "moneyReceived": 8339826.92,
+      "xirrPct": 0,
+      "realValue": 6305209.5
+    },
+    "cashflowRows": 120,
+    "cashflowNet": 8339826.92,
+    "timelineEveryYear": [
+      0,
+      833982.69,
+      1667965.38,
+      2501948.08,
+      3335930.77,
+      4169913.46,
+      5003896.15,
+      5837878.85,
+      6671861.54,
+      7505844.23,
+      8339826.92
+    ],
+    "breakdown": [
+      [
+        "In hand a month",
+        69498.56
+      ],
+      [
+        "In hand a year",
+        833982.69
+      ],
+      [
+        "Gross salary (CTC less employer PF, gratuity, NPS, car lease)",
+        862182.69
+      ],
+      [
+        "Taxable income after the standard deduction",
+        787182.69
+      ],
+      [
+        "Income tax and cess",
+        0
+      ],
+      [
+        "Your PF contribution",
+        27000
+      ],
+      [
+        "Going into PF and NPS a year (yours and employer's)",
+        54000
+      ],
+      [
+        "Tax as a share of taxable salary",
+        0
+      ]
+    ],
+    "warnings": [
+      "Basic pay is below 50% of CTC. The Code on Wages (in force 21 Nov 2025) expects at least 50%, so your employer may restructure it."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 16125307.69,
+      "totalGain": 16125307.69,
+      "xirrPct": 0,
+      "moneyReceived": 16125307.69,
+      "realValue": 12191313.35,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 16125307.69,
+      "moneyReceived": 16125307.69,
+      "xirrPct": 0,
+      "realValue": 12191313.35
+    },
+    "cashflowRows": 120,
+    "cashflowNet": 16125307.69,
+    "timelineEveryYear": [
+      0,
+      1612530.77,
+      3225061.54,
+      4837592.31,
+      6450123.08,
+      8062653.85,
+      9675184.62,
+      11287715.38,
+      12900246.15,
+      14512776.92,
+      16125307.69
+    ],
+    "breakdown": [
+      [
+        "In hand a month",
+        134377.56
+      ],
+      [
+        "In hand a year",
+        1612530.77
+      ],
+      [
+        "Gross salary (CTC less employer PF, gratuity, NPS, car lease)",
+        1756730.77
+      ],
+      [
+        "Taxable income after the standard deduction",
+        1681730.77
+      ],
+      [
+        "Income tax and cess",
+        141800
+      ],
+      [
+        "Your PF contribution",
+        0
+      ],
+      [
+        "Going into PF and NPS a year (yours and employer's)",
+        0
+      ],
+      [
+        "Tax as a share of taxable salary",
+        8.07
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 14532640,
+      "totalGain": 14532640,
+      "xirrPct": 0,
+      "moneyReceived": 14532640,
+      "realValue": 10987199.21,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 14532640,
+      "moneyReceived": 14532640,
+      "xirrPct": 0,
+      "realValue": 10987199.21
+    },
+    "cashflowRows": 120,
+    "cashflowNet": 14532640,
+    "timelineEveryYear": [
+      0,
+      1453264,
+      2906528,
+      4359792,
+      5813056,
+      7266320,
+      8719584,
+      10172848,
+      11626112,
+      13079376,
+      14532640
+    ],
+    "breakdown": [
+      [
+        "In hand a month",
+        121105.33
+      ],
+      [
+        "In hand a year",
+        1453264
+      ],
+      [
+        "Gross salary (CTC less employer PF, gratuity, NPS, car lease)",
+        1692000
+      ],
+      [
+        "Taxable income after the standard deduction",
+        1617000
+      ],
+      [
+        "Income tax and cess",
+        128336
+      ],
+      [
+        "Your PF contribution",
+        108000
+      ],
+      [
+        "Going into PF and NPS a year (yours and employer's)",
+        216000
+      ],
+      [
+        "Tax as a share of taxable salary",
+        7.58
+      ]
+    ],
+    "warnings": []
+  }
+}
