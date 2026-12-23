@@ -47,7 +47,7 @@ Example E is printed on 5paisa's page (read 2026-12-23) as a use case but 5paisa
 
 ## Edge behaviour seen (so ours is deliberately better)
 - **Total loss** (₹1,00,000 out, ₹0 in a year later): sum.money shows "—" and the line "Need at l…" (at least one positive and one negative is needed) while its own box shows −100% absolute return. No yearly rate is given. Ours: −100.00% a year and "You lost all the money you put in."
-- **Only money out** (₹1,00,000 and ₹5,000 out, nothing in): sum.money shows "—". Ours: a message that says what to fix.
+- **Only money out** (₹1,00,000 and ₹5,000 out, nothing in): sum.money shows "—". Ours: with worth 0 this is a total loss, −100% a year; with worth above 0 it is an ordinary rate. A history with only "Took out" rows and no "Put in" row gets a message that says what to fix.
 - **All rows on one date** (₹1,00,000 out and ₹1,20,000 in the same day): sum.money shows **1000.00%**, which is its search limit, not an answer. Ours: a message, because a yearly rate needs at least one day between the dates.
 - **Two amounts on one date** and **rows in any order**: sum.money handles both and agrees with the reference. Excel: dates may be in any order but if any date is before the first date in the list it returns #NUM! (Microsoft page). Ours: order never matters; the earliest date is the start.
 - **More than one valid answer** (for example ₹1,00,000 out, ₹2,30,000 in a year later, ₹1,32,000 out a year after that has both 10% and 20% as solutions, the classic example): sum.money's own notes say it falls back to a bisection search when Newton-Raphson does not converge, and it showed no sign that two answers exist. Ours: scans the whole rate range, shows the one closest to zero and says in plain words that there are others.
