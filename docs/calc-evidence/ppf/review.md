@@ -5,7 +5,7 @@ open-findings: 0
 result: PASS
 verdict: PASS
 
-## Side by side with the competitor sites
+## Side by side
 Figures are the ones recorded in research.md (Groww run live by the author on 2026-12-23; Calxo and CalculatorLib are printed examples, not run live). The reviewer compared them with our output, not with a fresh run of the sites.
 | Site | Inputs | Their output | Our output |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Figures are the ones recorded in research.md (Groww run live by the author on 20
 | https://www.calxo.in/investment/ppf-calculator/ | ₹1,50,000 a year, 20 years, 7.1% (printed) | ₹66,58,288 | ₹66,58,288.17 at month 240 |
 | https://calculatorlib.com/ppf-maturity-calculator | ₹1,50,000 a year, 16 deposits (printed) | ₹45,17,702.09 | ₹45,17,702.07 |
 
-## Side by side with the reviewer's own script
+### Reviewer script check
 The reviewer wrote their own PPF Scheme 2019 script and compared it with our code (rate 7.1%, ₹1,50,000 a year unless noted; tolerance ₹1). All agree to the paisa.
 | Case | Live site (research.md) | Our output | Reviewer's script |
 |---|---|---|---|
