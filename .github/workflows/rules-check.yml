@@ -28,9 +28,9 @@ jobs:
           node -e '
             const issues = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
             const { execFileSync } = require("child_process");
+            const existing = JSON.parse(execFileSync("gh", ["issue", "list", "--state", "all", "--limit", "500", "--json", "title"], { encoding: "utf8" })).map((x) => x.title);
             for (const i of issues) {
-              const open = execFileSync("gh", ["issue", "list", "--state", "all", "--search", `"${i.title}" in:title`, "--json", "title"], { encoding: "utf8" });
-              if (JSON.parse(open).some((x) => x.title === i.title)) { console.log("exists: " + i.title); continue; }
+              if (existing.includes(i.title)) { console.log("exists: " + i.title); continue; }
               execFileSync("gh", ["issue", "create", "--title", i.title, "--body", i.body + "\n\n_Opened by the rules-check workflow._", "--assignee", process.env.OWNER], { stdio: "inherit" });
             }
           ' "$RUNNER_TEMP/issues.json"

@@ -74,12 +74,24 @@ export function checkFinalReview(text) {
 }
 
 /** red-run.txt: written by `npm run loop:red -- <id>`; lists the test names and that the run failed before any code existed. */
-export function checkRedRun(text, finalTestNames) {
+export function redRunNames(text) {
+  const lines = text.split("\n");
+  const start = lines.findIndex((l) => l.startsWith("TESTS:"));
+  if (start < 0) return [];
+  const names = [];
+  for (const l of lines.slice(start + 1)) {
+    if (l.trim() === "") break;
+    if (l.startsWith("- ")) names.push(l.slice(2).trim());
+  }
+  return names;
+}
+
+export function checkRedRun(text, finalTestNames, minNames = 5) {
   const problems = [];
   const exit = keyLine(text, "RED-EXIT");
   if (!exit || !/^\d+$/.test(exit) || Number(exit) === 0) problems.push('red-run.txt must contain "RED-EXIT: <non-zero code>"');
-  const listed = text.split("\n").filter((l) => l.startsWith("- ")).map((l) => l.slice(2).trim());
-  if (listed.length === 0) problems.push("red-run.txt lists no test names");
+  const listed = redRunNames(text);
+  if (listed.length < minNames) problems.push(`red-run.txt lists ${listed.length} test names, need at least ${minNames} (one per scenario, and at least 5)`);
   const final = new Set(finalTestNames);
   for (const name of listed) if (!final.has(name)) problems.push(`test "${name}" was in the red run but is gone or renamed in the final test file`);
   return problems;
@@ -89,8 +101,15 @@ export function testNames(testSource) {
   return [...testSource.matchAll(/\b(?:it|test)(?:\.each\([^)]*\))?\(\s*(["'`])((?:\\.|(?!\1).)*)\1/g)].map((m) => m[2]);
 }
 
+export function checkScenarioTests(specText, names) {
+  return scenarioIds(specText)
+    .filter((id) => !names.some((n) => new RegExp(`\\b${id}\\b`).test(n)))
+    .map((id) => `no test name mentions scenario ${id} (name each test "S3 ...")`);
+}
+
 export function checkTestSource(text) {
   const problems = [];
+  if (/\b(?:it|test|describe)\.(?:skip|only|todo|fails|failing)\b|\bxit\(|\bxdescribe\(|\bxtest\(/.test(text)) problems.push("test file uses skip, only, todo or fails: every test must run");
   const sources = (text.match(/\bsource:\s*["'`]/g) ?? []).length;
   if (sources < 5) problems.push(`test file has ${sources} "source:" tags, need at least 5 reference cases each with a source`);
   if (!/source:\s*["'`]hand-derived/.test(text)) problems.push('at least one case must have source: "hand-derived ..." (derived from the formula, not copied from a site)');
@@ -173,7 +192,7 @@ export function checkCommitOrder(commits, id) {
     review: first((f) => f === ev("spec-review.md")),
     test: first((f) => f === testFile),
     red: first((f) => f === ev("red-run.txt")),
-    code: first((f) => f.startsWith(folder) && f !== testFile),
+    code: first((f) => f.startsWith("src/") && f !== testFile && !/\.fixtures?\.|\.snap$/.test(f)),
   };
   const problems = [];
   const has = (k) => at[k] >= 0;
@@ -202,9 +221,12 @@ export function checkTrackerChange(baseRows, headRows, touchedIds) {
       continue;
     }
     if (JSON.stringify(base) === JSON.stringify(head)) continue;
-    const onlyBlocked = head.status === "blocked" && JSON.stringify({ ...head, status: base.status }) === JSON.stringify(base);
-    if (!touchedIds.includes(id) && !onlyBlocked) problems.push(`tracker row "${id}" changed but this PR does not build it`);
+    const goesLive = touchedIds.length === 0 && base.status === "merged" && head.status === "live" && /^\d{4}-\d\d-\d\d$/.test(head.liveOn ?? "") && JSON.stringify({ ...head, status: "merged", liveOn: undefined }) === JSON.stringify({ ...base, liveOn: undefined });
+    if (goesLive) continue;
+    if (head.status === "blocked" || base.status === "blocked") problems.push(`row "${id}": blocked is kept in docs/roadmap/blocked.json, which only Abhay changes`);
+    if (!touchedIds.includes(id)) problems.push(`tracker row "${id}" changed but this PR does not build it`);
     if (touchedIds.includes(id)) {
+      if (head.status === "in_progress" && base.status === "in_progress" && head.step < base.step) problems.push(`row "${id}": step went backwards (${base.step} to ${head.step})`);
       if (!["in_progress", "merged"].includes(head.status)) problems.push(`row "${id}": a PR may only set status in_progress or merged, not ${head.status}`);
       if (["merged", "live"].includes(base.status)) problems.push(`row "${id}" was already ${base.status} and cannot be reopened by a PR`);
       if (head.status === "in_progress" && !(Number.isInteger(head.step) && head.step >= 0 && head.step <= MAX_STEP)) problems.push(`row "${id}": in_progress needs step 0 to ${MAX_STEP}`);
@@ -217,14 +239,19 @@ export function checkTrackerChange(baseRows, headRows, touchedIds) {
 }
 
 /** Skip-ahead: every build row with a lower rank must be merged (or later) or blocked. */
-export function checkSkipAhead(baseRows, id) {
+export function checkSkipAhead(baseRows, id, blockedIds = []) {
   const row = baseRows.find((r) => r.id === id);
   if (!row) return [`"${id}" is not in the tracker; new calculators come from the approved plan`];
   if (row.kind !== "build") return [`"${id}" is not a build row (status ${row.status}); it was proposed to be skipped`];
   return baseRows
-    .filter((r) => r.kind === "build" && r.rank < row.rank && !["merged", "live", "blocked"].includes(r.status))
+    .filter((r) => r.kind === "build" && r.rank < row.rank && !["merged", "live"].includes(r.status) && !blockedIds.includes(r.id))
     .map((r) => `cannot start "${id}" while "${r.id}" (rank ${r.rank}) is ${r.status}`);
 }
 
-export const GATE_FILES = [/^scripts\/loop-gate(-checks)?\.mjs$/, /^\.github\/workflows\//, /^docs\/roadmap\/SITE-CHECKLIST\.md$/];
+export const GATE_FILES = [
+  /^scripts\/(loop|rules)-[a-z.-]+\.mjs$/,
+  /^\.github\/workflows\//,
+  /^\.github\/pull_request_template\.md$/,
+  /^docs\/roadmap\/(SITE-CHECKLIST|LOOP|blocked)\.(md|json)$/,
+];
 export const guardViolations = (changedFiles) => changedFiles.filter((f) => GATE_FILES.some((re) => re.test(f)));

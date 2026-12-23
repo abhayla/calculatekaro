@@ -44,7 +44,11 @@ jobs:
           test -f dist/index.html || { echo "::error::dist/index.html missing"; exit 1; }
           test -f dist/sitemap.xml || { echo "::error::dist/sitemap.xml missing"; exit 1; }
           count=$(grep -o '<loc>' dist/sitemap.xml | wc -l)
-          live=$(curl -s --max-time 20 "$SITE_URL/sitemap.xml" | grep -o '<loc>' | wc -l || true)
+          if live_xml=$(curl -fsS --max-time 20 "$SITE_URL/sitemap.xml"); then
+            live=$(echo "$live_xml" | grep -o '<loc>' | wc -l)
+          else
+            echo "::warning::could not read the live sitemap; skipping the route-count comparison"; live=0
+          fi
           [ "$count" -ge 1 ] && [ "$count" -ge "$live" ] || { echo "::error::built sitemap lists $count routes but the live site has $live: a page would disappear"; exit 1; }
       - name: Loop gate on every merged calculator
         run: node scripts/loop-gate.mjs --all
@@ -95,7 +99,7 @@ jobs:
             want_h1=$(grep -o '<h1[^>]*>[^<]*' "$file" | head -1 | sed 's/<[^>]*>//')
             body=$(mktemp)
             code=$(curl -s -o "$body" -w '%{http_code}' --max-time 20 "$SITE_URL$r?deploy=$GITHUB_SHA")
-            if [ "$code" != "200" ] || ! grep -qF "$want" "$body" || ! grep -qF "$want_h1" "$body"; then
+            if [ -z "$want_h1" ] || [ "$code" != "200" ] || ! grep -qF "$want" "$body" || ! grep -qF "$want_h1" "$body"; then
               echo "FAIL $r (status $code, expected $want and heading $want_h1)"; fail=1
             else
               echo "ok   $r"

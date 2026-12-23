@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  checkCommitOrder, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
+  checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
   checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
   checkUsability, guardViolations, scenarioIds, sha256, testNames,
 } from "./loop-gate-checks.mjs";
@@ -46,12 +46,18 @@ describe("tests and red run", () => {
     expect(checkTestSource(src)).toEqual([]);
     expect(checkTestSource(src.replace("hand-derived", "site")).join()).toMatch(/hand-derived/);
     expect(checkTestSource('it("a", () => {})').join()).toMatch(/source:/);
+    expect(checkTestSource(src + "\nit.skip('z', () => {})").join()).toMatch(/skip, only/);
+  });
+  it("every spec scenario needs a test that names it", () => {
+    expect(checkScenarioTests(SPEC, ["S1 a", "S2 b", "S3 c", "S4 d", "S5 e"])).toEqual([]);
+    expect(checkScenarioTests(SPEC, ["S1 a", "S2 b"]).length).toBe(3);
   });
   it("red run must have failed and name only tests that still exist", () => {
-    expect(checkRedRun("RED-EXIT: 1\n- a\n- b\n", ["a", "b", "c"])).toEqual([]);
-    expect(checkRedRun("RED-EXIT: 0\n- a\n", ["a"]).join()).toMatch(/non-zero/);
-    expect(checkRedRun("RED-EXIT: 1\n- gone\n", ["a"]).join()).toMatch(/gone or renamed/);
-    expect(checkRedRun("RED-EXIT: 1\n", ["a"]).join()).toMatch(/no test names/);
+    expect(checkRedRun("RED-EXIT: 1\nTESTS: 2\n- a\n- b\n\n--- tail ---\n- Expected x\n", ["a", "b", "c"], 2)).toEqual([]);
+    expect(checkRedRun("RED-EXIT: 0\nTESTS: 1\n- a\n", ["a"], 1).join()).toMatch(/non-zero/);
+    expect(checkRedRun("RED-EXIT: 1\nTESTS: 1\n- gone\n", ["a"], 1).join()).toMatch(/gone or renamed/);
+    expect(checkRedRun("RED-EXIT: 1\nTESTS: 1\n- a\n", ["a"]).join()).toMatch(/need at least 5/);
+    expect(checkRedRun("RED-EXIT: 1\n", ["a"], 1).join()).toMatch(/lists 0/);
   });
 });
 
@@ -123,21 +129,29 @@ describe("tracker rules", () => {
     expect(checkTrackerChange(rows(), rows().slice(1), []).join()).toMatch(/deleted/);
     expect(checkTrackerChange(rows(), [...rows(), { id: "z" }], []).join()).toMatch(/is new/);
   });
-  it("allows marking another row blocked without building it", () => {
-    expect(checkTrackerChange(rows(), with_("c", { status: "blocked" }), ["b"])).toEqual([]);
+  it("a PR can never set or clear blocked (blocked.json is Abhay's)", () => {
+    expect(checkTrackerChange(rows(), with_("c", { status: "blocked" }), ["b"]).join()).toMatch(/blocked.json/);
+    expect(checkTrackerChange(with_("b", { status: "blocked" }), with_("b", { status: "in_progress", step: 1 }), ["b"]).join()).toMatch(/blocked.json/);
+  });
+  it("steps only go forward; live is a tracker-only change with a date", () => {
+    const base = with_("b", { status: "in_progress", step: 5 });
+    expect(checkTrackerChange(base, with_("b", { status: "in_progress", step: 3 }), ["b"]).join()).toMatch(/backwards/);
+    expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), [])).toEqual([]);
+    expect(checkTrackerChange(rows(), with_("a", { status: "live" }), []).join()).toMatch(/does not build it/);
+    expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), ["b"]).join()).toMatch(/does not build it/);
   });
   it("blocks skipping ahead and skipped ideas", () => {
     expect(checkSkipAhead(rows(), "b")).toEqual([]);
     expect(checkSkipAhead(rows(), "c").join()).toMatch(/while "b"/);
     expect(checkSkipAhead(rows(), "d").join()).toMatch(/not a build row/);
     expect(checkSkipAhead(rows(), "zzz").join()).toMatch(/not in the tracker/);
-    expect(checkSkipAhead(with_("b", { status: "blocked" }), "c")).toEqual([]);
+    expect(checkSkipAhead(rows(), "c", ["b"])).toEqual([]);
   });
 });
 
 describe("gate guard", () => {
   it("flags the gate script, workflows and the site checklist", () => {
-    expect(guardViolations(["src/x.ts", "scripts/loop-gate.mjs", ".github/workflows/deploy.yml", "docs/roadmap/SITE-CHECKLIST.md", "scripts/loop-gate-checks.mjs"]).length).toBe(4);
+    expect(guardViolations(["src/x.ts", "scripts/loop-gate.mjs", ".github/workflows/deploy.yml", "docs/roadmap/SITE-CHECKLIST.md", "scripts/loop-gate-checks.mjs", "scripts/loop-red-run.mjs", "docs/roadmap/blocked.json", "docs/roadmap/LOOP.md"]).length).toBe(7);
     expect(guardViolations(["docs/roadmap/tracker.json", "scripts/mobile-audit.mjs"])).toEqual([]);
   });
 });

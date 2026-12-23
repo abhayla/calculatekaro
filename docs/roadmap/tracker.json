@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Single source of truth for the calculator build loop (docs/roadmap/LOOP.md). status: not_started | in_progress | merged | live | blocked | skipped. In a PR, in_progress rows carry step = the last finished step (1-11); the PR that finishes a calculator sets status merged. live is written by the deploy workflow's follow-up, never by hand. Rows with kind skipped are the five ideas Abhay accepted as not getting their own page.",
+  "note": "Single source of truth for the calculator build loop (docs/roadmap/LOOP.md). status: not_started | in_progress | merged | live | skipped (blocked calculators are listed in docs/roadmap/blocked.json, which only Abhay changes). In a PR, in_progress rows carry step = the last finished step (1-11); the PR that finishes a calculator sets status merged. live is written by the deploy workflow's follow-up, never by hand. Rows with kind skipped are the five ideas Abhay accepted as not getting their own page.",
   "calculators": [
     { "id": "swp", "rank": 1, "wave": 1, "name": "SWP", "kind": "build", "status": "in_progress", "step": 0, "exception": "swp-built-before-loop" },
     { "id": "gratuity", "rank": 2, "wave": 1, "name": "Gratuity", "kind": "build", "status": "not_started", "requires": ["docs/roadmap/pilot-review.md", "docs/roadmap/pilot-phone-test.md"] },

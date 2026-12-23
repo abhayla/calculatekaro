@@ -9,9 +9,10 @@ import { existsSync, readFileSync } from "node:fs";
 import {
   CODE_FILES, CODE_STEP, EVIDENCE, MAX_STEP, TEST_STEP,
   checkCommitOrder, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch,
-  checkReview, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
-  checkTrackerChange, checkUsability, guardViolations, testNames,
+  checkReview, checkScenarioTests, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
+  checkTrackerChange, checkUsability, guardViolations, scenarioIds, testNames,
 } from "./loop-gate-checks.mjs";
+import { codeTreeHash } from "./loop-code-tree.mjs";
 
 /** Named, reviewed exceptions: id -> the one check that is skipped. SWP was built before the loop existed. */
 const EXCEPTIONS = { swp: "commit-order" };
@@ -60,31 +61,46 @@ function checkCalculator(id, step, { prBody, skipOrderCheck }) {
     if (step < CODE_STEP && present && !skipOrderCheck) problems.push(`[${id}] ${folder}/${f} exists but the tracker says only step ${step} is finished`);
   }
 
+  for (const f of CODE_FILES) {
+    const text = read(`${folder}/${f}`);
+    if (text !== null && text.trim().length < 20) problems.push(`[${id}] ${folder}/${f} is empty`);
+  }
   const research = read(ev("research.md"));
-  if (research) fail(checkResearch(research));
+  if (research !== null) fail(checkResearch(research));
   const spec = read(ev("spec.md"));
-  if (spec) fail(checkSpec(spec));
+  if (spec !== null) fail(checkSpec(spec));
   const specReview = read(ev("spec-review.md"));
-  if (specReview && spec !== null) fail(checkReview(specReview, { specText: spec, label: "spec-review.md" }));
+  if (specReview !== null) {
+    if (spec === null) problems.push(`[${id}] spec-review.md exists but spec.md is missing`);
+    else fail(checkReview(specReview, { specText: spec, label: "spec-review.md" }));
+  }
   const testSource = read(testFile);
-  if (testSource) {
+  if (testSource !== null) {
+    const names = testNames(testSource);
     fail(checkTestSource(testSource));
+    if (spec !== null) fail(checkScenarioTests(spec, names));
     const red = read(ev("red-run.txt"));
-    if (red) fail(checkRedRun(red, testNames(testSource)));
+    if (red !== null) fail(checkRedRun(red, names, Math.max(5, spec ? scenarioIds(spec).length : 5)));
   }
   const scenarios = read(ev("scenarios.json"));
-  if (scenarios && spec !== null) {
-    const codeTree = gitOrNull("rev-parse", `HEAD:${folder}`)?.trim() ?? "none";
-    fail(checkScenarios(scenarios, { specText: spec, codeTree }));
+  if (scenarios !== null && spec !== null) {
+    fail(checkScenarios(scenarios, { specText: spec, codeTree: codeTreeHash(id) }));
+    try {
+      for (const r of JSON.parse(scenarios).results ?? []) {
+        if (r.screenshot && !existsSync(r.screenshot)) problems.push(`[${id}] scenario ${r.id}: screenshot ${r.screenshot} does not exist`);
+      }
+    } catch {
+      /* invalid JSON is reported by checkScenarios */
+    }
   }
   const comparison = read(ev("comparison.md"));
-  if (comparison) fail(checkComparison(comparison));
+  if (comparison !== null) fail(checkComparison(comparison));
   const siteChecklist = read(ev("site-checklist.md"));
-  if (siteChecklist) fail(checkSiteChecklist(siteChecklist));
+  if (siteChecklist !== null) fail(checkSiteChecklist(siteChecklist));
   const usability = read(ev("usability.md"));
-  if (usability) fail(checkUsability(usability));
+  if (usability !== null) fail(checkUsability(usability));
   const review = read(ev("review.md"));
-  if (review) fail(checkFinalReview(review));
+  if (review !== null) fail(checkFinalReview(review));
 
   if (prBody !== undefined && step > 0) fail(checkPrBoxes(prBody, Math.min(step, MAX_STEP)));
 
@@ -101,6 +117,7 @@ function runPr() {
   const baseTracker = JSON.parse(git("show", `${BASE}:${TRACKER}`));
   const headTracker = readJson(TRACKER);
   const rows = baseTracker.calculators;
+  const blockedIds = JSON.parse(gitOrNull("show", `${BASE}:docs/roadmap/blocked.json`) ?? '{"blocked":[]}').blocked;
   const problems = [];
 
   const touched = new Set();
@@ -116,7 +133,7 @@ function runPr() {
   problems.push(...checkTrackerChange(rows, headTracker.calculators, touchedLoop));
 
   for (const id of touchedLoop) {
-    problems.push(...checkSkipAhead(rows, id).map((p) => `[${id}] ${p}`));
+    problems.push(...checkSkipAhead(rows, id, blockedIds).map((p) => `[${id}] ${p}`));
     const baseRow = rows.find((r) => r.id === id);
     for (const required of baseRow?.requires ?? []) {
       if (gitOrNull("cat-file", "-e", `${BASE}:${required}`) === null) problems.push(`[${id}] cannot start: ${required} is not on main yet`);
@@ -124,7 +141,9 @@ function runPr() {
     const headRow = headTracker.calculators.find((r) => r.id === id);
     if (!headRow) continue;
     const step = headRow.status === "merged" ? MAX_STEP : headRow.step ?? 0;
-    problems.push(...checkCalculator(id, step, { prBody: process.env.PR_BODY, skipOrderCheck: EXCEPTIONS[id] === "commit-order" }));
+    if (process.env.PR_DRAFT === "false" && headRow.status !== "merged") problems.push(`[${id}] this PR is ready for review but the tracker row is ${headRow.status}: only a finished calculator (merged) may leave draft`);
+    const maintenance = ["merged", "live"].includes(baseRow?.status);
+    problems.push(...checkCalculator(id, step, { prBody: maintenance ? undefined : process.env.PR_BODY, skipOrderCheck: maintenance || EXCEPTIONS[id] === "commit-order" }));
   }
   if (touchedLoop.length === 0) console.log("No loop calculator touched by this PR.");
   return problems;
@@ -136,6 +155,8 @@ function runAll() {
   for (const row of loopRows(tracker.calculators)) {
     if (["merged", "live"].includes(row.status)) {
       problems.push(...checkCalculator(row.id, MAX_STEP, { prBody: undefined, skipOrderCheck: true }));
+    } else if (existsSync(`src/calculators/${row.id}/index.ts`)) {
+      problems.push(`[${row.id}] code is on this branch but the tracker row is ${row.status}: a half-built calculator must not ship`);
     }
   }
   return problems;
