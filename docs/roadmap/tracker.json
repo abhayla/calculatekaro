@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "note": "Plan for the calculator build loop (docs/roadmap/LOOP.md). This file is the fixed plan (order, waves, requires, skipped ideas) and only Abhay changes it. Progress lives in one small file per calculator, docs/roadmap/progress/<id>.json = {status, step, liveOn}, so up to three calculator PRs never touch the same file. status: not_started (no file) | in_progress | merged | live. In a PR, in_progress carries step = last finished step (1-11); the PR that finishes a calculator sets merged; live is written by a tracker-only PR after deploy. Start rule: the pilot (swp) goes first and alone; after it is merged a calculator may start when at most two build rows with a lower rank are unfinished (so at most three run at once, in list order). Blocked calculators are in docs/roadmap/blocked.json (only Abhay edits).",
+  "note": "Plan for the calculator build loop (docs/roadmap/LOOP.md). This file is the fixed plan (order, waves, requires, skipped ideas) and only Abhay changes it. Progress lives in one small file per calculator, docs/roadmap/progress/<id>.json = {status, step, liveOn}, so up to three calculator PRs never touch the same file. status: not_started (no file) | in_progress | merged | live. In a PR, in_progress carries step = last finished step (1-11); the PR that finishes a calculator sets merged; live is written by a tracker-only PR after deploy. Start rule: the pilot (swp) goes first and alone; after it is merged a calculator may start when at most two build rows with a lower rank are unfinished (so at most three run at once, in list order). Blocked calculators are in docs/roadmap/blocked.json (only Abhay edits). Row field requiresBeforeLive: a file that must exist before that merged calculator is deployed (the deploy-time gate checks it); it never blocks building the next calculator. SWP: Abhay tries it on his phone before it goes live.",
   "calculators": [
     {
       "id": "swp",
@@ -8,7 +8,10 @@
       "wave": 1,
       "name": "SWP",
       "kind": "build",
-      "exception": "swp-built-before-loop"
+      "exception": "swp-built-before-loop",
+      "requiresBeforeLive": [
+        "docs/roadmap/pilot-phone-test.md"
+      ]
     },
     {
       "id": "gratuity",
@@ -17,8 +20,7 @@
       "name": "Gratuity",
       "kind": "build",
       "requires": [
-        "docs/roadmap/pilot-review.md",
-        "docs/roadmap/pilot-phone-test.md"
+        "docs/roadmap/pilot-review.md"
       ]
     },
     {
