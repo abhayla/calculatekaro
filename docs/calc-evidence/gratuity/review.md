@@ -1,43 +1,40 @@
 # Independent review: Gratuity
 Step 11. A different fresh reviewer, who has not seen the author's reasoning.
 reviewer: fresh
-open-findings: 1
-result: FAIL
-verdict: FAIL
-
-One Medium finding (F1) is open. Everything else is Low. The maths, tests and shared-code check are clean.
+open-findings: 0
+result: PASS
+verdict: PASS
 
 ## Side by side
-**Honest limit:** I did NOT open the competitor sites myself. The "Their output" column is the author's own live runs of 2026-12-23 as recorded in research.md. I could not confirm those runs. "Our output" is what this calculator computes for the same inputs (run through `gratuity.compute` with a throwaway script outside the repo, default Workspace). Business Today is the only site that accepts decimal years and the "not covered" switch, so C2, D and E are Business Today only.
+The reviewer did NOT run the competitor sites itself (no live browser access to them in this session). The "Their output" column is the author's live results recorded in research.md (typed into the live pages on 2026-12-23: Groww, Kotak Neo, Business Today). The "Our output" column was re-derived by hand by this reviewer and compared with the code and the passing tests (54 tests in src/calculators/gratuity pass). Honest limit: the site columns are the author's claim, not independently reproduced.
 | Site | Inputs | Their output | Our output |
 |---|---|---|---|
-| https://groww.in/calculators/gratuity-calculator | A: ₹60,000, 20 years | ₹6,92,308 | ₹6,92,307.69, headline ₹6,92,308 (match) |
-| https://groww.in/calculators/gratuity-calculator | B: ₹1,00,000, 10 years | ₹5,76,923 | ₹5,76,923.08, headline ₹5,76,923 (match) |
-| https://www.kotakneo.com/calculator/gratuity-calculator/ | A: ₹60,000, 20 years | ₹6,92,308 | ₹6,92,308 (match) |
-| https://www.kotakneo.com/calculator/gratuity-calculator/ | B: ₹1,00,000, 10 years | ₹5,76,923 | ₹5,76,923 (match) |
-| https://www.kotakneo.com/calculator/gratuity-calculator/ | F: ₹1,00,000, 4 years | field turns red, still prints ₹2,30,769 | ₹0 and "No gratuity if you leave now: you have 4 years of service and need 5 years." (deliberate difference, ours is the legal outcome) |
-| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | A: ₹60,000, 20 years | ₹6,92,308 | ₹6,92,308 (match) |
-| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | C1: ₹1,00,000, 7.5 years | ₹4,03,846 | ₹4,03,846.15, 7 years counted (match) |
-| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | C2: ₹1,00,000, 7.6 years | ₹4,61,538 | ₹4,61,538.46, 8 years counted (match) |
-| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | D: ₹70,000, 8 years, not covered / covered | ₹2,80,000 / ₹3,23,077 | ₹2,80,000 / ₹3,23,076.92 (match) |
-| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | E: ₹3,00,000, 40 years | formula ₹69,23,077, payable ₹20,00,000 | ₹20,00,000 with cap warning; formula ₹69,23,076.92 sits in the data but is not shown on the page (see F1) |
+| https://groww.in/calculators/gratuity-calculator | A: ₹60,000, 20 years, covered | ₹6,92,308 | ₹6,92,307.69 (60,000 × 15/26 × 20), shown ₹6,92,308 |
+| https://www.kotakneo.com/calculator/gratuity-calculator/ | B: ₹1,00,000, 10 years, covered | ₹5,76,923 | ₹5,76,923.08 |
+| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | C2: ₹1,00,000, 7 years 7 months, covered | ₹4,61,538 | 91 months, 91 mod 12 = 7 > 6, counts 8 years: ₹4,61,538.46 |
+| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | D: ₹70,000, 8 years, not covered | ₹2,80,000 | 70,000 × 15/30 × 8 = ₹2,80,000 |
+| https://www.businesstoday.in/tools-and-calculators/gratuity-calculator | E: ₹3,00,000, 40 years, covered | formula ₹69,23,077, payable ₹20,00,000 | formula ₹69,23,076.92, capped ₹20,00,000, warning shown (screens/S8-page.png) |
 
 ## Checked again
-- Maths re-derived by hand, then compared with the engine (all agree to the paisa): 60,000 x 15/26 x 10 = 3,46,153.85; 60,000 x 15/26 x 20 = 6,92,307.69; 7y6m on 1,00,000 counts 7 years = 4,03,846.15; 7y7m counts 8 = 4,61,538.46 (7.6 years gives 91 months); not covered 70,000 x 15/30 x 8 = 2,80,000; 3,00,000 x 15/26 x 40 = 69,23,076.92 capped to 20,00,000; 50% rule: basic 60,000 with gross 2,00,000 gives wages 1,00,000 and 5,76,923.08 at 10 years; gross 1,00,000 gives 60,000 (basic is larger); fixed-term 1 year on 1,00,000 = 57,692.31, 11 months not eligible; 10% raise 60,000 x 1.1^5 x 15/26 x 10 = 5,57,484.23; not covered tax (S47) received 5,00,000, exempt 3,00,000, tax 60,000 at 30%; E > H tax (S50) 1,73,076.92 on the exit line. Edge: 6.5 years counts 6, a blank basic pay gives a field error and no number.
-- Tests (53, all pass): the numeric assertions are substantive, use hand-derived oracles with a tolerance and bounds on the default path (S1 asserts 100,000 to 5,000,000 as well as the exact value). See F4 for one weak habit.
-- Shared code: `git diff origin/claude/project-thread-6sq5m3 --stat -- src/calculators/core src/lib src/components` prints nothing. The calculator folder imports only core, lib and components.
-- Rules vs sources in research.md: 15/26, divisor 30, "part thereof in excess of six months", 20 lakh, 1-year fixed-term, 50% wage rule, 21 Nov 2025 date all agree with what research.md quotes from the Labour ministry FAQ (Q3, Q4, Q8, Q12), Income-tax Act 2025 section 19 and the Taxmann summary. I did not re-fetch those pages. The 20 lakh figure's number rests on a secondary source (taxguru, as research.md admits). The assumptions the spec lists (5-year minimum for uncovered employers, last basic instead of 10-month average, exemption on basic + DA) are disclosed in spec.md.
-- Simplicity: no duplicate fields, 4 visible and 3 advanced fields, plain help text, numbers as typed. The headline is the only place the answer appears.
-- Mobile 390px (S1, S8, S10, S23 page screens and S1 compare): no sideways page scroll, form and table readable. The second table column is cut off inside its scroll wrapper, which is the allowed pattern. Same shared layout as SWP.
-- Site checklist 13 rows, usability U1 to U9: re-read against the screens and code, no disagreement except F1.
+Site checklist (13 rows), user-friendly items U1 to U9, five scenarios from scenarios.json re-run by the reviewer.
+
+- Maths re-derived by hand against the spec and the code (rules.ts, index.ts): default ₹3,46,153.85 (60,000 × 15/26 × 10); 7y6m counts 7 (₹4,03,846.15) and 7y7m counts 8 (₹4,61,538.46); not covered divisor 30 and completed years only (S6 ₹2,80,000, S7 95 months gives 7 years ₹2,45,000); cap ₹20 lakh binds only above ₹20,00,000.005 and a not-eligible person gets no cap warning (S52 logic in capBinds/gratuityAt); 50% rule max(basic, 0.5 × gross) (S15 gives ₹1,00,000, S16 and S44 give ₹60,000); fixed-term 12 months (S12 ₹57,692.31); raise S18 (60,000 × 1.1^5 = 96,630.60, gratuity ₹5,57,484.23); combination S40 ₹1,81,500; tax S31 (received ₹5,76,923.08, exempt on basic ₹3,46,153.85, taxable ₹2,30,769.23, tax ₹69,230.77 at 30%), S47 tax ₹60,000. All agree with code and with the spec.
+- Scenarios spot-checked in the built screens: S1 (default), S8 (cap), S10 (not eligible, headline and tiles), S23 (leave after horizon), S1-compare (beside an FD): headline, tiles, warning and the "n/a" XIRR are as specified; no NaN; the Gratuity n/a cell is not highlighted.
+- Previous finding verified fixed: the page now shows the breakdown as tiles (pay counted as wages, service when you leave, years counted, formula amount before the cap when it binds, tax on this gratuity) with the tax note under them (view.tsx and screens S1, S8, S10, S23). Warnings appear once each, from the shared layout, cap first then horizon (S8 shows both once; S23 shows the horizon one once); view.tsx renders none of its own.
+- Shared code: `git diff origin/claude/project-thread-6sq5m3 --stat -- src/calculators/core src/lib src/components` is empty; the working tree is clean. The gratuity folder imports only core/, lib/ and components/.
+- Tests are substantive: hand-derived values at tolerance, boundary pairs (59/60 and 11/12 months, exactly 6 vs 7 months, cap equal vs one rupee over), E > H and E = H + 1, min and max inputs, Compare and share link tests. They are not only "matches current computation".
+- Rules text against research.md: 5 years permanent, 1 year fixed-term, 15 ÷ 26 or ÷ 30, part year above 6 months (covered only), ₹20 lakh, wages with the 50% rule, in force 21 Nov 2025, Income-tax Act 2025 section 19: the page, seo.json FAQ and README match what research.md cites. The ₹20 lakh tax limit number rests on a secondary source (taxguru) which research.md says openly.
+- 390px: the page has no sideways scroll in the screens; inputs and chips are at the shared sizes. The year table's second column ("Gratuity if you leave then") is cut at the edge inside the table's own scroll wrapper, which is the shared component's normal behaviour. The reviewer did not re-run `npm run test:mobile`.
 
 ## Findings
-- **F1 (Medium, open): the tax line, wages used, years counted and the formula figure never reach the screen.** The spec says the breakdown line "Tax on this gratuity" is "always shown whether or not Show tax impact is on", and S8 says the formula figure before the cap appears "in the breakdown". `WorkspaceView` renders the breakdown only when the calculator has no custom view (`!getCalculatorView(...)`, WorkspaceView.tsx line 209), and `view.tsx` renders none of it (SWP's view reads its own `tax` line, Gratuity's does not). Result: a user who types total pay sees a different gratuity but never the wages used; a user above the cap never sees the formula amount; tax is visible only as an after-tax row after turning on "Show tax impact" in Compare. The tests and the evidence check the data, not the page (a shape-versus-substance miss). Fix, in `view.tsx` only: show at least the "Tax on this gratuity" line (with its note) and the wages line, or amend the spec to say they are data only and drop the "always shown" wording.
-- **F2 (Low): raise lands on the exit day.** The raise step at month 12k applies from that month, so leaving after exactly 5 years includes a fifth raise on the day you leave (60,000 at 10% gives 96,630.60). Intended per spec and optional (blank by default), but it overstates by one raise when leaving on an anniversary. Say so in the raise help or step at month 12k only for months after the first.
-- **F3 (Low): labels drifted from the spec.** Code says "Your employer" and "Pay counted as wages when you leave"; the spec table says "Employer size" and "Pay counted as wages at exit". The README calls the spec the source of truth. Align one to the other (the code wording is the plainer one, so update the spec).
-- **F4 (Low): vacuous assertions.** Several tests do `const ref = { source: "..." }; expect(ref.source).toBeTruthy();`. It records the source but proves nothing. The real numeric assertions next to it are sound; no action needed beyond not counting these as evidence.
-- **F5 (Low): seo.json overclaims.** The highlight "Shows the ₹20 lakh legal maximum and the tax on any excess" is not what happens: the excess over 20 lakh is not modelled, and the tax shown is on the part above the basic + DA exemption. Reword (for example "and the tax on the part above the exemption").
-- **F6 (Low): tax estimate for gross-only users.** With basic + DA low and total pay typed, the whole uplift from the 50% rule is taxed at the Workspace slab (30% default) because the exemption is worked on basic. Disclosed as an assumption and an estimate, but it can read as a large tax on a headline feature. Acceptable once F1 makes the tax line visible with its note.
-- **F7 (Low): "Years counted" can read 5 while the headline says no gratuity** (for example 4 years 7 months). Accepted in the spec; becomes visible only if F1 shows that line.
-- **F8 (Low, shared, not this PR): warnings appear twice** on the page (the Workspace above the result and the view below), as on SWP. Caught on S8. Not new; leave to a shared fix.
-- Not an issue: the sticky headline bar covering the "Years you will still work here" label in the full-page screenshots is the shared layout's sticky bar in a stitched capture.
+Open High: none. Open Medium: none.
+
+Low (not blocking, no action required for PASS):
+- L1. "Rates as of 23 Dec 2026" appears twice on the result (the tax note and the rules note), and "Income-tax Act 2025 section 19" twice. The tax note is the per-line source; the second is the page-level note. Could drop it from one.
+- L2. When not eligible (S10) "Service when you leave" and "Years counted" show the same number, and "Tax on this gratuity ₹0" is shown although there is no gratuity. Accepted in the spec; slightly noisy.
+- L3. The answer figure appears in the headline, in the shared phone bottom bar and in the Compare table (money received, value at horizon, net gain). The Compare repeats come from the shared layout and the spec accepts them; site-checklist row 10 says "the answer appears once (headline)", which is not literally true. Wording only.
+- L4. Spec and README drift: the spec names the employer field "Employer size" and the wages tile "Pay counted as wages at exit"; the code says "Your employer" and "Pay counted as wages when you leave". The code wording is better for users; update the spec.
+- L5. Already accepted by the owner and not re-raised: raise steps on the exit day (month 12k); duplicate "ref.source toBeTruthy" test style (9 occurrences); tax on the 50%-rule uplift is a disclosed assumption (exemption worked on basic + DA).
+- L6. The not-covered employer gets the 5-year minimum as an assumption (the Income-tax Act serial 6 has none); disclosed in the spec only, not on the page. Low because such an employer has no duty to pay anyway.
+
+Anything confusing to a user: the headline reads clearly in all four screens (eligible, cap, not eligible with what is missing, after horizon). Nothing misleading found.
