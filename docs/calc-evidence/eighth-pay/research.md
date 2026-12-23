@@ -11,7 +11,7 @@ Step 1 of docs/roadmap/LOOP.md. Rank 4, wave 2. Everything below was read on 202
 | fitment estimates | https://8thpc.in/8th-pay-commission-fitment-factor-estimates-explained/ | 2026-12-23 (page dated 2026-12-16) |
 | DA rate | https://www.gconnect.in/top-stories/da-increased-to-63-percent-july-2026.html | 2026-12-23 (page opened) |
 
-Limit, stated plainly: this cloud session has no live browser on the competitor sites. The three calculators are JavaScript, so they were read as page text (a fetch tool) and were NOT run on new inputs. "Their output" below is each page's printed worked example, never a live run. The step 11 reviewer must repeat the three sample inputs on the live sites from a normal browser.
+Limit, stated plainly: this cloud session has no browser on the competitor sites; the page text was read with a fetch tool. The live runs below (marked LIVE) were done on 2026-12-23 by the "Set up quality checks for new calculators" thread, which has a real browser, and reported back to this thread; Testbook is an article with printed examples, not a live calculator. I did not see those runs myself, so the step 11 reviewer should repeat one of them.
 
 ## Fields
 | Field | Testbook | Ganak | Desi Salary | We | Why |
@@ -34,8 +34,8 @@ Printed worked examples. Our result is basic + DA only (HRA and allowances are l
 | # | Site | Inputs | Their output | Ours |
 |---|---|---|---|---|
 | A | Testbook | Level 6 basic ₹35,400, fitment 1.83 | new basic ₹64,782 | new basic ₹64,782 (35,400 × 1.83), identical |
-| B | Ganak | basic ₹35,400, DA 60%, fitment 1.92 | new basic ₹67,968, DA ₹0; gross incl. HRA/TA ₹91,958 against ₹69,798 now (+32%) | new basic ₹67,968; pay now (basic+DA) ₹56,640; extra ₹11,328 a month (+20%). Their +32% includes an HRA jump (27% of old basic to 30% of new basic) that we do not assume |
-| C | Desi Salary | basic ₹30,000 and Level 10 basic ₹56,100, fitment 2.28 | new basic ₹68,400 and ₹1,27,908 | ₹68,400 and ₹1,27,908, identical |
+| B | Ganak (LIVE 2026-12-23: DA 60%, city X, TA 3,600) | basic ₹35,400, fitment 1.92 / 2.57 / 2.86 / 3.833 | new basic ₹67,968 / ₹90,978 / ₹1,01,244 / ₹1,35,688; gross ₹91,958 (+31.7%) / ₹1,21,871 (+74.6%) / ₹1,35,217 (+93.7%) / ₹1,79,994 (+157.9%); DA reset to 0; no arrears. Its "current gross" ₹69,798 is not a simple sum and is not explained, so it is not copied | new basic ₹67,968; pay now (basic+DA) ₹56,640; extra ₹11,328 a month (+20%). Their +32% includes an HRA jump (27% of old basic to 30% of new basic) that we do not assume |
+| C | Desi Salary (LIVE 2026-12-23, DA 63%, city X) | basic ₹30,000 and ₹56,100, fitment 2.28 | new basic ₹68,400 and ₹1,27,908; DA ₹43,092 and ₹80,582 (63% of the NEW basic, not reset); HRA ₹20,520; its headline shows Rs 0 (a display fault on their side); no arrears | new basic ₹68,400 and ₹1,27,908, identical; we reset DA to 0 |
 | D | Testbook | Level 1 basic ₹18,000, fitment 1.83 | new basic ₹32,940 | ₹32,940, identical |
 
 ## Rules and rates
@@ -52,5 +52,5 @@ Pages that rank (web search 2026-12-23): "8th Pay Commission Salary Calculator 2
 ## Differences
 - HRA and allowances: Testbook and Ganak add HRA (30%) and TA; we do not. HRA slabs after the revision are undecided (7th CPC started at 24/16/8 and rose to 27/18/9 and 30/20/10 as DA crossed 25% and 50%), so any HRA figure would be a guess stacked on a guess. Our "extra pay" is therefore basic + DA only and understates the gross rise slightly for employees who get HRA; the page says so.
 - Arrears: no competitor computes it; ours is new, built from the effective and payment dates the visitor sets.
-- DA after the revision: held at 0% (as Ganak does, "DA reset"); we do not forecast later DA instalments, and we hold today's DA constant for the pay-without-revision comparison. Both are said on the page.
+- DA after the revision: the sites disagree (Ganak and Testbook reset DA to 0; Desi Salary charges 63% DA on the new basic). We reset DA to 0, because a factor near 1.83 only makes sense that way (see Rules and rates), and say so on the page. We hold; we do not forecast later DA instalments, and we hold today's DA constant for the pay-without-revision comparison. Both are said on the page.
 - Defaults: Testbook 1.83, Ganak four scenarios, Desi Salary 2.28. We default to 1.83, the most cited institutional figure, and print "estimate" beside it.
