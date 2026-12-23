@@ -9,15 +9,19 @@ import {
   createOwnPageWorkspace,
   createWorkspace,
   effectiveGlobals,
+  fundingSourceFor,
+  linkInput,
+  unlinkInput,
   parseWorkspace,
   removeInstance,
   runWorkspace,
   serializeWorkspace,
   updateInstance,
   type InstanceRun,
+  type WorkspaceInstance,
   type WorkspaceState,
 } from "../../calculators/core/workspace";
-import type { BreakdownItem, InputValue } from "../../calculators/core/types";
+import type { BreakdownItem, InputValue, SeriesField } from "../../calculators/core/types";
 import { defaultsFor } from "../../calculators/core/schema-validation";
 import { getCalculator } from "../../calculators/core/registry";
 import { inr } from "../../lib/format";
@@ -97,6 +101,31 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
   );
 }
 
+/** One line on a card that can be funded from another card: says whose cashflow it uses and lets the user switch to its own inputs (or back). */
+function FundingControl({ instance, state, onChange }: { instance: WorkspaceInstance; state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+  const field = (getCalculator(instance.calculatorId)?.schema ?? []).find((f): f is SeriesField => f.type === "series");
+  const linked = field !== undefined && instance.links?.[field.key] !== undefined;
+  const source = useMemo(() => (field && !linked ? fundingSourceFor(state, instance) : undefined), [state, instance, field, linked]);
+  if (!field) return null;
+  const link = instance.links?.[field.key];
+  const linkedName = link ? state.instances.find((i) => i.instanceId === link.fromInstanceId)?.name : undefined;
+  if (link && linkedName) {
+    return (
+      <p className="ws-fund" aria-live="polite" data-testid="funding-linked">
+        <span>Funded from <strong>{linkedName}</strong>. The inputs below are not used.</span>
+        <button type="button" aria-label={`Use its own inputs for ${instance.name}`} onClick={() => onChange(unlinkInput(state, instance.instanceId, field.key))}>Use its own inputs</button>
+      </p>
+    );
+  }
+  if (!source) return null;
+  return (
+    <p className="ws-fund" aria-live="polite" data-testid="funding-unlinked">
+      <span>Using its own inputs.</span>
+      <button type="button" aria-label={`Fund ${instance.name} from ${source.name}`} onClick={() => onChange(linkInput(state, instance.instanceId, field.key, source.instanceId))}>Fund from {source.name}</button>
+    </p>
+  );
+}
+
 function InstanceCard({ run, index, state, onChange, removable }: { run: InstanceRun; index: number; state: WorkspaceState; onChange: (s: WorkspaceState) => void; removable: boolean }) {
   const { instance } = run;
   const calc = getCalculator(instance.calculatorId);
@@ -118,6 +147,7 @@ function InstanceCard({ run, index, state, onChange, removable }: { run: Instanc
           </button>
         ) : null}
       </header>
+      <FundingControl instance={instance} state={state} onChange={onChange} />
       <SchemaForm
         schema={calc.schema}
         values={{ ...defaultsFor(calc.schema), ...instance.inputs }}
@@ -223,30 +253,8 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
     </div>
   );
 
-  return (
-    <main className="ws">
-      {own ? (
-        <>
-          <p className="ws-crumb">
-            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {own.manifest.name}
-          </p>
-          <h1 className="home-head">{own.manifest.name} Calculator</h1>
-          <p className="home-sub">{own.manifest.blurb}</p>
-        </>
-      ) : (
-        <>
-          <h1 className="home-head">Compare side by side</h1>
-          <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
-        </>
-      )}
-      <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
-
-      {/* A calculator's own page leads with its form; the Workspace leads with the shared assumptions. */}
-      {own ? instances : null}
-      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} />}
-      {ownStandalone ? null : picker}
-      {own ? null : instances}
-
+  const results = (
+    <>
       {valid.map((run) => {
         const View = getCalculatorView(run.instance.calculatorId);
         if (!View) return null;
@@ -274,6 +282,42 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           </section>
         );
       })}
+    </>
+  );
+
+  return (
+    <main className="ws">
+      {own ? (
+        <>
+          <p className="ws-crumb">
+            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {own.manifest.name}
+          </p>
+          <h1 className="home-head">{own.manifest.name} Calculator</h1>
+          <p className="home-sub">{own.manifest.blurb}</p>
+        </>
+      ) : (
+        <>
+          <h1 className="home-head">Compare side by side</h1>
+          <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
+        </>
+      )}
+      <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
+
+      {/* A calculator's own page is form, then answer, then the optional shared assumptions and picker; the Workspace leads with the shared assumptions. */}
+      {own ? (
+        <>
+          {instances}
+          {results}
+        </>
+      ) : null}
+      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} />}
+      {ownStandalone ? null : picker}
+      {own ? null : (
+        <>
+          {instances}
+          {results}
+        </>
+      )}
 
       {ownStandalone ? null : comparison ? (
         <section className="ws-card" aria-label="Comparison">

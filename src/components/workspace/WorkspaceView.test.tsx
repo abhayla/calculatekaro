@@ -184,4 +184,34 @@ describe("WorkspaceView", () => {
     expect(growth.value).toBe("");
     expect(xirr()).toBe("n/a");
   });
+
+  it("shows whose cashflow an FD is funded from and lets the user switch to its own inputs and back", async () => {
+    const user = userEvent.setup();
+    const state = addInstance(addInstance(createWorkspace(), "home-loan"), "fd");
+    window.history.replaceState(null, "", `/compare-investments/#w=${serializeWorkspace(state)}`);
+    render(<WorkspaceView />);
+    const fd = screen.getByRole("article", { name: "Fixed Deposit" });
+    expect(within(fd).getByTestId("funding-linked")).toHaveTextContent("Funded from Home Loan");
+    await user.click(within(fd).getByRole("button", { name: "Use its own inputs for Fixed Deposit" }));
+    expect(within(fd).queryByTestId("funding-linked")).toBeNull();
+    expect(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" })).toBeInTheDocument();
+    await user.click(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" }));
+    expect(within(fd).getByTestId("funding-linked")).toBeInTheDocument();
+  });
+
+  it("offers no funding control when no card pays out every month (FD next to SIP)", () => {
+    render(<WorkspaceView />);
+    expect(screen.queryByTestId("funding-linked")).toBeNull();
+    expect(screen.queryByTestId("funding-unlinked")).toBeNull();
+  });
+
+  it("on a calculator's own page the answer comes right after the form, before shared assumptions and the picker", () => {
+    window.history.replaceState(null, "", "/home-loan-emi-calculator/");
+    render(<WorkspaceView calculatorId="home-loan" />);
+    const results = screen.getByRole("region", { name: /results/ });
+    const assumptions = screen.getByRole("region", { name: "Shared assumptions" });
+    const picker = screen.getByRole("region", { name: "Add calculator" });
+    expect(results.compareDocumentPosition(assumptions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(results.compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
 });
