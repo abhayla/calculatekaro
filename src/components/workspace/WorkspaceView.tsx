@@ -21,6 +21,8 @@ import type { BreakdownItem, InputValue } from "../../calculators/core/types";
 import { defaultsFor } from "../../calculators/core/schema-validation";
 import { getCalculator } from "../../calculators/core/registry";
 import { inr } from "../../lib/format";
+import { monthRowFromIso } from "../../lib/year-month-table";
+import { YearMonthTable } from "../YearMonthTable";
 import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
 import { ComparisonTable } from "./ComparisonTable";
 import { SchemaForm } from "./SchemaForm";
@@ -179,6 +181,8 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         : null,
     [runs, state.assumptions.taxImpact],
   );
+  const cashflowColumns = useMemo(() => (comparison?.timelines ?? []).map((t) => ({ key: t.instanceId, label: t.name, kind: "flow" as const })), [comparison]);
+  const cashflowMonths = useMemo(() => (comparison?.cashflowRows ?? []).map((row) => monthRowFromIso(row.month, row.date, row.amounts)), [comparison]);
   const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
   const full = state.instances.length >= MAX_INSTANCES;
   const chartInResults = valid.some((r) => getCalculator(r.instance.calculatorId)?.manifest.chartInResults);
@@ -284,28 +288,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           {chartInResults ? null : <ComparisonChart timelines={comparison.timelines} />}
           <details className="ws-cf">
             <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
-            <div className="ws-scroll ws-cf-scroll">
-              <table className="ws-table" aria-label="Cashflow table">
-                <thead>
-                  <tr>
-                    <th scope="col">Date</th>
-                    {comparison.timelines.map((t) => (
-                      <th scope="col" key={t.instanceId}>{t.name}</th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {comparison.cashflowRows.map((row) => (
-                    <tr key={row.month}>
-                      <th scope="row">{row.date}</th>
-                      {comparison.timelines.map((t) => (
-                        <td key={t.instanceId}>{row.amounts[t.instanceId] === undefined ? "—" : inr(row.amounts[t.instanceId])}</td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+            <YearMonthTable ariaLabel="Cashflow table" columns={cashflowColumns} months={cashflowMonths} />
           </details>
           <p className="ws-disclaimer">Planning-grade estimates, not tax advice. Returns are assumptions, not guarantees.</p>
           {hasSecuritiesExposure ? <ZerodhaReferralButton /> : null}
