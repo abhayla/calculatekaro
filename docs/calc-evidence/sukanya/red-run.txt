@@ -1,0 +1,68 @@
+RED-EXIT: 1
+TESTS: 39
+- S1 defaults with an April start: payout ₹71,82,119 on 1 April 2047 after 15 deposits, headline, lines, tiles and no warning
+- S2 reference A: ₹10,000, ₹50,000, ₹1,50,000 and ₹250 a year match Kotak Neo's printed maturity values
+- S3 reference B: ₹6,000 a year at 7.6% is ₹2,63,723 (BankBazaar's default page)
+- S4 hand-derived closed form: 150000 times the sum of 1.082^(21 - k) for k = 0 to 14, and no deposits in the last 6 years so month 180 grows by 1.082^6
+- S5 monthly mode: ₹12,500 a month for 180 months pays ₹69,32,648, ₹2,49,471 less than once a year; closed-form month-12 check
+- S35 the XIRR of the default result is about 8.19% (flows dated on the 1st of each month, actual days over 365)
+- S6 a start on 15 December 2026 (yearly): payout ₹71,92,038 on 15 December 2047, December interest on the lowest balance
+- S7 a start on 15 December 2026 (monthly): ₹69,37,388 after 180 deposits; ₹1,00,000 a year monthly pays ₹46,24,925
+- S8 January, February and March openings pay as the hand model says, and the day of the start date changes nothing
+- S9 rate 0: the payout equals the deposits in both modes, interest 0, XIRR 0, no NaN
+- S13 deposits stop after 15 years: 15 yearly rows at months 0 to 168, 180 monthly rows at months 0 to 179, and the balance keeps growing to month 252
+- S28 a leap-day start on 29 February 2028 pays like a February start with the payout date 28 February 2049
+- S29 a start on 30 April 2026 gives the same figures as 1 April 2026 and every date is valid
+- S10 rate boundaries: 0 and 15 accepted; −0.01, 15.01 and blank rejected; 8.5 pays ₹74,96,270 and 15 pays ₹1,89,84,726
+- S11 deposit boundaries: 250 and 1,50,000 accepted; 249.99, 1,50,000.01, 0, blank and negative rejected; ₹500 pays ₹23,940
+- S12 all ten ages: headline ages 21 to 30, the age-18 value is read at month (18 - age) x 12, and the age changes no rupee figure of the payout
+- S30 select values outside the list are rejected: age 10, age -1, the number 5, pay mode weekly
+- S34 minimum deposit in monthly mode is ₹250 ÷ 12 a month, not rounded: ₹11,554 and ₹3,750 deposited; yearly ₹250 pays ₹11,970
+- S38 the help names the limits from the schema, the rate help carries no number, and the default rate is the rates file's
+- S14 horizon 10 years: the exit is at month 120 and equals the timeline (₹23,73,618), 10 deposits, the closing warning; the headline stays on the payout date
+- S15 horizon 21 years gives no warning; horizon 22 years holds the money as cash and warns
+- S31 horizon of 1 year: one deposit, the exit at month 12 equals the timeline (₹1,62,300), the closing warning shows
+- S32 a December start with a 10-year horizon: 10 deposits, the exit at month 120 equals the timeline (₹23,76,895 with uncredited interest), the warning names 15 December 2047
+- S33 monthly mode with a 10-year horizon: the exit at month 120 equals the timeline (₹22,91,170) after 120 deposits of ₹12,500
+- S20 the contract: H + 1 timeline points, sorted cashflows, negative deposits, one exit, risk low, liquidity 7,670 days, non-empty breakdown
+- S21 extreme input: ₹1,50,000 a year at 15% in monthly mode is ₹1,78,49,769, all numbers finite
+- S18 tax: the after-tax figures equal the pre-tax ones and the tax row says tax-free and mentions the new regime
+- S19 with 6% inflation the real value of the payout is below the payout
+- S26 the rates file holds a flat ssy entry with source, quote and check date; PPF's entry is unchanged
+- S39 independence: the SSY folder imports nothing from the PPF module, and the PPF rate and figures are untouched
+- S36 the default path as a visitor meets it (start 23 December 2026): headline ₹71,92,038 on 23 December 2047, 15 deposits, tiles, no warning, liquidity 7,670 days
+- S37 each displayed figure is rounded from its own unrounded value: ₹71,82,119, ₹22,50,000, ₹49,32,119 and ₹35,34,634
+- S17 the Rates as of line gives the date, the quarter and the notice; a changed rate also names the government rate
+- S16 year-by-month table: a December 2026 start has 22 year rows, a 1-month first year and an 11-month last year, each opens into at most 12 months
+- S27 mobile: the headline sits above the table (the phone audit and the scenario runner check 360px and 390px)
+- S22 two SSY cards (yearly and monthly) keep their own inputs: ₹71,82,119 and ₹69,32,648
+- S23 SSY next to an FD: the table fills with no n/a, both are low risk, and adding the FD leaves its typed amount and SSY's inputs alone
+- S24 five cards: the table fills with no n/a for SSY, SSY is low risk with 7,670 days of liquidity
+- S25 a shared link with an SSY card restores its inputs, including the selects and a changed rate
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/sukanya/sukanya.test.ts [ src/calculators/sukanya/sukanya.test.ts ]
+Error: Failed to resolve import "./index.ts?raw" from "src/calculators/sukanya/sukanya.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/sukanya/sukanya.test.ts:14:22
+  12 |  import { SMALL_SAVINGS_RATES, smallSavingsRate } from "../core/small-savings-constants";
+  13 |  import constantsText from "../core/small-savings-constants.ts?raw";
+  14 |  import indexText from "./index.ts?raw";
+     |                         ^
+  15 |  import viewText from "./view.tsx?raw";
+  16 |  import ssy, { headlineFor, ssyRun } from "./index";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
