@@ -1,0 +1,41 @@
+{
+  "slug": "nps-calculator",
+  "name": "NPS Calculator India",
+  "title": "NPS Calculator India — Corpus, Lump Sum and Monthly Pension at Exit",
+  "description": "Free NPS calculator for India: enter your monthly contribution, expected return and ages to see your corpus at exit, the lump sum, the monthly pension and the tax, under the December 2025 PFRDA exit rules.",
+  "h1": "NPS Calculator",
+  "intro": "Put in what you invest each month, the return you expect and the age you exit. The answer is your corpus, how much you can take as a lump sum and the monthly pension from the annuity. Returns and annuity rates are assumptions, not guarantees.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Corpus at exit from a monthly contribution, with an optional yearly increase",
+    "Lump sum and monthly pension under the December 2025 PFRDA rules",
+    "Tax on the lump sum as we read the Income-tax Act 2025",
+    "Compare NPS with SIP and FD on the same page"
+  ],
+  "faq": [
+    {
+      "q": "How is the NPS corpus calculated?",
+      "a": "Each monthly contribution is paid at the start of the month and grows at the yearly return you type, the same every year, until your exit age. Some other NPS calculators divide the typed rate by 12 for each month, which shows a higher corpus when the return is above 0; here a typed 10 means 10% a year. Returns are assumptions, not guarantees. Rules as of 23 Dec 2026."
+    },
+    {
+      "q": "How much can I withdraw at 60 under the new rules?",
+      "a": "Since PFRDA's December 2025 amendment, a private or any-citizen subscriber must put at least 20% of the corpus into an annuity and can take up to 80% as a lump sum. A government employee must put in at least 40%. If the corpus is up to ₹8 lakh it can all be taken as a lump sum, and between ₹8 lakh and ₹12 lakh at most ₹6 lakh can be taken as a lump sum. Rules as of 23 Dec 2026."
+    },
+    {
+      "q": "Is the NPS lump sum taxed?",
+      "a": "As we read the Income-tax Act 2025, 60% of the corpus is tax-free, so a lump sum above that is taxed at your slab. The pension from the annuity is taxed as income when you receive it. This is our reading, not tax advice."
+    },
+    {
+      "q": "Are NPS returns and the pension guaranteed?",
+      "a": "No. The return and the annuity rate are numbers you type. The annuity rate of 6% is only an illustration, not a quote from an insurer."
+    }
+  ],
+  "related": [
+    { "href": "/sip-calculator/", "text": "SIP calculator" },
+    { "href": "/fd-calculator/", "text": "Fixed deposit calculator" },
+    { "href": "/swp-calculator/", "text": "SWP calculator" },
+    { "href": "/compare-investments/", "text": "Compare investments" }
+  ]
+}
