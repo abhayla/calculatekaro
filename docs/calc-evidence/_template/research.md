@@ -2,11 +2,11 @@
 Step 1 of docs/roadmap/LOOP.md. Replace every line. The gate needs 3 different https sites and at least one YYYY-MM-DD date.
 
 ## Sources
-| Site | URL | Opened on |
-|---|---|---|
-| 1 | https:// | YYYY-MM-DD |
-| 2 | https:// | YYYY-MM-DD |
-| 3 | https:// | YYYY-MM-DD |
+| Site | URL | Opened on | Live run or printed example |
+|---|---|---|---|
+| 1 | https:// | YYYY-MM-DD | live run / printed |
+| 2 | https:// | YYYY-MM-DD | live run / printed |
+| 3 | https:// | YYYY-MM-DD | live run / printed |
 
 ## Fields
 Every field each site has; keep or drop, and why (simplicity rules: user's numbers as typed, no duplicate fields, no figure shown twice).
@@ -14,7 +14,7 @@ Every field each site has; keep or drop, and why (simplicity rules: user's numbe
 |---|---|---|---|---|---|
 
 ## Sample inputs and outputs
-Three sample inputs, run on each site. Outputs copied exactly.
+Three sample inputs, run on each site. Outputs copied exactly. Write "live run" or "printed example" on every row: printed examples can be out of date. If the sites cannot be opened from the cloud session, say so, and add a "Live runs" section once someone has run the inputs in a real browser.
 
 ## Rules and rates
 Official source (government or regulator page), the value, the quote, the date read. "None" if no rule applies.
