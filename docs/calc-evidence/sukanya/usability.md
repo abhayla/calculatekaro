@@ -1,10 +1,10 @@
 # User-friendly check: Sukanya Samriddhi
-Step 10. Checked on 2026-12-23 from the built page at 390px (scenario start date 1 January 2027) (screens/S1-page.png, S11-page.png, S21-page.png, S30-page.png) and by using the page in the scenario run.
+Step 10. Checked on 2026-12-23 from the built page at 390px (scenario start date 1 January 2027) (screens/S1-page.png the default page; S11-page.png, S21-page.png and S30-page.png carry their own inputs; scenarios that cannot be typed into the form, such as a shorter horizon, are proved by the tests and their screenshots are the default page) and by using the page in the scenario run.
 result: PASS
 - [x] U1 Opening the page with no edits shows a believable result: for a daughter aged 5, ₹1,50,000 a year opened on the default start date (23 December 2026) the headline reads "When your daughter is 26, SSY pays ₹71,92,038 on 23 December 2047, all tax-free." (test S36); the scenario screenshots fix the start at 1 January 2027 and show ₹71,90,488 (screens/S1-page.png).
 - [x] U2 Every field has a plain label and one-line help: "Daughter's age at opening" (whole years, under 10), "Deposit each year" (₹250 to ₹1.5 lakh), "How you deposit" (Once a year / Every month, with what each means), "Interest rate" (% p.a., the government resets it each quarter). No jargon.
 - [x] U3 Lakh/crore style everywhere (₹22,50,000); amount and percent fields use the decimal keyboard, the age is a select (phone audit: 16px, 44px).
-- [x] U4 A wrong value shows its message and no result (screens/S11-page.png "must be at least 250", S30-page.png the age list message); the extreme case ₹1,50,000 at 15% monthly shows ₹1,78,49,769 with no NaN and no layout break (screens/S21-page.png).
+- [x] U4 A wrong value shows its message and no result (screens/S11-page.png "must be at least 250", S30-page.png the age list message); the extreme case ₹1,50,000 at 15% monthly shows ₹1,78,81,564 at the screenshot's 1 January 2027 start (₹1,78,49,769 at a 1 April 2026 start, test S21) with no NaN and no layout break (screens/S21-page.png).
 - [x] U5 The headline is one sentence above the detail and answers the parent's question: her age on the payout day, what SSY pays, the date, tax-free; plain lines under it say how many deposits, how the 15 and 21 years work, and what she has at 18.
 - [x] U6 One change updates the result at once; no Calculate button.
 - [x] U7 The table over time is by year and opens into months (shared YearMonthTable; test S16).

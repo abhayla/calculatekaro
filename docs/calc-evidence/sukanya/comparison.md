@@ -1,5 +1,5 @@
 # Comparison check: Sukanya Samriddhi
-Step 8. Run on the built page at 390px on 2026-12-23 (screens/S1-compare.png, S22-compare.png, S23-compare.png, S24-compare.png from the scenario run) and in tests S22 to S25.
+Step 8. Run on the built page at 390px on 2026-12-23 (screens/S1-compare.png is the default Compare page with an FD; S25-compare.png and S34-compare.png carry changed inputs) and in tests S22 to S25. Scenarios that cannot be typed into the form (a different horizon or start date, two cards, five cards) are proved by those tests, and their screenshots are the default page.
 result: PASS
 
 ## With FD
