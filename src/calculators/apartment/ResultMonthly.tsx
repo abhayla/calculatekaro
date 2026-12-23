@@ -1,62 +1,25 @@
-import { useState } from "react";
-import { addMonthsIso } from "../core/cashflow-math";
-import { inr } from "../../lib/format";
+import { useMemo } from "react";
+import { YearMonthTable } from "../../components/YearMonthTable";
+import { monthRowAtOffset, type YearMonthColumn } from "../../lib/year-month-table";
 import type { ApartmentRun } from "./engine";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-
-interface Row { month: number; label: string; pay: number; rent: number; net: number }
-
-function labelOf(iso: string): string {
-  const [y, m] = iso.split("-").map(Number);
-  return `${MONTHS[m - 1]} ${y}`;
-}
+const COLUMNS: YearMonthColumn[] = [
+  { key: "pay", label: "You pay", kind: "flow" },
+  { key: "rent", label: "Rent you get", kind: "flow" },
+  { key: "net", label: "Net (minus = out of your pocket)", kind: "flow" },
+];
+const toggleLabel = (year: number, open: boolean): string => `${open ? "Hide" : "Show"} months of ${year}`;
 
 /** Calendar-year rows that open into months: what you pay, the rent you get, and the net. */
 export function ResultMonthly({ run, startDate }: { run: ApartmentRun; startDate: string }) {
-  const [open, setOpen] = useState<Set<number>>(new Set());
-  const rows: Row[] = [];
-  for (let m = 0; m <= run.exitMonth; m++) {
-    rows.push({ month: m, label: labelOf(addMonthsIso(startDate, m)), pay: run.A.pay[m], rent: run.A.rec[m], net: run.A.net[m] });
-  }
-  const years = new Map<number, Row[]>();
-  for (const r of rows) {
-    const y = Number(r.label.slice(-4));
-    years.set(y, [...(years.get(y) ?? []), r]);
-  }
-  const sum = (xs: Row[], k: "pay" | "rent" | "net"): number => xs.reduce((s, r) => s + r[k], 0);
-  const toggle = (y: number): void => setOpen((prev) => {
-    const next = new Set(prev);
-    if (next.has(y)) next.delete(y);
-    else next.add(y);
-    return next;
-  });
+  const months = useMemo(
+    () => Array.from({ length: run.exitMonth + 1 }, (_, m) => monthRowAtOffset(m, startDate, m, { pay: run.A.pay[m], rent: run.A.rec[m], net: run.A.net[m] })),
+    [run, startDate],
+  );
   return (
     <div className="apt-block" aria-label="Month by month">
       <h3>Month by month</h3>
-      <div className="ws-scroll ws-cf-scroll">
-        <table className="ws-table" aria-label="Monthly money in and out">
-          <thead>
-            <tr><th scope="col">Period</th><th scope="col">You pay</th><th scope="col">Rent you get</th><th scope="col">Net (minus = out of your pocket)</th></tr>
-          </thead>
-          <tbody>
-            {[...years.entries()].flatMap(([y, ms]) => [
-              <tr key={y} className="apt-year">
-                <th scope="row">
-                  <button type="button" aria-expanded={open.has(y)} aria-label={`${open.has(y) ? "Hide" : "Show"} months of ${y}`} onClick={() => toggle(y)}>{open.has(y) ? "−" : "+"}</button> {y}
-                </th>
-                <td>{inr(sum(ms, "pay"))}</td><td>{inr(sum(ms, "rent"))}</td><td className={sum(ms, "net") < 0 ? "apt-neg" : ""}>{inr(sum(ms, "net"))}</td>
-              </tr>,
-              ...(open.has(y) ? ms.map((r) => (
-                <tr key={`${y}-${r.month}`} className="apt-month">
-                  <th scope="row">{r.label}</th>
-                  <td>{inr(r.pay)}</td><td>{inr(r.rent)}</td><td className={r.net < 0 ? "apt-neg" : ""}>{inr(r.net)}</td>
-                </tr>
-              )) : []),
-            ])}
-          </tbody>
-        </table>
-      </div>
+      <YearMonthTable ariaLabel="Monthly money in and out" columns={COLUMNS} months={months} negativeColumns={["net"]} toggleLabel={toggleLabel} />
     </div>
   );
 }

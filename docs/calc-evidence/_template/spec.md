@@ -13,6 +13,16 @@ What the standard result holds: dated monthly cashflows, monthly timeline, summa
 ## Year by month table
 Which columns, which are balances (year-end value) and which are flows (summed).
 
+## Standard behaviours
+Answer each line for this calculator (write "n/a: reason" if it does not apply). Settling these in the first draft saves review rounds.
+- Invalid or out-of-range input: which message, shown where, and what the result area shows meanwhile.
+- Blank field: treated as what, and is it shown as an error or as a hint?
+- Advanced fields collapsed: they use their defaults; say which ones, and that the headline is the same with them collapsed.
+- Month labels: calendar month and year from the start date, in the year-by-month table and the chart.
+- Boundaries: exactly the minimum, exactly the maximum, one step outside each; the rounding rule and the tolerance used in tests (for example 1 rupee or 0.01%).
+- Run-out or early end: what happens, what the table and the summary show.
+- Numbers that are n/a (for example return when nothing is invested): shown as "n/a", never 0 or NaN.
+
 ## Out of scope
 
 ## Scenarios
