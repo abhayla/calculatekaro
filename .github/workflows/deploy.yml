@@ -62,9 +62,14 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: production
     steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
       - uses: actions/download-artifact@v4
         with:
           name: dist
@@ -108,13 +113,20 @@ jobs:
           live_count=$(curl -s --max-time 20 "$SITE_URL/sitemap.xml?deploy=$GITHUB_SHA" | grep -o '<loc>' | wc -l)
           [ "$live_count" = "$count" ] || { echo "FAIL live sitemap lists $live_count routes, expected $count"; fail=1; }
           exit $fail
-      - name: Roll back after failed smoke check
-        if: failure() && steps.smoke.conclusion == 'failure'
+      - name: Answer check on the live site (saved reference numbers, phone width, extreme inputs)
+        id: answers
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          BASE_URL="$SITE_URL" npm run check:answers
+          BASE_URL="$SITE_URL" npm run test:mobile
+      - name: Roll back after failed smoke or answer check
+        if: failure() && (steps.smoke.conclusion == 'failure' || steps.answers.conclusion == 'failure')
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
         run: |
           ssh $SSH_OPTS "$TARGET" rollback
-          echo "::error::Smoke check failed, the previous site was restored"
+          echo "::error::Smoke or answer check failed, the previous site was restored"
       - name: Remove ssh key
         if: always()
         run: rm -f ~/.ssh/deploy_key
