@@ -1,0 +1,1366 @@
+{
+  "S1": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹250.00 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 10,
+          "price": 105
+        },
+        {
+          "shares": 20,
+          "price": 110
+        },
+        {
+          "shares": 30,
+          "price": 115
+        },
+        {
+          "shares": 40,
+          "price": 120
+        },
+        {
+          "shares": 50,
+          "price": 125
+        },
+        {
+          "shares": 60,
+          "price": 130
+        },
+        {
+          "shares": 70,
+          "price": 135
+        },
+        {
+          "shares": 80,
+          "price": 140
+        },
+        {
+          "shares": 90,
+          "price": 145
+        },
+        {
+          "shares": 100,
+          "price": 150
+        },
+        {
+          "shares": 110,
+          "price": 155
+        },
+        {
+          "shares": 120,
+          "price": 160
+        },
+        {
+          "shares": 130,
+          "price": 165
+        },
+        {
+          "shares": 140,
+          "price": 170
+        },
+        {
+          "shares": 150,
+          "price": 175
+        },
+        {
+          "shares": 160,
+          "price": 180
+        },
+        {
+          "shares": 170,
+          "price": 185
+        },
+        {
+          "shares": 180,
+          "price": 190
+        },
+        {
+          "shares": 190,
+          "price": 195
+        },
+        {
+          "shares": 200,
+          "price": 200
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹168.33 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        },
+        {
+          "shares": null,
+          "price": null
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 50,
+          "price": null
+        },
+        {
+          "shares": null,
+          "price": 90
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Buys 2 and 3 are left out: each needs shares above 0 and a price."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": null,
+          "price": null
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Type the shares and the price of at least one purchase."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 0,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Buy 2 is left out: it needs shares above 0 and a price."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 10,
+          "price": 500
+        },
+        {
+          "shares": 5,
+          "price": 0
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹333.33 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 0.5,
+          "price": 1000.5
+        },
+        {
+          "shares": 2.5,
+          "price": 800
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹833.42 a share.",
+      "₹2,500.25"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 7,
+          "price": 123.45
+        },
+        {
+          "shares": 13,
+          "price": 98.76
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹107.40 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹250.00 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": null
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "No current price typed, so your shares are shown at what you paid: no profit or loss.",
+      "Type the current price"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 0
+    },
+    "expect": [
+      "−₹80,000 (−100.00%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 200
+    },
+    "expect": [
+      "−₹20,000 (−25.00%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 300
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹300.00 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": 100
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share, and ₹275.00 after buying 100 more.",
+      "After buying 100 more at ₹300.00: 400 shares, ₹1,10,000 spent, worth ₹1,20,000."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": 100,
+      "extraPrice": 200
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share, and ₹250.00 after buying 100 more.",
+      "After buying 100 more at ₹200.00: 400 shares, ₹1,00,000 spent, worth ₹1,20,000."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": null,
+      "extraShares": 10
+    },
+    "expect": [
+      "Type a price for the extra shares, or the current price above."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": null,
+      "extraPrice": 200
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": 0,
+      "extraPrice": 200
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": 100,
+      "extraPrice": 0
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share, and ₹200.00 after buying 100 more."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S24": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S27": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S28": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S29": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100000000,
+          "price": 10000000
+        },
+        {
+          "shares": 100000000,
+          "price": 10000000
+        },
+        {
+          "shares": 100000000,
+          "price": 10000000
+        },
+        {
+          "shares": 100000000,
+          "price": 10000000
+        },
+        {
+          "shares": 100000000,
+          "price": 10000000
+        }
+      ],
+      "currentPrice": 10000000
+    },
+    "expect": [
+      "Your average price is ₹1,00,00,000.00 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S32": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300,
+      "extraShares": 100,
+      "extraPrice": 200
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share, and ₹250.00 after buying 100 more.",
+      "After buying 100 more at ₹200.00: 400 shares, ₹1,00,000 spent, worth ₹1,20,000."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S38": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S39": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S40": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 1000,
+          "price": 1
+        }
+      ],
+      "currentPrice": 0.9997
+    },
+    "expect": [
+      "−₹0.30 (−0.03%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": null,
+          "price": null
+        },
+        {
+          "shares": 10,
+          "price": 20
+        }
+      ],
+      "currentPrice": null,
+      "extraShares": 100,
+      "extraPrice": 200
+    },
+    "expect": [
+      "After buying 100 more at ₹200.00: 110 shares, ₹20,200 spent."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S44": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S45": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 10,
+          "price": 105
+        },
+        {
+          "shares": 20,
+          "price": 110
+        },
+        {
+          "shares": 30,
+          "price": 115
+        },
+        {
+          "shares": 40,
+          "price": 120
+        },
+        {
+          "shares": 50,
+          "price": 125
+        },
+        {
+          "shares": 60,
+          "price": 130
+        },
+        {
+          "shares": 70,
+          "price": 135
+        },
+        {
+          "shares": 80,
+          "price": 140
+        },
+        {
+          "shares": 90,
+          "price": 145
+        },
+        {
+          "shares": 100,
+          "price": 150
+        },
+        {
+          "shares": 110,
+          "price": 155
+        },
+        {
+          "shares": 120,
+          "price": 160
+        },
+        {
+          "shares": 130,
+          "price": 165
+        },
+        {
+          "shares": 140,
+          "price": 170
+        },
+        {
+          "shares": 150,
+          "price": 175
+        },
+        {
+          "shares": 160,
+          "price": 180
+        },
+        {
+          "shares": 170,
+          "price": 185
+        },
+        {
+          "shares": 180,
+          "price": 190
+        },
+        {
+          "shares": 190,
+          "price": 195
+        },
+        {
+          "shares": 200,
+          "price": 200
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹168.33 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S46": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 5,
+          "price": null
+        },
+        {
+          "shares": null,
+          "price": 7
+        },
+        {
+          "shares": 100,
+          "price": 260
+        },
+        {
+          "shares": 3,
+          "price": null
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Buys 2, 3 and 5 are left out: each needs shares above 0 and a price."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S47": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S48": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": null,
+          "price": null
+        }
+      ],
+      "currentPrice": null,
+      "extraShares": 10
+    },
+    "expect": [
+      "Type the shares and the price of at least one purchase.",
+      "Type a price for the extra shares, or the current price above."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S49": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S50": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 10000,
+          "price": 100
+        }
+      ],
+      "currentPrice": 200
+    },
+    "expect": [
+      "Your average price is ₹100.00 a share."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S51": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 0,
+          "price": null
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Buy 2 is left out: it needs shares above 0 and a price."
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S52": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S53": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 1e-06,
+          "price": 1
+        }
+      ],
+      "currentPrice": 10000000
+    },
+    "expect": [
+      "Your average price is ₹1.00 a share.",
+      "+₹10 (+99,99,99,900.00%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S54": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  },
+  "S55": {
+    "inputs": {
+      "purchases": [
+        {
+          "shares": 100,
+          "price": 250
+        },
+        {
+          "shares": 200,
+          "price": 275
+        }
+      ],
+      "currentPrice": 300
+    },
+    "expect": [
+      "Your average price is ₹266.67 a share.",
+      "Arithmetic only. This page does not tell you to buy or sell.",
+      "+₹10,000 (+12.50%)"
+    ],
+    "expectCompare": [
+      "Stock average price"
+    ]
+  }
+}

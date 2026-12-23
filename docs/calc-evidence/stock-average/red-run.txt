@@ -1,0 +1,84 @@
+RED-EXIT: 1
+TESTS: 55
+- S1 defaults: 100 @ 250 and 200 @ 275, current 300
+- S2 one purchase: average is exactly its price
+- S3 twenty purchases: shares i x 10 at 100 + 5i give 2,100 shares and the hand-summed average
+- S45 the S3 reference is the hand sum, not a copy of the code
+- S4 a fully blank row is left out silently
+- S5 half-filled rows are left out with a warning that names them, in plain English
+- S5 eight half-filled rows are listed with commas and one final and
+- S46 exactly three left out: rows 2, 3 and 5
+- S6 no counted purchase gives an error under the purchases rows and no result
+- S7 a purchase with 0 shares and a price is left out with a warning, not an error
+- S51 0 shares with a blank price, or with price 0, is left out with the warning
+- S8 free shares: 10 @ 500 and 5 @ 0 average 333.33
+- S9 fractional shares: 0.5 @ 1,000.50 and 2.5 @ 800 average 833.42, money spent 2,500.25
+- S10 sample D: 7 @ 123.45 and 13 @ 98.76 average 107.40
+- S11 every row counts; deleting rows and the empty state follow the rows contract
+- S12 no current price: value equals what was paid, a warning, no profit
+- S13 current price 0: total loss, XIRR stored as -100, finite everywhere; huge gain is capped
+- S14 current price below the average: a loss in rupees and percent
+- S15 profit of exactly zero reads ₹0 with no sign or percent
+- S16 buy more at the current price: new average 275.00, and the cashflows do not change
+- S17 buy more at a typed price: Fermor example E gives 250.00
+- S35 Fermor example E and Groww sample A agree with this page
+- S18 extra shares with no extra price and no current price: an error under the extra price
+- S19 an extra price without extra shares is ignored: no error, no caption
+- S20 0 extra shares is ignored like a blank
+- S21 extra buy at price 0 lowers the average; extra at a current price of 0 reads ₹0.00; C = 0 stays finite
+- S22 number boundaries: 0 accepted, -1 rejected, maximum accepted, one above rejected, text rejected
+- S23 a blank in any one optional number never gives NaN or a blank headline
+- S24 horizon of 5 years: exit at month 60, flat timeline, lower XIRR; 1 and 40 years are valid
+- S36 a month-end start date puts the exit on the same day a year later
+- S47 a start on 2027-03-01 with a 1-year horizon spans a leap day: 366 days in the exact XIRR
+- S37 tax: a gain under the exemption is untaxed; ₹10,00,000 gain pays 12.5% over 1.25 lakh; a loss pays none
+- S50 exactly 12 months counts as long-term (12.5%, not 20%)
+- S28 the year table has 2 year rows for the default page and opens into months
+- S25 beside an FD: both fill every metric and neither funds the other
+- S26 five cards of FD, SIP, SWP and two stocks all appear; an all-free stock shows n/a XIRR and is not highlighted
+- S27 and S44 a share link with typed rows and blank (null) cells round-trips
+- S49 five stock cards serialise to a link under 16,000 characters that parses back to five cards
+- S31 plausibility: the average lies between the lowest and highest price and equals spent / shares
+- S32 the order of purchases does not change anything
+- S33 no advice wording on the page for S1, S16 and S13, and the arithmetic-only line is there
+- S34 the manifest asks for the shared Zerodha account button and writes no wording of its own
+- S38 both warnings together keep their order and print once
+- S39 a bad cell in a row is reported with its row number and blocks the result
+- S40 the page copy for search engines has no advice wording
+- S41 the default rows are 100 @ 250 and 200 @ 275, and a price of 250.55 keeps its paise
+- S42 rounding of profit text: −₹0.30 on ₹1,000, a loss under half a paisa reads ₹0
+- S43 a blank first row with a second row filled counts only the second; shares show up to 4 decimals; no worth with no current price
+- S48 two errors at once come back together, each under its own field
+- S53 tiny money with a huge value: finite, capped XIRR, percent with lakh grouping
+- S54 page identity: slug, title and heading come from seo.json
+- S30 extreme values stay finite and the headline is the plain case
+- S29 the phone page run has an entry with the default rows, checked at 390px by the scenario runner and at 360 and 390px by test:mobile
+- S52 twenty rows are one scenario entry, recorded as a fact in usability.md, not a pass or fail bar
+- S55 every spec scenario has a page and Compare entry in scenario-pages.json
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/stock-average/stock-average.test.ts [ src/calculators/stock-average/stock-average.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/stock-average/stock-average.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/stock-average/stock-average.test.ts:13:44
+  11 |  import { validateInputs } from "../core/schema-validation";
+  12 |  import { InputValidationError } from "../core/types";
+  13 |  import stock, { analyse, headlineFor } from "./index";
+     |                                               ^
+  14 |  import { moneyText, sharesText } from "./format";
+  15 |  import StockView from "./view";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
