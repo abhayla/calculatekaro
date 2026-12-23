@@ -10,8 +10,8 @@ const schema: InputSchema = [
   { key: "withdrawalIncreasePct", label: "Increase withdrawal every year by", type: "percent", unit: "%", default: 0, optional: true, min: 0, max: 50, advanced: true, help: "Raises the monthly withdrawal by this % after every 12 months. Leave blank for none." },
   {
     key: "fundType", label: "Fund type", type: "select", default: "equity",
-    options: [{ value: "equity", label: "Equity fund (also hybrids with 65% or more in equity)" }, { value: "debt", label: "Debt fund (gain taxed at your slab)" }],
-    help: "Decides how the gain inside each withdrawal is taxed.",
+    options: [{ value: "equity", label: "Equity fund" }, { value: "debt", label: "Debt fund" }],
+    help: "Decides the tax on the gain in each withdrawal. Equity includes hybrid funds with 65% or more in equity.",
   },
 ];
 
@@ -192,9 +192,9 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
       {
         key: "tax", label: "Tax on the gain in withdrawals and the balance left", value: run.totalTax, format: "inr",
         note: (equity
-          ? `Only the gain inside each withdrawal is taxed: ${EQUITY_STCG_PCT}% within ${EQUITY_LONG_TERM_MONTHS} months, then ${EQUITY_LTCG_PCT}% above ₹${EQUITY_EXEMPT.toLocaleString("en-IN")} of gain a financial year.`
-          : `Only the gain inside each withdrawal is taxed, at the ${globals.taxSlabPct}% slab.`)
-          + " Assumes all the money was invested on the start date at the amount typed, no other equity gains, no surcharge or cess, and the 2026-27 rules for every date.",
+          ? `Only the gain in each withdrawal is taxed: ${EQUITY_STCG_PCT}% within ${EQUITY_LONG_TERM_MONTHS} months, then ${EQUITY_LTCG_PCT}% above ₹${EQUITY_EXEMPT.toLocaleString("en-IN")} of gain a financial year.`
+          : `Only the gain in each withdrawal is taxed, at your ${globals.taxSlabPct}% slab.`)
+          + " Assumes all the money went in on the start date, no other equity gains, no surcharge or cess, and the 2026-27 rules for every date. Rates as of 23 Dec 2026 (Income-tax Act 2025, sections 196 and 198).",
       },
       { key: "lasts", label: "Money lasts", value: lastsCell(moneyLasts(inputs, globals)), format: "text" },
     ],
@@ -203,7 +203,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 
 export default defineCalculator({
   manifest: {
-    id: "swp", name: "Systematic Withdrawal (SWP)", category: "Investing", version: "2.0.0", icon: "💸", securitiesExposure: true,
+    id: "swp", name: "SWP", category: "Investing", version: "2.0.0", icon: "💸", securitiesExposure: true,
     blurb: "How long will my savings last at this monthly withdrawal?", defaultHorizonYears: 20,
   },
   schema,
