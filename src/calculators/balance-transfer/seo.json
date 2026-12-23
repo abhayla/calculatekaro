@@ -1,0 +1,47 @@
+{
+  "slug": "home-loan-balance-transfer-calculator",
+  "name": "Home Loan Balance Transfer Calculator India",
+  "title": "Home Loan Balance Transfer Calculator India: Savings and Break-even",
+  "description": "Free home loan balance transfer calculator for India: enter what you owe, the years left, your rate, the new offer and the cost of switching. See if it is worth it, how much you save and when you get the cost back.",
+  "h1": "Home Loan Balance Transfer Calculator",
+  "intro": "Type what you still owe, the years left and the two rates, plus one number for everything switching costs you. You get one sentence: is it worth it, how much you save in total and when you recover the cost. Add the years on the new loan only if the other bank wants a different tenure.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "One sentence: is switching worth it, and what you save in total",
+    "The month you get the cost of switching back",
+    "A clear warning when a longer new loan lowers the EMI but costs you more overall",
+    "Year-by-year table that opens into months, and a side-by-side with your other options"
+  ],
+  "faq": [
+    {
+      "q": "When is a home loan balance transfer worth it?",
+      "a": "When the interest you save over the years left is clearly more than everything switching costs you, and you stay long enough to get that cost back. A small rate gap, few years left or a high cost can make it a loss, and the calculator says so."
+    },
+    {
+      "q": "What does switching cost?",
+      "a": "Usually a processing fee, legal and valuation charges and stamp duty on the new agreement. Add them into one number. If your current loan is fixed-rate or older, also add any closing charge it carries."
+    },
+    {
+      "q": "What is the longer-tenure trap?",
+      "a": "A new loan with more years has a lower EMI, which feels like a saving, but you pay interest for longer and often lose money in total. The calculator shows both numbers and a note when the new loan is longer."
+    },
+    {
+      "q": "Is there a pre-payment charge when I close my current loan?",
+      "a": "Under the RBI pre-payment directions of 2 July 2025, lenders cannot charge it on floating-rate home loans to individuals sanctioned or renewed from 1 January 2026. Fixed-rate or older loans can still charge, so put any such charge in the cost of switching."
+    },
+    {
+      "q": "How is the break-even month worked out?",
+      "a": "It is the first month in which what you have paid after switching, with the cost included, is level with or below what you would have paid by staying."
+    },
+    {
+      "q": "Can I ask my current bank to cut the rate instead?",
+      "a": "Often yes. Your bank may match the offer for a small fee. Type that fee as the cost of switching and the same rate on both sides to see what you gain."
+    }
+  ],
+  "related": [
+    { "href": "/home-loan-emi-calculator/", "text": "Home loan EMI calculator" },
+    { "href": "/compare-investments/", "text": "Compare your options side by side" }
+  ]
+}

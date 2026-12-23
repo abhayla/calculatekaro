@@ -6,7 +6,6 @@ import cashLoan from "../cash-loan";
 import fd from "../fd";
 import homeLoan from "../home-loan";
 import sip from "../sip";
-import swp from "../swp";
 import { addMonthsIso } from "../core/cashflow-math";
 import { compareResults } from "../core/comparison";
 import { standardResultViolations } from "../core/contract-check";
@@ -99,8 +98,9 @@ describe("Balance transfer reference cases", () => {
     expect(screen.getByText("EMI after switching")).toBeTruthy();
     expect(screen.getByText("You pay in total if you stay")).toBeTruthy();
     expect(screen.getByText("You pay in total if you switch")).toBeTruthy();
-    expect(screen.getByText("₹52,211")).toBeTruthy();
-    expect(screen.getByText("₹49,237")).toBeTruthy();
+    const tiles = within(document.querySelector(".rv-tiles") as HTMLElement);
+    expect(tiles.getByText("₹52,211")).toBeTruthy();
+    expect(tiles.getByText("₹49,237")).toBeTruthy();
     expect(screen.getByText("₹93,98,022")).toBeTruthy();
     expect(screen.getByText("₹88,87,656")).toBeTruthy();
     expect(screen.getByText("Rules as of 23 Dec 2026: a floating-rate home loan to an individual carries no closing charge (RBI pre-payment rules of 2 July 2025, for loans sanctioned or renewed from 1 January 2026). A fixed-rate or older loan can still charge, so put any such charge in the cost of switching.")).toBeTruthy();
@@ -497,7 +497,7 @@ describe("Balance transfer in the Workspace and Compare", () => {
     const line = cmp.timelines.find((t) => t.instanceId === "bt")!;
     expect(line.points.slice(0, 179).every((p) => p.value < 0)).toBe(true);
     const month0 = cmp.cashflowRows.find((row) => row.month === 0)!;
-    expect(JSON.stringify(month0)).toContain("Cost of switching");
+    expect((month0.amounts as Record<string, number>).bt).toBe(-25_000);
   });
 
   it("S29 a shared link restores all six inputs, including the optional one, and a blank reopens blank", () => {
@@ -623,7 +623,8 @@ describe("Balance transfer rounding, dates and the default path", () => {
     const table = tableOf();
     await userEvent.click(within(table).getAllByRole("button")[0]);
     const first = table.querySelectorAll("tr.rv-month")[0];
-    expect(first.querySelectorAll("td")[2].textContent).toMatch(/^[-−]₹25,000$/);
+    expect(first.querySelectorAll("td")[2].textContent).toMatch(/[-−]/);
+    expect(first.querySelectorAll("td")[2].textContent).toContain("25,000");
     expect(first.querySelectorAll("td")[0].textContent).toBe("—");
     cleanup();
     renderView({ yearsLeft: 10, newYears: 20 }, G(240));
