@@ -2,7 +2,7 @@
 
 What a flat bought before it is built really costs once loan interest is counted. Owner-approved design: mock-up v2, 2026-12-22 (decisions below). Engine `schedule.ts` (pure), form-to-engine mapping `plan-input.ts`, result `view.tsx`.
 
-**Inputs:** flat price (the builder's price, GST included), upfront payment, stamp duty and registration, possession after N years, take a home loan (yes/no), rate, EMI years after possession, what you pay while it is built (pre-EMI / builder pays the interest / full EMI), and a checkbox "I have the builder's payment plan" that opens rows of stage, date and that stage's % of the price.
+**Inputs:** flat price (the builder's price, GST included), upfront payment, stamp duty and registration, possession after N years, take a home loan (yes/no), rate, EMI years after possession, what you pay while it is built (pre-EMI / builder pays the interest / full EMI), and an optional "I plan to sell the flat at the end of the compare period" box that opens an expected yearly price growth %, and a checkbox "I have the builder's payment plan" that opens rows of stage, date and that stage's % of the price.
 
 **How the money moves**
 - Default plan: the upfront payment at booking, then the rest in equal slices at the start of every quarter of construction (₹1 Cr, ₹20 L upfront, 5 years: ₹20 L + 20 × ₹4 L). A custom plan replaces it: each row's % of the price is due in the row's calendar month. The running total is calculated beside the rows. Rows must have dates in order, none before booking or after possession, and add up to 100%; otherwise the form shows why and no result is drawn. Nothing is adjusted silently.
@@ -19,3 +19,7 @@ What a flat bought before it is built really costs once loan interest is counted
 **Left out on purpose:** rent paid while waiting, possession delay, GST/stamp-duty rules by state, processing fees, loan top-ups.
 
 **Verified against:** ₹1 Cr, ₹20 L upfront, 8.5%, 5 years, 20-year EMI, zero stamp duty: pre-EMI ₹17.85 L (= 3 × ₹4 L × (1+…+20) × 8.5%/12), EMI ₹69,426 (₹43,391 per ₹50 L at 8.5% for 20 years, the standard bank formula, × 1.6), so ₹1.1785 Cr at possession and ₹2.0447 Cr when the loan ends. See `schedule.test.ts` and `under-construction.test.ts`. The sample builder plan in the tests (10%, 15%, 20%, then eleven 5% stages) uses made-up dates.
+
+## Optional sale (owner decision 2026-12-23)
+
+Off by default, so nothing is guessed: no sale, no money received, the rate of return shows n/a in Compare. Ticking the box adds an `exit` cashflow on the last day of the compare period: the builder's price grown by the yearly % (compounded monthly-exact, `price * (1+g)^(months/12)`), from booking. Whatever is still owed at that date (loan plus unpaid builder dues) is already settled by the existing "Balance owed" exit cashflow, so the loan is repaid out of the sale. If the compare period ends before possession no sale is counted and a note says so. The chart line becomes flat worth minus what is owed once the flat is handed over. Capital gains tax on the sale is NOT modelled (a note says so). The two-control form (box + %) is used because the input contract has no blank-able number; a blank-able input would be a contract extension.

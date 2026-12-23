@@ -174,3 +174,43 @@ describe("compare horizon", () => {
     expect(standardResultViolations(underConstruction.compute({}, { ...G, horizonMonths: 12 }))).toEqual([]);
   });
 });
+
+describe("under-construction home: expected sale at the end of the compare period", () => {
+  const sellAt = (years: number, growthPct: number, extra: InputValues = {}) =>
+    underConstruction.compute({ stampDuty: 600_000, sellAtEnd: true, growthPct, ...extra }, { ...G, horizonMonths: years * 12 });
+  const sale = (r: ReturnType<typeof underConstruction.compute>) => r.cashflows.find((c) => c.label === "Sale of the flat");
+
+  it("counts no sale and no return when the box is not ticked (today's behaviour)", () => {
+    const r = underConstruction.compute({ stampDuty: 600_000, growthPct: 6 }, G);
+    expect(sale(r)).toBeUndefined();
+    expect(r.summary.moneyReceived).toBe(0);
+  });
+  it("sells at the builder's price grown yearly: 10 years at 6% is ₹1.79 Cr, and the ₹70.5L still owed is repaid out of it", () => {
+    const r = sellAt(10, 6);
+    expect(Math.round(sale(r)!.amount)).toBe(17_908_477);
+    const repaid = r.cashflows.find((c) => c.label === "Balance owed at the compare horizon")!;
+    expect(Math.round(-repaid.amount)).toBe(7_050_175);
+    expect(sale(r)!.month).toBe(120);
+    expect(r.summary.xirrPct).toBeGreaterThan(3);
+    expect(r.summary.xirrPct).toBeLessThan(6);
+  });
+  it("25 years at 6%: ₹4.29 Cr, loan already paid off, return a plausible 4–7%", () => {
+    const r = sellAt(25, 6);
+    expect(Math.round(sale(r)!.amount)).toBe(42_918_707);
+    expect(r.summary.xirrPct).toBeGreaterThan(4);
+    expect(r.summary.xirrPct).toBeLessThan(7);
+    expect(r.timeline[r.timeline.length - 1].value).toBeCloseTo(42_918_707, -1);
+  });
+  it("counts no sale when the compare period ends before possession, and says so", () => {
+    const r = sellAt(4, 6);
+    expect(sale(r)).toBeUndefined();
+    expect(r.warnings.join(" ")).toMatch(/before possession/i);
+    expect(r.summary.moneyReceived).toBe(0);
+  });
+  it("still meets the standard result contract with a sale", () => {
+    expect(standardResultViolations(sellAt(10, 6))).toEqual([]);
+  });
+  it("a negative growth rate sells below the builder's price", () => {
+    expect(sale(sellAt(10, -2))!.amount).toBeLessThan(10_000_000);
+  });
+});

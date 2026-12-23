@@ -13,6 +13,8 @@ export const underConstructionSchema: InputSchema = [
   { key: "price", label: "Flat price (builder's price, incl. GST)", type: "amount", unit: "INR", default: 10_000_000, min: 100_000, max: MAX_PRICE, help: "What the builder charges for the flat, GST included." },
   { key: "upfront", label: "Upfront payment from your pocket", type: "amount", unit: "INR", default: 2_000_000, min: 0, max: MAX_PRICE, help: "Paid before the bank pays anything; never part of the loan. With a builder's plan it is used up first." },
   { key: "stampDuty", label: "Stamp duty and registration", type: "amount", unit: "INR", default: 0, min: 0, max: MAX_PRICE, help: "Paid by you at booking, on top of the builder's price and never part of the loan. Leave 0 to ignore it." },
+  { key: "sellAtEnd", label: "I plan to sell the flat at the end of the compare period", type: "toggle", default: false, help: "Off: no sale is counted, so no return can be worked out. On: the flat is sold on the last day of the compare period under Shared assumptions." },
+  { key: "growthPct", label: "Expected yearly price growth", type: "percent", unit: "% p.a.", default: 0, min: -20, max: 30, showWhen: { key: "sellAtEnd", equals: true }, help: "Grows the builder's price each year from booking. 0 means it sells for the builder's price. Any loan still owed is repaid out of the sale." },
   { key: "possessionYears", label: "Possession after", type: "duration", unit: "years", default: 5, min: 0.25, max: 15, help: "Counted from the start date under Shared assumptions." },
   { key: "hasLoan", label: "Take a home loan", type: "toggle", default: true },
   { key: "ratePct", label: "Interest rate", type: "percent", unit: "% p.a.", default: 8.5, min: 0, max: 30, showWhen: { key: "hasLoan", equals: true }, help: "Yearly rate on the reducing balance, charged monthly." },
@@ -47,6 +49,8 @@ export interface ParsedInputs {
   /** The custom plan's rows with their dates turned into months from the start date; undefined when the even spread is used. */
   planRows?: PlanRow[];
   payments: BuilderPayment[];
+  /** Yearly price growth when the user plans to sell at the end of the compare period; undefined when no sale is counted. */
+  saleGrowthPct?: number;
   /** Plain-language problems with the typed values; empty when the plan can be calculated. */
   problems: { key: string; message: string }[];
 }
@@ -88,6 +92,7 @@ export function parseInputs(inputs: InputValues, startDate: string): ParsedInput
     },
     ...(planRows ? { planRows } : {}),
     payments,
+    ...(inputs.sellAtEnd === true ? { saleGrowthPct: inputs.growthPct as number } : {}),
     problems,
   };
 }

@@ -167,4 +167,15 @@ describe("WorkspaceView", () => {
     expect(cells).toContain("n/a");
     expect(cells.some((c) => c === "0.00%")).toBe(false);
   });
+
+  it("opens the price-growth box only after 'I plan to sell the flat' is ticked", async () => {
+    const user = userEvent.setup();
+    const ws = addInstance(createWorkspace(new Date("2026-04-01")), "under-construction");
+    window.history.replaceState(null, "", `/under-construction-home-calculator/#w=${serializeWorkspace(ws)}`);
+    render(<WorkspaceView />);
+    const card = screen.getByRole("article", { name: /Under-construction Home/ });
+    expect(within(card).queryByLabelText(/Expected yearly price growth/)).toBeNull();
+    await user.click(within(card).getByLabelText(/I plan to sell the flat/));
+    expect(within(card).getByLabelText(/Expected yearly price growth/)).toBeTruthy();
+  });
 });
