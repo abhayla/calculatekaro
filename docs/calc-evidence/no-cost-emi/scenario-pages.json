@@ -1,0 +1,442 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year.",
+      "Discount you give up ₹1,000",
+      "GST on the interest ₹381",
+      "Fee with GST ₹235",
+      "Worked out at a bank rate of 15% a year",
+      "Rule as of 23 Dec 2026"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "discount": 0,
+      "fee": 0,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "This EMI costs nothing extra: you pay ₹50,000 either way.",
+      "No discount is given up, there is no fee and no interest is charged"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "discount": 0,
+      "fee": 500,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹590 more than paying ₹50,000 today, like borrowing at 4.08% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "discount": 2500,
+      "fee": 0,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹2,500 more than paying ₹47,500 today, like borrowing at 17.83% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "price": 15000,
+      "months": 3,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "You pay about ₹66 more than paying ₹15,000 today, like borrowing at 2.64% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "price": 25000,
+      "discount": 0,
+      "bankRatePct": 13
+    },
+    "expect": [
+      "You pay about ₹401 more than paying ₹25,000 today, like borrowing at 5.53% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "price": 30000,
+      "months": 3,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "You pay about ₹132 more than paying ₹30,000 today, like borrowing at 2.64% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "price": 40000,
+      "discount": 2000,
+      "fee": 499,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹2,589 more than paying ₹38,000 today, like borrowing at 23.35% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "months": 3,
+      "discount": 5000
+    },
+    "expect": [
+      "You pay about ₹5,455 more than paying ₹45,000 today, like borrowing at 71.78% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "months": 6.5
+    },
+    "expect": [
+      "EMIs are monthly, so 6.5 months is counted as 7."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "price": 20000,
+      "months": 3,
+      "discount": 500,
+      "fee": 0
+    },
+    "expect": [
+      "You pay about ₹588 more than paying ₹19,500 today, like borrowing at 18.02% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "price": 100000,
+      "months": 36,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "You pay about ₹3,576 more than paying ₹1,00,000 today, like borrowing at 2.32% a year.",
+      "longer than the 24 months compared here"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "price": 0.99,
+      "months": 2,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "must be at least 1"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "price": 1000,
+      "discount": 1000,
+      "fee": 0
+    },
+    "expect": [
+      "must be less than the price on the EMI plan"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "price": 1000,
+      "months": 2,
+      "discount": 999.5,
+      "fee": 0,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹1,000 more than paying ₹1 today, like borrowing at more than 10,00,000% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "price": 10000,
+      "discount": 0,
+      "fee": 8475,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "with GST must be less than the price you would pay today"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹1,234 more than paying ₹49,000 today, like borrowing at 8.73% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "price": 25000.5,
+      "discount": 500.25,
+      "fee": 99.99
+    },
+    "expect": [
+      "You pay about"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "price": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S21": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "price": 75000,
+      "months": 9,
+      "discount": 3000,
+      "fee": 499,
+      "bankRatePct": 16
+    },
+    "expect": [
+      "You pay about"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S23": {
+    "inputs": {},
+    "expect": [
+      "Paid and still to pay by year"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "price": 100000000,
+      "months": 60,
+      "discount": 0,
+      "fee": 1000000,
+      "bankRatePct": 36
+    },
+    "expect": [
+      "more than paying ₹10,00,00,000 today"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "You pay about ₹1,616 more than paying ₹49,000 today, like borrowing at 11.29% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S29": {
+    "inputs": {
+      "months": 36.5,
+      "price": 100000,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "EMIs are monthly, so 36.5 months is counted as 37.",
+      "longer than the 24 months compared here"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "GST is 18% on the bank's interest and on the fee",
+      "Rule as of 23 Dec 2026"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "months": 24,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "You pay about"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S32": {
+    "inputs": {
+      "price": 1,
+      "months": 2,
+      "discount": 0,
+      "fee": 0,
+      "bankRatePct": 0.01
+    },
+    "expect": [
+      "You pay less than ₹1 more than paying ₹1 today, like borrowing at less than 0.01% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "Discount you give up ₹0"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "price": 100000,
+      "months": 36.5,
+      "discount": 0,
+      "fee": 0
+    },
+    "expect": [
+      "EMIs are monthly, so 36.5 months is counted as 37.",
+      "The EMIs run 37 months"
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "price": 1000,
+      "months": 2,
+      "discount": 999,
+      "fee": 0,
+      "bankRatePct": 0
+    },
+    "expect": [
+      "You pay about ₹999 more than paying ₹1 today, like borrowing at 5,99,997.61% a year."
+    ],
+    "expectCompare": [
+      "No-cost EMI"
+    ]
+  }
+}
