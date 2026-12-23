@@ -77,4 +77,9 @@ Pages ranking for "home loan balance transfer calculator" (search on 2026-12-23)
 Our title: **Home Loan Balance Transfer Calculator India: Savings and Break-even**. H1: "Home Loan Balance Transfer Calculator". Slug `home-loan-balance-transfer-calculator`.
 
 ## Differences
-Filled in after step 6.
+Checked after the build (step 6), on the same inputs:
+- Defaults 50,00,000, 15 years, 9.5% to 8.5%, cost 25,000: ours EMIs 52,211 and 49,237, saving 5,10,366, break-even 9 months. sum.money net 5,10,366 and 9 months; fincalculator.in 5.10 L and 9 months. Same.
+- 30,00,000, 10 years, 9% to 8%, cost 15,000: ours 1,77,534 and 10 months; sum.money the same.
+- HDFC default 25,00,000, 20 years, 9.03% to 8.2%: ours 3,16,358, equal to HDFC.
+- Longer-tenure trap (10 years left, new loan 20 years): ours -26,75,025 and a plain "switching costs you more" headline with no break-even. HDFC shows 0, fincalculator.in shows -26,75,105 but also claims a 2-month payback; we do neither. Our figure matches the hand model to the rupee.
+- Deliberate differences: one all-in cost field (HDFC and sum.money split fees); no break-even when the EMI rises or the saving is negative; the rules line carries a check date.
