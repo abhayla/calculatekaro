@@ -3,7 +3,7 @@ Step 3. Round 4 of 4. The reviewer is a fresh agent that read research.md and sp
 reviewer: fresh
 open-findings: 0
 verdict: PASS
-spec-sha256: 4efc59f05ad136b79a04006aa579ecf562e4fe91a527dcfc72c7bb6493dbf9f5
+spec-sha256: 7b22baf106830ad37a58d9834fa32cfd4203f8be82ef30d032d5f67dbddee60b
 
 ## Checked
 - Round-3 Medium findings, all four fixed in the text:
@@ -20,3 +20,7 @@ None High, none Medium. Low findings, to be checked again by the finished-work r
 2. Low. The `lastsAge` wording is ambiguous for decimal retiring ages; S15 has no short decimal-age case.
 3. Low. S40's "non-number" is reachable only through compute or a share link, and the caption expectation applies to the retirement goal.
 4. Low. S30 should check both 1 and 0.1 outside the range for percent fields.
+
+## Round 5 (heading-only change)
+After round 4, three headings in spec.md were renamed only so the loop gate's required headings exist: "One engine for both goals" became "Formula", "Cashflows and timeline (standard result)" became "Cashflows and timeline", "Year-by-month table" became "Year by month table". A fresh reviewer (no earlier context) confirmed from the diff that nothing else changed, re-read the whole spec against research.md and LOOP.md step 3, and re-derived S1, S4, S5, S9, S10, S16, S20, S23, S24, S25 and S26 by script: all match. Verdict PASS, 0 High, 0 Medium, spec-sha256 above. The reviewer was told not to write in the repo, so the author copied its returned report into this section and the header (the header values are the reviewer's).
+Low findings for the finished-work reviewer: S27's stepped figures (will have ₹49,89,607, saving needed ₹12,356) were not re-derived; S3 and S22 will-have figures were only sanity-checked (S3 is about 5 crore x 1.1^30). The four Low findings of round 4 still stand.

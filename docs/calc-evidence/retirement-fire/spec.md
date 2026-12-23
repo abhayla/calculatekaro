@@ -3,7 +3,7 @@ Step 2. id `retirement-fire`, name "Retirement and FIRE", own page `/retirement-
 
 The page answers two questions, each in one sentence: "How much do I need, and am I on track?" (retirement) and "How much will the course cost, and am I on track?" (education).
 
-## One engine for both goals
+## Formula
 Both goals are the same shape, so one pure engine (`planFrom(inputs, globals)` in `src/calculators/retirement-fire/plan.ts`) serves both and a goal only builds its list of payments:
 1. **Saving phase:** `T` months from the start date. Money already saved grows; a monthly saving goes in at the start of each month; the balance then earns the monthly rate.
 2. **Goal date:** month `T`. The balance on that date is "what you will have".
@@ -79,7 +79,7 @@ Education cases (same tolerance, verdict first):
 - Hooks: the captions must not use the class `rv-headline`, and the manifest must not set `barWords`, so the phone bottom bar repeats the headline only. `securitiesExposure: true` also shows the broker referral under the education goal (it is per calculator, not per goal); accepted.
 - Compare and the bottom answer bar: below.
 
-## Cashflows and timeline (standard result)
+## Cashflows and timeline
 Cut at the Workspace horizon `H` months (default 40 years; the Workspace allows 1 to 40; the plan itself can be up to 92 years).
 - Cashflows: month 0: "Already saved" (−saved, if > 0). Months `t < min(T, H)`: "Monthly saving" (−deposit). Payment months `T + offset < H`: "Retirement spending" / "Course fee" (+amount actually paid; less than planned in the month money runs out, none after). Last: the balance at the horizon as an exit lump, kind exit, label "Money left", added when the balance is above the tolerance, or when there is no other cashflow at all (so the list is never empty).
 - Timeline: month `t` = balance after `t` months (t = 0..H); month 0 is `saved`. In the payment phase it is the balance before that month's payment, as in SWP.
@@ -97,7 +97,7 @@ Cut at the Workspace horizon `H` months (default 40 years; the Workspace allows 
 - **Inflation outside what the page can use:** the inflation used is the shared (or card) inflation. If it is not a finite number or is at or below −50, the plan uses 0% and the retirement caption reads "Inflation of <typed>% is outside what this page can use; 0% is used." Above 30 it is used as typed (the shared box limits itself to 0 to 30, a card override does not). The standard result is built with the inflation actually used (the `globals` handed to the shared builder carry it), so `summary.realValue` and `afterTax.summary.realValue` stay finite.
 - **n/a numbers:** monthly saving needed is "n/a" when `T = 0`; Compare shows return and XIRR as n/a when nothing was invested or nothing came back (shared rule). Never 0 or NaN.
 
-## Year-by-month table
+## Year by month table
 See "What the page shows": three columns (Saved in the year, Taken out in the year, Money at year end), each year opening into up to 12 months.
 
 ## Out of scope
