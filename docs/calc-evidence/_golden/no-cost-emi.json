@@ -1,0 +1,382 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 50615.81,
+      "finalValue": 0,
+      "totalGain": -50615.81,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -50615.81,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 13,
+    "cashflowNet": -50615.81,
+    "timelineEveryYear": [
+      -50380.99,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "What you pay extra",
+        1615.81
+      ],
+      [
+        "Price if you pay today",
+        49000
+      ],
+      [
+        "Equivalent yearly rate",
+        "11.29%"
+      ],
+      [
+        "Same rate as an effective yearly rate",
+        "11.90%"
+      ],
+      [
+        "Monthly EMI",
+        8333.33
+      ],
+      [
+        "Discount you give up",
+        1000
+      ],
+      [
+        "GST on the interest",
+        380.99
+      ],
+      [
+        "Fee with GST",
+        234.82
+      ],
+      [
+        "Interest the discount pays the bank",
+        2116.58
+      ],
+      [
+        "Total you pay on the EMI plan",
+        50615.81
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 76535.51,
+      "finalValue": 0,
+      "totalGain": -76535.51,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -76535.51,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 19,
+    "cashflowNet": -76535.51,
+    "timelineEveryYear": [
+      -76183.28,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "What you pay extra",
+        3035.51
+      ],
+      [
+        "Price if you pay today",
+        73500
+      ],
+      [
+        "Equivalent yearly rate",
+        "9.89%"
+      ],
+      [
+        "Same rate as an effective yearly rate",
+        "10.35%"
+      ],
+      [
+        "Monthly EMI",
+        8333.33
+      ],
+      [
+        "Discount you give up",
+        1500
+      ],
+      [
+        "GST on the interest",
+        1183.28
+      ],
+      [
+        "Fee with GST",
+        352.23
+      ],
+      [
+        "Interest the discount pays the bank",
+        6573.77
+      ],
+      [
+        "Total you pay on the EMI plan",
+        76535.51
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 25173.08,
+      "finalValue": 0,
+      "totalGain": -25173.08,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -25173.08,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 7,
+    "cashflowNet": -25173.08,
+    "timelineEveryYear": [
+      -25055.67,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "What you pay extra",
+        673.08
+      ],
+      [
+        "Price if you pay today",
+        24500
+      ],
+      [
+        "Equivalent yearly rate",
+        "16.49%"
+      ],
+      [
+        "Same rate as an effective yearly rate",
+        "17.80%"
+      ],
+      [
+        "Monthly EMI",
+        8333.33
+      ],
+      [
+        "Discount you give up",
+        500
+      ],
+      [
+        "GST on the interest",
+        55.67
+      ],
+      [
+        "Fee with GST",
+        117.41
+      ],
+      [
+        "Interest the discount pays the bank",
+        309.28
+      ],
+      [
+        "Total you pay on the EMI plan",
+        25173.08
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 50615.81,
+      "finalValue": 0,
+      "totalGain": -50615.81,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -50615.81,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 13,
+    "cashflowNet": -50615.81,
+    "timelineEveryYear": [
+      -50380.99,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "What you pay extra",
+        1615.81
+      ],
+      [
+        "Price if you pay today",
+        49000
+      ],
+      [
+        "Equivalent yearly rate",
+        "11.29%"
+      ],
+      [
+        "Same rate as an effective yearly rate",
+        "11.90%"
+      ],
+      [
+        "Monthly EMI",
+        8333.33
+      ],
+      [
+        "Discount you give up",
+        1000
+      ],
+      [
+        "GST on the interest",
+        380.99
+      ],
+      [
+        "Fee with GST",
+        234.82
+      ],
+      [
+        "Interest the discount pays the bank",
+        2116.58
+      ],
+      [
+        "Total you pay on the EMI plan",
+        50615.81
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 50615.81,
+      "finalValue": 0,
+      "totalGain": -50615.81,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -50615.81,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 13,
+    "cashflowNet": -50615.81,
+    "timelineEveryYear": [
+      -50380.99,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "What you pay extra",
+        1615.81
+      ],
+      [
+        "Price if you pay today",
+        49000
+      ],
+      [
+        "Equivalent yearly rate",
+        "11.29%"
+      ],
+      [
+        "Same rate as an effective yearly rate",
+        "11.90%"
+      ],
+      [
+        "Monthly EMI",
+        8333.33
+      ],
+      [
+        "Discount you give up",
+        1000
+      ],
+      [
+        "GST on the interest",
+        380.99
+      ],
+      [
+        "Fee with GST",
+        234.82
+      ],
+      [
+        "Interest the discount pays the bank",
+        2116.58
+      ],
+      [
+        "Total you pay on the EMI plan",
+        50615.81
+      ]
+    ],
+    "warnings": []
+  }
+}

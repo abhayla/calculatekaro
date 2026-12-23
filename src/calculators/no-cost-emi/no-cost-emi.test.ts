@@ -152,7 +152,7 @@ describe("No-cost EMI reference cases", () => {
     expect(item(r, "extra").value).toBeCloseTo(1_615.81, 2);
     expect(item(r, "cashPrice").value).toBe(49_000);
     expect(item(r, "yearlyRate").value).toBe("11.29%");
-    expect(item(r, "monthlyEmi" in {} ? "monthlyEmi" : "emi").value).toBeCloseTo(8_333.33, 2);
+    expect(item(r, "emi").value).toBeCloseTo(8_333.33, 2);
   });
 });
 
@@ -487,7 +487,7 @@ describe("No-cost EMI in the Workspace and Compare", () => {
 
   it("S20 an FD added after the card is funded from it; an FD added first is not; every metric row is filled and the XIRR rows are n/a for the EMI card", () => {
     let ws = addInstance(horizon2(), "no-cost-emi");
-    expect(ws.instances[0].name).toBe("No-cost EMI 1");
+    expect(ws.instances[0].name).toBe("No-cost EMI");
     ws = addInstance(ws, "fd");
     expect(Object.keys(ws.instances[1].links ?? {})).toEqual(["funding"]);
     const cmp = compareResults(entriesOf(ws));
