@@ -1,0 +1,511 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "loanOwed": 2500000,
+      "yearsLeft": 20,
+      "ratePct": 9.03,
+      "newRatePct": 8.2,
+      "switchCost": 0
+    },
+    "expect": [
+      "Switching saves you ₹3,16,358 in total, and there is no cost to get back.",
+      "₹22,541"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "loanOwed": 3500000,
+      "ratePct": 9.25,
+      "newRatePct": 8.5,
+      "switchCost": 35000
+    },
+    "expect": [
+      "Switching saves you ₹2,45,052 in total. You get the ₹35,000 cost back after 1 year 11 months (Dec 2028).",
+      "₹36,022"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "loanOwed": 3000000,
+      "yearsLeft": 10,
+      "ratePct": 9,
+      "newRatePct": 8,
+      "switchCost": 15000
+    },
+    "expect": [
+      "Switching saves you ₹1,77,534 in total. You get the ₹15,000 cost back after 10 months (Nov 2027).",
+      "₹38,003"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "yearsLeft": 10,
+      "newYears": 20
+    },
+    "expect": [
+      "Your EMI falls by ₹21,308, but switching costs you ₹26,75,025 more in total because the new loan runs 10 years longer.",
+      "₹64,699"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "newRatePct": 9.5
+    },
+    "expect": [
+      "Not worth it: you would pay ₹25,000 more in total.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "newRatePct": 9.7
+    },
+    "expect": [
+      "Not worth it: you would pay ₹1,33,918 more in total.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "newRatePct": 9.3,
+      "switchCost": 150000
+    },
+    "expect": [
+      "Not worth it: the ₹1,50,000 cost is more than the ₹1,08,310 of interest you would save, so you would lose ₹41,690.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "switchCost": 0
+    },
+    "expect": [
+      "Switching saves you ₹5,35,366 in total, and there is no cost to get back.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "ratePct": 0,
+      "newRatePct": 0,
+      "switchCost": 0
+    },
+    "expect": [
+      "Switching makes no difference: you would pay the same in total.",
+      "₹27,778"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "yearsLeft": 2
+    },
+    "expect": [
+      "Switching saves you ₹30,058 in total. You get the ₹25,000 cost back after 11 months (Dec 2027).",
+      "₹2,29,572"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "newRatePct": 9.5,
+      "newYears": 10,
+      "switchCost": 0
+    },
+    "expect": [
+      "Your EMI rises by ₹12,488, but you pay ₹16,34,169 less in total because the new loan is 5 years shorter.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "newRatePct": 7.5,
+      "newYears": 18
+    },
+    "expect": [
+      "Switching saves you ₹2,47,310 in total. You get the ₹25,000 cost back after 3 months (Apr 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "newRatePct": 5,
+      "newYears": 14
+    },
+    "expect": [
+      "Switching saves you ₹24,10,508 in total. You get the ₹25,000 cost back after 3 months (Apr 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "yearsLeft": 10,
+      "newRatePct": 9.8,
+      "newYears": 12
+    },
+    "expect": [
+      "Not worth it: you would pay ₹7,82,729 more in total.",
+      "₹64,699"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S16": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "yearsLeft": 10,
+      "newYears": 20
+    },
+    "expect": [
+      "Your EMI falls by ₹21,308, but switching costs you ₹26,75,025 more in total because the new loan runs 10 years longer.",
+      "₹64,699"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S18": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S19": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "yearsLeft": 0.5
+    },
+    "expect": [
+      "Not worth it: the ₹25,000 cost is more than the ₹14,765 of interest you would save, so you would lose ₹10,235.",
+      "₹8,56,575"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "loanOwed": 1000000000,
+      "yearsLeft": 40,
+      "ratePct": 30,
+      "newRatePct": 30,
+      "switchCost": 10000000
+    },
+    "expect": [
+      "Not worth it: you would pay ₹1,00,00,000 more in total.",
+      "₹2,50,00,178"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "newRatePct": 0
+    },
+    "expect": [
+      "Switching saves you ₹43,73,022 in total. You get the ₹25,000 cost back after 2 months (Mar 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S24": {
+    "inputs": {
+      "newYears": 15
+    },
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "loanOwed": 1000000,
+      "yearsLeft": 2.5,
+      "ratePct": 10,
+      "newRatePct": 9,
+      "switchCost": 5000
+    },
+    "expect": [
+      "Switching saves you ₹8,897 in total. You get the ₹5,000 cost back after 11 months (Dec 2027).",
+      "₹37,811"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "yearsLeft": 7.3
+    },
+    "expect": [
+      "Switching saves you ₹1,99,949 in total. You get the ₹25,000 cost back after 10 months (Nov 2027).",
+      "₹79,105"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S35": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "newYears": 20
+    },
+    "expect": [
+      "Your EMI falls by ₹8,820, but switching costs you ₹10,40,857 more in total because the new loan runs 5 years longer.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "newYears": 15.25,
+      "switchCost": 600000
+    },
+    "expect": [
+      "Not worth it: the ₹6,00,000 cost is more than the ₹4,60,727 of interest you would save, so you would lose ₹1,39,273.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S38": {
+    "inputs": {
+      "switchCost": 535366
+    },
+    "expect": [
+      "Switching makes no difference: you would pay the same in total.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S39": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S40": {
+    "inputs": {},
+    "expect": [
+      "Switching saves you ₹5,10,366 in total. You get the ₹25,000 cost back after 9 months (Oct 2027).",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "newYears": 20,
+      "switchCost": 1200000
+    },
+    "expect": [
+      "Not worth it: you would pay ₹22,15,857 more in total.",
+      "₹52,211"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "loanOwed": 30819,
+      "yearsLeft": 30,
+      "ratePct": 22.9,
+      "newRatePct": 22.9,
+      "newYears": 29,
+      "switchCost": 0
+    },
+    "expect": [
+      "You pay ₹7,007 less in total because the new loan is 1 year shorter.",
+      "₹589"
+    ],
+    "expectCompare": [
+      "Home Loan Balance Transfer"
+    ]
+  }
+}

@@ -50,6 +50,7 @@ export function monthlyRateFromAnnualPct(annualPct: number): number {
   return Math.pow(1 + annualPct / 100, 1 / 12) - 1;
 }
 
+const TOTAL_LOSS_PCT = -100;
 const XIRR_USUAL_LOW = -0.99;
 const XIRR_USUAL_HIGH = 10;
 /** Tried in order when -99% is not low enough: a near-total loss sits just above -100%. */
@@ -133,13 +134,20 @@ export interface ResultParts {
   warnings?: string[];
 }
 
+/** XIRR for the summary: money that went out and an exit of exactly 0 is a total loss (-100%); with no exit at all there is no return, so 0 (shown as not applicable). */
+function summaryReturnPct(flows: Cashflow[]): number {
+  const lostEverything =
+    flows.some((c) => c.amount < 0) && !flows.some((c) => c.amount > 0) && flows.some((c) => c.kind === "exit" && c.amount === 0);
+  return lostEverything ? TOTAL_LOSS_PCT : xirrPct(flows);
+}
+
 function summarise(flows: Cashflow[], globals: GlobalAssumptions): AfterTaxLayer["summary"] & { totalInvested: number } {
   const totalInvested = flows.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0);
   const moneyReceived = flows.filter((c) => c.amount > 0).reduce((s, c) => s + c.amount, 0);
   const realValue = flows
     .filter((c) => c.amount > 0)
     .reduce((s, c) => s + realValueOf(c.amount, c.month, globals.inflationPct), 0);
-  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested, xirrPct: xirrPct(flows), realValue };
+  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested, xirrPct: summaryReturnPct(flows), realValue };
 }
 
 /**
