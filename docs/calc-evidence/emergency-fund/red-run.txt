@@ -1,0 +1,72 @@
+RED-EXIT: 1
+TESTS: 43
+- S17 sample B: ₹10,000 a month for 6 months needs ₹60,000; a saving of ₹19,626 at 12% gets there in 3 months, ₹19,625 takes 4
+- S18 sample C: ₹40,000 a month for 6 months needs ₹2,40,000; ₹18,800 a month at 12% gets there in 12 months, ₹18,799 takes 13
+- S6 sample D: ₹50,000 saved, ₹10,000 a month, no return needs ₹2,40,000 in 19 months
+- S1 sample A: ₹40,000 a month for 6 months needs ₹2,40,000 on every site
+- S17 more PGIM India live runs agree to the rupee (the same effective monthly rate, deposit at the start of the month)
+- S1 defaults: needed ₹2,40,000, reached after 18 months, balance ₹2,50,312 at month 24, 18 deposits, 25 timeline points, no warning
+- S2 nothing saved yet: reached after 23 months, 23 deposits, no Already saved row
+- S3 already enough (₹3,00,000): no deposits, balance keeps earning to ₹3,37,080, nothing still to save
+- S4 saving nothing more: the money grows alone and reaches the amount after 324 months, with the not-complete warning at 24 months
+- S5 nothing saved and nothing added: a plain sentence, the exit kept at 0, no NaN, XIRR n/a beside an FD
+- S6 return 0: no interest, the balance at month 24 is exactly ₹2,40,000
+- S7 saving ₹1,000: reached after 115 months, so at 24 months the warning shows and ₹81,696 is in the fund
+- S8 not reached in 50 years (₹10,00,000 × 36 months, saving ₹1,000): the plain sentence, finite numbers, the warning
+- S9 one month of cover (minimum): needed ₹40,000, reached after 4 months, headline uses the singular
+- S10 months of cover: 36 accepted, 36.01 and 0.99 rejected
+- S11 4.5 months of cover: needed ₹1,80,000, reached after 13 months
+- S12 monthly spending boundaries: 1 and ₹1,00,00,000 accepted, 0.99 and ₹1,00,00,001 rejected
+- S13 already saved, saving and return boundaries
+- S14 already saved exactly the amount needed is enough; one rupee short is reached after 1 month
+- S15 a blank in any of the five fields is rejected and never replaced by its default; out-of-range values are rejected
+- S16 decimals are accepted and used as typed (needed ₹2,40,003, reached after 18 months)
+- S19 a fund completed exactly at month 24 (no return): 24 deposits, exit ₹2,40,000, no warning; a 23-month horizon gets the warning
+- S20 a longer horizon (60 months): deposits stop at month 17, the balance keeps earning to month 60, no warning
+- S21 after tax at the 30% slab: interest ₹20,311.97, tax ₹6,093.59, after-tax exit ₹2,44,218.38; with return 0 there is no tax
+- S31 a tax slab of 0 leaves the exit untouched
+- S27 extreme values stay finite and the plan is already enough
+- S28 real value of the exit at 6% inflation over 24 months is ₹2,22,776.76
+- S30 believable range: months to reach between 1 and 600, and the balance then at least the amount and at most (needed + saving) × (1 + monthly rate)
+- S32 a start date of 31 January: month 1 falls on 28 February and the cashflow dates agree with the timeline dates
+- S33 reached at exactly month 600 reads 50 years; ₹999 a month never gets there
+- S25 year-by-month table: 24 months from April 2026 touch 3 calendar years, the first opens into 9 months (Apr to Dec), each year at most 12
+- S26 mobile: the headline sits above the detail (the phone audit and the scenario runner check 360px and 390px)
+- S1 the page shows each figure once: three tiles, the headline sentence, the second line only for cases 2, 3 and 5
+- S29 the not-complete warning is drawn by the shared card, never printed by the view
+- S2 the labels, units and help texts are plain, with four main fields and one advanced field
+- S3 the contract fields: risk low, liquidity 1 day, opens at a 2-year horizon, no securities flag, not standalone, breakdown keys and cashflow labels
+- extra duration and cover wording
+- S22a an FD added beside the default plan is funded from it by the shared Workspace, every metric row filled, no NaN
+- S22b with the FD on its own inputs: liquidity highlights the emergency fund (1 day against 3), risk is not highlighted, the FD's own inputs decide the value rows
+- S22c with nothing paid out each month (already enough, or nothing saved) an added FD is not linked
+- S23 six cards (two emergency funds, FD, SIP, SWP, CAGR): the table fills, XIRR is n/a only for the card with nothing invested
+- S24 a shared link with an emergency fund card restores its five inputs
+- S31 with Show tax impact the after-tax gain is below the pre-tax gain when there is interest
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/emergency-fund/emergency-fund.test.ts [ src/calculators/emergency-fund/emergency-fund.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/emergency-fund/emergency-fund.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/emergency-fund/emergency-fund.test.ts:12:78
+  10 |  import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../co...
+  11 |  import { InputValidationError } from "../core/types";
+  12 |  import emergencyFund, { headlineFor, monthsToReach, notCompleteWarning } from "./index";
+     |                                                                                 ^
+  13 |  import { coverText, durationText } from "./format";
+  14 |  import EmergencyFundView from "./view";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
