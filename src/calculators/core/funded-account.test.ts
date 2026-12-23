@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { monthlyNetSeries } from "./cashflow-math";
 import { runFundedAccount } from "./funded-account";
-import { addInstance, createWorkspace, linkInput, parseWorkspace, removeInstance, runWorkspace, serializeWorkspace, unlinkInput } from "./workspace";
+import { addInstance, createWorkspace, fundingSourceFor, isMonthlyOutflow, linkInput, parseWorkspace, removeInstance, runWorkspace, serializeWorkspace, unlinkInput } from "./workspace";
 
 describe("runFundedAccount", () => {
   it("deposits negative months and withdraws positive months at zero growth", () => {
@@ -96,5 +96,25 @@ describe("series links in a Workspace", () => {
     expect(Number.isFinite(fd.result!.summary.xirrPct)).toBe(true);
     expect(fd.result!.summary.xirrPct).toBeGreaterThan(5);
     expect(fd.result!.summary.xirrPct).toBeLessThan(9);
+  });
+});
+
+describe("when a new card is funded from another (general rule, never per pair)", () => {
+  it("a card that pays income out each month (a withdrawal plan) is not a funding source", () => {
+    expect(isMonthlyOutflow([-1_000_000, 8_000, 8_000, 8_000])).toBe(false);
+    expect(isMonthlyOutflow([-1_000_000, -8_000, -8_000])).toBe(true);
+    expect(isMonthlyOutflow([-1_000_000, 0, 0])).toBe(false);
+  });
+
+  it("cards that pay out every month (apartment, home loan, car) stay funding sources for a new FD or SIP", () => {
+    for (const id of ["apartment", "home-loan", "car", "under-construction"]) {
+      const ws = addInstance(addInstance(base(), id), "fd");
+      expect(ws.instances[1].links, id).toEqual({ funding: { fromInstanceId: "w1", exportKey: "monthlyNet" } });
+    }
+  });
+
+  it("an FD or SIP is never a funding source, so two investments compare on their own inputs", () => {
+    const ws = addInstance(addInstance(base(), "sip"), "fd");
+    expect(fundingSourceFor(ws, ws.instances[1])).toBeUndefined();
   });
 });
