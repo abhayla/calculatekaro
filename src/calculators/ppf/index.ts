@@ -7,7 +7,6 @@ import { payoutDateText, rateText, rupeeText, shortDateText } from "./format";
 const PPF_RATES = smallSavingsRate("ppf");
 const MAX_DEPOSIT_PER_YEAR = 150_000;
 const MIN_DEPOSIT_PER_YEAR = 500;
-const STANDARD_TERM_YEARS = 15;
 const MONTHS_PER_YEAR = 12;
 const APRIL = 4;
 const MARCH = 3;

@@ -34,7 +34,7 @@ export default function PpfView({ inputs, globals, result }: CalculatorViewProps
     <div className="rv-view">
       <p className="rv-headline">{headlineFor(typed, globals.startDate)}</p>
       <p className="rv-caption">That is after {run.depositCount} {monthly ? "monthly" : "yearly"} deposits.</p>
-      <p className="rv-caption">PPF pays out {typed.termYears} years after the end of the financial year you open it in.</p>
+      <p className="rv-caption">PPF pays out {String(typed.termYears)} years after the end of the financial year you open it in.</p>
       <dl className="rv-tiles">
         <div><dt>You deposit, to the payout date</dt><dd>{rupeeText(run.totalDeposited)}</dd></div>
         <div><dt>Interest you earn, to the payout date</dt><dd>{rupeeText(run.interest)}</dd></div>
