@@ -71,7 +71,7 @@ describe("RowsEditor inline mode", () => {
     key: "buys", label: "Purchases", type: "rows", maxRows: 4, addLabel: "+ Add another purchase", inline: true, addCopiesPrevious: true,
     columns: [
       { key: "qty", label: "Shares", type: "quantity", unit: "shares", default: null, optional: true, min: 0 },
-      { key: "price", label: "Price per share", type: "amount", default: null, optional: true, fractional: true, min: 0 },
+      { key: "price", label: "Price per share", type: "amount", default: null, optional: true, min: 0 },
       { key: "date", label: "Date", type: "date" },
       { key: "side", label: "Direction", type: "choice", options: [{ value: "in", label: "Money in" }, { value: "out", label: "Money out" }], default: "out" },
     ],

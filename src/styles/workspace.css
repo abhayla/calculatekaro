@@ -213,5 +213,6 @@
 .wsf-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .wsf-choice-opt { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line2); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; }
 .wsf-choice-opt.on { border-color: var(--indigo); background: var(--bg); font-weight: 700; }
+.wsf-choice-opt:focus-within { outline: 2px solid var(--indigo); outline-offset: 1px; }
 .wsf-choice-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .wsf-row-card .wsf-row-delete { grid-column: 2; }

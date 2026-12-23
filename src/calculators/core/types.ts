@@ -114,8 +114,6 @@ export type RowColumn =
       min?: number;
       max?: number;
       optional?: boolean;
-      /** Typed with paise: any decimal step, no rounded rupee hint. */
-      fractional?: boolean;
     }
   | { key: string; label: string; type: "quantity"; unit: string; default: number | null; min?: number; max?: number; optional?: boolean }
   /** Exactly two options, drawn as two side-by-side buttons (money in or out, for example). */

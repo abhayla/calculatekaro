@@ -74,7 +74,7 @@ describe("rows with amount, quantity and choice columns", () => {
       key: "buys", label: "Purchases", type: "rows", maxRows: 5, addLabel: "+ Add", inline: true,
       columns: [
         { key: "qty", label: "Quantity", type: "quantity", unit: "shares", default: null, optional: true, min: 0 },
-        { key: "price", label: "Price", type: "amount", default: null, optional: true, fractional: true, min: 0 },
+        { key: "price", label: "Price", type: "amount", default: null, optional: true, min: 0 },
         { key: "side", label: "Side", type: "choice", options: [{ value: "in", label: "Money in" }, { value: "out", label: "Money out" }], default: "out" },
       ],
       default: [{ qty: 100, price: 250.5, side: "out" }],

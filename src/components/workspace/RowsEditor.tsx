@@ -14,7 +14,7 @@ interface RowsEditorProps {
 const blankCell = (column: RowColumn): string | number | null => (column.type === "date" ? "" : column.default);
 const blankRow = (columns: RowColumn[]): RowValue => Object.fromEntries(columns.map((c) => [c.key, blankCell(c)]));
 const numberOf = (value: string | number | null | undefined): number => (typeof value === "number" && Number.isFinite(value) ? value : 0);
-const addMonthLater = (iso: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? addMonthsIso(iso, 1) : iso);
+const addMonthLater = (iso: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(iso) && new Date(`${iso}T00:00:00Z`).toISOString().startsWith(iso) ? addMonthsIso(iso, 1) : iso);
 const copyOfLast = (columns: RowColumn[], last: RowValue): RowValue =>
   Object.fromEntries(columns.map((c) => [c.key, c.type === "date" ? addMonthLater(String(last[c.key] ?? "")) : last[c.key] ?? blankCell(c)]));
 const trimmed = (n: number): string => String(Number(n.toFixed(2)));
