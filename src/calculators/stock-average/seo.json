@@ -1,0 +1,49 @@
+{
+  "slug": "stock-average-price-calculator",
+  "name": "Stock Average Price Calculator India",
+  "title": "Stock Average Price Calculator India — Average Cost of Your Shares",
+  "description": "Free stock average price calculator for India: type each purchase as shares and price, and see your average buy price, the value at today's price and your profit or loss. Add a what-if purchase to see the new average.",
+  "h1": "Stock Average Price Calculator",
+  "intro": "Bought the same share more than once? Type each purchase as the number of shares and the price you paid. The page shows your average price per share, what the shares are worth at today's price and your profit or loss. It only does the arithmetic.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Average price of all your purchases in one sentence",
+    "Add as many purchases as you need, fractions of a share allowed",
+    "Value at today's price with profit or loss in rupees and percent",
+    "See the new average if you buy more at a price you type"
+  ],
+  "faq": [
+    {
+      "q": "How is the average price of shares calculated?",
+      "a": "Multiply the shares of each purchase by its price, add these amounts, and divide by the total number of shares. For 100 shares at ₹250 and 200 shares at ₹275 the average is ₹80,000 ÷ 300 = ₹266.67 a share."
+    },
+    {
+      "q": "Does the order of my purchases matter?",
+      "a": "No. The average price is the same whichever purchase you list first, because it only uses the total money spent and the total number of shares."
+    },
+    {
+      "q": "How do I include free or bonus shares?",
+      "a": "Add a purchase with the number of shares and a price of 0. Those shares add to your share count and lower your average price."
+    },
+    {
+      "q": "Are brokerage and other charges included?",
+      "a": "Only if you include them in the price you type. The page does not deduct charges or taxes by itself, and it does not model dates, so it is not a measure of your real yearly return."
+    }
+  ],
+  "related": [
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator"
+    },
+    {
+      "href": "/cagr-calculator/",
+      "text": "CAGR calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare with other investments"
+    }
+  ]
+}

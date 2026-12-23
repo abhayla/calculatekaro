@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { listCalculators } from "../calculators/core/registry";
-import { catalogueByCategory, listCatalogue } from "./catalogue";
+import { catalogueByCategory, filterGroupsByQuery, listCatalogue } from "./catalogue";
 import { NOT_FOUND_VIEW, SEO_ROUTES, pathForView, viewForPath } from "./seo-routes";
 
 describe("catalogue: the one calculator list", () => {
@@ -38,3 +38,26 @@ describe("catalogue: the one calculator list", () => {
     expect(viewForPath("/")).toBe("home");
   });
 });
+
+describe("filterGroupsByQuery: finding a calculator on a long list", () => {
+  const names = (query: string): string[] => filterGroupsByQuery(catalogueByCategory(), query).flatMap((g) => g.entries.map((e) => e.name));
+
+  it("returns every group untouched for an empty or blank search", () => {
+    expect(filterGroupsByQuery(catalogueByCategory(), "")).toEqual(catalogueByCategory());
+    expect(filterGroupsByQuery(catalogueByCategory(), "   ")).toEqual(catalogueByCategory());
+  });
+  it("matches the name, ignoring case", () => {
+    expect(names("sip")).toContain("Mutual Fund SIP");
+    expect(names("PPF")).toContain("PPF");
+  });
+  it("matches words in the one-line description, so a plain-words search works", () => {
+    expect(names("pension")).toContain("NPS");
+    expect(names("prepaying")).toContain("Home Loan");
+  });
+  it("needs every word of the search to match, and drops categories with no match", () => {
+    expect(names("home loan")).toEqual(expect.arrayContaining(["Home Loan"]));
+    expect(filterGroupsByQuery(catalogueByCategory(), "salary").every((g) => g.entries.length > 0)).toBe(true);
+    expect(names("zzzz")).toEqual([]);
+  });
+});
+

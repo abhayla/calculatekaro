@@ -2,7 +2,7 @@
   "S1": {
     "inputs": {},
     "expect": [
-      "Your money lasts more than 100 years."
+      "Your money lasts 16 years 5 months."
     ],
     "expectCompare": [
       "SWP"

@@ -1,7 +1,7 @@
 # User-friendly check: SWP
 Step 10. Checked on 2026-12-23 from the built page at 390px, re-checked after the year table and the Compare/answer-position fixes (screenshots in the project files: swp/v3/).
 result: PASS
-- [x] U1 Opening the page with no edits shows a believable result: "Your money lasts more than 100 years." with ₹72.00L withdrawn over 20 years on ₹50 lakh at 10%; withdrawal ₹30,000 is below the ₹39,555 that keeps the balance flat, so this is correct.
+- [x] U1 Opening the page with no edits shows a believable result: "Your money lasts 16 years 5 months." on ₹50 lakh at 10% with ₹50,000 a month (the default was ₹30,000, which read "more than 100 years", an odd first look; changed 2026-12-23, defaults only).
 - [x] U2 Every field has a plain label, unit and one-line help: "10 means 10% a year", "The first withdrawal is on the start date"; the equity/debt help names hybrids.
 - [x] U3 Numbers use lakh/crore style (₹50.00L hint, ₹72.00L tiles); inputs use decimal keyboards (inputmode decimal).
 - [x] U4 Blank or wrong input shows a message and no result (blank investment tested); extreme input (S8, S10, S20) never gives NaN.

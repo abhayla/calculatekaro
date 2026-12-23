@@ -8,7 +8,7 @@
       "₹1,90,000"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S2": {
@@ -20,7 +20,7 @@
       "0 months"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S3": {
@@ -32,7 +32,7 @@
       "7.5 months"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S4": {
@@ -44,7 +44,7 @@
       "The fund is not complete within the 24 months you are looking at."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S5": {
@@ -56,7 +56,7 @@
       "You are not saving anything, so you will not reach your ₹2,40,000 emergency fund."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S6": {
@@ -67,7 +67,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 7 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S7": {
@@ -79,7 +79,7 @@
       "The fund is not complete within the 24 months you are looking at."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S8": {
@@ -93,7 +93,7 @@
       "You will not reach your ₹3,60,00,000 emergency fund within 50 years at this saving."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S9": {
@@ -105,7 +105,7 @@
       "You will reach your ₹40,000 emergency fund in 4 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S10": {
@@ -116,7 +116,7 @@
       "must be at most 36"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S11": {
@@ -127,7 +127,7 @@
       "You will reach your ₹1,80,000 emergency fund in 1 year 1 month."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S12": {
@@ -138,7 +138,7 @@
       "must be at least 1"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S13": {
@@ -149,7 +149,7 @@
       "must be at least 0"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S14": {
@@ -160,7 +160,7 @@
       "You already have your ₹2,40,000 emergency fund."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S15": {
@@ -171,7 +171,7 @@
       "must be a finite number"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S16": {
@@ -185,7 +185,7 @@
       "₹2,40,003"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S17": {
@@ -199,7 +199,7 @@
       "You will reach your ₹60,000 emergency fund in 3 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S18": {
@@ -212,7 +212,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S19": {
@@ -224,7 +224,7 @@
       "You will reach your ₹2,40,000 emergency fund in 2 years."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S20": {
@@ -233,7 +233,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S21": {
@@ -242,7 +242,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S22": {
@@ -251,7 +251,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S23": {
@@ -260,7 +260,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S24": {
@@ -269,7 +269,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S26": {
@@ -278,7 +278,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S28": {
@@ -287,7 +287,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S29": {
@@ -296,7 +296,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S30": {
@@ -305,7 +305,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S31": {
@@ -314,7 +314,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S32": {
@@ -323,7 +323,7 @@
       "You will reach your ₹2,40,000 emergency fund in 1 year 6 months."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S25": {
@@ -332,7 +332,7 @@
       "Fund at year end"
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S27": {
@@ -347,7 +347,7 @@
       "You already have your ₹36,00,00,000 emergency fund."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   },
   "S33": {
@@ -361,7 +361,7 @@
       "You will reach your ₹6,00,000 emergency fund in 50 years."
     ],
     "expectCompare": [
-      "Emergency fund"
+      "Emergency Fund"
     ]
   }
 }

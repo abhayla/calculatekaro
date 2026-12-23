@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { compareResults } from "../../calculators/core/comparison";
-import { listCalculators } from "../../calculators/core/registry";
+import { catalogueByCategory } from "../../lib/catalogue";
 import {
   MAX_HORIZON_YEARS,
   MAX_INSTANCES,
@@ -271,14 +271,27 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
 
   const picker = (
     <section className="ws-card" aria-label="Add calculator">
-      <h2>{own ? "Compare with another calculator" : "Add to workspace"} {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2>
+      <details className="ws-picker-fold" open={!own}>
+        <summary><h2>{own ? "Compare with another calculator" : "Add to workspace"} {full ? <small>(max {MAX_INSTANCES})</small> : null}</h2></summary>
       <div className="ws-picker">
-        {listCalculators().filter((c) => !c.manifest.standalone).map((c) => (
-          <button key={c.manifest.id} type="button" disabled={full} title={c.manifest.blurb} onClick={() => setState(addInstance(state, c.manifest.id))}>
-            + {c.manifest.icon} {c.manifest.name}
-          </button>
-        ))}
+        {catalogueByCategory().map(({ category, entries }) => {
+          const addable = entries.filter((e) => e.comparable);
+          if (addable.length === 0) return null;
+          return (
+            <div key={category} className="ws-picker-group">
+              <h3>{category}</h3>
+              <div className="ws-picker-row">
+                {addable.map((e) => (
+                  <button key={e.id} type="button" disabled={full} title={e.blurb} onClick={() => setState(addInstance(state, e.id))}>
+                    + {e.icon} {e.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
+      </details>
     </section>
   );
   const instances = (

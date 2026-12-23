@@ -1,0 +1,302 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 80000,
+      "finalValue": 90000,
+      "totalGain": 10000,
+      "xirrPct": 1.18,
+      "moneyReceived": 90000,
+      "realValue": 50255.53,
+      "liquidityDays": 1,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 10000,
+      "moneyReceived": 90000,
+      "xirrPct": 1.18,
+      "realValue": 50255.53
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 10000,
+    "timelineEveryYear": [
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000
+    ],
+    "breakdown": [
+      [
+        "Average price",
+        "₹266.67"
+      ],
+      [
+        "Shares you hold",
+        "300"
+      ],
+      [
+        "Money spent",
+        80000
+      ],
+      [
+        "Value at the current price",
+        90000
+      ],
+      [
+        "Profit or loss",
+        "+₹10,000 (+12.50%)"
+      ],
+      [
+        "How Compare reads this",
+        "All your buys are counted as made on the start date and the shares are valued at the current price you typed, so the return is the gain over the comparison period. Charges are not deducted."
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 80000,
+      "finalValue": 135000,
+      "totalGain": 55000,
+      "xirrPct": 5.37,
+      "moneyReceived": 135000,
+      "realValue": 75383.29,
+      "liquidityDays": 1,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 55000,
+      "moneyReceived": 135000,
+      "xirrPct": 5.37,
+      "realValue": 75383.29
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 55000,
+    "timelineEveryYear": [
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000,
+      135000
+    ],
+    "breakdown": [
+      [
+        "Average price",
+        "₹266.67"
+      ],
+      [
+        "Shares you hold",
+        "300"
+      ],
+      [
+        "Money spent",
+        80000
+      ],
+      [
+        "Value at the current price",
+        135000
+      ],
+      [
+        "Profit or loss",
+        "+₹55,000 (+68.75%)"
+      ],
+      [
+        "How Compare reads this",
+        "All your buys are counted as made on the start date and the shares are valued at the current price you typed, so the return is the gain over the comparison period. Charges are not deducted."
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 80000,
+      "finalValue": 45000,
+      "totalGain": -35000,
+      "xirrPct": -5.59,
+      "moneyReceived": 45000,
+      "realValue": 25127.76,
+      "liquidityDays": 1,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -35000,
+      "moneyReceived": 45000,
+      "xirrPct": -5.59,
+      "realValue": 25127.76
+    },
+    "cashflowRows": 2,
+    "cashflowNet": -35000,
+    "timelineEveryYear": [
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000,
+      45000
+    ],
+    "breakdown": [
+      [
+        "Average price",
+        "₹266.67"
+      ],
+      [
+        "Shares you hold",
+        "300"
+      ],
+      [
+        "Money spent",
+        80000
+      ],
+      [
+        "Value at the current price",
+        45000
+      ],
+      [
+        "Profit or loss",
+        "−₹35,000 (−43.75%)"
+      ],
+      [
+        "How Compare reads this",
+        "All your buys are counted as made on the start date and the shares are valued at the current price you typed, so the return is the gain over the comparison period. Charges are not deducted."
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 80000,
+      "finalValue": 90000,
+      "totalGain": 10000,
+      "xirrPct": 1.18,
+      "moneyReceived": 90000,
+      "realValue": 50255.53,
+      "liquidityDays": 1,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 10000,
+      "moneyReceived": 90000,
+      "xirrPct": 1.18,
+      "realValue": 50255.53
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 10000,
+    "timelineEveryYear": [
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000
+    ],
+    "breakdown": [
+      [
+        "Average price",
+        "₹266.67"
+      ],
+      [
+        "Shares you hold",
+        "300"
+      ],
+      [
+        "Money spent",
+        80000
+      ],
+      [
+        "Value at the current price",
+        90000
+      ],
+      [
+        "Profit or loss",
+        "+₹10,000 (+12.50%)"
+      ],
+      [
+        "How Compare reads this",
+        "All your buys are counted as made on the start date and the shares are valued at the current price you typed, so the return is the gain over the comparison period. Charges are not deducted."
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 80000,
+      "finalValue": 90000,
+      "totalGain": 10000,
+      "xirrPct": 1.18,
+      "moneyReceived": 90000,
+      "realValue": 50255.53,
+      "liquidityDays": 1,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 10000,
+      "moneyReceived": 90000,
+      "xirrPct": 1.18,
+      "realValue": 50255.53
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 10000,
+    "timelineEveryYear": [
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000,
+      90000
+    ],
+    "breakdown": [
+      [
+        "Average price",
+        "₹266.67"
+      ],
+      [
+        "Shares you hold",
+        "300"
+      ],
+      [
+        "Money spent",
+        80000
+      ],
+      [
+        "Value at the current price",
+        90000
+      ],
+      [
+        "Profit or loss",
+        "+₹10,000 (+12.50%)"
+      ],
+      [
+        "How Compare reads this",
+        "All your buys are counted as made on the start date and the shares are valued at the current price you typed, so the return is the gain over the comparison period. Charges are not deducted."
+      ]
+    ],
+    "warnings": []
+  }
+}

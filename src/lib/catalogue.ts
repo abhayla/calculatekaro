@@ -36,3 +36,19 @@ export function catalogueByCategory(): { category: CalculatorCategory; entries: 
     (group) => group.entries.length > 0,
   );
 }
+
+type CatalogueGroup = ReturnType<typeof catalogueByCategory>[number];
+
+/** Keeps the entries whose name, category or one-line description contain every word typed; groups left empty are dropped. A blank search keeps everything. */
+export function filterGroupsByQuery(groups: CatalogueGroup[], query: string): CatalogueGroup[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return groups;
+  const matches = (e: CatalogueEntry, category: string): boolean => {
+    const text = `${e.name} ${e.blurb} ${category}`.toLowerCase();
+    return words.every((w) => text.includes(w));
+  };
+  return groups
+    .map((g) => ({ category: g.category, entries: g.entries.filter((e) => matches(e, g.category)) }))
+    .filter((g) => g.entries.length > 0);
+}
+
