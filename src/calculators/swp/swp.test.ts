@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import swp from "./index";
+import fd from "../fd";
+import { compareResults } from "../core/comparison";
 import type { GlobalAssumptions } from "../core/types";
 
 const G10: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 120, inflationPct: 6, taxSlabPct: 30 };
@@ -85,5 +87,21 @@ describe("SWP equity tax above the exemption", () => {
     expect(m36Taxed).toBeLessThan(m36);
     const gainShare = 1 - 1 / Math.pow(1.12, 3);
     expect(m36 - m36Taxed).toBeLessThanOrEqual(m36 * gainShare * 0.125 + 1e-6);
+  });
+});
+
+describe("SWP in a Workspace next to an FD monthly payout", () => {
+  it("compares through the standard contract and shows the SWP keeping its principal when growth matches the payout", () => {
+    const g = { ...G10, taxSlabPct: 0 };
+    const fdRun = fd.compute({ payout: "monthly", ratePct: 7.1 }, g);
+    const swpRun = swp.compute({ investment: 1_000_000, monthlyWithdrawal: 1_000_000 * 0.071 / 12, returnPct: 7.1 }, g);
+    const cmp = compareResults([
+      { instanceId: "a", name: "FD", result: fdRun },
+      { instanceId: "b", name: "SWP", result: swpRun },
+    ]);
+    expect(cmp.timelines).toHaveLength(2);
+    expect(cmp.cashflowRows[1].amounts.a).toBeCloseTo(cmp.cashflowRows[1].amounts.b, 4);
+    const risk = cmp.metrics.find((m) => m.metric.key === "risk")!;
+    expect(risk.winnerIds).toEqual(["a"]);
   });
 });

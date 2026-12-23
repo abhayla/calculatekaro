@@ -9,7 +9,9 @@
 export const EQUITY_LTCG_PCT = 12.5;
 /**
  * Equity / equity-MF short-term capital-gains rate (%) for units sold within 12 months (s.111A, 20% from 23-Jul-2024).
- * https://www.dspim.com/knowledge-hub/personal-finance-guide/capital-gains-filing-in-india-what-to-report-where-and-how/how-swp-is-taxed-in-mutual-funds
+ * Income-tax Act 2025 s.196 (20% STCG) and s.198 (12.5% LTCG above ₹1.25 lakh), Income Tax Department:
+ * https://www.incometaxindia.gov.in/w/determination-of-tax-in-certain-special-cases
+ * SWP gain-only / FIFO treatment: https://www.dspim.com/knowledge-hub/personal-finance-guide/capital-gains-filing-in-india-what-to-report-where-and-how/how-swp-is-taxed-in-mutual-funds
  */
 export const EQUITY_STCG_PCT = 20;
 /** Units held longer than this many months are long-term for equity funds. */
