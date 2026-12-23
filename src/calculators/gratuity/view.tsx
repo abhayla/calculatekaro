@@ -34,7 +34,6 @@ export default function GratuityView({ inputs, globals, result }: CalculatorView
         {result.breakdown.map((b) => <div key={b.key}><dt>{b.label}</dt><dd>{breakdownValue(b)}</dd></div>)}
       </dl>
       {taxNote ? <p className="rv-caption">{taxNote}</p> : null}
-      {result.warnings.map((w) => <p key={w} className="rv-caption" role="status">{w}</p>)}
       <YearMonthTable ariaLabel="Gratuity by year" columns={COLUMNS} months={monthRows(result, globals.startDate)} />
       <p className="rv-caption">{RULES_NOTE}</p>
     </div>

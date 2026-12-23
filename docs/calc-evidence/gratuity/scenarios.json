@@ -1,5 +1,5 @@
 {
-  "codeTree": "bfa61f8e9c3642a5",
+  "codeTree": "47e89b19b5e55830",
   "results": [
     {
       "id": "S1",
@@ -209,7 +209,7 @@
       "id": "S35",
       "place": "compute",
       "result": "pass",
-      "asserted": "1 test(s): S35 the page shows the table by year and a year opens into at most 12 months with the received amount in the exit month"
+      "asserted": "2 test(s): S35 the page shows the table by year and a year opens into at most 12 months with the received amount in the exit month; S35 the page shows the tax line, wages and years counted from the breakdown"
     },
     {
       "id": "S36",
