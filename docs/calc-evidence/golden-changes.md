@@ -20,3 +20,4 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - emergency-fund 27fa1aed 2026-12-23 first saved reference for the new Emergency fund calculator (spec reviewed, version 1.0.0)
 - retirement-fire b935ea56 2026-12-23 first saved reference for the new Retirement and FIRE calculator (spec reviewed, version 1.0.0)
 - sukanya 4eaf4977 2026-12-23 first saved reference for the new Sukanya Samriddhi calculator (spec reviewed, version 1.0.0)
+- stock-average 2d5a8033 2026-12-23 first saved reference for the new Stock average price calculator (spec reviewed, version 1.0.0)
