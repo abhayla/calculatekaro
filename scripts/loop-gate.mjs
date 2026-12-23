@@ -13,10 +13,10 @@ import {
   checkTrackerChange, checkUsability, guardViolations, scenarioIds, testNames,
 } from "./loop-gate-checks.mjs";
 import { codeTreeHash } from "./loop-code-tree.mjs";
+import { loadTracker } from "./loop-tracker.mjs";
 
 /** Named, reviewed exceptions: id -> the one check that is skipped. SWP was built before the loop existed. */
 const EXCEPTIONS = { swp: "commit-order" };
-const TRACKER = "docs/roadmap/tracker.json";
 const BASE = process.env.LOOP_BASE || "origin/main";
 
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
@@ -114,15 +114,15 @@ function checkCalculator(id, step, { prBody, skipOrderCheck }) {
 
 function runPr() {
   const files = changedFiles();
-  const baseTracker = JSON.parse(git("show", `${BASE}:${TRACKER}`));
-  const headTracker = readJson(TRACKER);
+  const baseTracker = loadTracker((path) => gitOrNull("show", `${BASE}:${path}`));
+  const headTracker = loadTracker(read);
   const rows = baseTracker.calculators;
   const blockedIds = JSON.parse(gitOrNull("show", `${BASE}:docs/roadmap/blocked.json`) ?? '{"blocked":[]}').blocked;
   const problems = [];
 
   const touched = new Set();
   for (const f of files) {
-    const m = f.match(/^src\/calculators\/([^/]+)\//) ?? f.match(/^docs\/calc-evidence\/([^/_][^/]*)\//);
+    const m = f.match(/^src\/calculators\/([^/]+)\//) ?? f.match(/^docs\/calc-evidence\/([^/_][^/]*)\//) ?? f.match(/^docs\/roadmap\/progress\/([^/]+)\.json$/);
     if (m && m[1] !== "core") touched.add(m[1]);
   }
   const knownBuild = new Set(loopRows(rows).map((r) => r.id));
@@ -133,7 +133,7 @@ function runPr() {
   problems.push(...checkTrackerChange(rows, headTracker.calculators, touchedLoop));
 
   for (const id of touchedLoop) {
-    problems.push(...checkSkipAhead(rows, id, blockedIds).map((p) => `[${id}] ${p}`));
+    problems.push(...checkSkipAhead(rows, id, blockedIds, baseTracker.pilot).map((p) => `[${id}] ${p}`));
     const baseRow = rows.find((r) => r.id === id);
     for (const required of baseRow?.requires ?? []) {
       if (gitOrNull("cat-file", "-e", `${BASE}:${required}`) === null) problems.push(`[${id}] cannot start: ${required} is not on main yet`);
@@ -150,7 +150,7 @@ function runPr() {
 }
 
 function runAll() {
-  const tracker = readJson(TRACKER);
+  const tracker = loadTracker(read);
   const problems = [];
   for (const row of loopRows(tracker.calculators)) {
     if (["merged", "live"].includes(row.status)) {
@@ -169,7 +169,7 @@ function runGuard() {
 }
 
 function runStatus() {
-  const tracker = readJson(TRACKER);
+  const tracker = loadTracker(read);
   const next = loopRows(tracker.calculators).find((r) => !["merged", "live"].includes(r.status));
   if (!next) return console.log("Every calculator in the tracker is merged or live.");
   const step = next.status === "in_progress" ? next.step ?? 0 : 0;

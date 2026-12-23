@@ -3,6 +3,7 @@
 //   node scripts/rules-check.mjs            prints the issues that should exist today as JSON
 // The workflow .github/workflows/rules-check.yml creates the ones that do not exist yet.
 import { readdirSync, readFileSync, existsSync } from "node:fs";
+import { loadTracker } from "./loop-tracker.mjs";
 
 export const STALE_DAYS = 90;
 export const MEASURE_AFTER_DAYS = 14;
@@ -46,6 +47,6 @@ export function plannedIssues(todayIso, constantsFiles, trackerRows) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = "src/calculators/core";
   const files = Object.fromEntries(readdirSync(dir).filter((f) => f.endsWith("-constants.ts")).map((f) => [`${dir}/${f}`, readFileSync(`${dir}/${f}`, "utf8")]));
-  const tracker = existsSync("docs/roadmap/tracker.json") ? JSON.parse(readFileSync("docs/roadmap/tracker.json", "utf8")).calculators : [];
+  const tracker = existsSync("docs/roadmap/tracker.json") ? loadTracker((path) => (existsSync(path) ? readFileSync(path, "utf8") : null)).calculators : [];
   console.log(JSON.stringify(plannedIssues(new Date().toISOString().slice(0, 10), files, tracker), null, 2));
 }

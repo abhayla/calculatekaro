@@ -19,4 +19,4 @@
 - [ ] 9. Site checklist, 13 rows PASS (`site-checklist.md`)
 - [ ] 10. User-friendly check, U1 to U9 (`usability.md`)
 - [ ] 11. Second fresh review, no open High or Medium (`review.md`)
-(Step 12 is this PR. Update `docs/roadmap/tracker.json`: your row only.)
+(Step 12 is this PR. Update your own `docs/roadmap/progress/<id>.json` only.)

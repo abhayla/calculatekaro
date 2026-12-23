@@ -238,20 +238,30 @@ export function checkTrackerChange(baseRows, headRows, touchedIds) {
   return problems;
 }
 
-/** Skip-ahead: every build row with a lower rank must be merged (or later) or blocked. */
-export function checkSkipAhead(baseRows, id, blockedIds = []) {
+export const MAX_PARALLEL = 3;
+
+/**
+ * Start rule. The pilot calculator goes first and alone. After that a calculator may start when at most
+ * MAX_PARALLEL - 1 build rows with a lower rank are still unfinished, so the next three in list order can run together.
+ */
+export function checkSkipAhead(baseRows, id, blockedIds = [], pilotId = null) {
   const row = baseRows.find((r) => r.id === id);
   if (!row) return [`"${id}" is not in the tracker; new calculators come from the approved plan`];
   if (row.kind !== "build") return [`"${id}" is not a build row (status ${row.status}); it was proposed to be skipped`];
-  return baseRows
-    .filter((r) => r.kind === "build" && r.rank < row.rank && !["merged", "live"].includes(r.status) && !blockedIds.includes(r.id))
-    .map((r) => `cannot start "${id}" while "${r.id}" (rank ${r.rank}) is ${r.status}`);
+  const unfinished = (r) => !["merged", "live"].includes(r.status) && !blockedIds.includes(r.id);
+  const pilot = baseRows.find((r) => r.id === pilotId);
+  if (pilot && id !== pilotId && unfinished(pilot)) return [`cannot start "${id}" until the pilot "${pilotId}" is merged (status ${pilot.status})`];
+  const lowerUnfinished = baseRows.filter((r) => r.kind === "build" && r.rank < row.rank && unfinished(r));
+  if (lowerUnfinished.length >= MAX_PARALLEL) {
+    return [`cannot start "${id}": ${lowerUnfinished.length} calculators ranked before it are unfinished (${lowerUnfinished.map((r) => r.id).join(", ")}); at most ${MAX_PARALLEL} run at once, in list order`];
+  }
+  return [];
 }
 
 export const GATE_FILES = [
   /^scripts\/(loop|rules)-[a-z.-]+\.mjs$/,
   /^\.github\/workflows\//,
   /^\.github\/pull_request_template\.md$/,
-  /^docs\/roadmap\/(SITE-CHECKLIST|LOOP|blocked)\.(md|json)$/,
+  /^docs\/roadmap\/(SITE-CHECKLIST|LOOP|blocked|tracker)\.(md|json)$/,
 ];
 export const guardViolations = (changedFiles) => changedFiles.filter((f) => GATE_FILES.some((re) => re.test(f)));

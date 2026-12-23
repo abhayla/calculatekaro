@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { loadTracker } from "./loop-tracker.mjs";
 import {
   checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
   checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
@@ -140,18 +141,42 @@ describe("tracker rules", () => {
     expect(checkTrackerChange(rows(), with_("a", { status: "live" }), []).join()).toMatch(/does not build it/);
     expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), ["b"]).join()).toMatch(/does not build it/);
   });
-  it("blocks skipping ahead and skipped ideas", () => {
-    expect(checkSkipAhead(rows(), "b")).toEqual([]);
-    expect(checkSkipAhead(rows(), "c").join()).toMatch(/while "b"/);
+  it("blocks skipped ideas and unknown ids", () => {
     expect(checkSkipAhead(rows(), "d").join()).toMatch(/not a build row/);
     expect(checkSkipAhead(rows(), "zzz").join()).toMatch(/not in the tracker/);
-    expect(checkSkipAhead(rows(), "c", ["b"])).toEqual([]);
+  });
+  it("lets the next three calculators in list order run together, not a fourth", () => {
+    const build = (n, status = "not_started") => ({ id: `c${n}`, rank: n, kind: "build", status });
+    const list = [build(1, "merged"), build(2), build(3), build(4), build(5)];
+    for (const id of ["c2", "c3", "c4"]) expect(checkSkipAhead(list, id)).toEqual([]);
+    expect(checkSkipAhead(list, "c5").join()).toMatch(/at most 3 run at once/);
+    expect(checkSkipAhead(list, "c5", ["c2"])).toEqual([]);
+  });
+  it("the pilot goes first and alone", () => {
+    const list = [{ id: "p", rank: 1, kind: "build", status: "in_progress" }, { id: "q", rank: 2, kind: "build", status: "not_started" }];
+    expect(checkSkipAhead(list, "p", [], "p")).toEqual([]);
+    expect(checkSkipAhead(list, "q", [], "p").join()).toMatch(/until the pilot "p" is merged/);
+    expect(checkSkipAhead([{ ...list[0], status: "merged" }, list[1]], "q", [], "p")).toEqual([]);
+  });
+});
+
+describe("tracker loading", () => {
+  const files = { "docs/roadmap/tracker.json": JSON.stringify({ pilot: "a", calculators: [{ id: "a", rank: 1, kind: "build" }, { id: "b", rank: 2, kind: "build" }, { id: "s", rank: 3, kind: "skip", status: "skipped" }] }), "docs/roadmap/progress/a.json": JSON.stringify({ status: "in_progress", step: 4 }) };
+  it("merges the plan with one progress file per calculator; no file means not_started", () => {
+    const { calculators } = loadTracker((path) => files[path] ?? null);
+    expect(calculators.map((r) => [r.id, r.status, r.step])).toEqual([["a", "in_progress", 4], ["b", "not_started", undefined], ["s", "skipped", undefined]]);
+  });
+  it("two calculators changing their own progress file never touch the same file", () => {
+    const base = loadTracker((path) => files[path] ?? null).calculators;
+    const head = loadTracker((path) => (path.endsWith("b.json") ? JSON.stringify({ status: "in_progress", step: 1 }) : files[path] ?? null)).calculators;
+    expect(checkTrackerChange(base, head, ["b"])).toEqual([]);
   });
 });
 
 describe("gate guard", () => {
   it("flags the gate script, workflows and the site checklist", () => {
     expect(guardViolations(["src/x.ts", "scripts/loop-gate.mjs", ".github/workflows/deploy.yml", "docs/roadmap/SITE-CHECKLIST.md", "scripts/loop-gate-checks.mjs", "scripts/loop-red-run.mjs", "docs/roadmap/blocked.json", "docs/roadmap/LOOP.md"]).length).toBe(7);
-    expect(guardViolations(["docs/roadmap/tracker.json", "scripts/mobile-audit.mjs"])).toEqual([]);
+    expect(guardViolations(["docs/roadmap/tracker.json"]).length).toBe(1);
+    expect(guardViolations(["docs/roadmap/progress/cagr.json", "scripts/mobile-audit.mjs"])).toEqual([]);
   });
 });
