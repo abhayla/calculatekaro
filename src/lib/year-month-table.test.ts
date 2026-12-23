@@ -1,0 +1,43 @@
+import { describe, expect, it } from "vitest";
+import { groupByYear, monthRowAtOffset, monthRowFromIso, type YearMonthColumn } from "./year-month-table";
+
+const COLUMNS: YearMonthColumn[] = [
+  { key: "paid", label: "Paid", kind: "flow" },
+  { key: "owed", label: "Owed", kind: "balance" },
+];
+
+describe("year-by-month grouping", () => {
+  const start = "2027-11-15";
+  const months = [
+    monthRowAtOffset(0, start, 0, { paid: 100, owed: 900 }),
+    monthRowAtOffset(1, start, 1, { paid: 100, owed: 800 }),
+    monthRowAtOffset(2, start, 2, { paid: 50, owed: 750 }),
+    monthRowAtOffset(3, start, 3, { paid: 25, owed: 725 }),
+  ];
+  it("groups by calendar year from the start date, with month labels", () => {
+    const groups = groupByYear(months, COLUMNS);
+    expect(groups.map((g) => [g.year, g.months.map((m) => m.label)])).toEqual([[2027, ["Nov 2027", "Dec 2027"]], [2028, ["Jan 2028", "Feb 2028"]]]);
+  });
+  it("sums flows and shows the year-end value of balances", () => {
+    const [y2027, y2028] = groupByYear(months, COLUMNS);
+    expect(y2027.values).toEqual({ paid: 200, owed: 800 });
+    expect(y2028.values).toEqual({ paid: 75, owed: 725 });
+  });
+  it("a year's flows always add up to its months (substance check)", () => {
+    for (const g of groupByYear(months, COLUMNS)) expect(g.values.paid).toBe(g.months.reduce((s, m) => s + (m.values.paid ?? 0), 0));
+  });
+  it("a column with no value in a year stays undefined, not zero", () => {
+    const sparse = [monthRowFromIso(0, "2027-01-01", { paid: 5 }), monthRowFromIso(1, "2028-01-01", { paid: 7, owed: 3 })];
+    expect(groupByYear(sparse, COLUMNS).map((g) => g.values)).toEqual([{ paid: 5, owed: undefined }, { paid: 7, owed: 3 }]);
+  });
+  it("a balance column can show another figure at year end", () => {
+    const columns: YearMonthColumn[] = [{ key: "during", label: "Loan", kind: "balance", yearEndKey: "closing" }];
+    const rows = [monthRowFromIso(0, "2027-01-01", { during: 10, closing: 8 }), monthRowFromIso(1, "2027-02-01", { during: 8, closing: 6 })];
+    expect(groupByYear(rows, columns)[0].values.during).toBe(6);
+    expect(rows[1].values.during).toBe(8);
+  });
+  it("a year never holds more than 12 months", () => {
+    const long = Array.from({ length: 30 }, (_, i) => monthRowAtOffset(i, "2027-01-01", i, { paid: 1 }));
+    for (const g of groupByYear(long, COLUMNS)) expect(g.months.length).toBeLessThanOrEqual(12);
+  });
+});
