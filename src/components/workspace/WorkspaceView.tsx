@@ -59,7 +59,50 @@ function formatBreakdown(item: BreakdownItem): string {
   return String(item.value);
 }
 
-function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+function HorizonInput({ state, onChange, label }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void; label: string }) {
+  const years = state.assumptions.horizonYears;
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <label>
+      {label}
+      <input
+        type="number" min={MIN_HORIZON_YEARS} max={MAX_HORIZON_YEARS} step={1} value={draft ?? (Number.isFinite(years) ? years : "")}
+        onBlur={() => setDraft(null)}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          const v = e.target.value === "" ? Number.NaN : Number(e.target.value);
+          if (v >= MIN_HORIZON_YEARS && v <= MAX_HORIZON_YEARS) onChange({ ...state, assumptions: { ...state.assumptions, horizonYears: Math.round(v) } });
+        }}
+      />
+    </label>
+  );
+}
+
+/** On a calculator's own page the number of years sits with the inputs, in plain words; it is the same value as the Workspace horizon. */
+function OwnPageHorizon({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+  return (
+    <section className="ws-card ws-horizon" aria-label="Years to look ahead">
+      <HorizonInput state={state} onChange={onChange} label="Years to look ahead" />
+      <small>Every figure below is worked out for this many years from the start date.</small>
+    </section>
+  );
+}
+
+/** Slim bar at the bottom of a phone screen that repeats the page's headline answer, but only while the headline itself is scrolled out of view, so the figure is never on screen twice. */
+function AnswerBar({ watch }: { watch: unknown }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline");
+    if (!headline) { setText(null); return; }
+    const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : headline.textContent), { threshold: 0.6 });
+    observer.observe(headline);
+    return () => observer.disconnect();
+  }, [watch]);
+  return text ? <div className="ws-answerbar" aria-hidden="true" data-testid="answer-bar">{text}</div> : null;
+}
+
+function AssumptionsBar({ state, onChange, hideHorizon }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void; hideHorizon?: boolean }) {
   const a = state.assumptions;
   const set = (patch: Partial<typeof a>) => onChange({ ...state, assumptions: { ...a, ...patch } });
   const num = (v: string) => (v === "" ? Number.NaN : Number(v));
@@ -72,16 +115,7 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
           Start date
           <input type="date" value={a.startDate} onChange={(e) => e.target.value && set({ startDate: e.target.value })} />
         </label>
-        <label>
-          Horizon (years)
-          <input
-            type="number" min={MIN_HORIZON_YEARS} max={MAX_HORIZON_YEARS} step={1} value={Number.isFinite(a.horizonYears) ? a.horizonYears : ""}
-            onChange={(e) => {
-              const v = num(e.target.value);
-              if (v >= MIN_HORIZON_YEARS && v <= MAX_HORIZON_YEARS) set({ horizonYears: Math.round(v) });
-            }}
-          />
-        </label>
+        {hideHorizon ? null : <HorizonInput state={state} onChange={onChange} label="Horizon (years)" />}
         <label>
           Inflation (% p.a.)
           <input type="number" step={0.1} min={0} max={30} value={a.inflationPct} onChange={(e) => set({ inflationPct: num(e.target.value) || 0 })} />
@@ -254,7 +288,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
   );
 
   const results = (
-    <>
+    <div className="ws-results">
       {valid.map((run) => {
         const View = getCalculatorView(run.instance.calculatorId);
         if (!View) return null;
@@ -282,7 +316,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           </section>
         );
       })}
-    </>
+    </div>
   );
 
   return (
@@ -306,11 +340,12 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
       {/* A calculator's own page is form, then answer, then the optional shared assumptions and picker; the Workspace leads with the shared assumptions. */}
       {own ? (
         <>
+          {ownStandalone ? null : <OwnPageHorizon state={state} onChange={setState} />}
           {instances}
           {results}
         </>
       ) : null}
-      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} />}
+      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} hideHorizon={own !== undefined} />}
       {ownStandalone ? null : picker}
       {own ? null : (
         <>
@@ -340,6 +375,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
       ) : (
         <p className="ws-sub">Add a calculator above to get started.</p>
       )}
+      {own ? <AnswerBar watch={runs} /> : null}
     </main>
   );
 }

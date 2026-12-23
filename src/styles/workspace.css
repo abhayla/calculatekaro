@@ -178,3 +178,10 @@
 .ws-fund { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.75rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: #eef4ff; font-size: 0.875rem; }
 .ws-fund span { flex: 1 1 12rem; min-width: 0; }
 .ws-fund button { min-width: 0; white-space: normal; min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 8px; border: 1px solid #2c5cd6; background: #fff; color: #1e44a8; font-weight: 600; font-size: 1rem; cursor: pointer; }
+
+.ws-horizon { display: grid; gap: 4px; }
+.ws-horizon label { display: grid; gap: 4px; font-weight: 600; }
+.ws-horizon input { font-size: 1rem; min-height: 44px; max-width: 8rem; }
+.ws-horizon small { color: #5b6180; font-size: 0.8rem; }
+.ws-answerbar { position: fixed; left: 8px; right: 8px; bottom: 8px; z-index: 20; padding: 10px 14px; min-height: 44px; display: flex; align-items: center; border-radius: 12px; background: #1e1b4b; color: #fff; font-weight: 700; font-size: 0.95rem; box-shadow: 0 6px 20px rgba(30, 27, 75, 0.35); overflow-wrap: anywhere; }
+@media (max-width: 720px) { .ws:has(.ws-results) { padding-bottom: 72px; } }
