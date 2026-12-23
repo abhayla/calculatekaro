@@ -1,0 +1,92 @@
+RED-EXIT: 1
+TESTS: 63
+- S1 default inputs: pay now 57,702, new pay 64,782, extra 7,080 a month (12.27%), 24 months of arrears 1,69,920
+- S2 hand-derived: ₹50,000, factor 2.0, DA 50%, 12 months of arrears gives extra 25,000 and arrears 3,00,000
+- S3 Testbook example: ₹35,400 at 1.83 gives a new basic of ₹64,782
+- S4 Ganak example: ₹35,400, DA 60%, factor 1.92 gives a new basic of ₹67,968 and an extra of ₹11,328 a month
+- S5 Desi Salary examples: ₹30,000 at 2.28 gives ₹68,400 and ₹56,100 at 2.28 gives ₹1,27,908
+- S6 Testbook example: ₹18,000 at 1.83 gives ₹32,940
+- S7 DA 0%: extra equals basic × (factor − 1)
+- S8 factor exactly 1 + DA/100: extra 0, headline says the pay would not rise, no warning, one zero row
+- S9 factor below break-even (1.2 with DA 63%): extra 0, the warning is shown, no arrears
+- S10 factor at the minimum 1 with DA 0 gives extra 0; factor 5 gives a finite extra
+- S11 basic 0: every result 0, headline asks for the basic pay, tiles, not-included caption and table are hidden
+- S12 basic at the maximum ₹10,00,000 with factor 5 gives finite numbers
+- S13 a blank basic, factor, DA or date is rejected with a message naming the field
+- S14 values outside Min or Max are rejected: basic −1 and 10,00,001, factor 0.99 and 5.01, DA −0.01 and 200.01
+- S15 payment month equals the applies-from month: arrears 0, extra paid from the payment month, headline without arrears
+- S16 payment date before the applies-from date: arrears 0, the extra pay still starts at the payment month
+- S17 payment date before the Workspace start date: extra pay from month 0, arrears at month 0, 5 months of arrears
+- S18 payment month equals the start month: the arrears row and the first extra-pay row are separate rows on month 0, arrears first
+- S19 payment after the horizon: 60 months of arrears in the headline, one zero row, the starts-after warning, money received 0
+- S20 payment at month H−1: one extra-pay row plus the arrears row of 22 months, no warning
+- S21 payment month exactly H after the start: nothing inside the horizon, the starts-after warning
+- S22 applies-from 2027-07-01 instead of 2026-01-01: arrears months shrink by 18 to 6
+- S23 the day of the month is ignored: paid from 2028-01-31 equals 2028-01-01
+- S24 horizon 1 year and 40 years: finite results and H+1 timeline points
+- S25 cashflow rows: arrears is its own row in month p, one extra-pay row per month p to H−1, all positive, no exit row
+- S26 timeline: 0 until month p, rising with each payment, the last point equals money received
+- S27 summary: nothing invested, net gain equals money received, XIRR 0 in the standard result
+- S28 after-tax layer: each amount × (1 − slab); slab 0% equals pre-tax; never above pre-tax
+- S29 with extra above 0, a payment after month 0 and inflation above 0, real value is below money received
+- S30 risk is medium and liquidity 0 days
+- S31 year table: calendar years from the start date, a year opens into its months, flows are summed, the arrears sit in the month paid
+- S32 next to an FD: the XIRR cell is n/a for the 8th Pay card, it is left out of the XIRR winner, money received still compares
+- S33 five cards in one Workspace (FD, SIP, SWP, 8th Pay, 8th Pay): every cell is filled with a finite number
+- S34 two 8th Pay cards with factors 1.83 and 2.57: both listed with their own names, the 2.57 card receives more
+- S35 a shared link with an 8th Pay card restores its inputs, decimals and dates included
+- S36 decimal inputs (factor 2.575, DA 62.5, basic 35,400.50) are used as typed
+- S37 an untouched applies-from date is the default 2026-01-01 and gives the same result as typing it
+- S38 headline wording in each state: normal, no arrears, no rise, enter basic pay
+- S39 the page says estimate, Rates as of 23 Dec 2026 and the review-by date 3 May 2027; after that date it says the estimate may be out of date
+- S40 the page renders the headline above the detail from a registered view, with inputs the form can change
+- S41 the rise is extra ÷ pay now (12.27% in the breakdown) and 0 when the pay now is 0
+- S42 DA at the maximum 200% with factor exactly 3: extra 0 with no warning
+- S43 start date 29 February: cashflow dates clamp to the month length and the month index is unaffected
+- S44 payment in the month right after the applies-from month: arrears equal one month of extra
+- S45 factor 1 with DA 63% and the default basic: extra 0 and the warning shown
+- S46 non-text or blank in a date field is rejected with a message naming the field
+- S47 changing the Workspace start date shifts p (13 for 2026-12, 7 for 2027-06) but not the arrears months or the headline
+- S48 the tax slab changes only the after-tax layer, never the headline or the tiles
+- S49 more than 120 months of arrears (applies 2010-01-01, paid 2028-01-01): the 10-years warning shows and the result is computed as typed
+- S50 basic 0 together with a blank factor: only the field message shows, not the headline
+- S51 each figure appears once on the page: the headline holds extra and arrears, two tiles hold pay now and new basic pay, no breakdown list
+- S52 exactly 120 months of arrears gives no warning and 121 gives the warning; with extra 0 and 130 months there is none
+- S53 tolerance: a difference of ₹0.40 gives extra 0 and no warning, a fall of ₹0.60 gives extra 0 with the warning, a rise of ₹0.40 reads as no rise
+- S54 DA 0 alone and DA 200 alone are accepted; with extra above 0, no arrears and payment after the horizon the result is one zero row and the starts-after warning
+- S55 payment after the horizon: the breakdown still describes the typed inputs while the period total and money received are 0
+- S56 a typed applies-from date still drives the arrears after Advanced is collapsed (collapsing only hides the field)
+- S57 tolerance edges: ₹500, factor 1.001 gives extra 0.50 and arrears 12; −0.50 gives the warning; ±0.49 gives extra 0 and no warning
+- S58 payment after the horizon with more than 120 months of arrears and extra above 0: both warnings show, the starts-after one first
+- S59 Show tax impact: the after-tax cashflows are amount × (1 − slab) and the headline stays pre-tax
+- S60 a calendar-impossible date follows the shared validator: an error when it reports one, otherwise the typed year and month are used
+- S61 the year table is hidden for basic 0, for extra 0 and when the new pay starts at or after the horizon, and shown otherwise
+- S62 extra 0 with the new pay also after the horizon: one zero row labelled No extra pay and no starts-after warning
+- S63 default totals over 10 years: 107 extra-pay rows of 7,080 plus the 1,69,920 arrears give 9,27,480 received
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/eighth-pay/eighth-pay.test.ts [ src/calculators/eighth-pay/eighth-pay.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/eighth-pay/eighth-pay.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/eighth-pay/eighth-pay.test.ts:9:63
+  7  |  import { InputValidationError } from "../core/types";
+  8  |  import { getCalculatorView } from "../core/views";
+  9  |  import eighthPay, { captionFor, figuresFor, headlineFor } from "./index";
+     |                                                                  ^
+  10 |  const G = (horizonMonths, over = {}) => ({
+  11 |  	startDate: "2026-12-01",
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
