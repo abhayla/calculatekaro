@@ -16,22 +16,26 @@ Typed values: a required field left blank, not a number, or outside its Min/Max 
 
 ## Formula
 - Pay now = basic × (1 + DA/100). New pay = basic × fitment factor (DA restarts at 0%, so the new pay is just the new basic).
-- Extra pay a month E = max(0, new pay − pay now). If the new pay would be lower than the pay now (fitment factor below 1 + DA/100) E is 0 and a warning says: "This fitment factor gives less than your pay now (basic plus DA), so no rise is shown." A factor exactly equal to 1 + DA/100 gives E = 0 with no warning (the pay is unchanged, tolerance: 1 paisa).
+- Extra pay a month E = max(0, new pay − pay now). If the new pay would be lower than the pay now (fitment factor below 1 + DA/100) E is 0 and a warning says: "This fitment factor gives less than your pay now (basic plus DA), so no rise is shown." A factor exactly equal to 1 + DA/100 gives E = 0 with no warning (the pay is unchanged; tolerance: a new pay lower than the pay now by ₹0.01 or less counts as equal, E = 0 and no warning).
 - Rise % = E ÷ pay now × 100 (0 when pay now is 0).
 - Month index of a date = year × 12 + month (1 to 12); the day is ignored. Arrears months A = max(0, index(new pay starts) − index(applies from)). The payment month is the month of the "starts being paid" date, so arrears cover the months from the "applies from" month up to the month before it.
 - Arrears R = E × A. Paid once, in the payment month. Section 89 tax relief on arrears is not modelled.
-- Payment month on the timeline: p = max(0, index(new pay starts) − index(Workspace start date)). A payment date before the start date means the new pay already runs from month 0 and the arrears are paid at month 0 (months already received before the start date are not counted again).
-- Extra pay is paid every month from p to H−1 (H = horizon in months), one row a month. Nothing is paid before month p. If p is H or more, nothing is paid inside the horizon.
+- Payment month on the timeline: p = max(0, index(new pay starts) − index(Workspace start date)). A payment date before the start date means the new pay already runs from month 0 and the arrears are paid at month 0. A is always counted by the two dates alone (not by the start date), so the arrears are the full amount owed from the applies-from month to the payment month; months of extra pay already received before the start date are not counted again in the cashflows. Example: start 2026-12, applies 2026-01, paid 2026-06: p = 0, A = 5, R = 5 × E, both rows at month 0.
+- Extra pay is paid every month from p to H−1, whatever the "applies from" date (that date only sets the arrears) (H = horizon in months), one row a month. Nothing is paid before month p. If p is H or more, nothing is paid inside the horizon.
 - Pay is assumed not to change otherwise: DA now stays at the typed rate for the pay-now side, later DA instalments, annual increments and promotions are not forecast on either side (said on the page).
 - No rounding inside the maths; amounts are displayed to the rupee.
 
 ## Cashflows and timeline
-- Cashflows (all positive, nothing is invested): "Arrears" in month p (only when A and E are above 0 and p is inside the horizon, as its own row), and "Extra monthly pay" in each month p to H−1 when E > 0. When there would be no row at all (basic 0, E = 0, or p at or after H) the result carries one row of amount 0 in month 0 labelled "No extra pay in this period", so the standard result is never empty. No exit row. After-tax layer: each amount × (1 − slab/100), the Workspace slab (salary is taxed at the slab; no surcharge or cess).
+- Cashflows (all positive, nothing is invested): "Arrears" in month p (only when A and E are above 0 and p is inside the horizon, as its own row), and "Extra monthly pay" in each month p to H−1 when E > 0. When there would be no row at all (basic 0, E = 0, or p at or after H) the result carries one row of amount 0 in month 0 labelled "No extra pay" (E = 0 or the basic 0) or "No extra pay in this period" (the new pay starts after the horizon), so the standard result is never empty. No exit row. After-tax layer: each amount × (1 − slab/100), the Workspace slab (salary is taxed at the slab; no surcharge or cess).
 - Timeline: month 0 to H, the total extra pay received up to and including that month (before tax). It is 0 until month p and equals the total received at H (the value at the horizon).
 - Summary: total invested 0; money received = the sum of the cashflows; final value = the timeline's last point (equal to money received); net gain = money received. XIRR is 0 in the standard result and shown as "n/a" in Compare, which also leaves it out of the winner highlight, because there are no outgoing cashflows (existing generic rule). Risk is medium (the amount depends on a decision not yet made). Liquidity 0 days (paid in salary).
-- Breakdown (labelled items): Pay now (basic + DA); New pay (new basic); Extra pay every month; Rise in pay (%); Months of arrears (a number); Arrears (₹); Total extra pay in this period (money received within the horizon). Pay now is shown once on the page in a caption; no figure appears twice.
+- Breakdown: see the page rules below (seven items; Months of arrears is a number, Rise is a percent).
 - Warnings (shown as lines under the headline): the fitment-below-break-even warning; "The new pay starts after this period, so no extra pay is counted in it." when p is H or more and E > 0 (not when E is 0).
-- Headline, the one sentence above the detail and the only place the monthly extra and arrears appear together: "You could get about ₹7,080 more every month, plus about ₹1,69,920 arrears." When A is 0 or R is 0: "You could get about ₹7,080 more every month." When E is 0 and the basic is above 0: "At this fitment factor your pay would not rise." When the basic is 0: "Enter your basic pay". Under it one smaller line: "Estimate only. The fitment factor, the start date and the payment date are not decided. Rates as of 23 Dec 2026; check again by 3 May 2027, when the Commission's report is due." (the date and the as-of date come from constants with their sources). Then the tiles New basic pay and Arrears, and a caption "Pay now ₹57,702 (basic + DA), a rise of 12.3%." Not modelled, said once in a caption: HRA and allowances, later DA instalments, pension contribution, income tax on the extra pay.
+- Headline, the one sentence above the detail: "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears." The percent is the rise over the pay now, to one decimal. When A is 0 or R is 0: "You could get about ₹7,080 (12.3%) more every month." When E is 0 and the basic is above 0: "At this fitment factor your pay would not rise." When the basic is 0 and every field is valid: "Enter your basic pay". If any field has a message, only the field messages show (they win over the headline). The headline and tiles always show the amounts before tax and describe the typed dates, whatever the horizon, start date, slab or "Show tax impact" (after-tax figures appear only in Compare, in its tax rows).
+- On the page each figure appears once. The headline carries the extra pay, the rise and the arrears. Two tiles carry the Pay now (basic + DA) and the New basic pay. The breakdown (used by Compare and the data layer, hidden on the 8th Pay page like SWP's) holds: Pay now; New pay; Extra pay every month; Rise in pay (%); Months of arrears; Arrears; Total extra pay in this period. No other figure is printed on the page.
+- Caption under the headline: "Estimate only. The fitment factor, the start date and the payment date are not decided. Rates as of 23 Dec 2026; check again by 3 May 2027, when the Commission's report is due." After 3 May 2027 (today's date, read in the view) it reads "This estimate was last checked on 23 Dec 2026 and may be out of date." Another caption, shown once: "Not included: HRA and allowances, later DA instalments (arrears are worked at today's DA, so real arrears are likely a little lower), pension contribution and tax." The as-of date, the review-by date and the sources live in the folder's `constants.ts` (each with source and checkedOn).
+- Dates are checked for sense, not bounded: if the months of arrears are more than 120, a warning says "That is more than 10 years of arrears; check the two dates." and the result is still computed as typed.
+- Messages for invalid fields are the shared form validator's text under the field (for example "must be a finite number"); this calculator does not change them.
 
 ## Year by month table
 From the shared year-by-month component, no table of our own. Columns: Extra pay received in the year (flow, summed; the arrears sit in the month they are paid) and Total received so far (balance, from the timeline, the value in the year's last month). Year rows are calendar years from the start date and open into the months they hold; the first and last year may hold fewer than 12 months. Hidden when nothing is paid inside the horizon or the basic is 0.
@@ -64,8 +68,8 @@ HRA, transport and other allowances, pension or NPS deduction, income tax slabs 
 - S13: A blank basic, factor, DA or date: its message, no result computed, no value replaced by a default.
 - S14: Out of range (basic −1 or 10,00,001, factor 0.99 or 5.01, DA −0.01 or 200.01): inline message, no result, no NaN.
 - S15: Payment month equals the applies-from month: arrears 0, extra paid from month p, headline without arrears.
-- S16: Payment date before the applies-from date: arrears 0.
-- S17: Payment date before the Workspace start date: extra pay from month 0 and the arrears at month 0, counted by the dates.
+- S16: Payment date before the applies-from date: arrears 0; the extra pay still starts at the payment month (the applies-from date only sets arrears).
+- S17: Payment date before the Workspace start date (start 2026-12-01, applies 2026-01-01, paid from 2026-06-01): extra pay from month 0, arrears at month 0, months of arrears 5, arrears 5 × extra.
 - S18: Payment month equals the start month (p = 0): the arrears row and the first extra-pay row are separate rows on month 0.
 - S19: Payment month after the horizon (paid from 2040-01-01, 10 years): one zero row, the "starts after this period" warning, headline unchanged.
 - S20: Payment at month H−1: one extra-pay row plus the arrears.
@@ -87,9 +91,17 @@ HRA, transport and other allowances, pension or NPS deduction, income tax slabs 
 - S36: Decimal inputs (factor 2.575, DA 62.5, basic 35,400.50) are used as typed.
 - S37: Advanced collapsed: the applies-from date is the default and the headline is the same as with it open.
 - S38: Headline wording in each state: normal, no arrears, no rise, enter basic pay.
-- S39: Page text shows the word "estimate", "Rates as of 23 Dec 2026" and the review-by date; the fitment help says "Not announced yet".
+- S39: Page text shows the word "estimate", "Rates as of 23 Dec 2026" and the review-by date 3 May 2027; the fitment help says "Not announced yet"; after the review-by date the caption says the estimate may be out of date.
 - S40: Mobile: the page and the result at 360px and 390px show no sideways scroll, 16px inputs, the headline above the detail.
-- S41: Rise % is extra ÷ pay now (12.27% by default) and 0 when the pay now is 0.
+- S41: Rise % is extra ÷ pay now (12.27% in the breakdown, "12.3%" in the headline) and 0 when the pay now is 0.
 - S42: DA at the maximum 200% with factor exactly 3: extra 0 with no warning (break-even at the upper end).
-- S43: Start date 29 February: month dates clamp to the month's length (existing date maths).
+- S43: Start date 29 February: cashflow dates clamp to the month's length (existing date maths) and the month index is unaffected.
 - S44: Payment in the month right after the applies-from month: arrears = one month of extra.
+- S45: Factor 1 with DA above 0 (for example DA 63%): below break-even, extra 0 and the warning shown.
+- S46: A non-date text in a date field: inline message, no result.
+- S47: Changing the Workspace start date shifts p (start 2026-12 gives p = 13 for payment 2028-01; start 2027-06 gives p = 7) but not the arrears months or the headline.
+- S48: Slab 0% and 30% change only the after-tax layer, never the headline or tiles.
+- S49: More than 120 months of arrears (applies 2010-01-01, paid 2028-01-01): the "more than 10 years" warning appears, the result is computed as typed.
+- S50: Basic 0 together with a blank factor: only the field message shows, not "Enter your basic pay".
+- S51: Page figures appear once: the headline holds the extra, rise and arrears; the tiles hold Pay now and New basic pay; no breakdown list is on the page.
+- S52: The warning for a payment after the horizon says the new pay starts after this period; the headline still shows the typed amounts.
