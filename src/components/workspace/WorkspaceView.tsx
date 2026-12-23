@@ -90,17 +90,17 @@ function OwnPageHorizon({ state, onChange }: { state: WorkspaceState; onChange: 
 }
 
 /** Slim bar at the bottom of a phone screen that repeats the page's headline answer, but only while the headline itself is scrolled out of view, so the figure is never on screen twice. */
-function AnswerBar({ watch, enabled }: { watch: unknown; enabled: boolean }) {
+function AnswerBar({ watch, enabled, years, barWords }: { watch: unknown; enabled: boolean; years: number; barWords?: string }) {
   const [text, setText] = useState<string | null>(null);
   useEffect(() => {
     if (!enabled || typeof IntersectionObserver === "undefined") { setText(null); return; }
-    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline, [aria-label=Comparison] td[data-metric=finalValue]");
+    const headline = document.querySelector<HTMLElement>(barWords ? ".ws-results .rv-headline, [aria-label=Comparison] td[data-metric=finalValue]" : ".ws-results .rv-headline");
     if (!headline) { setText(null); return; }
-    const words = () => (headline.matches("td") ? `${headline.parentElement?.querySelector("th")?.textContent ?? ""}: ${headline.textContent}` : headline.textContent);
+    const words = () => (headline.matches("td") ? `After ${years} ${years === 1 ? "year" : "years"} ${barWords} ${headline.textContent}` : headline.textContent);
     const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : words()), { threshold: 0.6 });
     observer.observe(headline);
     return () => observer.disconnect();
-  }, [watch, enabled]);
+  }, [watch, enabled, years, barWords]);
   return text ? <div className="ws-answerbar" aria-hidden="true" data-testid="answer-bar">{text}</div> : null;
 }
 
@@ -391,7 +391,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
       )}
 
       {own ? null : comparisonSection}
-      {own ? <AnswerBar watch={runs} enabled={valid.length === 1} /> : null}
+      {own ? <AnswerBar watch={runs} enabled={valid.length === 1} years={state.assumptions.horizonYears} barWords={valid.length === 1 ? getCalculator(valid[0].instance.calculatorId)?.manifest.barWords : undefined} /> : null}
     </main>
   );
 }
