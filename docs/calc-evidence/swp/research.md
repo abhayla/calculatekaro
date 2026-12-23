@@ -19,7 +19,7 @@ Limit, stated plainly: this cloud session cannot open the sites in a browser (th
 | Expected return (% p.a.) | yes | yes | two fields (before and during SWP) | yes | **keep, one field** | Two return fields would split one fact; user's number as typed |
 | Time period (years) | yes | yes | "SWP start time" 1 to 30 years | yes (years or months) | **shared horizon**, our page opens at 20 years | Same fact as the Workspace horizon; one field per fact. Needs to be obvious on the page (see usability) |
 | Yearly increase in withdrawal (%) | no | yes ("inflation / step-up") | yes (2% to 13%) | no (text only) | **keep, advanced** | 2 of 4 have it; retirees need withdrawals to keep up with prices |
-| Fund type (equity / debt) | no | no (tax described only) | no | no (tax described only) | **keep** | Tax is the biggest hidden cost; only we put it in the number |
+| Fund type (equity / debt) | no | no (tax described only) | no | no (tax described only) | **keep** | Tax is the biggest hidden cost; only we show the tax in the result |
 | Withdrawal frequency | no | no | no | monthly, quarterly, half-yearly, yearly | **drop** | Monthly is the question being searched; 3 of 4 sites have monthly only |
 | Start delay before SWP | no | no | yes | no | **drop** | A second phase; can be done by a SIP card plus an SWP card in Compare |
 | Annual expenses today / in final year | no | output | no | no | **drop** | Second figure for the same idea; the increase field already shows it |
@@ -31,11 +31,11 @@ Printed worked examples. "Ours" is filled in step 6.
 | # | Site | Inputs | Site result | How they compute |
 |---|---|---|---|---|
 | A | Groww | ₹50,000, ₹1,000 a month, 10%, 1 year | total return ₹4,565, so ending value ₹42,565 | Reproduces exactly with nominal 10%/12 a month and withdrawal at the start of the month (₹42,565.37). |
-| B | Finnovate | ₹50 lakh, ₹50,000 a month flat, 10% | lasts about 17 years | Page says withdrawals are at the start of the month, monthly rate (1+r)^(1/12)−1. Our start-of-month model gives 16 years 5 months. |
+| B | Finnovate | ₹50 lakh, ₹50,000 a month flat, 10% | lasts about 17 years | Page says withdrawals are at the start of the month, monthly rate (1+r)^(1/12)−1. Our start-of-month model gives 16 years 5 months (reproduced by hand). "About 17" is a static card, not a live run; the gap of 7 months is unexplained and is for the step-11 reviewer to re-run on the live site. |
 | C | Finnovate | ₹50 lakh, ₹40,000 a month, 6% yearly increase, 10% | lasts about 14 years | Ours: 13 years 7 months. |
 | D | Finnovate | ₹1 crore, ₹80,000 a month, 10% | "bad start" runs out in year 11; "good start" leaves ₹57.8 lakh (sequence-of-returns, not reproducible with a constant return) | Not used as a number; shows the constant-return limit (see out of scope). |
 | E | Motilal Oswal | ₹50 lakh, 13%, 1 year before SWP, ₹50,000 a month, 10% yearly increase, 13% during | ₹56,50,000 before SWP, ₹1,30,18,443 withdrawn over 12 years 1 month | Page formula is garbled; we do not model the delay phase. Used to check the order of magnitude only: our model with the delay removed and 13% gives about the same length. |
-| F | ClearTax | not stated (default shown: invested ₹10,00,000, withdrawals ₹6,60,000, returns ₹8,29,362, final ₹11,69,362) | inputs unknown | Not reproducible. The page's own sample (₹25,00,000 at 7% giving ₹14,135 in month 1) does not match its stated rate (7%/12 of ₹25 lakh is about ₹14,583), so ClearTax is not used as a reference value. |
+| F | ClearTax | not stated (default shown: invested ₹10,00,000, withdrawals ₹6,60,000, returns ₹8,29,362, final ₹11,69,362) | inputs unknown | Inputs not stated, so not used as a reference value. Its table sample (₹25,00,000 at 7% giving ₹14,135 in month 1) matches an effective monthly rate: 25,00,000 × (1.07^(1/12) − 1) = ₹14,135. So ClearTax uses the same convention as ours. |
 
 ## Rules and rates
 - Equity mutual fund gains: 20% short term (units held 12 months or less) under section 196, 12.5% long term under section 198 with the first ₹1.25 lakh of long-term gain a year exempt. Income-tax Act 2025, tax year 2026-27. Source: Income Tax Department, https://www.incometaxindia.gov.in/w/determination-of-tax-in-certain-special-cases, read 2026-12-23. Quote: "12.5% on long-term capital gains referred to in section 198"; "The tax shall be calculated on capital gains exceeding Rs. 1.25 lakh". The page is a summary and its table was garbled, so the section 196 and 198 columns were read as written but the holding-period wording is not on it.
@@ -49,4 +49,4 @@ Pages that rank (web search 2026-12-23): "SWP Calculator - Systematic Withdrawal
 ## Differences
 Filled after step 6.
 - Withdrawal timing. Groww and Finnovate take the money at the start of the month; we adopt the same so our "how long it lasts" matches theirs (example B, C).
-- Return convention. Groww uses 10%/12 a month (nominal); Finnovate and this site use an effective annual rate. For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages.
+- Return convention. Groww uses 10%/12 a month (nominal); Finnovate, ClearTax and this site use an effective annual rate. For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages.
