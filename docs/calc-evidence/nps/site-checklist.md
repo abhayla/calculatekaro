@@ -9,7 +9,7 @@ Step 9. Rows from docs/roadmap/SITE-CHECKLIST.md. Checked on 2026-12-23.
 | 5 | Standard result: dated monthly cashflows, timeline, summary, breakdown | PASS | Tests S1, S20, S21, S42 (dated cashflows, 361 timeline points, breakdown keys corpus, lump, annuity, pension, lumpTax, pensionTax); the registry contract test passes |
 | 6 | Workspace: add twice, overrides, share link round-trip | PASS | Test S29 (two NPS cards, government and private; share link) |
 | 7 | Compare with FD and 2 to 5 mixed calculators | PASS | comparison.md: test S29; screens/S1-compare.png |
-| 8 | Reference tests with sources, README | PASS | 55 tests, 8 "source:" tags including hand-derived ones and three live runs of Kotak Neo and FundsIndia reproduced to the rupee under their convention; README lists inputs, formula, assumptions |
+| 8 | Reference tests with sources, README | PASS | 55 tests, 7 "source:" tags including hand-derived ones and three live runs of Kotak Neo and FundsIndia reproduced to the rupee under their convention; README lists inputs, formula, assumptions |
 | 9 | No pair logic, no single-number result, no maths in UI | PASS | view.tsx only formats and calls figuresFor/headlineFor from index.ts; no change to workspace, comparison or any shared file |
 | 10 | Simplicity rules | PASS | 6 visible fields plus two optional under Advanced, close to Kotak Neo and FundsIndia; no duplicate field; blank rejected, not defaulted; each figure stated once (headline, three tiles); warnings drawn once by the shared card |
 | 11 | Own page: slug, title, H1, intro, FAQ, related, sitemap, nav | PASS | seo.json; prerender wrote nps-calculator/index.html and the sitemap entry; it appears in the picker (screens) |

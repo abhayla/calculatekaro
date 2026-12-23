@@ -9,4 +9,4 @@ result: PASS
 - [x] U6 One change updates the result at once; there is no Calculate button.
 - [x] U7 The table over time is by year and opens into months (shared YearMonthTable: You pay in, You receive, Value).
 - [x] U8 The answer comes straight after the form: the headline sits right under the fields (screens/S1-page.png); the shared assumptions are below it, so no scrolling past the form twice. The share to put into the annuity and the yearly increase are tucked under Advanced.
-- [x] U9 Fields: 6 visible (+2 under Advanced), against Kotak Neo 4 and FundsIndia 5; the extra ones are what the 2025 rules make necessary (subscriber type, annuity rate). Better than both: it applies the December 2025 exit rules (both still use 40%) and shows the lump sum, the pension and the tax, not only the corpus.
+- [x] U9 Fields: 6 visible (+2 under Advanced), against Groww 3, Kotak Neo 5 and FundsIndia 6 (research.md "Fields"); the extra ones are what the 2025 rules make necessary (subscriber type, annuity rate, exit age). Better than both: it applies the December 2025 exit rules (both still use 40%) and shows the lump sum, the pension and the tax, not only the corpus.
