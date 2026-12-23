@@ -1,0 +1,66 @@
+name: Loop gate
+
+# Calculator build loop checks (docs/roadmap/LOOP.md). No path filter on purpose:
+# a docs-only PR must still be checked. The gate script is taken from the BASE branch,
+# never from the PR, so a PR cannot weaken it.
+on:
+  pull_request:
+    types: [opened, synchronize, edited, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loop-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  loop-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch base branch
+        run: git fetch --no-tags origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Take the gate from the base branch
+        id: base
+        run: |
+          if git cat-file -e "origin/${{ github.base_ref }}:scripts/loop-gate.mjs" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/gate"
+            git archive "origin/${{ github.base_ref }}" scripts | tar -x -C "$RUNNER_TEMP/gate"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The base branch has no loop gate yet (this PR introduces it); nothing to check."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Loop gate
+        if: steps.base.outputs.found == 'true'
+        env:
+          LOOP_BASE: origin/${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: node "$RUNNER_TEMP/gate/scripts/loop-gate.mjs"
+
+  gate-guard:
+    # Fails any PR that changes the gate itself. Only Abhay merges those, as repository admin.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git fetch --no-tags origin "${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Guard
+        run: |
+          if git cat-file -e "origin/${{ github.base_ref }}:scripts/loop-gate.mjs" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/gate"
+            git archive "origin/${{ github.base_ref }}" scripts | tar -x -C "$RUNNER_TEMP/gate"
+            LOOP_BASE="origin/${{ github.base_ref }}" node "$RUNNER_TEMP/gate/scripts/loop-gate.mjs" --guard
+          else
+            echo "::notice::No gate on the base branch yet."
+          fi

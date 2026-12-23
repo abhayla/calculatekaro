@@ -9,7 +9,10 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:mobile": "node scripts/mobile-audit.mjs"
+    "test:mobile": "node scripts/mobile-audit.mjs",
+    "loop:status": "node scripts/loop-gate.mjs --status",
+    "loop:gate": "node scripts/loop-gate.mjs",
+    "loop:red": "node scripts/loop-red-run.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.1",
