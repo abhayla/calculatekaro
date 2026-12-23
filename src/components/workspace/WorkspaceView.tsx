@@ -102,23 +102,24 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
 /** One line on a card that can be funded from another card: says whose cashflow it uses and lets the user switch to its own inputs (or back). */
 function FundingControl({ instance, state, onChange }: { instance: WorkspaceInstance; state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
   const field = (getCalculator(instance.calculatorId)?.schema ?? []).find((f): f is SeriesField => f.type === "series");
+  const linked = field !== undefined && instance.links?.[field.key] !== undefined;
+  const source = useMemo(() => (field && !linked ? fundingSourceFor(state, instance) : undefined), [state, instance, field, linked]);
   if (!field) return null;
   const link = instance.links?.[field.key];
   const linkedName = link ? state.instances.find((i) => i.instanceId === link.fromInstanceId)?.name : undefined;
   if (link && linkedName) {
     return (
-      <p className="ws-fund" data-testid="funding-linked">
+      <p className="ws-fund" aria-live="polite" data-testid="funding-linked">
         <span>Funded from <strong>{linkedName}</strong>. The inputs below are not used.</span>
-        <button type="button" onClick={() => onChange(unlinkInput(state, instance.instanceId, field.key))}>Use its own inputs</button>
+        <button type="button" aria-label={`Use its own inputs for ${instance.name}`} onClick={() => onChange(unlinkInput(state, instance.instanceId, field.key))}>Use its own inputs</button>
       </p>
     );
   }
-  const source = fundingSourceFor(state, instance);
   if (!source) return null;
   return (
-    <p className="ws-fund" data-testid="funding-unlinked">
+    <p className="ws-fund" aria-live="polite" data-testid="funding-unlinked">
       <span>Using its own inputs.</span>
-      <button type="button" onClick={() => onChange(linkInput(state, instance.instanceId, field.key, source.instanceId))}>Fund from {source.name}</button>
+      <button type="button" aria-label={`Fund ${instance.name} from ${source.name}`} onClick={() => onChange(linkInput(state, instance.instanceId, field.key, source.instanceId))}>Fund from {source.name}</button>
     </p>
   );
 }

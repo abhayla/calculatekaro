@@ -133,9 +133,11 @@ function isBase(instance: WorkspaceInstance): boolean {
  * Can this card fund another one? Only a card that keeps paying money out after day one (EMIs, SIP
  * instalments, rent) has a monthly outflow for another card to be funded from. A card that pays income
  * to the user (a withdrawal plan) or only has an opening and closing lump is compared on its own inputs.
+ * The first month (opening lump) and last month (closing settlement) are left out so a big sale cannot hide the monthly outflows.
+ * Decided from the card's current inputs; a link saved in a share URL is kept as saved.
  */
 export function isMonthlyOutflow(net: number[]): boolean {
-  return net.slice(1).reduce((sum, n) => sum + n, 0) < 0;
+  return net.slice(1, -1).reduce((sum, n) => sum + n, 0) < 0;
 }
 
 export function paysOutEveryMonth(state: WorkspaceState, instance: WorkspaceInstance): boolean {

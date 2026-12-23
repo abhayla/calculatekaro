@@ -192,10 +192,10 @@ describe("WorkspaceView", () => {
     render(<WorkspaceView />);
     const fd = screen.getByRole("article", { name: "Fixed Deposit" });
     expect(within(fd).getByTestId("funding-linked")).toHaveTextContent("Funded from Home Loan");
-    await user.click(within(fd).getByRole("button", { name: "Use its own inputs" }));
+    await user.click(within(fd).getByRole("button", { name: "Use its own inputs for Fixed Deposit" }));
     expect(within(fd).queryByTestId("funding-linked")).toBeNull();
-    expect(within(fd).getByRole("button", { name: "Fund from Home Loan" })).toBeInTheDocument();
-    await user.click(within(fd).getByRole("button", { name: "Fund from Home Loan" }));
+    expect(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" })).toBeInTheDocument();
+    await user.click(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" }));
     expect(within(fd).getByTestId("funding-linked")).toBeInTheDocument();
   });
 

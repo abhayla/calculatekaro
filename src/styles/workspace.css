@@ -177,4 +177,4 @@
 
 .ws-fund { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 0.75rem; padding: 0.6rem 0.75rem; border-radius: 10px; background: #eef4ff; font-size: 0.875rem; }
 .ws-fund span { flex: 1 1 12rem; min-width: 0; }
-.ws-fund button { min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 8px; border: 1px solid #2c5cd6; background: #fff; color: #1e44a8; font-weight: 600; font-size: 1rem; cursor: pointer; }
+.ws-fund button { min-width: 0; white-space: normal; min-height: 44px; padding: 0.4rem 0.9rem; border-radius: 8px; border: 1px solid #2c5cd6; background: #fff; color: #1e44a8; font-weight: 600; font-size: 1rem; cursor: pointer; }
