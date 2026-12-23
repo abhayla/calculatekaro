@@ -1,0 +1,367 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months.",
+      "₹2,40,000",
+      "1.3 months",
+      "₹1,90,000"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "alreadySaved": 0
+    },
+    "expect": [
+      "You will have 6 months of cover in 1 year 11 months.",
+      "0 months"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "alreadySaved": 300000
+    },
+    "expect": [
+      "You already have enough for 6 months of cover.",
+      "7.5 months"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "monthlySaving": 0
+    },
+    "expect": [
+      "Without saving more, you will have 6 months of cover in 27 years.",
+      "The fund is not complete within the 24 months you are looking at."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "alreadySaved": 0,
+      "monthlySaving": 0
+    },
+    "expect": [
+      "You are not saving anything, so you do not reach 6 months of cover."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "returnPct": 0
+    },
+    "expect": [
+      "You will have 6 months of cover in 1 year 7 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "monthlySaving": 1000
+    },
+    "expect": [
+      "You will have 6 months of cover in 9 years 7 months.",
+      "The fund is not complete within the 24 months you are looking at."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "monthlySpend": 1000000,
+      "coverMonths": 36,
+      "alreadySaved": 0,
+      "monthlySaving": 1000
+    },
+    "expect": [
+      "You will not reach 36 months of cover within 50 years at this saving."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "coverMonths": 1,
+      "alreadySaved": 0
+    },
+    "expect": [
+      "You will have 1 month of cover in 4 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "coverMonths": 36.01
+    },
+    "expect": [
+      "must be at most 36"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "coverMonths": 4.5
+    },
+    "expect": [
+      "You will have 4.5 months of cover in 1 year 1 month."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "monthlySpend": 0.99
+    },
+    "expect": [
+      "must be at least 1"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "alreadySaved": -1
+    },
+    "expect": [
+      "must be at least 0"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "alreadySaved": 240000
+    },
+    "expect": [
+      "You already have enough for 6 months of cover."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "monthlySaving": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "monthlySpend": 40000.5,
+      "alreadySaved": 49999.5,
+      "monthlySaving": 9999.75
+    },
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months.",
+      "₹2,40,003"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "monthlySpend": 10000,
+      "alreadySaved": 0,
+      "monthlySaving": 19626,
+      "returnPct": 12
+    },
+    "expect": [
+      "You will have 6 months of cover in 3 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "alreadySaved": 0,
+      "monthlySaving": 18800,
+      "returnPct": 12
+    },
+    "expect": [
+      "You will have 6 months of cover in 1 year."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "alreadySaved": 0,
+      "returnPct": 0
+    },
+    "expect": [
+      "You will have 6 months of cover in 2 years."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S21": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S22": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S23": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "You will have 6 months of cover in 1 year 6 months."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "Fund at year end"
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S27": {
+    "inputs": {
+      "monthlySpend": 10000000,
+      "coverMonths": 36,
+      "alreadySaved": 1000000000,
+      "monthlySaving": 10000000,
+      "returnPct": 20
+    },
+    "expect": [
+      "You already have enough for 36 months of cover."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "monthlySpend": 100000,
+      "alreadySaved": 0,
+      "monthlySaving": 1000,
+      "returnPct": 0
+    },
+    "expect": [
+      "You will have 6 months of cover in 50 years."
+    ],
+    "expectCompare": [
+      "Emergency fund"
+    ]
+  }
+}
