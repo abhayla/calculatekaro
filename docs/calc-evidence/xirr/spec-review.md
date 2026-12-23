@@ -1,0 +1,27 @@
+# Spec review: XIRR (yearly return on dated amounts put in and taken out)
+Step 3. Written by a fresh reviewer who read research.md and spec.md, the step 2-3 text of LOOP.md, the spec and review templates, the core types, cashflow maths, comparison, workspace, contract check and schema validation, the CAGR module, RowsEditor, SchemaForm, ComparisonTable, WorkspaceView, the shared year-month table, SIMPLICITY.md and the CAGR spec review. No test and no code before this says PASS.
+reviewer: fresh
+open-findings: 0
+verdict: PASS
+spec-sha256: 84dcf6abf6b6aab7bc6facff5346d63d5eab105ffefa6aa16a6bbd5aa0ff8456
+
+## Checked
+- Recomputed with my own script (Actual/365, scan in ln(1+r), bisection, high-precision arithmetic): S1 15.5111, S2 17.5959, S4 33.3333, S5 -50.0000, S7 14.8611 (1,826 days), S10 roots 10.0000 and 20.0000, S22 0.0000, S23 3.8767 (under 4%, no overflow), S33 44.0251, S35 0.0000, S36 12.5048, S21 -99.99999999 (inside the scan, so not -100). S11 and S12 give no root, as written. Research samples A 20.5348, D 14.8641 agree.
+- S26: V(12) = 63,772.05 from rows at months 0, 5, 8 (159, 238 and 1,096 days give months 5, 8 and 36, so S24 and S26 hold). S34 Worth column: 50,416.54, 63,428.42, 73,295.84, 84,664.86 all agree within 0.01.
+- Beyond-scan rules checked by hand on S11, S20, S21b: S20 is above the top, S21b below the bottom, S11 neither (no valid answer). S37 month rule: 15 days is month 0, 16 days is month 1, and a tie is impossible (365 x odd is never a multiple of 24).
+- Existing code: the shared row check says "row n: Amount must be a number / at least n / at most n" (lower case) and accepts a blank date; the shared date check says "must be an ISO date (yyyy-mm-dd)"; DateField has no min or max; scenario matrix and golden snapshot skip `rows`; SchemaForm writes NaN for a blank number (never the default); `isNotApplicable` is as quoted, `hasOutflow` counts a negative exit; `monthlyNetSeries` leaves exits out and `isMonthlyOutflow` drops the first and last entry; `defaultHorizonYears` exists and the horizon is whole years (12 to 480 months); `peers` exists in CalculatorViewProps; warnings are drawn by the shared card above the view; the contract check (H + 1 points, cashflows inside the horizon, non-empty cashflows, finite summary, afterTax not above pre-tax) is met by every case written, including M > H with no Put in row (exit 0 keeps the list non-empty); the Compare cell prints toFixed(2) so "-100.00%" and "1000000.00%" are right; RowsEditor behaviour quoted for S45 is accurate; MAX_INSTANCES 5 supports S27 and S28.
+- Existing calculators guard their exits with `> 0` (under-construction, home loan, credit card), so the one-line comparison change only reaches CAGR with End value 0 in practice.
+- Behaviour is single-valued where it matters: problem order, row-message cut at 3, rate selection among several roots, cap and display hold, month placement, M = H / M < H / M > H, notice placement (view, not warnings), funding link on the default rows (net of months 1 to 35 is -5,000), table rows by real month. Friendly: no minus signs, an example already filled, one-sentence headline, two tiles, plain messages that name the row.
+
+## Findings
+All Low; none blocks PASS. Each can become a named test case. A changed spec needs a new hash and a new review, so batch edits.
+1. Low. Exact-zero rule: its first clause ("a root only if every flow's term is a normal non-zero number") would also reject a point where Worth now is 0 (that term is 0 by amount); the next clause limits the problem to flows with a non-zero amount. Tests: S10 (Worth now 0) must still find 10.00% and 20.00%.
+2. Low. Two simple roots closer together than one grid step (about 0.0104 in ln(1+r)) cancel in the scan and are missed, like a double root. Add to the stated limits; no visitor-visible wrong number beyond "fewer answers listed".
+3. Low. Amount cell: a typed minus is dropped silently ("-5000" becomes 5000, so a visitor who types it on a Took out row gets Took out 5,000), and "1e5" becomes 15. Stated by the rule "digits and one decimal point are kept". Add to S51.
+4. Low. The comparison change claims CAGR is the only existing calculator whose Compare cell changes. Rent-vs-buy and apartment can emit an exit that is exactly 0 (not guarded by `> 0`); with only outflows the shared xirrPct then prints "0.00%" instead of "n/a". Practically unreachable; the planned comparison.test.ts case can include an all-outflow plus zero-exit result.
+5. Low. S39 says "the exit is 0 and the only cashflow" while the Cashflows bullet keeps Took out rows at month <= H beside it. The bullet is the rule; reword S39.
+6. Low. A tiny positive rate that rounds to 0.00 reads "Your money did not grow." beside a non-zero Gain tile. Accepted by the rounding rule; add one scenario.
+7. Low. Default As on is 10 Jan 2026, already past on opening day (the help says "today, or the day you checked it"); fine for a worked example, no change needed.
+8. Low. S26 text "reference 63,772.05" and S34 figures hold; S2 and S3 run at the 3-year horizon with M = 26 (M < H), so the M < H notice appears only beside a peer.
+9. Low. 200 rows in the `#w=` link is about 13 to 15 KB; S28b covers the round trip, but some chat apps cut long links. A note in the README is enough.
+10. Low. Blank amount shows the shared lower-case "row 2: Amount must be a number" next to plain "Row n: pick a date."; accepted in the spec.

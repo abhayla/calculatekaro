@@ -59,11 +59,11 @@ function metricValue(result: StandardResult, key: MetricKey): number | RiskLevel
 
 const RETURN_RATE_KEYS: MetricKey[] = ["xirrPct", "afterTaxXirrPct"];
 
-/** A rate of return only exists when money goes out AND comes back; otherwise "0.00%" would be a lie. */
+/** A rate of return only exists when money goes out AND comes back; otherwise "0.00%" would be a lie. An exit of exactly 0 is money that came back as nothing: a total loss, -100%. */
 function isNotApplicable(result: StandardResult, key: MetricKey): boolean {
   if (!RETURN_RATE_KEYS.includes(key)) return false;
   const hasOutflow = result.cashflows.some((c) => c.amount < 0);
-  const hasInflow = result.cashflows.some((c) => c.amount > 0);
+  const hasInflow = result.cashflows.some((c) => c.amount > 0 || (c.kind === "exit" && c.amount === 0));
   return !(hasOutflow && hasInflow);
 }
 
