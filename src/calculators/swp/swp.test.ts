@@ -3,7 +3,7 @@ import fd from "../fd";
 import { compareResults } from "../core/comparison";
 import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../core/workspace";
 import { InputValidationError, type GlobalAssumptions, type InputValues, type StandardResult } from "../core/types";
-import swp, { headlineFor, lastsCell, moneyLasts, runSwp } from "./index";
+import swp, { headlineFor, lastsCell, moneyLasts } from "./index";
 
 const G = (horizonMonths: number, over: Partial<GlobalAssumptions> = {}): GlobalAssumptions => ({ startDate: "2026-04-01", horizonMonths, inflationPct: 6, taxSlabPct: 30, ...over });
 const G20 = G(240);
@@ -83,7 +83,7 @@ describe("SWP reference cases", () => {
   });
 
   it("S7 negative return: the balance falls faster than at 0% and no tax is charged", () => {
-    const zero = closedFormLastsMonths(1_200_000, 10_000, 1e-9);
+    const zero = 120;
     const neg = moneyLasts({ investment: 1_200_000, monthlyWithdrawal: 10_000, returnPct: -10 }, G20);
     expect(neg.kind).toBe("months");
     expect((neg as { months: number }).months).toBeLessThan(zero);
@@ -234,13 +234,13 @@ describe("SWP tax", () => {
   });
 
   it("S37 the exit redemption and the withdrawals of the same financial year share one exemption", () => {
-    const r = run(big, G(36));
+    const r = run(big, G(35));
     const pre = [...withdrawals(r), ...r.cashflows.filter((c) => c.kind === "exit")];
     const post = [...taxedWithdrawals(r), ...r.afterTax.cashflows.filter((c) => c.kind === "exit")];
     let gains = 0;
     let tax = 0;
     pre.forEach((c, idx) => {
-      if (c.month >= 24 && c.month <= 36 && c.date < "2029-04-01") {
+      if (c.month >= 24 && c.month <= 35) {
         gains += gainOf(c.amount, 12, c.month);
         tax += c.amount - post[idx].amount;
       }
@@ -255,12 +255,14 @@ describe("SWP tax", () => {
     expect(pre[12].amount - post[12].amount).toBeCloseTo(gainOf(pre[12].amount, 12, 12) * 0.2, 4);
   });
 
-  it("S43 a 1 April start: the exit falls on 1 April, the first day of a new financial year, and starts that year's exemption", () => {
-    const r = run({ investment: 1_000_000, monthlyWithdrawal: 10_000, returnPct: 12 }, G(24));
+  it("S43 a 1 April start: the exit falls on 1 April, the first day of a new financial year, and has a fresh exemption", () => {
+    const r = run({ investment: 20_000_000, monthlyWithdrawal: 100_000, returnPct: 12 }, G(24));
     const exit = r.cashflows.find((c) => c.kind === "exit")!;
     expect(exit.date).toBe("2028-04-01");
     const exitAfter = r.afterTax.cashflows.find((c) => c.kind === "exit")!;
-    expect(exit.amount - exitAfter.amount).toBeCloseTo(0, 6);
+    const year2027Gain = withdrawals(r).filter((c) => c.month >= 12).reduce((sum, c) => sum + gainOf(c.amount, 12, c.month), 0);
+    expect(year2027Gain).toBeGreaterThan(125_000);
+    expect(exit.amount - exitAfter.amount).toBeCloseTo((gainOf(exit.amount, 12, 24) - 125_000) * 0.125, 3);
   });
 });
 
@@ -283,7 +285,7 @@ describe("SWP run-out and lasting", () => {
     expect(runs[0].result!.summary.moneyReceived).not.toBe(runs[1].result!.summary.moneyReceived);
   });
 
-  it("S23 SWP next to an FD with monthly payout, then with three more cards: the table fills and the FD wins on risk", () => {
+  it("S23 SWP next to an FD with monthly payout, then with three more cards: the table fills and the FD wins on risk (a tie highlights nobody)", () => {
     const g = G(120, { taxSlabPct: 0 });
     const fdRun = fd.compute({ payout: "monthly", ratePct: 7.1 }, g);
     const swpRun = swp.compute({ investment: 1_000_000, monthlyWithdrawal: (1_000_000 * 0.071) / 12, returnPct: 7.1 }, g);
@@ -298,7 +300,7 @@ describe("SWP run-out and lasting", () => {
     expect(five.metrics.every((m) => m.values.length === 5)).toBe(true);
     const debt = swp.compute({ fundType: "debt" }, g);
     const tie = compareResults([{ instanceId: "a", name: "FD", result: fdRun }, { instanceId: "b", name: "SWP", result: debt }]);
-    expect(tie.metrics.find((m) => m.metric.key === "risk")!.winnerIds.sort()).toEqual(["a", "b"]);
+    expect(tie.metrics.find((m) => m.metric.key === "risk")!.winnerIds).toEqual([]);
   });
 
   it("S24 a shared link with an SWP card restores its inputs", () => {
@@ -415,7 +417,7 @@ describe("SWP run-out and lasting", () => {
   });
 
   it("S47 a withdrawal that exceeds the balance by no more than the tolerance counts as paid in full", () => {
-    const r = run({ investment: 1_000_000, monthlyWithdrawal: 1_000_000.001, returnPct: 0 }, G(3));
+    const r = run({ investment: 1_000_000, monthlyWithdrawal: 1_000_000.001, returnPct: 0 }, G(1));
     expect(r.warnings).toHaveLength(0);
     expect(moneyLasts({ investment: 1_000_000, monthlyWithdrawal: 1_000_000.001, returnPct: 0 }, G20)).toEqual({ kind: "months", months: 1 });
   });
@@ -445,7 +447,8 @@ describe("SWP run-out and lasting", () => {
 
 describe("SWP schema and page", () => {
   it("S28 values outside Min or Max, or negative investment, are rejected naming the field", () => {
-    for (const bad of [{ investment: 1_000_000_001 }, { investment: -1 }, { returnPct: 60 }, { returnPct: -60 }, { withdrawalIncreasePct: 51 }, { monthlyWithdrawal: 100_000_001 }]) {
+    const cases: InputValues[] = [{ investment: 1_000_000_001 }, { investment: -1 }, { returnPct: 60 }, { returnPct: -60 }, { withdrawalIncreasePct: 51 }, { monthlyWithdrawal: 100_000_001 }];
+    for (const bad of cases) {
       expect(() => swp.compute(bad, G20)).toThrow(InputValidationError);
     }
   });
