@@ -1,0 +1,40 @@
+{
+  "slug": "8th-pay-commission-calculator",
+  "name": "8th Pay Commission Calculator",
+  "title": "8th Pay Commission Salary and Arrears Calculator (Estimate)",
+  "description": "Estimate your new basic pay, the extra pay every month and the arrears under the 8th Pay Commission. Enter your basic pay and a fitment factor of your choice. Nothing is announced yet, so this is an estimate.",
+  "h1": "8th Pay Commission Calculator",
+  "intro": "Type your current basic pay, the fitment factor you want to try and the date you expect the new pay to start. The answer is how much more you could get every month and the arrears. The fitment factor, the effective date and the payment date are not decided, so treat the result as an estimate.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "weekly",
+  "highlights": [
+    "Extra pay every month and arrears from one basic pay and one fitment factor",
+    "You set the fitment factor, the effective date and the payment date; nothing is announced yet",
+    "Year by year table that opens into months",
+    "Add it to Compare next to an FD or SIP on the same horizon"
+  ],
+  "faq": [
+    {
+      "q": "What is the fitment factor in the 8th Pay Commission?",
+      "a": "It is the number your basic pay is multiplied by to get the new basic pay. It has not been announced. 2.57 was the 7th Pay factor and 1.83 is a widely quoted estimate for the 8th, which assumes DA restarts at zero on the new basic."
+    },
+    {
+      "q": "How are the arrears worked out here?",
+      "a": "Arrears are the extra monthly pay times the months from the date the new pay applies (1 January 2026 is expected, not notified) to the month before it is actually paid. They are worked at today's DA, so the real figure is likely a little lower."
+    },
+    {
+      "q": "When will the 8th Pay Commission be implemented?",
+      "a": "The Commission was constituted on 3 November 2025 and has 18 months, so its report is due about 3 May 2027. The government then has to decide and notify it. No date is announced, so the payment date here is your own assumption."
+    },
+    {
+      "q": "Does this include HRA and other allowances?",
+      "a": "No. It compares basic pay plus DA only. HRA and allowance rates after the revision are not decided, and pension contribution and income tax are not included."
+    }
+  ],
+  "related": [
+    { "href": "/salary-tax-optimizer/", "text": "Salary take-home calculator" },
+    { "href": "/fd-calculator/", "text": "Fixed deposit calculator" },
+    { "href": "/compare-investments/", "text": "Compare the extra pay with other options" }
+  ]
+}

@@ -1,0 +1,262 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 346153.85,
+      "totalGain": 346153.85,
+      "xirrPct": 0,
+      "moneyReceived": 346153.85,
+      "realValue": 258666.29,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 346153.85,
+      "moneyReceived": 346153.85,
+      "xirrPct": 0,
+      "realValue": 258666.29
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 346153.85,
+    "timelineEveryYear": [
+      173076.92,
+      207692.31,
+      242307.69,
+      276923.08,
+      311538.46,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85
+    ],
+    "breakdown": [
+      [
+        "Pay counted as wages when you leave",
+        60000
+      ],
+      [
+        "Service when you leave",
+        "10 years"
+      ],
+      [
+        "Years counted in the formula",
+        10
+      ],
+      [
+        "Tax on this gratuity",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 830769.23,
+      "totalGain": 830769.23,
+      "xirrPct": 0,
+      "moneyReceived": 830769.23,
+      "realValue": 521234.89,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 830769.23,
+      "moneyReceived": 830769.23,
+      "xirrPct": 0,
+      "realValue": 521234.89
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 830769.23,
+    "timelineEveryYear": [
+      415384.62,
+      467307.69,
+      519230.77,
+      571153.85,
+      623076.92,
+      675000,
+      726923.08,
+      778846.15,
+      830769.23,
+      830769.23,
+      830769.23
+    ],
+    "breakdown": [
+      [
+        "Pay counted as wages when you leave",
+        90000
+      ],
+      [
+        "Service when you leave",
+        "16 years"
+      ],
+      [
+        "Years counted in the formula",
+        16
+      ],
+      [
+        "Tax on this gratuity",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 103846.15,
+      "totalGain": 103846.15,
+      "xirrPct": 0,
+      "moneyReceived": 103846.15,
+      "realValue": 87191.23,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 103846.15,
+      "moneyReceived": 103846.15,
+      "xirrPct": 0,
+      "realValue": 87191.23
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 103846.15,
+    "timelineEveryYear": [
+      0,
+      0,
+      86538.46,
+      103846.15,
+      103846.15,
+      103846.15,
+      103846.15,
+      103846.15,
+      103846.15,
+      103846.15,
+      103846.15
+    ],
+    "breakdown": [
+      [
+        "Pay counted as wages when you leave",
+        30000
+      ],
+      [
+        "Service when you leave",
+        "6 years"
+      ],
+      [
+        "Years counted in the formula",
+        6
+      ],
+      [
+        "Tax on this gratuity",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 300000,
+      "totalGain": 300000,
+      "xirrPct": 0,
+      "moneyReceived": 300000,
+      "realValue": 224177.45,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 300000,
+      "moneyReceived": 300000,
+      "xirrPct": 0,
+      "realValue": 224177.45
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 300000,
+    "timelineEveryYear": [
+      150000,
+      180000,
+      210000,
+      240000,
+      270000,
+      300000,
+      300000,
+      300000,
+      300000,
+      300000,
+      300000
+    ],
+    "breakdown": [
+      [
+        "Pay counted as wages when you leave",
+        60000
+      ],
+      [
+        "Service when you leave",
+        "10 years"
+      ],
+      [
+        "Years counted in the formula",
+        10
+      ],
+      [
+        "Tax on this gratuity",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 346153.85,
+      "totalGain": 346153.85,
+      "xirrPct": 0,
+      "moneyReceived": 346153.85,
+      "realValue": 258666.29,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 346153.85,
+      "moneyReceived": 346153.85,
+      "xirrPct": 0,
+      "realValue": 258666.29
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 346153.85,
+    "timelineEveryYear": [
+      173076.92,
+      207692.31,
+      242307.69,
+      276923.08,
+      311538.46,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85,
+      346153.85
+    ],
+    "breakdown": [
+      [
+        "Pay counted as wages when you leave",
+        60000
+      ],
+      [
+        "Service when you leave",
+        "10 years"
+      ],
+      [
+        "Years counted in the formula",
+        10
+      ],
+      [
+        "Tax on this gratuity",
+        0
+      ]
+    ],
+    "warnings": []
+  }
+}

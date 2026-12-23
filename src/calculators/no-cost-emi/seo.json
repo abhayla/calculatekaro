@@ -1,0 +1,40 @@
+{
+  "slug": "no-cost-emi-calculator",
+  "name": "No-Cost EMI Calculator India",
+  "title": "No-Cost EMI Calculator India: What It Really Costs You",
+  "description": "Free no-cost EMI calculator for India: type the price, the months, the discount for paying in full and the processing fee. See the extra rupees you pay and the equivalent yearly interest rate, with GST worked out for you.",
+  "h1": "No-cost EMI Calculator",
+  "intro": "A no-cost EMI looks free, but the seller usually takes the bank's interest out of the discount you would have got for paying in full, and GST and a fee can be added on top. Type what the checkout shows and see what you pay extra, in rupees and as a yearly rate you can compare with a loan.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "One sentence: the extra rupees and the equivalent yearly rate",
+    "Only what the checkout shows: price, months, discount for paying in full and fee",
+    "GST on the bank's interest and on the fee is worked out for you",
+    "Year-by-year table that opens into months, and a side-by-side with FD or SIP"
+  ],
+  "faq": [
+    {
+      "q": "Is a no-cost EMI really free?",
+      "a": "The EMIs add up to the price on the plan, but the seller usually gives up the discount you would have got for paying in full, and that discount pays the bank's interest. GST on that interest and a processing fee can be added on top. The extra you pay is the discount you give up plus the GST plus the fee with its GST."
+    },
+    {
+      "q": "How is the equivalent yearly rate worked out?",
+      "a": "It is the monthly rate at which the price you would pay today, less the fee paid up front, equals the stream of EMIs with their GST, multiplied by 12. It is shown the way a bank quotes a loan rate, so you can put it next to a personal loan or card rate."
+    },
+    {
+      "q": "Why is GST charged on a no-cost EMI?",
+      "a": "On credit-card EMIs, the bank's interest and the processing fee are taxed at 18%. The page works it out for you and shows the rule and the date it was last checked. If your offer has no GST on the interest, set the bank's interest rate to 0 under Advanced."
+    },
+    {
+      "q": "What if the plan has no discount, no fee and no interest?",
+      "a": "Then it really costs nothing extra and the page says so: you pay the same amount either way."
+    }
+  ],
+  "related": [
+    { "href": "/cash-vs-loan/", "text": "Cash vs loan calculator" },
+    { "href": "/sip-calculator/", "text": "SIP calculator" },
+    { "href": "/compare-investments/", "text": "Compare the EMI with other investments" }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 1650000,
+      "finalValue": 2491268.35,
+      "totalGain": 841268.35,
+      "xirrPct": 7.1,
+      "moneyReceived": 2491268.35,
+      "realValue": 1391111.23,
+      "liquidityDays": 5570,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 841268.35,
+      "moneyReceived": 2491268.35,
+      "xirrPct": 7.1,
+      "realValue": 1391111.23
+    },
+    "cashflowRows": 12,
+    "cashflowNet": 841268.35,
+    "timelineEveryYear": [
+      0,
+      318779.28,
+      499400.11,
+      692845.01,
+      900024.51,
+      1121913.75,
+      1359557.13,
+      1614073.18,
+      1886659.88,
+      2178600.23,
+      2491268.35
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2400000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        2095353.34
+      ],
+      [
+        "PPF pays out, on the payout date",
+        4495353.34
+      ],
+      [
+        "Payout date",
+        "1 April 2042"
+      ],
+      [
+        "Interest rate used",
+        "7.1% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "PPF cannot normally be closed before it matures on 1 April 2042 (month 183 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 16 or more to see the payout."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 1650000,
+      "finalValue": 3076877.55,
+      "totalGain": 1426877.55,
+      "xirrPct": 10.65,
+      "moneyReceived": 3076877.55,
+      "realValue": 1718112.35,
+      "liquidityDays": 5570,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 1426877.55,
+      "moneyReceived": 3076877.55,
+      "xirrPct": 10.65,
+      "realValue": 1718112.35
+    },
+    "cashflowRows": 12,
+    "cashflowNet": 1426877.55,
+    "timelineEveryYear": [
+      0,
+      328275.25,
+      525217.81,
+      743134.76,
+      984259.86,
+      1251064.79,
+      1546284.44,
+      1872944.98,
+      2234394.87,
+      2634339.18,
+      3076877.55
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2400000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        3855807.68
+      ],
+      [
+        "PPF pays out, on the payout date",
+        6255807.68
+      ],
+      [
+        "Payout date",
+        "1 April 2042"
+      ],
+      [
+        "Interest rate used",
+        "10.65% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "PPF cannot normally be closed before it matures on 1 April 2042 (month 183 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 16 or more to see the payout."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 825000,
+      "finalValue": 1011702.01,
+      "totalGain": 186702.01,
+      "xirrPct": 3.55,
+      "moneyReceived": 1011702.01,
+      "realValue": 564929.12,
+      "liquidityDays": 5570,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 186702.01,
+      "moneyReceived": 1011702.01,
+      "xirrPct": 3.55,
+      "realValue": 564929.12
+    },
+    "cashflowRows": 12,
+    "cashflowNet": 186702.01,
+    "timelineEveryYear": [
+      0,
+      154677.1,
+      237165.01,
+      322581.24,
+      411029.75,
+      502618.18,
+      597458,
+      695664.64,
+      797357.61,
+      902660.68,
+      1011702.01
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        1200000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        431781.34
+      ],
+      [
+        "PPF pays out, on the payout date",
+        1631781.34
+      ],
+      [
+        "Payout date",
+        "1 April 2042"
+      ],
+      [
+        "Interest rate used",
+        "3.55% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "PPF cannot normally be closed before it matures on 1 April 2042 (month 183 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 16 or more to see the payout."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 2163259.51,
+      "totalGain": 663259.51,
+      "xirrPct": 7.11,
+      "moneyReceived": 2163259.51,
+      "realValue": 1207952.81,
+      "liquidityDays": 12875,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 663259.51,
+      "moneyReceived": 2163259.51,
+      "xirrPct": 7.11,
+      "realValue": 1207952.81
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 663259.51,
+    "timelineEveryYear": [
+      0,
+      155792.38,
+      322693.28,
+      501444.14,
+      692886.31,
+      897920.88,
+      1117512.9,
+      1352695.96,
+      1604577.01,
+      1874341.61,
+      2163259.51
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        5287500
+      ],
+      [
+        "Interest you earn (tax-free)",
+        17139270.52
+      ],
+      [
+        "PPF pays out, on the payout date",
+        22426770.52
+      ],
+      [
+        "Payout date",
+        "1 April 2062"
+      ],
+      [
+        "Interest rate used",
+        "7.1% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "PPF cannot normally be closed before it matures on 1 April 2062 (month 423 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 36 or more to see the payout."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 1650000,
+      "finalValue": 2491268.35,
+      "totalGain": 841268.35,
+      "xirrPct": 7.1,
+      "moneyReceived": 2491268.35,
+      "realValue": 1391111.23,
+      "liquidityDays": 5570,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 841268.35,
+      "moneyReceived": 2491268.35,
+      "xirrPct": 7.1,
+      "realValue": 1391111.23
+    },
+    "cashflowRows": 12,
+    "cashflowNet": 841268.35,
+    "timelineEveryYear": [
+      0,
+      318779.28,
+      499400.11,
+      692845.01,
+      900024.51,
+      1121913.75,
+      1359557.13,
+      1614073.18,
+      1886659.88,
+      2178600.23,
+      2491268.35
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2400000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        2095353.34
+      ],
+      [
+        "PPF pays out, on the payout date",
+        4495353.34
+      ],
+      [
+        "Payout date",
+        "1 April 2042"
+      ],
+      [
+        "Interest rate used",
+        "7.1% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "PPF cannot normally be closed before it matures on 1 April 2042 (month 183 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 16 or more to see the payout."
+    ]
+  }
+}

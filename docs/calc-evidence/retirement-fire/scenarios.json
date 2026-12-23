@@ -1,0 +1,725 @@
+{
+  "codeTree": "8b6882f2afa2fee6",
+  "results": [
+    {
+      "id": "S1",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S1 defaults: need, today's money, what you will have, first month, saving needed, months paid"
+    },
+    {
+      "id": "S2",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S2 on track: saving 30,000 gives 7,98,28,184 and the headline says on track"
+    },
+    {
+      "id": "S3",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S3 enough without saving more: saved 5 crore, saving 0"
+    },
+    {
+      "id": "S4",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S4 retire now and enough: age 60, retire 60, saved 2 crore"
+    },
+    {
+      "id": "S5",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S5 retire now and short: age 60, retire 60, saved 10 lakh lasts 20 months, about age 61"
+    },
+    {
+      "id": "S6",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S6 retire age below age gives exactly the result of retiring at the age, and every printed age is the age"
+    },
+    {
+      "id": "S7",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S7 end age at or below retiring age: nothing to fund, need 0, no spending cashflows"
+    },
+    {
+      "id": "S8",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S8 return after retirement below inflation: need 12,58,60,133, saving 52,139, 167 months"
+    },
+    {
+      "id": "S9",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S9 both returns 0 and inflation 0: need 1,50,00,000, will have 82,00,000, saving 38,889, 164 months"
+    },
+    {
+      "id": "S10",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S10 yearly increase 10 percent: will have 13,77,60,207 and the saving tile has its sub-line"
+    },
+    {
+      "id": "S11",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S11 monthly saving 0 with years to go: will have 1,74,49,402, 62 months, saving needed 28,553"
+    },
+    {
+      "id": "S12",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S12 shared inflation 0: need 72,54,529 and the saved money alone is enough"
+    },
+    {
+      "id": "S13",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S13 horizon 1, 10 and 40 years: the headline does not change, the result is cut at the horizon"
+    },
+    {
+      "id": "S14",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S14 horizon longer than the plan: payments end at month 120, leftover only above the tolerance, flat after, no horizon caption"
+    },
+    {
+      "id": "S15",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S15 decimal ages 30.5, 60.5, 85: T 360, N 294, need 7,54,51,175, saving 27,895, headline prints age 61"
+    },
+    {
+      "id": "S16",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S16 retire early: retire 40 with saving 60,000: need 3,94,51,658, will have 1,46,81,198, saving 1,82,957, about age 54"
+    },
+    {
+      "id": "S17",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S17 nothing saved and nothing added, retire now: lasts 0 months, about age 60, only the zero exit"
+    },
+    {
+      "id": "S18",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S18 largest spending and 30 percent inflation: finite numbers, crore grouping, no NaN"
+    },
+    {
+      "id": "S19",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S19 returns of -20 and 40 percent, each alone: finite numbers and no NaN"
+    },
+    {
+      "id": "S20",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S20 defaults: fees, need 42,01,511, will have 35,40,612, saving 18,281, pays 3 of 4 years"
+    },
+    {
+      "id": "S21",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S21 on track: saving 20,000 gives 45,47,900 and all 4 years"
+    },
+    {
+      "id": "S22",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S22 enough already: saved 50 lakh, saving 0: will have 1,29,68,712"
+    },
+    {
+      "id": "S23",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S23 course starts now: need 19,46,113, have 2 lakh, pays 0 of 4, saving n/a"
+    },
+    {
+      "id": "S24",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S24 one-year course: one fee of 43,17,850, saving 18,858, pays 0 of 1"
+    },
+    {
+      "id": "S25",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S25 part year: 2.5 years means 3 fees of a third each"
+    },
+    {
+      "id": "S26",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S26 fee rise 0 and return 0: 4 fees of 5,00,000, will have exactly 20,00,000 and that is on track"
+    },
+    {
+      "id": "S27",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S27 education with a yearly increase of 10 percent: will have 49,89,607, saving 12,356"
+    },
+    {
+      "id": "S28",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S28 shared inflation 0 and 30 give the same education headline"
+    },
+    {
+      "id": "S29",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S29 every field at its minimum and maximum, alone and together: accepted, finite, headline and tiles sane"
+    },
+    {
+      "id": "S30",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S30 one step outside each range and blank are rejected with the validator message; a hidden field never blocks"
+    },
+    {
+      "id": "S31",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S31 goal switch: typed values of the other goal are kept in the inputs and used again when switching back"
+    },
+    {
+      "id": "S33",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S33 shared link round trip: retirement and education cards reopen with the same inputs and results"
+    },
+    {
+      "id": "S34",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S34 year table: the first year opens into at most 12 months, the last row equals the final balance, it runs to the plan end beyond the horizon, and no table at T + N = 0"
+    },
+    {
+      "id": "S35",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S35 Advanced collapsed and open give the same headline for both goals"
+    },
+    {
+      "id": "S36",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S36 long plan: age 18, retire 90, end 110: case 2, 1,104 table rows, horizon caption says 92 years"
+    },
+    {
+      "id": "S37",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S37 phone view: the manifest does not borrow the bottom bar words and asks for the longest look-ahead"
+    },
+    {
+      "id": "S38",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S38 a month-end start date keeps the month labels right"
+    },
+    {
+      "id": "S39",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S39 retiring now with nothing to fund: nothing to fund headline, no table, saved money returns as Money left"
+    },
+    {
+      "id": "S40",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S40 inflation outside what the page can use: finite numbers, finite real values, and the caption only for the bad ones"
+    },
+    {
+      "id": "S41",
+      "place": "compute",
+      "result": "pass",
+      "asserted": "1 test(s): S41 education case 1: starts now with 1 crore saved: headline, tiles and 48 table rows"
+    },
+    {
+      "id": "S1",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S1",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S2",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S2",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S3",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S3",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S4",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S4",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S5",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S5",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S6",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S6",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S7",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S7",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S8",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S8",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S9",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S9",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S10",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S10",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S11",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S11",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S12",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S12",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S13",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S13",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S14",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S14",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S15",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S15",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S16",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S16",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S17",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S17",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S18",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S18",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S19",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S19",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S20",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S20",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S21",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S21",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S22",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S22",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S23",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S23",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S24",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S24",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S25",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S25",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S26",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S26",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S27",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S27",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S28",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S28",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S29",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S29",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S30",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S30",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S31",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S31",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S33",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S33",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S34",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S34",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S35",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S35",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S36",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S36",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S37",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S37",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S38",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S38",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S39",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S39",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S40",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S40",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S41",
+      "place": "page",
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    },
+    {
+      "id": "S41",
+      "place": "compare",
+      "result": "pass",
+      "asserted": "Compare with an FD at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
+    }
+  ]
+}

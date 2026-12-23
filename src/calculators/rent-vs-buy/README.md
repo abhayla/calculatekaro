@@ -17,7 +17,7 @@
 
 **Assumptions:** constant growth rates, no vacancy or moving cost, tenant's deposit ignored, society maintenance paid by whoever lives there (so it cancels out), loan EMI fixed. Planning-grade, not advice.
 
-**Deviation from the mock-up:** the mock-up showed "Years you stay" as a field and two cards. The horizon already lives in Shared assumptions, and two cards would repeat every field, so the page opens with one card whose result shows both paths.
+**Deviation from the mock-up:** the mock-up showed "Years you stay" as a field and two cards. The horizon already lives in "Years to look ahead" (own page) / Shared assumptions (Compare), and two cards would repeat every field, so the page opens with one card whose result shows both paths.
 
 **Verified against:** values worked by hand in `rent-vs-buy.test.ts` (upfront ₹21.6L, EMI ₹56,557 by the bank formula, home value ₹80L × 1.05^10, closed-form loan balance, growing-annuity rent total) and a conservation test (no growth, no costs: both paths end with exactly the money put in).
 

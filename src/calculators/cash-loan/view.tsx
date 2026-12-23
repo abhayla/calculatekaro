@@ -1,3 +1,4 @@
+import { ResultByYear } from "../../components/ResultByYear";
 import { defaultsFor } from "../core/schema-validation";
 import type { CalculatorViewProps } from "../core/views";
 import { inr, inrShort } from "../../lib/format";
@@ -5,7 +6,7 @@ import { breakEvenReturn, computeCashVsLoan, resolveActor, type AssetClass, type
 import { cashLoanSchema, tenureYearsOf } from "./index";
 
 /** Both paths side by side for the chosen buyer, whichever path the card itself models: the verdict, the two corpuses and why. */
-export default function CashLoanView({ inputs, globals }: CalculatorViewProps) {
+export default function CashLoanView({ inputs, globals, result: standardResult }: CalculatorViewProps) {
   const full = { ...defaultsFor(cashLoanSchema), ...inputs };
   const years = tenureYearsOf(globals);
   const engineInputs: Inputs = {
@@ -49,6 +50,7 @@ export default function CashLoanView({ inputs, globals }: CalculatorViewProps) {
         <li>Tax uses the {globals.taxSlabPct}% income slab from Shared assumptions for individuals; firms and companies use their own rate.</li>
         <li>{Number.isFinite(breakEven) ? `Above a return of ${breakEven.toFixed(1)}% a year the loan wins; below it, cash wins.` : "The verdict does not flip at any return between 0% and 100%."}</li>
       </ul>
+      <ResultByYear result={standardResult} caption="Before tax. This card only. Paid out includes the money you put into investments, not only what you spend. Open a year to see its months." />
     </div>
   );
 }

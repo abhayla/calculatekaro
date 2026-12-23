@@ -9,7 +9,7 @@ const schema: InputSchema = [
   { key: "lumpSum", label: "Lump sum at start", type: "amount", unit: "INR", default: 0, min: 0, max: 1_000_000_000, help: "Optional one-time investment on the start date." },
   { key: "returnPct", label: "Expected return", type: "percent", unit: "% p.a.", default: 12, min: -50, max: 50, help: "Effective annual return of the fund; markets are not guaranteed." },
   { key: "stepUpPct", label: "Annual step-up", type: "percent", unit: "%", default: 0, min: 0, max: 50, advanced: true, help: "SIP amount increases by this % every 12 months." },
-  { key: "sipYears", label: "SIP duration", type: "duration", unit: "years", default: 10, min: 0, max: 40, help: "SIPs stop after this; the corpus keeps growing until the Workspace horizon." },
+  { key: "sipYears", label: "SIP duration", type: "duration", unit: "years", default: 10, min: 0, max: 40, help: "SIPs stop after this; the corpus keeps growing until the end of Years to look ahead." },
   {
     key: "fundType", label: "Fund type", type: "select", default: "equity",
     options: [{ value: "equity", label: "Equity fund (LTCG 12.5%)" }, { value: "debt", label: "Debt fund (slab-taxed)" }],
@@ -116,7 +116,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", securitiesExposure: true, blurb: "How much can a monthly SIP grow to?" },
+  manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", barWords: "you have", securitiesExposure: true, blurb: "How much can a monthly SIP grow to?" },
   schema,
   compute,
 });

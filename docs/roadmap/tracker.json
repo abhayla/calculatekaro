@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "note": "Plan for the calculator build loop (docs/roadmap/LOOP.md). This file is the fixed plan (order, waves, requires, skipped ideas) and only Abhay changes it. Progress lives in one small file per calculator, docs/roadmap/progress/<id>.json = {status, step, liveOn}, so up to three calculator PRs never touch the same file. status: not_started (no file) | in_progress | merged | live. In a PR, in_progress carries step = last finished step (1-11); the PR that finishes a calculator sets merged; live is written by a tracker-only PR after deploy. Start rule: the pilot (swp) goes first and alone; after it is merged a calculator may start when at most two build rows with a lower rank are unfinished (so at most three run at once, in list order). Blocked calculators are in docs/roadmap/blocked.json (only Abhay edits).",
+  "calculators": [
+    {
+      "id": "swp",
+      "rank": 1,
+      "wave": 1,
+      "name": "SWP",
+      "kind": "build",
+      "exception": "swp-built-before-loop"
+    },
+    {
+      "id": "gratuity",
+      "rank": 2,
+      "wave": 1,
+      "name": "Gratuity",
+      "kind": "build",
+      "requires": [
+        "docs/roadmap/pilot-review.md"
+      ]
+    },
+    {
+      "id": "cagr",
+      "rank": 3,
+      "wave": 1,
+      "name": "CAGR",
+      "kind": "build"
+    },
+    {
+      "id": "eighth-pay",
+      "rank": 4,
+      "wave": 2,
+      "name": "8th Pay Commission",
+      "kind": "build",
+      "requires": [
+        "docs/roadmap/wave2-order-check.md"
+      ]
+    },
+    {
+      "id": "ppf",
+      "rank": 5,
+      "wave": 2,
+      "name": "PPF",
+      "kind": "build"
+    },
+    {
+      "id": "nps",
+      "rank": 6,
+      "wave": 2,
+      "name": "NPS",
+      "kind": "build"
+    },
+    {
+      "id": "xirr",
+      "rank": 7,
+      "wave": 2,
+      "name": "XIRR",
+      "kind": "build"
+    },
+    {
+      "id": "emergency-fund",
+      "rank": 8,
+      "wave": 2,
+      "name": "Emergency fund",
+      "kind": "build"
+    },
+    {
+      "id": "retirement-fire",
+      "rank": 9,
+      "wave": 2,
+      "name": "Retirement / FIRE",
+      "kind": "build"
+    },
+    {
+      "id": "stock-average",
+      "rank": 10,
+      "wave": 3,
+      "name": "Stock average price",
+      "kind": "build"
+    },
+    {
+      "id": "sukanya",
+      "rank": 11,
+      "wave": 3,
+      "name": "Sukanya Samriddhi",
+      "kind": "build"
+    },
+    {
+      "id": "balance-transfer",
+      "rank": 14,
+      "wave": 3,
+      "name": "Home loan balance transfer",
+      "kind": "build"
+    },
+    {
+      "id": "no-cost-emi",
+      "rank": 16,
+      "wave": 3,
+      "name": "No-cost EMI real cost",
+      "kind": "build"
+    },
+    {
+      "id": "prepay-vs-sip",
+      "rank": 12,
+      "kind": "skip",
+      "status": "skipped",
+      "name": "Prepay home loan vs invest in SIP",
+      "reason": "Cash vs Loan and Compare cover it; add a link and preset"
+    },
+    {
+      "id": "job-offer",
+      "rank": 13,
+      "kind": "skip",
+      "status": "skipped",
+      "name": "Old vs new job offer",
+      "reason": "Deferred; better as a compare-two-offers mode inside Salary"
+    },
+    {
+      "id": "buy-vs-lease-car",
+      "rank": 15,
+      "kind": "skip",
+      "status": "skipped",
+      "name": "Buy or lease a car",
+      "reason": "Car calculator already has lease mode"
+    },
+    {
+      "id": "child-education",
+      "rank": 17,
+      "kind": "skip",
+      "status": "skipped",
+      "name": "Child education cost",
+      "reason": "Folded into Retirement / FIRE as a goal mode"
+    },
+    {
+      "id": "gold-vs-fd-vs-sip",
+      "rank": 18,
+      "kind": "skip",
+      "status": "skipped",
+      "name": "Gold vs FD vs SIP",
+      "reason": "Compare does it with a gold return typed into SIP"
+    }
+  ],
+  "yearTablePending": [],
+  "pilot": "swp",
+  "yearTableNotNeeded": {
+    "salary": "One tax year, no raise or bonus assumed: the answer is a single in-hand figure with no series over time."
+  }
+}

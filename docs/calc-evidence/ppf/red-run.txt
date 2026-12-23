@@ -1,0 +1,77 @@
+RED-EXIT: 1
+TESTS: 48
+- S2 reference A: ₹1,50,000 a year at 7.1% is ₹40,68,209 after 15 deposits (month 180), ₹1,60,650 after one year
+- S3 reference B: ₹50,000 a year is ₹13,56,070 at month 180 and ₹15,05,901 at the payout
+- S4 reference C: ₹1,00,000 a year with a 20-year term is ₹44,38,859 at month 240 and ₹48,61,118 at month 252 after 21 deposits; ₹1,50,000 gives ₹66,58,288 (Calxo)
+- S5 terms 25 and 30 at ₹1,50,000 a year: month 300 and 360 values match Calxo's printed figures; payout months 312 and 372
+- S1 defaults with an April start set explicitly: payout ₹45,17,702 on 1 April 2042 after 16 deposits of ₹1,50,000
+- S6 monthly deposits of ₹12,500 for 15 years: ₹39,44,599 at month 180, ₹43,80,435 at the payout, ₹1,37,268 less than once a year; closed-form month-12 check
+- S38 the XIRR of the default result is 7.0952% (flows dated on the 1st of each month, actual days over 365)
+- S7 a start on 15 December 2026 (yearly): payout month 184 on 1 April 2042, 16 deposits, December interest on the lowest balance
+- S8 a start on 10 March 2026 (yearly): payout on 1 April 2041 at month 181; the day of the start date changes nothing
+- S9 a start on 15 December 2026 (monthly): 4 deposits in the first financial year, payout ₹40,86,567 at month 184 after 184 deposits
+- S10 rate 0: the payout equals the deposits, interest 0, XIRR 0, no NaN
+- S13 every term: payout months 192, 252, 312, 372, 432 and the payouts and deposit totals of the hand model
+- S37 January and February 2027 starts: payout months 183 and 182, 16 deposits each
+- S41 monthly mode with a March start: one deposit in the first financial year, payout month 181, 181 deposits
+- S34 and S40 monthly mode with the other terms and a horizon cut
+- S36 rate 15 with monthly deposits and the minimum deposit of ₹500 in monthly mode (₹41.67 a month, not rounded)
+- S43 rate 0 in monthly mode: the payout equals the deposits, no NaN
+- S29 a start on 31 January 2027 gives the same figures as 1 January 2027 and every date is valid
+- S42 a leap-day start on 29 February 2028 pays like a February start (month 182, ₹44,92,870)
+- S45 a start on 30 April 2026 gives the same figures as 1 April 2026 and every date is valid
+- S11 deposit boundaries: 500 and 1,50,000 accepted; 499.99, 1,50,000.01, 0, blank and negative rejected with the shared messages
+- S12 rate boundaries: 0 and 15 accepted; −0.01, 15.01 and blank rejected; a rate of 7.5 pays ₹46,88,705
+- S30 select values outside the list are rejected: term 16, pay mode weekly
+- S44 a term typed as a number (15, not the string 15) is rejected
+- S47 the help names the limit from the schema maximum, the rates entry is flat and found by the stale-rule check, and the default rate is the file's
+- S14 horizon 10 years: the exit is at month 120 and equals the timeline (₹22,30,124), 10 deposits, the closing warning; the headline stays for the payout
+- S15 horizon 20 years: the exit stays at month 192, the line is flat to month 240 and the held-as-cash warning shows
+- S16 horizon equal to the payout: no warning, the exit at month 192
+- S31 horizon of 1 year: one deposit, the exit at month 12 equals the timeline (₹1,60,650), the closing warning shows
+- S32 a December start with a 10-year horizon: 11 deposits, the exit at month 120 equals the timeline (₹24,78,997 with uncredited interest), the warning names month 184
+- S33 the warning boundary: a gap of 11 months gives no warning, a gap of 12 months does
+- S35 a 20-year term on the default 16-year horizon always warns that the payout is beyond the horizon
+- S21 the contract: H + 1 timeline points, sorted cashflows, negative deposits, one exit, risk low, liquidity from the payout month, non-empty breakdown
+- S22 extreme input: ₹1,50,000 a year at 15% for 35 years is ₹17,49,74,630 at month 432, all numbers finite
+- S19 tax: the after-tax figures equal the pre-tax ones and the tax row says tax-free and mentions the new regime
+- S20 with 6% inflation the real value of the payout is below the payout
+- S27 the rates file holds the PPF rate with its source, quote and check date, and the quarter is named
+- S39 the default path as a visitor meets it (start 23 December 2026): headline ₹44,97,837, 16 deposits, tiles, no warning, liquidity 5,601 days
+- S1 the page shows the payout once, in the headline, with two tiles and no breakdown list
+- S46 each displayed figure is rounded from its own unrounded value and the S1 figures are ₹45,17,702, ₹24,00,000 and ₹21,17,702
+- S18 the Rates as of line gives the date, the quarter and the source; a changed rate also names the government rate
+- S17 year-by-month table: a December 2026 start has a 1-month first year and an 11-month last year, each opens into at most 12 months
+- S28 mobile: the headline sits above the table (the phone audit and the scenario runner check 360px and 390px)
+- S3 labels and units are plain: four fields, no advanced field
+- S23 two PPF cards (yearly and monthly) keep their own inputs: ₹45,17,702 and ₹43,80,435
+- S24 PPF next to an FD: the table fills with no n/a, both are low risk, and adding the FD leaves its typed amount and PPF's inputs alone
+- S25 five cards: the table fills with no n/a for PPF, PPF is low risk with 5,844 days of liquidity
+- S26 a shared link with a PPF card restores its inputs, including the selects and a changed rate
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/ppf/ppf.test.ts [ src/calculators/ppf/ppf.test.ts ]
+Error: Failed to resolve import "../core/small-savings-constants" from "src/calculators/ppf/ppf.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/ppf/ppf.test.ts:12:54
+  10 |  import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../co...
+  11 |  import { InputValidationError } from "../core/types";
+  12 |  import { SMALL_SAVINGS_RATES, smallSavingsRate } from "../core/small-savings-constants";
+     |                                                         ^
+  13 |  import constantsText from "../core/small-savings-constants.ts?raw";
+  14 |  import ppf, { headlineFor, ppfRun } from "./index";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

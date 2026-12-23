@@ -1,0 +1,424 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 8890013.95,
+      "finalValue": 8518354.67,
+      "totalGain": -371659.28,
+      "xirrPct": -0.73,
+      "moneyReceived": 8518354.67,
+      "realValue": 4756604.75,
+      "liquidityDays": 90,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1000553.91,
+      "moneyReceived": 7889460.04,
+      "xirrPct": -2.06,
+      "realValue": 4405433.28
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -371659.28,
+    "timelineEveryYear": [
+      1600000,
+      2123567.39,
+      2678391.26,
+      3266497.02,
+      3890053.5,
+      4551383.95,
+      5252977.95,
+      5997504.29,
+      6787824.94,
+      7627010.12,
+      8518354.67
+    ],
+    "breakdown": [
+      [
+        "Before tax",
+        "Renting is ahead by ₹26.92L after 10 years"
+      ],
+      [
+        "After tax",
+        "Renting is ahead by ₹25.28L after 10 years"
+      ],
+      [
+        "Buy: cash after selling and repaying the loan",
+        8518354.67
+      ],
+      [
+        "Rent: invested savings",
+        11210340.93
+      ],
+      [
+        "Buying is ahead if you stay (at 12% investment return)",
+        "Not within 30 years"
+      ],
+      [
+        "Upfront money (both paths)",
+        1600000
+      ],
+      [
+        "EMI",
+        56557.49
+      ],
+      [
+        "Paid in the first month (both paths)",
+        59890.82
+      ],
+      [
+        "Home value at the end",
+        13031157.01
+      ],
+      [
+        "Loan still owed at the end",
+        4512802.35
+      ],
+      [
+        "Loan interest paid",
+        4899700.59
+      ],
+      [
+        "Tax when you cash out (tax impact)",
+        628894.63
+      ]
+    ],
+    "warnings": [
+      "The home is sold at the end of your stay and the remaining loan is repaid from the sale."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 16126244.94,
+      "finalValue": 16791054.41,
+      "totalGain": 664809.47,
+      "xirrPct": 0.67,
+      "moneyReceived": 16791054.41,
+      "realValue": 9376037.08,
+      "liquidityDays": 90,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -926737.88,
+      "moneyReceived": 15199507.06,
+      "xirrPct": -0.98,
+      "realValue": 8487325.36
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 664809.47,
+    "timelineEveryYear": [
+      3600000,
+      4523777.91,
+      5518372.77,
+      6589309.78,
+      7742558.37,
+      8984569.7,
+      10322317.51,
+      11763342.71,
+      13315802.12,
+      14988521.62,
+      16791054.41
+    ],
+    "breakdown": [
+      [
+        "Before tax",
+        "Renting is ahead by ₹1.72Cr after 10 years"
+      ],
+      [
+        "After tax",
+        "Renting is ahead by ₹1.57Cr after 10 years"
+      ],
+      [
+        "Buy: cash after selling and repaying the loan",
+        16791054.41
+      ],
+      [
+        "Rent: invested savings",
+        34037437.99
+      ],
+      [
+        "Buying is ahead if you stay (at 18% investment return)",
+        "Not within 30 years"
+      ],
+      [
+        "Upfront money (both paths)",
+        3600000
+      ],
+      [
+        "EMI",
+        93775.06
+      ],
+      [
+        "Paid in the first month (both paths)",
+        101275.06
+      ],
+      [
+        "Home value at the end",
+        24732378.75
+      ],
+      [
+        "Loan still owed at the end",
+        7941324.34
+      ],
+      [
+        "Loan interest paid",
+        10794331.41
+      ],
+      [
+        "Tax when you cash out (tax impact)",
+        1591547.34
+      ]
+    ],
+    "warnings": [
+      "The home is sold at the end of your stay and the remaining loan is repaid from the sale."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 4964266.06,
+      "finalValue": 5120338.18,
+      "totalGain": 156072.12,
+      "xirrPct": 0.58,
+      "moneyReceived": 5120338.18,
+      "realValue": 2859170.09,
+      "liquidityDays": 90,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 16029.84,
+      "moneyReceived": 4980295.9,
+      "xirrPct": 0.06,
+      "realValue": 2780971.22
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 156072.12,
+    "timelineEveryYear": [
+      400000,
+      793386.47,
+      1202384.39,
+      1627642.24,
+      2069836.19,
+      2529671.43,
+      3007883.31,
+      3505238.77,
+      4022537.63,
+      4560614.09,
+      5120338.18
+    ],
+    "breakdown": [
+      [
+        "Before tax",
+        "Buying is ahead by ₹5.70L after 10 years"
+      ],
+      [
+        "After tax",
+        "Buying is ahead by ₹5.82L after 10 years"
+      ],
+      [
+        "Buy: cash after selling and repaying the loan",
+        5120338.18
+      ],
+      [
+        "Rent: invested savings",
+        4550746.84
+      ],
+      [
+        "Buying is ahead if you stay (at 6% investment return)",
+        "1 year or more"
+      ],
+      [
+        "Upfront money (both paths)",
+        400000
+      ],
+      [
+        "EMI",
+        37101.94
+      ],
+      [
+        "Paid in the first month (both paths)",
+        37935.27
+      ],
+      [
+        "Home value at the end",
+        5120338.18
+      ],
+      [
+        "Loan still owed at the end",
+        0
+      ],
+      [
+        "Loan interest paid",
+        852232.24
+      ],
+      [
+        "Tax when you cash out (tax impact)",
+        140042.27
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 8890013.95,
+      "finalValue": 11210340.93,
+      "totalGain": 2320326.98,
+      "xirrPct": 3.91,
+      "moneyReceived": 11210340.93,
+      "realValue": 6259795.82,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 1527794.31,
+      "moneyReceived": 10417808.26,
+      "xirrPct": 2.68,
+      "realValue": 5817249.72
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 2320326.98,
+    "timelineEveryYear": [
+      1600000,
+      2233246.67,
+      2922459.31,
+      3672910.04,
+      4490400.45,
+      5381317.8,
+      6352697.51,
+      7412292.47,
+      8568650.2,
+      9831198.52,
+      11210340.93
+    ],
+    "breakdown": [
+      [
+        "Before tax",
+        "Renting is ahead by ₹26.92L after 10 years"
+      ],
+      [
+        "After tax",
+        "Renting is ahead by ₹25.28L after 10 years"
+      ],
+      [
+        "Buy: cash after selling and repaying the loan",
+        8518354.67
+      ],
+      [
+        "Rent: invested savings",
+        11210340.93
+      ],
+      [
+        "Buying is ahead if you stay (at 12% investment return)",
+        "Not within 30 years"
+      ],
+      [
+        "Upfront money (both paths)",
+        1600000
+      ],
+      [
+        "EMI",
+        56557.49
+      ],
+      [
+        "Paid in the first month (both paths)",
+        59890.82
+      ],
+      [
+        "Rent paid",
+        4144934.39
+      ],
+      [
+        "Money invested",
+        4745079.56
+      ],
+      [
+        "Tax when you cash out (tax impact)",
+        792532.67
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 8890013.95,
+      "finalValue": 8518354.67,
+      "totalGain": -371659.28,
+      "xirrPct": -0.73,
+      "moneyReceived": 8518354.67,
+      "realValue": 4756604.75,
+      "liquidityDays": 90,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -1000553.91,
+      "moneyReceived": 7889460.04,
+      "xirrPct": -2.06,
+      "realValue": 4405433.28
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -371659.28,
+    "timelineEveryYear": [
+      1600000,
+      2123567.39,
+      2678391.26,
+      3266497.02,
+      3890053.5,
+      4551383.95,
+      5252977.95,
+      5997504.29,
+      6787824.94,
+      7627010.12,
+      8518354.67
+    ],
+    "breakdown": [
+      [
+        "Before tax",
+        "Renting is ahead by ₹26.92L after 10 years"
+      ],
+      [
+        "After tax",
+        "Renting is ahead by ₹25.28L after 10 years"
+      ],
+      [
+        "Buy: cash after selling and repaying the loan",
+        8518354.67
+      ],
+      [
+        "Rent: invested savings",
+        11210340.93
+      ],
+      [
+        "Buying is ahead if you stay (at 12% investment return)",
+        "Not within 30 years"
+      ],
+      [
+        "Upfront money (both paths)",
+        1600000
+      ],
+      [
+        "EMI",
+        56557.49
+      ],
+      [
+        "Paid in the first month (both paths)",
+        59890.82
+      ],
+      [
+        "Home value at the end",
+        13031157.01
+      ],
+      [
+        "Loan still owed at the end",
+        4512802.35
+      ],
+      [
+        "Loan interest paid",
+        4899700.59
+      ],
+      [
+        "Tax when you cash out (tax impact)",
+        628894.63
+      ]
+    ],
+    "warnings": [
+      "The home is sold at the end of your stay and the remaining loan is repaid from the sale."
+    ]
+  }
+}

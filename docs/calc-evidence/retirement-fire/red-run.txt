@@ -1,0 +1,76 @@
+RED-EXIT: 1
+TESTS: 47
+- S1 defaults: need, today's money, what you will have, first month, saving needed, months paid
+- S2 on track: saving 30,000 gives 7,98,28,184 and the headline says on track
+- S3 enough without saving more: saved 5 crore, saving 0
+- S4 retire now and enough: age 60, retire 60, saved 2 crore
+- S5 retire now and short: age 60, retire 60, saved 10 lakh lasts 20 months, about age 61
+- S6 retire age below age gives exactly the result of retiring at the age, and every printed age is the age
+- S7 end age at or below retiring age: nothing to fund, need 0, no spending cashflows
+- S8 return after retirement below inflation: need 12,58,60,133, saving 52,139, 167 months
+- S9 both returns 0 and inflation 0: need 1,50,00,000, will have 82,00,000, saving 38,889, 164 months
+- S10 yearly increase 10 percent: will have 13,77,60,207 and the saving tile has its sub-line
+- S11 monthly saving 0 with years to go: will have 1,74,49,402, 62 months, saving needed 28,553
+- S12 shared inflation 0: need 72,54,529 and the saved money alone is enough
+- S13 horizon 1, 10 and 40 years: the headline does not change, the result is cut at the horizon
+- S14 horizon longer than the plan: payments end at month 120, leftover only above the tolerance, flat after, no horizon caption
+- S15 decimal ages 30.5, 60.5, 85: T 360, N 294, need 7,54,51,175, saving 27,895, headline prints age 61
+- S16 retire early: retire 40 with saving 60,000: need 3,94,51,658, will have 1,46,81,198, saving 1,82,957, about age 54
+- S17 nothing saved and nothing added, retire now: lasts 0 months, about age 60, only the zero exit
+- S18 largest spending and 30 percent inflation: finite numbers, crore grouping, no NaN
+- S19 returns of -20 and 40 percent, each alone: finite numbers and no NaN
+- S20 defaults: fees, need 42,01,511, will have 35,40,612, saving 18,281, pays 3 of 4 years
+- S21 on track: saving 20,000 gives 45,47,900 and all 4 years
+- S22 enough already: saved 50 lakh, saving 0: will have 1,29,68,712
+- S23 course starts now: need 19,46,113, have 2 lakh, pays 0 of 4, saving n/a
+- S24 one-year course: one fee of 43,17,850, saving 18,858, pays 0 of 1
+- S25 part year: 2.5 years means 3 fees of a third each
+- S26 fee rise 0 and return 0: 4 fees of 5,00,000, will have exactly 20,00,000 and that is on track
+- S27 education with a yearly increase of 10 percent: will have 49,89,607, saving 12,356
+- S28 shared inflation 0 and 30 give the same education headline
+- S41 education case 1: starts now with 1 crore saved: headline, tiles and 48 table rows
+- S29 every field at its minimum and maximum, alone and together: accepted, finite, headline and tiles sane
+- S30 one step outside each range and blank are rejected with the validator message; a hidden field never blocks
+- S31 goal switch: typed values of the other goal are kept in the inputs and used again when switching back
+- S32a Compare at 40 years: next to an FD, with four others and twice; the table fills and nothing invested shows return n/a
+- S32b Compare at 10 years: an FD added after the card links as funded, and a per-card inflation override changes the retirement need only
+- S33 shared link round trip: retirement and education cards reopen with the same inputs and results
+- S34 year table: the first year opens into at most 12 months, the last row equals the final balance, it runs to the plan end beyond the horizon, and no table at T + N = 0
+- S35 Advanced collapsed and open give the same headline for both goals
+- S36 long plan: age 18, retire 90, end 110: case 2, 1,104 table rows, horizon caption says 92 years
+- S37 phone view: the manifest does not borrow the bottom bar words and asks for the longest look-ahead
+- S38 a month-end start date keeps the month labels right
+- S39 retiring now with nothing to fund: nothing to fund headline, no table, saved money returns as Money left
+- S40 inflation outside what the page can use: finite numbers, finite real values, and the caption only for the bad ones
+- R1 to R4 Motilal Oswal samples read as a target at the goal date: our monthly saving needed
+- R5 Finnovate neutral run: our need, what you will have and months paid against the site's 9.61 crore, 3.94 crore, about 64
+- R6 education fee inflation: 44,00,000 up 7 percent for a year, and 20,00,000 at 10 percent for ten years
+- R7 both returns and inflation 0: need is spending times months and saving needed is need minus saved over the months
+- the tolerance treats a rupee-cent difference as equal and a rupee as different
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/retirement-fire/retirement-fire.test.ts [ src/calculators/retirement-fire/retirement-fire.test.ts ]
+Error: Failed to resolve import "./plan" from "src/calculators/retirement-fire/retirement-fire.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/retirement-fire/retirement-fire.test.ts:8:66
+  6  |  import { InputValidationError } from "../core/types";
+  7  |  import retirement, { answerFor } from "./index";
+  8  |  import { closeEnough, feeAt, monthlySavingNeeded, planFrom } from "./plan";
+     |                                                                     ^
+  9  |  import { monthRowsFor } from "./table-rows";
+  10 |  import { groupByYear } from "../../lib/year-month-table";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

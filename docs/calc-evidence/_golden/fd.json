@@ -1,0 +1,266 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 1000000,
+      "finalValue": 2021363.61,
+      "totalGain": 1021363.61,
+      "xirrPct": 7.29,
+      "moneyReceived": 2021363.61,
+      "realValue": 1128718.88,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 714954.52,
+      "moneyReceived": 1714954.52,
+      "xirrPct": 5.54,
+      "realValue": 957621.65
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 1021363.61,
+    "timelineEveryYear": [
+      1000000,
+      1072912.84,
+      1151141.97,
+      1235075,
+      1325127.84,
+      1421746.67,
+      1525410.27,
+      1636632.27,
+      1755963.78,
+      1883996.09,
+      2021363.61
+    ],
+    "breakdown": [
+      [
+        "Interest earned (pre-tax)",
+        1021363.61
+      ],
+      [
+        "Income tax on interest",
+        306409.08
+      ],
+      [
+        "TDS deducted by bank (advance)",
+        102136.36
+      ],
+      [
+        "Interest handling",
+        "Compounded quarterly"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 4291061.04,
+      "totalGain": 2791061.04,
+      "xirrPct": 11.07,
+      "moneyReceived": 4291061.04,
+      "realValue": 2396106.07,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 1953742.73,
+      "moneyReceived": 3453742.73,
+      "xirrPct": 8.69,
+      "realValue": 1928551.9
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 2791061.04,
+    "timelineEveryYear": [
+      1500000,
+      1666244.01,
+      1850912.74,
+      2056048.19,
+      2283918.66,
+      2537043.86,
+      2818222.77,
+      3130564.55,
+      3477522.96,
+      3862934.54,
+      4291061.04
+    ],
+    "breakdown": [
+      [
+        "Interest earned (pre-tax)",
+        2791061.04
+      ],
+      [
+        "Income tax on interest",
+        837318.31
+      ],
+      [
+        "TDS deducted by bank (advance)",
+        279106.1
+      ],
+      [
+        "Interest handling",
+        "Compounded quarterly"
+      ]
+    ],
+    "warnings": [
+      "FD tenure (180 months) is longer than the horizon (120 months); valued as accrued at the horizon with no premature-withdrawal penalty."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 500000,
+      "finalValue": 596646.66,
+      "totalGain": 96646.66,
+      "xirrPct": 3.6,
+      "moneyReceived": 596646.66,
+      "realValue": 445849.09,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 67652.66,
+      "moneyReceived": 567652.66,
+      "xirrPct": 2.57,
+      "realValue": 424183.09
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 96646.66,
+    "timelineEveryYear": [
+      500000,
+      517987.7,
+      536622.51,
+      555927.72,
+      575927.44,
+      596646.66,
+      596646.66,
+      596646.66,
+      596646.66,
+      596646.66,
+      596646.66
+    ],
+    "breakdown": [
+      [
+        "Interest earned (pre-tax)",
+        96646.66
+      ],
+      [
+        "Income tax on interest",
+        28994
+      ],
+      [
+        "TDS deducted by bank (advance)",
+        0
+      ],
+      [
+        "Interest handling",
+        "Compounded quarterly"
+      ]
+    ],
+    "warnings": [
+      "FD matures at month 60, before the 120-month horizon; proceeds are held as cash and not reinvested."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 1000000,
+      "finalValue": 1000000,
+      "totalGain": 710000,
+      "xirrPct": 7.33,
+      "moneyReceived": 1710000,
+      "realValue": 1095180.35,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 497000,
+      "moneyReceived": 1497000,
+      "xirrPct": 5.08,
+      "realValue": 934144.68
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 710000,
+    "timelineEveryYear": [
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000,
+      1000000
+    ],
+    "breakdown": [
+      [
+        "Interest earned (pre-tax)",
+        710000
+      ],
+      [
+        "Income tax on interest",
+        213000
+      ],
+      [
+        "TDS deducted by bank (advance)",
+        71000
+      ],
+      [
+        "Interest handling",
+        "Paid out monthly"
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 1000000,
+      "finalValue": 2021363.61,
+      "totalGain": 1021363.61,
+      "xirrPct": 7.29,
+      "moneyReceived": 2021363.61,
+      "realValue": 1128718.88,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 714954.52,
+      "moneyReceived": 1714954.52,
+      "xirrPct": 5.54,
+      "realValue": 957621.65
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 1021363.61,
+    "timelineEveryYear": [
+      1000000,
+      1072912.84,
+      1151141.97,
+      1235075,
+      1325127.84,
+      1421746.67,
+      1525410.27,
+      1636632.27,
+      1755963.78,
+      1883996.09,
+      2021363.61
+    ],
+    "breakdown": [
+      [
+        "Interest earned (pre-tax)",
+        1021363.61
+      ],
+      [
+        "Income tax on interest",
+        306409.08
+      ],
+      [
+        "TDS deducted by bank (advance)",
+        102136.36
+      ],
+      [
+        "Interest handling",
+        "Compounded quarterly"
+      ]
+    ],
+    "warnings": []
+  }
+}

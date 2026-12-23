@@ -65,3 +65,72 @@ describe("RowsEditor", () => {
     expect(screen.getByRole("alert").textContent).toContain("add up to 30%");
   });
 });
+
+describe("RowsEditor inline mode", () => {
+  const inlineField: RowsField = {
+    key: "buys", label: "Purchases", type: "rows", maxRows: 4, addLabel: "+ Add another purchase", inline: true, addCopiesPrevious: true,
+    columns: [
+      { key: "qty", label: "Shares", type: "quantity", unit: "shares", default: null, optional: true, min: 0 },
+      { key: "price", label: "Price per share", type: "amount", default: null, optional: true, min: 0 },
+      { key: "date", label: "Date", type: "date" },
+      { key: "side", label: "Direction", type: "choice", options: [{ value: "in", label: "Money in" }, { value: "out", label: "Money out" }], default: "out" },
+    ],
+    default: [],
+  };
+  function InlineHarness({ initial }: { initial: RowValue[] }) {
+    const [rows, setRows] = useState(initial);
+    return (
+      <>
+        <RowsEditor field={inlineField} rows={rows} idPrefix="i" onChange={setRows} />
+        <output data-testid="rows">{JSON.stringify(rows)}</output>
+      </>
+    );
+  }
+  const start: RowValue[] = [{ qty: 100, price: 250.5, date: "2027-01-31", side: "out" }, { qty: 200, price: 275, date: "2027-02-10", side: "in" }];
+
+  it("shows every row's values as editable fields without tapping anything open", () => {
+    render(<InlineHarness initial={start} />);
+    expect((screen.getByLabelText("Shares, row 1") as HTMLInputElement).value).toBe("100");
+    expect((screen.getByLabelText("Price per share, row 1") as HTMLInputElement).value).toBe("250.5");
+    expect((screen.getByLabelText("Price per share, row 2") as HTMLInputElement).value).toBe("275");
+    expect(screen.queryByRole("button", { name: /expand/i })).toBeNull();
+    expect(screen.getAllByText("shares")).toHaveLength(2);
+  });
+
+  it("keeps paise as typed, uses a decimal step, and turns a cleared cell into null", () => {
+    render(<InlineHarness initial={start} />);
+    const price = screen.getByLabelText("Price per share, row 1") as HTMLInputElement;
+    expect(price.getAttribute("step")).toBe("any");
+    fireEvent.change(price, { target: { value: "250.55" } });
+    expect(rowsOut()[0].price).toBe(250.55);
+    fireEvent.change(screen.getByLabelText("Shares, row 2"), { target: { value: "" } });
+    expect(rowsOut()[1].qty).toBeNull();
+  });
+
+  it("picks a choice with two radio buttons named after the row", () => {
+    render(<InlineHarness initial={start} />);
+    const group = screen.getByRole("radiogroup", { name: "Direction, row 1" });
+    expect(group).toBeTruthy();
+    fireEvent.click(screen.getAllByRole("radio", { name: "Money in" })[0]);
+    expect(rowsOut()[0].side).toBe("in");
+  });
+
+  it("adds a copy of the last row with its date one month later, and deletes a row", () => {
+    render(<InlineHarness initial={[{ qty: 5, price: 10, date: "2027-01-31", side: "out" }]} />);
+    fireEvent.click(screen.getByRole("button", { name: "+ Add another purchase" }));
+    expect(rowsOut()[1]).toEqual({ qty: 5, price: 10, date: "2027-02-28", side: "out" });
+    fireEvent.click(screen.getByRole("button", { name: "Delete row 2" }));
+    expect(rowsOut()).toHaveLength(1);
+  });
+
+  it("adds a blank row when addCopiesPrevious is off", () => {
+    const plain = { ...inlineField, addCopiesPrevious: false };
+    const Plain = () => {
+      const [rows, setRows] = useState<RowValue[]>(start.slice(0, 1));
+      return (<><RowsEditor field={plain} rows={rows} idPrefix="p" onChange={setRows} /><output data-testid="rows">{JSON.stringify(rows)}</output></>);
+    };
+    render(<Plain />);
+    fireEvent.click(screen.getByRole("button", { name: "+ Add another purchase" }));
+    expect(rowsOut()[1]).toEqual({ qty: null, price: null, date: "", side: "out" });
+  });
+});

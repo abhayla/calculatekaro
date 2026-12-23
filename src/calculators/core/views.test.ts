@@ -3,9 +3,9 @@ import { listCalculators } from "./registry";
 import { getCalculatorView } from "./views";
 
 describe("calculator views", () => {
-  it("auto-discovers view.tsx files by folder id and returns undefined for calculators without one", () => {
+  it("auto-discovers view.tsx files by folder id and returns undefined for an unknown calculator", () => {
     expect(getCalculatorView("apartment")).toBeTypeOf("function");
-    expect(getCalculatorView("fd")).toBeUndefined();
+    expect(getCalculatorView("fd")).toBeTypeOf("function");
     expect(getCalculatorView("does-not-exist")).toBeUndefined();
   });
 

@@ -1,0 +1,252 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 100000,
+      "finalValue": 200000,
+      "totalGain": 100000,
+      "xirrPct": 14.86,
+      "moneyReceived": 200000,
+      "realValue": 149451.63,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 100000,
+      "moneyReceived": 200000,
+      "xirrPct": 14.86,
+      "realValue": 149451.63
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 100000,
+    "timelineEveryYear": [
+      100000,
+      114869.84,
+      131950.79,
+      151571.66,
+      174110.11,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000
+    ],
+    "breakdown": [
+      [
+        "Growth a year (CAGR)",
+        "14.87%"
+      ],
+      [
+        "Total growth over the period",
+        100
+      ],
+      [
+        "Gain over the full period",
+        100000
+      ]
+    ],
+    "warnings": [
+      "This period ended at month 60, before the 120 months you are comparing. The end value is kept as it is (not invested again) until month 120."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 150000,
+      "finalValue": 300000,
+      "totalGain": 150000,
+      "xirrPct": 9.04,
+      "moneyReceived": 300000,
+      "realValue": 188223.71,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 150000,
+      "moneyReceived": 300000,
+      "xirrPct": 9.04,
+      "realValue": 188223.71
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 150000,
+    "timelineEveryYear": [
+      150000,
+      163576.16,
+      178381.07,
+      194525.93,
+      212132.03,
+      231331.62,
+      252268.92,
+      275101.21,
+      300000,
+      300000,
+      300000
+    ],
+    "breakdown": [
+      [
+        "Growth a year (CAGR)",
+        "9.05%"
+      ],
+      [
+        "Total growth over the period",
+        100
+      ],
+      [
+        "Gain over the full period",
+        150000
+      ]
+    ],
+    "warnings": [
+      "This period ended at month 96, before the 120 months you are comparing. The end value is kept as it is (not invested again) until month 120."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 50000,
+      "finalValue": 100000,
+      "totalGain": 50000,
+      "xirrPct": 25.97,
+      "moneyReceived": 100000,
+      "realValue": 83961.93,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 50000,
+      "moneyReceived": 100000,
+      "xirrPct": 25.97,
+      "realValue": 83961.93
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 50000,
+    "timelineEveryYear": [
+      50000,
+      62996.05,
+      79370.05,
+      100000,
+      100000,
+      100000,
+      100000,
+      100000,
+      100000,
+      100000,
+      100000
+    ],
+    "breakdown": [
+      [
+        "Growth a year (CAGR)",
+        "25.99%"
+      ],
+      [
+        "Total growth over the period",
+        100
+      ],
+      [
+        "Gain over the full period",
+        50000
+      ]
+    ],
+    "warnings": [
+      "This period ended at month 36, before the 120 months you are comparing. The end value is kept as it is (not invested again) until month 120."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 100000,
+      "finalValue": 200000,
+      "totalGain": 100000,
+      "xirrPct": 14.86,
+      "moneyReceived": 200000,
+      "realValue": 149451.63,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 100000,
+      "moneyReceived": 200000,
+      "xirrPct": 14.86,
+      "realValue": 149451.63
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 100000,
+    "timelineEveryYear": [
+      100000,
+      114869.84,
+      131950.79,
+      151571.66,
+      174110.11,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000
+    ],
+    "breakdown": [
+      [
+        "Growth a year (CAGR)",
+        "14.87%"
+      ],
+      [
+        "Total growth over the period",
+        100
+      ],
+      [
+        "Gain over the full period",
+        100000
+      ]
+    ],
+    "warnings": [
+      "This period ended at month 60, before the 120 months you are comparing. The end value is kept as it is (not invested again) until month 120."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 100000,
+      "finalValue": 200000,
+      "totalGain": 100000,
+      "xirrPct": 14.86,
+      "moneyReceived": 200000,
+      "realValue": 149451.63,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 100000,
+      "moneyReceived": 200000,
+      "xirrPct": 14.86,
+      "realValue": 149451.63
+    },
+    "cashflowRows": 2,
+    "cashflowNet": 100000,
+    "timelineEveryYear": [
+      100000,
+      114869.84,
+      131950.79,
+      151571.66,
+      174110.11,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000,
+      200000
+    ],
+    "breakdown": [
+      [
+        "Growth a year (CAGR)",
+        "14.87%"
+      ],
+      [
+        "Total growth over the period",
+        100
+      ],
+      [
+        "Gain over the full period",
+        100000
+      ]
+    ],
+    "warnings": [
+      "This period ended at month 60, before the 120 months you are comparing. The end value is kept as it is (not invested again) until month 120."
+    ]
+  }
+}

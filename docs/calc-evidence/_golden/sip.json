@@ -1,0 +1,264 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 3000000,
+      "finalValue": 5600897.24,
+      "totalGain": 2600897.24,
+      "xirrPct": 11.98,
+      "moneyReceived": 5600897.24,
+      "realValue": 3127511.76,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 2291410.08,
+      "moneyReceived": 5291410.08,
+      "xirrPct": 10.92,
+      "realValue": 2954695.75
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 2600897.24,
+    "timelineEveryYear": [
+      25000,
+      344162.45,
+      701624.39,
+      1101981.76,
+      1550382.02,
+      2052590.31,
+      2615063.6,
+      3245033.68,
+      3950600.17,
+      4740834.64,
+      5600897.24
+    ],
+    "breakdown": [
+      [
+        "Total contributions",
+        3000000
+      ],
+      [
+        "Market gain (pre-tax)",
+        2600897.24
+      ],
+      [
+        "Exit tax on redemption",
+        309487.15
+      ],
+      [
+        "LTCG exemption used",
+        125000
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 4500000,
+      "finalValue": 11590502.25,
+      "totalGain": 7090502.25,
+      "xirrPct": 17.98,
+      "moneyReceived": 11590502.25,
+      "realValue": 6472075.92,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 6219814.47,
+      "moneyReceived": 10719814.47,
+      "xirrPct": 16.53,
+      "realValue": 5985888.41
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 7090502.25,
+    "timelineEveryYear": [
+      37500,
+      530266.05,
+      1111729.98,
+      1797857.42,
+      2607487.8,
+      3562851.65,
+      4690181,
+      6020429.62,
+      7590123,
+      9442361.19,
+      11590502.25
+    ],
+    "breakdown": [
+      [
+        "Total contributions",
+        4500000
+      ],
+      [
+        "Market gain (pre-tax)",
+        7090502.25
+      ],
+      [
+        "Exit tax on redemption",
+        870687.78
+      ],
+      [
+        "LTCG exemption used",
+        125000
+      ]
+    ],
+    "warnings": [
+      "SIP duration (180 months) exceeds the horizon (120 months); contributions stop at the horizon."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 750000,
+      "finalValue": 1168003.48,
+      "totalGain": 418003.48,
+      "xirrPct": 5.99,
+      "moneyReceived": 1168003.48,
+      "realValue": 652207.04,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 381378.05,
+      "moneyReceived": 1131378.05,
+      "xirrPct": 5.55,
+      "realValue": 631755.59
+    },
+    "cashflowRows": 61,
+    "cashflowNet": 418003.48,
+    "timelineEveryYear": [
+      12500,
+      167331.6,
+      331453.1,
+      505421.9,
+      689828.81,
+      872800.15,
+      925168.16,
+      980678.24,
+      1039518.94,
+      1101890.08,
+      1168003.48
+    ],
+    "breakdown": [
+      [
+        "Total contributions",
+        750000
+      ],
+      [
+        "Market gain (pre-tax)",
+        418003.48
+      ],
+      [
+        "Exit tax on redemption",
+        36625.44
+      ],
+      [
+        "LTCG exemption used",
+        125000
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 3000000,
+      "finalValue": 5600897.24,
+      "totalGain": 2600897.24,
+      "xirrPct": 11.98,
+      "moneyReceived": 5600897.24,
+      "realValue": 3127511.76,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 1820628.07,
+      "moneyReceived": 4820628.07,
+      "xirrPct": 9.16,
+      "realValue": 2691813.53
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 2600897.24,
+    "timelineEveryYear": [
+      25000,
+      344162.45,
+      701624.39,
+      1101981.76,
+      1550382.02,
+      2052590.31,
+      2615063.6,
+      3245033.68,
+      3950600.17,
+      4740834.64,
+      5600897.24
+    ],
+    "breakdown": [
+      [
+        "Total contributions",
+        3000000
+      ],
+      [
+        "Market gain (pre-tax)",
+        2600897.24
+      ],
+      [
+        "Exit tax on redemption",
+        780269.17
+      ],
+      [
+        "LTCG exemption used",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 3000000,
+      "finalValue": 5600897.24,
+      "totalGain": 2600897.24,
+      "xirrPct": 11.98,
+      "moneyReceived": 5600897.24,
+      "realValue": 3127511.76,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 2291410.08,
+      "moneyReceived": 5291410.08,
+      "xirrPct": 10.92,
+      "realValue": 2954695.75
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 2600897.24,
+    "timelineEveryYear": [
+      25000,
+      344162.45,
+      701624.39,
+      1101981.76,
+      1550382.02,
+      2052590.31,
+      2615063.6,
+      3245033.68,
+      3950600.17,
+      4740834.64,
+      5600897.24
+    ],
+    "breakdown": [
+      [
+        "Total contributions",
+        3000000
+      ],
+      [
+        "Market gain (pre-tax)",
+        2600897.24
+      ],
+      [
+        "Exit tax on redemption",
+        309487.15
+      ],
+      [
+        "LTCG exemption used",
+        125000
+      ]
+    ],
+    "warnings": []
+  }
+}

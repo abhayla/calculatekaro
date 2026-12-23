@@ -1,0 +1,366 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 8333305.88,
+      "finalValue": -2399868.53,
+      "totalGain": -8333305.88,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8333305.88,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -8333305.88,
+    "timelineEveryYear": [
+      -5000000,
+      -4827540.26,
+      -4639836.65,
+      -4435541.74,
+      -4213189.02,
+      -3971182.35,
+      -3707784.48,
+      -3421104.64,
+      -3109084.91,
+      -2769485.47,
+      -2399868.53
+    ],
+    "breakdown": [
+      [
+        "EMI now",
+        52211.23
+      ],
+      [
+        "EMI after switching",
+        49236.98
+      ],
+      [
+        "You pay in total if you stay",
+        9398022.15
+      ],
+      [
+        "You pay in total if you switch",
+        8887656.02
+      ],
+      [
+        "Saving from switching (minus means you lose)",
+        510366.12
+      ],
+      [
+        "Interest saved (before the cost)",
+        535366.12
+      ],
+      [
+        "Cost recovered after",
+        "9 months (Oct 2027)"
+      ],
+      [
+        "Balance at the compare horizon",
+        2399868.53
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 15 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 16551122.51,
+      "finalValue": -6404266.21,
+      "totalGain": -16551122.51,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -16551122.51,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -16551122.51,
+    "timelineEveryYear": [
+      -7500000,
+      -7442002.75,
+      -7376163.04,
+      -7301420.42,
+      -7216571.02,
+      -7120248.19,
+      -7010900.48,
+      -6886766.66,
+      -6745847.33,
+      -6585872.74,
+      -6404266.21
+    ],
+    "breakdown": [
+      [
+        "EMI now",
+        92624.64
+      ],
+      [
+        "EMI after switching",
+        84244.64
+      ],
+      [
+        "You pay in total if you stay",
+        25564401.83
+      ],
+      [
+        "You pay in total if you switch",
+        23289019.5
+      ],
+      [
+        "Saving from switching (minus means you lose)",
+        2275382.33
+      ],
+      [
+        "Interest saved (before the cost)",
+        2312882.33
+      ],
+      [
+        "Cost recovered after",
+        "5 months (Jun 2027)"
+      ],
+      [
+        "Balance at the compare horizon",
+        6404266.21
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 23 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 2965919.23,
+      "finalValue": 0,
+      "totalGain": -2965919.23,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -2965919.23,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 97,
+    "cashflowNet": -2965919.23,
+    "timelineEveryYear": [
+      -2500000,
+      -2231890.04,
+      -1952160.81,
+      -1660308.75,
+      -1355808.49,
+      -1038111.89,
+      -706647.03,
+      -360817.25,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "EMI now",
+        31353.09
+      ],
+      [
+        "EMI after switching",
+        30764.78
+      ],
+      [
+        "You pay in total if you stay",
+        3009896.88
+      ],
+      [
+        "You pay in total if you switch",
+        2965919.23
+      ],
+      [
+        "Saving from switching (minus means you lose)",
+        43977.65
+      ],
+      [
+        "Interest saved (before the cost)",
+        56477.65
+      ],
+      [
+        "Cost recovered after",
+        "1 year 10 months (Nov 2028)"
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 8333305.88,
+      "finalValue": -2399868.53,
+      "totalGain": -8333305.88,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8333305.88,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -8333305.88,
+    "timelineEveryYear": [
+      -5000000,
+      -4827540.26,
+      -4639836.65,
+      -4435541.74,
+      -4213189.02,
+      -3971182.35,
+      -3707784.48,
+      -3421104.64,
+      -3109084.91,
+      -2769485.47,
+      -2399868.53
+    ],
+    "breakdown": [
+      [
+        "EMI now",
+        52211.23
+      ],
+      [
+        "EMI after switching",
+        49236.98
+      ],
+      [
+        "You pay in total if you stay",
+        9398022.15
+      ],
+      [
+        "You pay in total if you switch",
+        8887656.02
+      ],
+      [
+        "Saving from switching (minus means you lose)",
+        510366.12
+      ],
+      [
+        "Interest saved (before the cost)",
+        535366.12
+      ],
+      [
+        "Cost recovered after",
+        "9 months (Oct 2027)"
+      ],
+      [
+        "Balance at the compare horizon",
+        2399868.53
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 15 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 8333305.88,
+      "finalValue": -2399868.53,
+      "totalGain": -8333305.88,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -8333305.88,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -8333305.88,
+    "timelineEveryYear": [
+      -5000000,
+      -4827540.26,
+      -4639836.65,
+      -4435541.74,
+      -4213189.02,
+      -3971182.35,
+      -3707784.48,
+      -3421104.64,
+      -3109084.91,
+      -2769485.47,
+      -2399868.53
+    ],
+    "breakdown": [
+      [
+        "EMI now",
+        52211.23
+      ],
+      [
+        "EMI after switching",
+        49236.98
+      ],
+      [
+        "You pay in total if you stay",
+        9398022.15
+      ],
+      [
+        "You pay in total if you switch",
+        8887656.02
+      ],
+      [
+        "Saving from switching (minus means you lose)",
+        510366.12
+      ],
+      [
+        "Interest saved (before the cost)",
+        535366.12
+      ],
+      [
+        "Cost recovered after",
+        "9 months (Oct 2027)"
+      ],
+      [
+        "Balance at the compare horizon",
+        2399868.53
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The loan runs 15 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+    ]
+  }
+}

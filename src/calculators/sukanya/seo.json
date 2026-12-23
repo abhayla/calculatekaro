@@ -1,0 +1,61 @@
+{
+  "slug": "sukanya-samriddhi-calculator",
+  "name": "Sukanya Samriddhi Calculator India",
+  "title": "Sukanya Samriddhi Calculator 2026: Maturity Amount and Value at 18 and 21",
+  "description": "Free Sukanya Samriddhi Yojana (SSY) calculator for India: enter your daughter's age and what you deposit, and see what she will have at 18 and when the account pays out, with the current government rate. Compare SSY with an FD, PPF or SIP.",
+  "h1": "Sukanya Samriddhi Calculator",
+  "intro": "Pick your daughter's age, type how much you deposit each year and whether you pay once a year or every month. See what the account holds when she is 18 and what it pays, tax-free, when it matures after 21 years. The rate is the government's current rate and you can change it. Add an FD or SIP next to it to compare.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "The payout, her age on that day and the exact date, in one sentence, all tax-free",
+    "What the account holds when she turns 18, the age she can start using it for studies",
+    "Yearly or monthly deposits, for the 15 years the scheme allows, with interest until year 21",
+    "Year-by-year table that opens into months, and a side-by-side with FD, PPF or SIP"
+  ],
+  "faq": [
+    {
+      "q": "Who can open a Sukanya Samriddhi account, and until what age?",
+      "a": "A guardian can open it for a girl child who has not turned 10 on the day the account is opened. A family can open it for at most two daughters, with an exception for twins or triplets."
+    },
+    {
+      "q": "How much can I deposit, and for how many years?",
+      "a": "At least ₹250 and at most ₹1.5 lakh in a financial year (April to March). Deposits are allowed for 15 years from the day the account is opened."
+    },
+    {
+      "q": "When does the account mature?",
+      "a": "21 years after the day it was opened, not when the girl turns 21. Deposits stop after 15 years, but the balance keeps earning interest for the remaining 6 years."
+    },
+    {
+      "q": "How is the interest calculated?",
+      "a": "For each month, interest is worked out on the lowest balance between the 5th and the end of the month, so a deposit that reaches the account by the 5th earns interest for that month. The interest is added to the balance once a year, on 31 March, and then earns interest from April."
+    },
+    {
+      "q": "Is Sukanya Samriddhi interest taxable?",
+      "a": "No. The interest and the payout are tax-free. The deduction for the deposit under section 80C is available only under the old tax regime, so under the new regime a deposit gives no tax saving. These are planning figures, not tax advice."
+    },
+    {
+      "q": "Can I take money out before it matures?",
+      "a": "After the girl turns 18, or passes class 10 if that is earlier, up to half of the balance at the end of the previous financial year can be withdrawn for her education. The account can be closed early on her marriage if she is at least 18. The calculator shows the balance at 18 but does not model withdrawals."
+    },
+    {
+      "q": "Does the Sukanya Samriddhi rate change?",
+      "a": "Yes. The government sets it every quarter. The page shows the rate and the date it was checked, and you can type a different rate to see its effect."
+    }
+  ],
+  "related": [
+    {
+      "href": "/ppf-calculator/",
+      "text": "PPF calculator"
+    },
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare Sukanya Samriddhi with other investments"
+    }
+  ]
+}

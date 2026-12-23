@@ -179,7 +179,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "car", name: "Car Buy", category: "Vehicle", version: "2.0.0", icon: "🚗", blurb: "Real cost of owning a car, by buyer type.", defaultHorizonYears: D.years },
+  manifest: { id: "car", name: "Car Buy", category: "Vehicle", version: "2.0.0", icon: "🚗", blurb: "What does owning this car really cost me?", defaultHorizonYears: D.years },
   schema: carSchema,
   compute,
 });

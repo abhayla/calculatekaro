@@ -1,15 +1,19 @@
-import { useMemo, useState } from "react";
-import { addMonthsIso } from "../core/cashflow-math";
+import { useMemo } from "react";
 import { defaultsFor } from "../core/schema-validation";
 import type { CalculatorViewProps } from "../core/views";
+import { YearMonthTable } from "../../components/YearMonthTable";
 import { inr, inrShort } from "../../lib/format";
+import { monthRowAtOffset, type YearMonthColumn } from "../../lib/year-month-table";
 import { homeLoanSchema, toLoanParams } from "./index";
-import { durationText, summarizeLoan, type LoanSummary, type ScheduleRow } from "./schedule";
+import { durationText, summarizeLoan, type LoanSummary } from "./schedule";
 
-const MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const COLUMNS = ["emi", "interest", "principal", "prepayment"] as const;
-
-interface DatedRow extends ScheduleRow { year: number; label: string }
+const COLUMNS: YearMonthColumn[] = [
+  { key: "emi", label: "EMI paid", kind: "flow" },
+  { key: "interest", label: "Interest", kind: "flow" },
+  { key: "principal", label: "Principal", kind: "flow" },
+  { key: "prepayment", label: "Prepayment", kind: "flow" },
+  { key: "closing", label: "Balance", kind: "balance" },
+];
 
 function headline({ plan, interestSaved, monthsSaved }: LoanSummary): string {
   const emiText = `EMI ${inr(plan.firstEmi)} a month`;
@@ -23,24 +27,12 @@ function headline({ plan, interestSaved, monthsSaved }: LoanSummary): string {
 
 /** Full-life loan result: the one-line answer, four figures, and a yearly table that opens into months. */
 export default function HomeLoanView({ inputs, globals }: CalculatorViewProps) {
-  const [open, setOpen] = useState<Set<number>>(new Set());
-  const { summary, years } = useMemo(() => {
+  const { summary, months } = useMemo(() => {
     const loan = summarizeLoan(toLoanParams({ ...defaultsFor(homeLoanSchema), ...inputs }));
-    const byYear = new Map<number, DatedRow[]>();
-    for (const row of loan.plan.rows) {
-      const [y, m] = addMonthsIso(globals.startDate, row.month).split("-").map(Number);
-      byYear.set(y, [...(byYear.get(y) ?? []), { ...row, year: y, label: `${MONTH_NAMES[m - 1]} ${y}` }]);
-    }
-    return { summary: loan, years: byYear };
+    const rows = loan.plan.rows.map((row) => monthRowAtOffset(row.month, globals.startDate, row.month, { emi: row.emi, interest: row.interest, principal: row.principal, prepayment: row.prepayment, closing: row.closing }));
+    return { summary: loan, months: rows };
   }, [inputs, globals.startDate]);
   const { plan, baseline } = summary;
-  const toggle = (year: number): void => setOpen((prev) => {
-    const next = new Set(prev);
-    if (next.has(year)) next.delete(year);
-    else next.add(year);
-    return next;
-  });
-  const total = (rows: DatedRow[], key: (typeof COLUMNS)[number]): number => rows.reduce((sum, r) => sum + r[key], 0);
 
   return (
     <div className="rv-view">
@@ -59,31 +51,7 @@ export default function HomeLoanView({ inputs, globals }: CalculatorViewProps) {
       </dl>
       <h3>Year by year</h3>
       <p className="rv-caption">Whole loan, not just the compare horizon. Open a year to see its months.</p>
-      <div className="ws-scroll ws-cf-scroll">
-        <table className="ws-table" aria-label="Loan repayment schedule">
-          <thead>
-            <tr><th scope="col">Period</th><th scope="col">EMI paid</th><th scope="col">Interest</th><th scope="col">Principal</th><th scope="col">Prepayment</th><th scope="col">Balance</th></tr>
-          </thead>
-          <tbody>
-            {[...years.entries()].flatMap(([year, rows]) => [
-              <tr key={year} className="rv-year">
-                <th scope="row">
-                  <button type="button" aria-expanded={open.has(year)} aria-label={`Months of ${year}`} onClick={() => toggle(year)}>{open.has(year) ? "−" : "+"}</button> {year}
-                </th>
-                {COLUMNS.map((key) => <td key={key}>{inr(total(rows, key))}</td>)}
-                <td>{inr(rows[rows.length - 1].closing)}</td>
-              </tr>,
-              ...(open.has(year) ? rows.map((r) => (
-                <tr key={`${year}-${r.month}`} className="rv-month">
-                  <th scope="row">{r.label}</th>
-                  {COLUMNS.map((key) => <td key={key}>{inr(r[key])}</td>)}
-                  <td>{inr(r.closing)}</td>
-                </tr>
-              )) : []),
-            ])}
-          </tbody>
-        </table>
-      </div>
+      <YearMonthTable ariaLabel="Loan repayment schedule" columns={COLUMNS} months={months} />
     </div>
   );
 }

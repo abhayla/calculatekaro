@@ -1,0 +1,503 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 3731029.47,
+      "finalValue": 5712938.07,
+      "totalGain": 1981908.6,
+      "xirrPct": 6.08,
+      "moneyReceived": 5712938.07,
+      "realValue": 3190074.78,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 1539908.6,
+      "moneyReceived": 5270938.07,
+      "xirrPct": 4.94,
+      "realValue": 2943264.29
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 1981908.6,
+    "timelineEveryYear": [
+      1600000,
+      1742528.8,
+      2024702.52,
+      2456607.28,
+      2847559.35,
+      3260790.28,
+      3697681.64,
+      4159709.37,
+      4648450.83,
+      5165592.47,
+      5712938.07
+    ],
+    "breakdown": [
+      [
+        "Total price",
+        5600000
+      ],
+      [
+        "Own money at booking",
+        1600000
+      ],
+      [
+        "Total you pay over the horizon",
+        5411029.47
+      ],
+      [
+        "Total rent received",
+        1680000
+      ],
+      [
+        "Money you put in",
+        3731029.47
+      ],
+      [
+        "Money taken back along the way",
+        0
+      ],
+      [
+        "Net out of your pocket after rent",
+        3731029.47
+      ],
+      [
+        "Exit price",
+        9000000
+      ],
+      [
+        "Loan still owed at exit",
+        3287061.93
+      ],
+      [
+        "Gain before tax",
+        1981908.6
+      ],
+      [
+        "Income tax on rent",
+        0
+      ],
+      [
+        "Capital gains tax on the sale",
+        442000
+      ],
+      [
+        "Loan amount",
+        4000000
+      ],
+      [
+        "EMI after possession",
+        35348.43
+      ],
+      [
+        "Interest-only payments before possession",
+        539583.33
+      ],
+      [
+        "Monthly net after possession (first month)",
+        -18348.43
+      ]
+    ],
+    "warnings": [
+      "No rent guarantee is assumed: you let the flat yourself, and the rent starts after possession.",
+      "Interest exceeds let-out rent in some years. The new tax regime does not allow that loss against other income, so it is not claimed."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 6986734.31,
+      "finalValue": 7627937.92,
+      "totalGain": 641203.6,
+      "xirrPct": 1.38,
+      "moneyReceived": 7627937.92,
+      "realValue": 4259400.69,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -21796.4,
+      "moneyReceived": 6964937.92,
+      "xirrPct": -0.05,
+      "realValue": 3889184.96
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 641203.6,
+    "timelineEveryYear": [
+      2400000,
+      2581400.29,
+      2904334.25,
+      3378979.75,
+      4016169.62,
+      4657158.58,
+      5192714.16,
+      5755940.22,
+      6348411.16,
+      6971809.96,
+      7627937.92
+    ],
+    "breakdown": [
+      [
+        "Total price",
+        8400000
+      ],
+      [
+        "Own money at booking",
+        2400000
+      ],
+      [
+        "Total you pay over the horizon",
+        8966734.31
+      ],
+      [
+        "Total rent received",
+        1980000
+      ],
+      [
+        "Money you put in",
+        6986734.31
+      ],
+      [
+        "Money taken back along the way",
+        0
+      ],
+      [
+        "Net out of your pocket after rent",
+        6986734.31
+      ],
+      [
+        "Exit price",
+        13500000
+      ],
+      [
+        "Loan still owed at exit",
+        5872062.08
+      ],
+      [
+        "Gain before tax",
+        641203.6
+      ],
+      [
+        "Income tax on rent",
+        0
+      ],
+      [
+        "Capital gains tax on the sale",
+        663000
+      ],
+      [
+        "Loan amount",
+        6000000
+      ],
+      [
+        "EMI after possession",
+        66982.18
+      ],
+      [
+        "Interest-only payments before possession",
+        1805375
+      ],
+      [
+        "Monthly net after possession (first month)",
+        -41482.18
+      ]
+    ],
+    "warnings": [
+      "No rent guarantee is assumed: you let the flat yourself, and the rent starts after possession.",
+      "Interest exceeds let-out rent in some years. The new tax regime does not allow that loss against other income, so it is not claimed."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 2144292.06,
+      "finalValue": 4141538.6,
+      "totalGain": 1997246.54,
+      "xirrPct": 9.84,
+      "moneyReceived": 4141538.6,
+      "realValue": 2312613.52,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 1710741.58,
+      "moneyReceived": 3920538.6,
+      "xirrPct": 8.75,
+      "realValue": 2189208.27
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 1997246.54,
+    "timelineEveryYear": [
+      800000,
+      903657.31,
+      1159316.55,
+      1475503.91,
+      1806405.01,
+      2152705.75,
+      2515124.06,
+      2894411.4,
+      3291354.33,
+      3706776.15,
+      4141538.6
+    ],
+    "breakdown": [
+      [
+        "Total price",
+        2800000
+      ],
+      [
+        "Own money at booking",
+        800000
+      ],
+      [
+        "Total you pay over the horizon",
+        3164292.06
+      ],
+      [
+        "Total rent received",
+        1020000
+      ],
+      [
+        "Money you put in",
+        2144292.06
+      ],
+      [
+        "Money taken back along the way",
+        0
+      ],
+      [
+        "Net out of your pocket after rent",
+        2144292.06
+      ],
+      [
+        "Exit price",
+        4500000
+      ],
+      [
+        "Loan still owed at exit",
+        358461.4
+      ],
+      [
+        "Gain before tax",
+        1997246.54
+      ],
+      [
+        "Income tax on rent",
+        65504.96
+      ],
+      [
+        "Capital gains tax on the sale",
+        221000
+      ],
+      [
+        "Loan amount",
+        2000000
+      ],
+      [
+        "EMI after possession",
+        20612.19
+      ],
+      [
+        "Interest-only payments before possession",
+        69350
+      ],
+      [
+        "Monthly net after possession (first month)",
+        -12112.19
+      ]
+    ],
+    "warnings": [
+      "No rent guarantee is assumed: you let the flat yourself, and the rent starts after possession.",
+      "Interest exceeds let-out rent in some years. The new tax regime does not allow that loss against other income, so it is not claimed."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 5600000,
+      "finalValue": 9000000,
+      "totalGain": 4777821.84,
+      "xirrPct": 6.73,
+      "moneyReceived": 10377821.84,
+      "realValue": 5976021.21,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 3968909.84,
+      "moneyReceived": 9813522.91,
+      "xirrPct": 5.76,
+      "realValue": 5646346.59
+    },
+    "cashflowRows": 86,
+    "cashflowNet": 4777821.84,
+    "timelineEveryYear": [
+      5600000,
+      5872100.44,
+      6157422.06,
+      6456607.28,
+      6770329.73,
+      7099295.74,
+      7444246,
+      7805957.18,
+      8185243.68,
+      8582959.46,
+      9000000
+    ],
+    "breakdown": [
+      [
+        "Total price",
+        5600000
+      ],
+      [
+        "Own money at booking",
+        5600000
+      ],
+      [
+        "Total you pay over the horizon",
+        5902178.16
+      ],
+      [
+        "Total rent received",
+        1680000
+      ],
+      [
+        "Money you put in",
+        5600000
+      ],
+      [
+        "Money taken back along the way",
+        1377821.84
+      ],
+      [
+        "Net out of your pocket after rent",
+        4222178.16
+      ],
+      [
+        "Exit price",
+        9000000
+      ],
+      [
+        "Loan still owed at exit",
+        0
+      ],
+      [
+        "Gain before tax",
+        4777821.84
+      ],
+      [
+        "Income tax on rent",
+        366912
+      ],
+      [
+        "Capital gains tax on the sale",
+        442000
+      ],
+      [
+        "Monthly net after possession (first month)",
+        17000
+      ]
+    ],
+    "warnings": [
+      "No rent guarantee is assumed: you let the flat yourself, and the rent starts after possession."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 3247973.92,
+      "finalValue": 5712938.07,
+      "totalGain": 2701908.6,
+      "xirrPct": 9.45,
+      "moneyReceived": 5949882.51,
+      "realValue": 3417450.37,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 2035268.6,
+      "moneyReceived": 5486745.11,
+      "xirrPct": 7.17,
+      "realValue": 3150192.06
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 2701908.6,
+    "timelineEveryYear": [
+      1600000,
+      1742528.8,
+      2024702.52,
+      2456607.28,
+      2847559.35,
+      3260790.28,
+      3697681.64,
+      4159709.37,
+      4648450.83,
+      5165592.47,
+      5712938.07
+    ],
+    "breakdown": [
+      [
+        "Total price",
+        5600000
+      ],
+      [
+        "Own money at booking",
+        1600000
+      ],
+      [
+        "Total you pay over the horizon",
+        5411029.47
+      ],
+      [
+        "Total rent received",
+        2400000
+      ],
+      [
+        "Money you put in",
+        3247973.92
+      ],
+      [
+        "Money taken back along the way",
+        236944.44
+      ],
+      [
+        "Net out of your pocket after rent",
+        3011029.47
+      ],
+      [
+        "Exit price",
+        9000000
+      ],
+      [
+        "Loan still owed at exit",
+        3287061.93
+      ],
+      [
+        "Gain before tax",
+        2701908.6
+      ],
+      [
+        "Income tax on rent",
+        224640
+      ],
+      [
+        "Capital gains tax on the sale",
+        442000
+      ],
+      [
+        "Loan amount",
+        4000000
+      ],
+      [
+        "EMI after possession",
+        35348.43
+      ],
+      [
+        "Interest-only payments before possession",
+        539583.33
+      ],
+      [
+        "Monthly net after possession (first month)",
+        -18348.43
+      ]
+    ],
+    "warnings": [
+      "Interest exceeds let-out rent in some years. The new tax regime does not allow that loss against other income, so it is not claimed."
+    ]
+  }
+}

@@ -1,0 +1,621 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S2": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "depositPerYear": 50000
+    },
+    "expect": [
+      "Your PPF pays ₹14,98,451 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹8,00,000",
+      "₹6,98,451"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "depositPerYear": 100000,
+      "termYears": "20"
+    },
+    "expect": [
+      "Your PPF pays ₹48,40,123 on 1 April 2047, all tax-free.",
+      "That is after 21 yearly deposits.",
+      "₹21,00,000",
+      "₹27,40,123",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "termYears": "25"
+    },
+    "expect": [
+      "Your PPF pays ₹1,11,56,158 on 1 April 2052, all tax-free.",
+      "That is after 26 yearly deposits.",
+      "₹39,00,000",
+      "₹72,56,158",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "payMode": "monthly"
+    },
+    "expect": [
+      "Your PPF pays ₹40,50,764 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹22,87,500",
+      "₹17,63,264"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S7": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S8": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "payMode": "monthly"
+    },
+    "expect": [
+      "Your PPF pays ₹40,50,764 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹22,87,500",
+      "₹17,63,264"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "ratePct": 0
+    },
+    "expect": [
+      "Your PPF pays ₹24,00,000 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹0",
+      "You are using 0%. The government rate as of 23 Dec 2026 is 7.1%."
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "depositPerYear": 499.99
+    },
+    "expect": [
+      "must be at least 500"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "ratePct": 15.01
+    },
+    "expect": [
+      "must be at most 15"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "termYears": "35"
+    },
+    "expect": [
+      "Your PPF pays ₹2,43,81,942 on 1 April 2062, all tax-free.",
+      "That is after 36 yearly deposits.",
+      "₹54,00,000",
+      "₹1,89,81,942",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S14": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S15": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S16": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S17": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "ratePct": 7.5
+    },
+    "expect": [
+      "Your PPF pays ₹46,63,740 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹22,63,740",
+      "You are using 7.5%. The government rate as of 23 Dec 2026 is 7.1%."
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S19": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S21": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "ratePct": 15,
+      "termYears": "35"
+    },
+    "expect": [
+      "Your PPF pays ₹17,27,27,293 on 1 April 2062, all tax-free.",
+      "That is after 36 yearly deposits.",
+      "₹54,00,000",
+      "₹16,73,27,293",
+      "You are using 15%. The government rate as of 23 Dec 2026 is 7.1%.",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "payMode": "monthly"
+    },
+    "expect": [
+      "Your PPF pays ₹40,50,764 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹22,87,500",
+      "₹17,63,264"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "depositPerYear": 60000,
+      "payMode": "monthly",
+      "termYears": "20",
+      "ratePct": 7.5
+    },
+    "expect": [
+      "Your PPF pays ₹27,68,350 on 1 April 2047, all tax-free.",
+      "That is after 243 monthly deposits.",
+      "₹12,15,000",
+      "₹15,53,350",
+      "You are using 7.5%. The government rate as of 23 Dec 2026 is 7.1%.",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "termYears": "16"
+    },
+    "expect": [
+      "must be one of 15, 20, 25, 30, 35"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "payMode": "monthly",
+      "termYears": "20"
+    },
+    "expect": [
+      "Your PPF pays ₹66,05,580 on 1 April 2047, all tax-free.",
+      "That is after 243 monthly deposits.",
+      "₹30,37,500",
+      "₹35,68,080",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "termYears": "20"
+    },
+    "expect": [
+      "Your PPF pays ₹72,60,185 on 1 April 2047, all tax-free.",
+      "That is after 21 yearly deposits.",
+      "₹31,50,000",
+      "₹41,10,185",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "payMode": "monthly",
+      "ratePct": 15
+    },
+    "expect": [
+      "Your PPF pays ₹80,29,716 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹22,87,500",
+      "₹57,42,216",
+      "You are using 15%. The government rate as of 23 Dec 2026 is 7.1%."
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S37": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S39": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S40": {
+    "inputs": {
+      "payMode": "monthly",
+      "termYears": "25"
+    },
+    "expect": [
+      "Your PPF pays ₹1,02,05,615 on 1 April 2052, all tax-free.",
+      "That is after 303 monthly deposits.",
+      "₹37,87,500",
+      "₹64,18,115",
+      "cannot normally be closed before it matures"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "payMode": "monthly",
+      "depositPerYear": 500
+    },
+    "expect": [
+      "Your PPF pays ₹13,503 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹7,625",
+      "₹5,878"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S42": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "payMode": "monthly",
+      "ratePct": 0
+    },
+    "expect": [
+      "Your PPF pays ₹22,87,500 on 1 April 2042, all tax-free.",
+      "That is after 183 monthly deposits.",
+      "₹22,87,500",
+      "₹0",
+      "You are using 0%. The government rate as of 23 Dec 2026 is 7.1%."
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S44": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S45": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S46": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  },
+  "S47": {
+    "inputs": {},
+    "expect": [
+      "Your PPF pays ₹44,95,353 on 1 April 2042, all tax-free.",
+      "That is after 16 yearly deposits.",
+      "₹24,00,000",
+      "₹20,95,353"
+    ],
+    "expectCompare": [
+      "PPF"
+    ]
+  }
+}

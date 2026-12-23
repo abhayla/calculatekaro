@@ -86,6 +86,7 @@ Known gotchas:
 - The car GST regime CHANGED on 22 Sep 2025 (56th GST Council): compensation cess abolished, 18% small / 40% large / 5% EV. Do NOT reintroduce the old 28%+cess model.
 - `commercialReg` (yellow-board) actors carry an insurance + registration delta; a normal white-board company car does NOT — "company pays more for the same car" is mostly a myth (only commercial insurance/registration differ). See `docs/calc-1-car/DESIGN-DECISIONS-round2.md` D6.
 
+- **Calculator build loop** (every new calculator: research, reviewed spec, tests first, scenarios, checks, review; CI gate `scripts/loop-gate.mjs`, tracker `docs/roadmap/tracker.json`): `docs/roadmap/LOOP.md`. Next step: `npm run loop:status`.
 - **Calculator simplicity rules** (general rules confirmed by the owner): `docs/plug-and-play/SIMPLICITY.md`.
 
 ## Patterns We DON'T Use

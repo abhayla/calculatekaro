@@ -1,0 +1,94 @@
+RED-EXIT: 1
+TESTS: 65
+- S50 sample D, the sum.money default: five 1,00,000 rows and ₹6,80,000 on 22 Mar 2026 give 14.86%
+- S50 sample A, the Kotak Neo default: 60 rows of ₹5,000 on the 1st, ₹5,00,000 on 31 Dec 2027 give 20.53%, reached by pressing Add a row 59 times
+- S50 samples B and C from Dhan and 5paisa also agree
+- S2 rows 50,000, 20,000 in and 15,000 out, worth 78,000 on 1 Mar 2025 give 17.60%
+- S3 the S2 rows typed in reverse order give the same result
+- S4 two amounts on one date: 1,00,000 and 50,000 on 1 Jan 2023 become 2,00,000 on 1 Jan 2024, 33.33%
+- S5 a loss: 1,00,000 becoming 50,000 in 365 days is −50.00%, gain −₹50,000
+- S7 a single lump sum: 1,00,000 to 2,00,000 over 1,826 days is 14.86%
+- S36 thirty yearly rows of ₹1,000 from 1990 to 2019, worth ₹3,00,000 on 1 Jan 2020: 12.50%, equal to the independent reference
+- S33 one day with growth: 1,00,000 to 1,00,100 in one day is 44.03%
+- S10 two valid answers: 10.00% and 20.00% are both found, 10.00% is the answer and 20.00% is listed
+- S11 no valid answer: 1,00,000 in, 3,00,000 out, 3,00,000 in and nothing left
+- S40 a sum that is 0 at every rate has no single rate and is a no valid answer
+- S6 a total loss is exactly −100%, never 0%
+- S20 a huge gain in one day (₹1 to ₹1,00,00,00,00,000) reads as above the cap: 10,00,000
+- S21 a near-total loss over a year (₹1,000 crore to ₹1): 99.99% shrank, XIRR within 0.01 of −100 but not −100
+- S21b the same loss in one day is below the scan, so the summary XIRR is −99.9999999999 and the headline still reads 99.99%
+- S22 no growth: 1,00,000 back after a year is exactly 0, 'did not grow', and the Compare cell is 0.00% with no minus
+- S23 a very long span (1 Jan 1980 to 31 Dec 2100): a finite rate under 4%, no overflow
+- S23 a false exact zero does not become a rate: put in and took out ₹1,000 in 1980, put in ₹1,000 in 2040, worth ₹2,000 in 2100 gives the true 1.14%
+- S49 roots above the top and below the bottom of the scan at once: the bottom is used
+- S41 the cap boundary on the 2-decimal rounded rate
+- S1 default input: 15.51%, Put in ₹70,000, Gain +₹30,000, got back ₹1,00,000
+- S8 only Took out rows: the 'put money in' message and no result
+- S9 no rows at all: the same message
+- S12 every date on one day: the one-day message on As on
+- S13 a row dated after As on names the row
+- S14 a blank date on row 2 says which row
+- S15 amount blank, 0 and 0.99 are rejected naming the row, exactly 1 is accepted
+- S16 amount ₹10,00,00,00,001 is rejected, exactly ₹10,00,00,00,000 is accepted
+- S17 Worth now: blank, −1 and ₹1,00,00,00,00,001 are rejected, 0 and ₹1,00,00,00,00,000 are accepted
+- S18 dates 31 Dec 1979 and 1 Jan 2101 are rejected on a row and on As on, 1 Jan 1980 and 31 Dec 2100 are accepted
+- S19 exactly 200 rows are accepted, 201 are rejected
+- S19 the add button is gone at 200 rows
+- S35 the third row switched to Put in: 85,000 in, 85,000 worth, 0.00%
+- S38 the earliest row is a Took out: day 0 is that row and the order of typing does not matter
+- S42 a shared problem hides the module problems; once fixed, all three module problems are listed in the given order
+- S46 an ISO text that is not a real day gives an error and no result
+- S47 five rows without a date: three messages and 'and 2 more row problems'
+- S29 the real value (inflation 6%) is above 0 and below the money received
+- S30 with the tax switch on the figures are unchanged: no tax is taken
+- S37 month placement: 15 days is month 0, 16 days is month 1, and everything within 10 days sits on month 0 with a flat timeline
+- S24 horizon 36: cashflows on months 0, 5, 8, an exit of 85,000 on month 36, 37 timeline points, no notices
+- S25 horizon 120: the same cashflows, the timeline stays at 85,000 from month 36 to 120, and the shorter-than notice shows only with a peer
+- S26 horizon 12: rows on months 0, 5, 8, an exit of about ₹63,772 on month 12, summary rate unchanged, the longer-than notice shows with and without a peer
+- S39 a total loss that ends before the horizon: the exit is 0 on month 12 and the timeline is 0 from then on
+- S6 a total loss in Compare: the exit cashflow is 0, the timeline ends at 0, and the Compare cell reads −100.00% instead of n/a
+- S39 a total loss that runs past the horizon (As on 1 Jan 2025, horizon 12): the exit is 0 on month 12
+- S48 a total loss with a Put in row exactly on month 12: the exit is that row's amount, and 0 without it
+- S39 two answers with the dates running past the horizon: the exit uses 10.00% and the answers are still listed
+- S39 no Put in row at or before the horizon: the exit is 0 and no money goes out
+- S27 two XIRR cards with different inputs both run, and the table crowns the better return
+- S27b an FD added next to the default XIRR card is funded from it and gets the same dated amounts; Use its own inputs gives its own inputs back
+- S27c an FD next to an XIRR card whose rows are all Put in on one day (net 0 in months 1 to 35) is not linked
+- S28 a share link with an XIRR card restores its rows, choices and amounts
+- S28b 200 rows put in a Workspace come back identical from the share link
+- S1 the page states the headline once, with the two tiles and the captions, and no breakdown list
+- S34 the year table shows the real years, opens 2023 into 12 months from Jan, and the Worth column follows the typed days
+- S44 the table follows real months: a row on 1 Mar 2023 sits in Mar, not Feb, and 1 Jan 2024 sits in the year 2024
+- S31 each row is a card with Date, a Put in / Took out radio group, an Amount keypad field and a Delete button, named by row (sizes are checked by the phone audit and the scenario runner)
+- S32 adding a row copies the one above with its date a month later, switching it to Took out updates the result at once, deleting it restores the old result
+- S43 adding a row copies the date a month later with the day clamped: 31 Jan gives 28 Feb then 28 Mar, a blank stays blank, 15 Dec 2100 gives a date the limit message reports
+- S51 typing in the Amount cell: '1,00,000' keeps 100000, '1000.5' is 1000.5, 'abc' leaves an empty cell, focus shows the typed text and blur shows 1,00,000
+- S45 a rows field without the new flags behaves as before: the payment-plan editor still opens one row at a time
+- S1 the labels, defaults and manifest are as specified
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/xirr/xirr.test.ts [ src/calculators/xirr/xirr.test.ts ]
+Error: Transform failed with 1 error:
+
+[31m[PARSE_ERROR] [0mUnexpected token
+    [38;5;246m╭[0m[38;5;246m─[0m[38;5;246m[[0m src/calculators/xirr/xirr.test.ts:84:6 [38;5;246m][0m
+    [38;5;246m│[0m
+ [38;5;246m84 │[0m [38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m [0m[38;5;249m<[0m>
+ [38;5;240m   │[0m      ┬  
+ [38;5;240m   │[0m      ╰── 
+[38;5;246m────╯[0m
+
+  Plugin: vite:oxc
+  File: /home/claude/calculatekaro/src/calculators/xirr/xirr.test.ts
+ ❯ transformWithOxc node_modules/vite/dist/node/chunks/node.js:4017:19
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:4088:26
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:51
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

@@ -1,0 +1,322 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 6300273.21,
+      "finalValue": 6767603.73,
+      "totalGain": 467330.51,
+      "xirrPct": 1.02,
+      "moneyReceived": 6767603.73,
+      "realValue": 3778994.57,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -50494.95,
+      "moneyReceived": 6249778.26,
+      "xirrPct": -0.12,
+      "realValue": 3489843.54
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 467330.51,
+    "timelineEveryYear": [
+      2500000,
+      2761782.67,
+      3050977.4,
+      3370454.61,
+      3723385.25,
+      4113272.34,
+      4543985.7,
+      5019800.38,
+      5545439.08,
+      6126119.01,
+      6767603.73
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI of the loan",
+        31668.94
+      ],
+      [
+        "Money invested",
+        2500000
+      ],
+      [
+        "EMIs paid to the bank",
+        3800273.21
+      ],
+      [
+        "Corpus before gain tax",
+        6767603.73
+      ],
+      [
+        "Gain tax (tax impact)",
+        517825.47
+      ],
+      [
+        "Corpus after gain tax",
+        6249778.26
+      ],
+      [
+        "Interest tax-shield refunds reinvested",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 10602343.01,
+      "finalValue": 16650799.61,
+      "totalGain": 6048456.6,
+      "xirrPct": 6.57,
+      "moneyReceived": 16650799.61,
+      "realValue": 9297719.53,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": 4451481.65,
+      "moneyReceived": 15053824.66,
+      "xirrPct": 5.12,
+      "realValue": 8405977.06
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 6048456.6,
+    "timelineEveryYear": [
+      3750000,
+      4352829.44,
+      5052566.44,
+      5864789.32,
+      6807580.7,
+      7901930.05,
+      9172201.01,
+      10646673.75,
+      12358174.66,
+      14344807.07,
+      16650799.61
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI of the loan",
+        57102.86
+      ],
+      [
+        "Money invested",
+        3750000
+      ],
+      [
+        "EMIs paid to the bank",
+        6852343.01
+      ],
+      [
+        "Corpus before gain tax",
+        16650799.61
+      ],
+      [
+        "Gain tax (tax impact)",
+        1596974.95
+      ],
+      [
+        "Corpus after gain tax",
+        15053824.66
+      ],
+      [
+        "Interest tax-shield refunds reinvested",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 2804576.13,
+      "finalValue": 2058761.87,
+      "totalGain": -745814.26,
+      "xirrPct": -4.34,
+      "moneyReceived": 2058761.87,
+      "realValue": 1149601.88,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -831284.49,
+      "moneyReceived": 1973291.64,
+      "xirrPct": -4.95,
+      "realValue": 1101875.74
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -745814.26,
+    "timelineEveryYear": [
+      1250000,
+      1313952.37,
+      1381176.67,
+      1451840.29,
+      1526119.19,
+      1604198.35,
+      1686272.18,
+      1772545.07,
+      1863231.83,
+      1958558.31,
+      2058761.87
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI of the loan",
+        12954.8
+      ],
+      [
+        "Money invested",
+        1250000
+      ],
+      [
+        "EMIs paid to the bank",
+        1554576.13
+      ],
+      [
+        "Corpus before gain tax",
+        2058761.87
+      ],
+      [
+        "Gain tax (tax impact)",
+        85470.23
+      ],
+      [
+        "Corpus after gain tax",
+        1973291.64
+      ],
+      [
+        "Interest tax-shield refunds reinvested",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 6300273.21,
+      "finalValue": 6767603.73,
+      "totalGain": 467330.51,
+      "xirrPct": 1.02,
+      "moneyReceived": 6767603.73,
+      "realValue": 3778994.57,
+      "liquidityDays": 3,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 467330.51,
+      "moneyReceived": 6767603.73,
+      "xirrPct": 1.02,
+      "realValue": 3778994.57
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 467330.51,
+    "timelineEveryYear": [
+      2500000,
+      2761782.67,
+      3050977.4,
+      3370454.61,
+      3723385.25,
+      4113272.34,
+      4543985.7,
+      5019800.38,
+      5545439.08,
+      6126119.01,
+      6767603.73
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI of the loan",
+        31668.94
+      ],
+      [
+        "Money invested",
+        2500000
+      ],
+      [
+        "EMIs paid to the bank",
+        3800273.21
+      ],
+      [
+        "Corpus before gain tax",
+        6767603.73
+      ],
+      [
+        "Gain tax (tax impact)",
+        0
+      ],
+      [
+        "Corpus after gain tax",
+        6767603.73
+      ],
+      [
+        "Interest tax-shield refunds reinvested",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 6300273.21,
+      "finalValue": 6767603.73,
+      "totalGain": 467330.51,
+      "xirrPct": 1.02,
+      "moneyReceived": 6767603.73,
+      "realValue": 3778994.57,
+      "liquidityDays": 3,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -50494.95,
+      "moneyReceived": 6249778.26,
+      "xirrPct": -0.12,
+      "realValue": 3489843.54
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 467330.51,
+    "timelineEveryYear": [
+      2500000,
+      2761782.67,
+      3050977.4,
+      3370454.61,
+      3723385.25,
+      4113272.34,
+      4543985.7,
+      5019800.38,
+      5545439.08,
+      6126119.01,
+      6767603.73
+    ],
+    "breakdown": [
+      [
+        "Monthly EMI of the loan",
+        31668.94
+      ],
+      [
+        "Money invested",
+        2500000
+      ],
+      [
+        "EMIs paid to the bank",
+        3800273.21
+      ],
+      [
+        "Corpus before gain tax",
+        6767603.73
+      ],
+      [
+        "Gain tax (tax impact)",
+        517825.47
+      ],
+      [
+        "Corpus after gain tax",
+        6249778.26
+      ],
+      [
+        "Interest tax-shield refunds reinvested",
+        0
+      ]
+    ],
+    "warnings": []
+  }
+}

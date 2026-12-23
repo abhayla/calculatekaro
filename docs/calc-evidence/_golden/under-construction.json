@@ -1,0 +1,271 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 15000726.17,
+      "finalValue": -7050174.65,
+      "totalGain": -15000726.17,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -15000726.17,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -15000726.17,
+    "timelineEveryYear": [
+      -8000000,
+      -8000000,
+      -8000000,
+      -8000000,
+      -8000000,
+      -8000000,
+      -7840781.67,
+      -7667489.88,
+      -7478880.67,
+      -7273600.13,
+      -7050174.65
+    ],
+    "breakdown": [
+      [
+        "Real cost at possession (Jan 2032)",
+        11785000
+      ],
+      [
+        "Real cost when the loan ends",
+        20447206.08
+      ],
+      [
+        "Loan still owed at possession",
+        8000000
+      ],
+      [
+        "EMI after possession",
+        69425.86
+      ],
+      [
+        "Interest you pay before possession",
+        1785000
+      ],
+      [
+        "Interest you pay in all",
+        10447206.08
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The purchase runs 25 years, longer than the 10 years compared here; what is still owed is treated as paid off at that point so every card is settled on the same date. The costs below cover the whole purchase."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 24362034.43,
+      "finalValue": -11921107.98,
+      "totalGain": -24362034.43,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -24362034.43,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -24362034.43,
+    "timelineEveryYear": [
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -12000000,
+      -11963052.06,
+      -11921107.98
+    ],
+    "breakdown": [
+      [
+        "Real cost at possession (Jan 2035)",
+        21311250
+      ],
+      [
+        "Real cost when the loan ends",
+        56256396.79
+      ],
+      [
+        "Loan still owed at possession",
+        12000000
+      ],
+      [
+        "EMI after possession",
+        130403.19
+      ],
+      [
+        "Interest you pay before possession",
+        6311250
+      ],
+      [
+        "Interest you pay in all",
+        41256396.79
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The purchase runs 38 years, longer than the 10 years compared here; what is still owed is treated as paid off at that point so every card is settled on the same date. The costs below cover the whole purchase."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 6100792.03,
+      "finalValue": -1382640.91,
+      "totalGain": -6100792.03,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -6100792.03,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -6100792.03,
+    "timelineEveryYear": [
+      -4000000,
+      -4000000,
+      -4000000,
+      -4000000,
+      -3671958.82,
+      -3329701.08,
+      -2972610.67,
+      -2600044.78,
+      -2211332.74,
+      -1805774.8,
+      -1382640.91
+    ],
+    "breakdown": [
+      [
+        "Real cost at possession (Jan 2030)",
+        5276250
+      ],
+      [
+        "Real cost when the loan ends",
+        6193251.6
+      ],
+      [
+        "Loan still owed at possession",
+        4000000
+      ],
+      [
+        "EMI after possession",
+        40975.01
+      ],
+      [
+        "Interest you pay before possession",
+        276250
+      ],
+      [
+        "Interest you pay in all",
+        1193251.6
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The purchase runs 13 years, longer than the 10 years compared here; what is still owed is treated as paid off at that point so every card is settled on the same date. The costs below cover the whole purchase."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 14824781.77,
+      "finalValue": -6759067.94,
+      "totalGain": -14824781.77,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 180,
+      "risk": "high"
+    },
+    "afterTax": {
+      "totalGain": -14824781.77,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 122,
+    "cashflowNet": -14824781.77,
+    "timelineEveryYear": [
+      -7999612.42,
+      -7987744.15,
+      -7953087.4,
+      -7891851.65,
+      -7799226.62,
+      -7669674.33,
+      -7517030.23,
+      -7350893.78,
+      -7170072.38,
+      -6973268.02,
+      -6759067.94
+    ],
+    "breakdown": [
+      [
+        "Real cost at possession (Jan 2032)",
+        11741835.21
+      ],
+      [
+        "Real cost when the loan ends",
+        20046372.66
+      ],
+      [
+        "Loan still owed at possession",
+        7669674.33
+      ],
+      [
+        "EMI after possession",
+        66559.22
+      ],
+      [
+        "Interest you pay before possession",
+        1741835.21
+      ],
+      [
+        "Interest you pay in all",
+        10046372.66
+      ],
+      [
+        "Tax impact",
+        "None under the new regime"
+      ]
+    ],
+    "warnings": [
+      "The purchase runs 25 years, longer than the 10 years compared here; what is still owed is treated as paid off at that point so every card is settled on the same date. The costs below cover the whole purchase."
+    ]
+  },
+  "every toggle flipped": {
+    "rejected": [
+      "paymentPlan: Row 1, 2 have no date. Interest cannot be worked out without one."
+    ]
+  }
+}

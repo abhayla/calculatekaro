@@ -29,6 +29,61 @@ describe("xirrPct", () => {
   });
 });
 
+describe("xirrPct at extreme rates", () => {
+  const oneYear = (back: number) => [{ date: "2026-01-01", amount: -100 }, { date: "2027-01-01", amount: back }];
+
+  it("solves a gain above 1,000% a year instead of returning 0", () => {
+    expect(xirrPct(oneYear(1200))).toBeCloseTo(1100, 0);
+    expect(xirrPct(oneYear(100_000))).toBeCloseTo(99_900, -1);
+  });
+  it("solves a near-total loss (below -99%) instead of returning 0", () => {
+    expect(xirrPct(oneYear(0.5))).toBeCloseTo(-99.5, 3);
+    expect(xirrPct(oneYear(0.0001))).toBeCloseTo(-99.9999, 4);
+  });
+  it("solves a huge gain over several years and a near-total loss over many years", () => {
+    const tenYears = [{ date: "2026-01-01", amount: -100 }, { date: "2036-01-01", amount: 1_000_000 }];
+    const expected = (Math.pow(10_000, 1 / (3652 / 365)) - 1) * 100;
+    expect(xirrPct(tenYears)).toBeCloseTo(expected, 2);
+    const longLoss = [{ date: "2026-01-01", amount: -100 }, { date: "2066-01-01", amount: 1 }];
+    expect(xirrPct(longLoss)).toBeCloseTo((Math.pow(0.01, 365 / (14610)) - 1) * 100, 2);
+  });
+  it("the root makes the net present value zero (independent check)", () => {
+    const flows = [{ date: "2026-01-01", amount: -100 }, { date: "2026-07-01", amount: 50 }, { date: "2027-01-01", amount: 5000 }];
+    const rate = xirrPct(flows) / 100;
+    const t = (d: string) => (Date.parse(d) - Date.parse(flows[0].date)) / 86_400_000 / 365;
+    const npv = flows.reduce((sum, f) => sum + f.amount / Math.pow(1 + rate, t(f.date)), 0);
+    expect(Math.abs(npv)).toBeLessThan(1e-6);
+  });
+  it("keeps the exact old answer for rates between -99% and 1,000%", () => {
+    expect(xirrPct(oneYear(110))).toBeCloseTo(10, 9);
+    expect(xirrPct(oneYear(900))).toBeCloseTo(800, 6);
+  });
+  it("still returns a finite number, never NaN, for absurd inputs", () => {
+    for (const back of [1e-12, 1e15]) expect(Number.isFinite(xirrPct(oneYear(back)))).toBe(true);
+  });
+});
+
+describe("summary return when everything is lost", () => {
+  it("shows -100% when money goes out and the exit pays exactly 0 (a total loss, not 0%)", () => {
+    const r = buildStandardResult({
+      calculatorId: "x", globals: G,
+      cashflows: [cashflowAt(G, 0, -1000, "in"), cashflowAt(G, 12, 0, "out", "exit")],
+      afterTaxCashflows: [cashflowAt(G, 0, -1000, "in"), cashflowAt(G, 12, 0, "out", "exit")],
+      timeline: [timelinePoint(G, 0, 1000), timelinePoint(G, 12, 0)], liquidityDays: 1, risk: "high", breakdown: [],
+    });
+    expect(r.summary.xirrPct).toBe(-100);
+    expect(r.afterTax.summary.xirrPct).toBe(-100);
+  });
+  it("still gives 0 (not applicable) when money only goes out and there is no exit", () => {
+    const r = buildStandardResult({
+      calculatorId: "x", globals: G,
+      cashflows: [cashflowAt(G, 0, -1000, "pay")], afterTaxCashflows: [cashflowAt(G, 0, -1000, "pay")],
+      timeline: [timelinePoint(G, 0, 0)], liquidityDays: 1, risk: "low", breakdown: [],
+    });
+    expect(r.summary.xirrPct).toBe(0);
+  });
+});
+
 describe("realValueOf", () => {
   it("discounts one year at 6%", () => {
     expect(realValueOf(106, 12, 6)).toBeCloseTo(100, 6);

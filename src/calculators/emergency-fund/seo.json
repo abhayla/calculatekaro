@@ -1,0 +1,40 @@
+{
+  "slug": "emergency-fund-calculator",
+  "name": "Emergency Fund Calculator India",
+  "title": "Emergency Fund Calculator India — How Much to Save and By When",
+  "description": "Free emergency fund calculator for India: type your monthly spending, the months of cover you want, what you have saved and what you can add each month. See how much you need and when you will get there.",
+  "h1": "Emergency Fund Calculator",
+  "intro": "Type what you spend in a month and how many months of cover you want. Add what you have saved and what you can put in each month, and the answer is how much you need and when you will have it. Put it next to an FD or SIP to see where the money could sit.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "One sentence: when you will reach your emergency fund",
+    "How much you need, how many months you cover now and what is left to save",
+    "You choose the months of cover and the return on your savings",
+    "Year-by-year table that opens into months, and a side-by-side with FD or SIP"
+  ],
+  "faq": [
+    {
+      "q": "How much emergency fund do I need?",
+      "a": "It is your monthly spending multiplied by the number of months of cover you want. Spending includes rent, EMIs and bills. The number of months is your choice: a steady salary or a second earner in the house may need fewer months, an uncertain income may need more."
+    },
+    {
+      "q": "How is the time to reach the fund worked out?",
+      "a": "Each month's saving goes in at the start of the month and the whole fund earns the return you typed, at the monthly rate that matches that yearly return. Saving stops once the fund reaches the amount needed; the balance then keeps earning."
+    },
+    {
+      "q": "What if I already have enough?",
+      "a": "Then the page says so and shows how many months of spending your savings cover. Nothing more needs to be saved, and the balance keeps earning the return you typed."
+    },
+    {
+      "q": "Where should I keep an emergency fund?",
+      "a": "Somewhere you can reach in a day or two without losing value, such as a savings account, a sweep-in FD or a liquid fund. Use the return field for what your savings earn, and add an FD or SIP in the compare page to see the difference."
+    }
+  ],
+  "related": [
+    { "href": "/fd-calculator/", "text": "Fixed deposit calculator" },
+    { "href": "/sip-calculator/", "text": "SIP calculator" },
+    { "href": "/compare-investments/", "text": "Compare the emergency fund with other investments" }
+  ]
+}

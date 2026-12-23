@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { defineCalculator, defaultsFor, validateInputs } from "./schema-validation";
+import { buildMatrix } from "./scenario-matrix";
+import { goldenVariants } from "./golden-snapshot";
 import { InputValidationError, type InputSchema } from "./types";
 
 const schema: InputSchema = [
@@ -68,6 +70,31 @@ describe("rows fields", () => {
   });
 });
 
+describe("rows with amount, quantity and choice columns", () => {
+  const schema: InputSchema = [
+    {
+      key: "buys", label: "Purchases", type: "rows", maxRows: 5, addLabel: "+ Add", inline: true,
+      columns: [
+        { key: "qty", label: "Quantity", type: "quantity", unit: "shares", default: null, optional: true, min: 0 },
+        { key: "price", label: "Price", type: "amount", default: null, optional: true, min: 0 },
+        { key: "side", label: "Side", type: "choice", options: [{ value: "in", label: "Money in" }, { value: "out", label: "Money out" }], default: "out" },
+      ],
+      default: [{ qty: 100, price: 250.5, side: "out" }],
+    },
+    { key: "strict", label: "Strict", type: "rows", maxRows: 2, addLabel: "+", columns: [{ key: "amt", label: "Amount", type: "amount", default: 1 }], default: [] },
+  ];
+  const run = (buys: unknown) => validateInputs(schema, { buys: buys as never }).errors[0]?.message;
+  it("accepts blank (null) cells only on optional columns and keeps paise", () => {
+    expect(validateInputs(schema, { buys: [{ qty: null, price: 99.95, side: "in" }] }).errors).toEqual([]);
+    expect(validateInputs(schema, { strict: [{ amt: null }] }).errors[0]?.message).toMatch(/Amount must be a number/);
+  });
+  it("rejects bad numbers and choices, naming the row", () => {
+    expect(run([{ qty: -1, price: 1, side: "in" }])).toMatch(/row 1: Quantity must be at least 0/);
+    expect(run([{ qty: 1, price: Number.NaN, side: "in" }])).toMatch(/Price must be a number/);
+    expect(run([{ qty: 1, price: 1, side: "sideways" }])).toMatch(/row 1: Side must be one of Money in or Money out/);
+  });
+});
+
 describe("fields hidden by showWhen", () => {
   const gated: InputSchema = [
     { key: "on", label: "On", type: "toggle", default: false },
@@ -96,5 +123,23 @@ describe("optional numbers (blank is null, never 0)", () => {
   it("still range-checks a typed value and refuses null on a field that is not optional", () => {
     expect(validateInputs(schema, { growth: 99 }).errors[0].key).toBe("growth");
     expect(validateInputs(schema, { must: null }).errors[0].key).toBe("must");
+  });
+});
+
+describe("quantity fields and fractional amounts", () => {
+  const schema: InputSchema = [
+    { key: "units", label: "Units", type: "quantity", unit: "shares", default: null, optional: true, min: 0, max: 100 },
+    { key: "price", label: "Price", type: "amount", unit: "INR", default: 10, min: 0, fractional: true },
+  ];
+  it("accepts decimals and a blank, rejects text and out-of-range values with the shared messages", () => {
+    expect(validateInputs(schema, { units: 2.5, price: 98.76 }).errors).toEqual([]);
+    expect(validateInputs(schema, { units: null }).values.units).toBeNull();
+    expect(validateInputs(schema, { units: -1 }).errors[0].message).toMatch(/at least 0/);
+    expect(validateInputs(schema, { units: 101 }).errors[0].message).toMatch(/at most 100/);
+    expect(validateInputs(schema, { units: "x" as never }).errors[0].message).toMatch(/finite number/);
+  });
+  it("is covered by the generated matrix and the saved-reference variants", () => {
+    expect(buildMatrix(schema).filter((c) => c.label.startsWith("units:")).length).toBeGreaterThan(4);
+    expect(goldenVariants(schema)["numbers x1.5"]).toEqual({ price: 15 });
   });
 });

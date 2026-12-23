@@ -1,0 +1,49 @@
+{
+  "slug": "cagr-calculator",
+  "name": "CAGR Calculator India",
+  "title": "CAGR Calculator India — Yearly Growth Rate of Your Investment",
+  "description": "Free CAGR calculator for India: enter the start value, the end value and how many years, and see the yearly growth rate, total growth and gain. Put the result beside an FD or SIP to compare.",
+  "h1": "CAGR Calculator",
+  "intro": "Type what your money was worth at the start, what it is worth now and how many years it took. The answer is the yearly growth rate, the same every year. Add an FD or SIP next to it to see which grew faster.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Yearly growth rate in one sentence, with total growth and gain",
+    "Works for gains and for losses, including a total loss",
+    "Periods from 3 months to 50 years, decimals allowed",
+    "Year-by-year table that opens into months, and a side-by-side with FD or SIP"
+  ],
+  "faq": [
+    {
+      "q": "What is CAGR and how is it calculated?",
+      "a": "CAGR is the one yearly growth rate that takes your start value to your end value over the period, as if it grew by the same percent every year. The formula is (end value ÷ start value) raised to the power 1 ÷ years, minus 1."
+    },
+    {
+      "q": "Can CAGR be negative?",
+      "a": "Yes. If the end value is below the start value the CAGR is negative, which means your money shrank by that percent a year. An end value of zero is a loss of 100%."
+    },
+    {
+      "q": "How do I use CAGR for a period under a year?",
+      "a": "Type the period in decimals, for example 0.5 for 6 months. The result is the yearly rate if the same growth went on for a full year, so it can look large. It is not what you earned in those months."
+    },
+    {
+      "q": "Does CAGR include tax, SIP instalments or risk?",
+      "a": "No. It uses only the start value, the end value and the time. It does not deduct tax, it cannot handle money added in between (use the SIP or XIRR calculators for that) and it says nothing about how bumpy the ride was."
+    }
+  ],
+  "related": [
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare CAGR with other investments"
+    }
+  ]
+}

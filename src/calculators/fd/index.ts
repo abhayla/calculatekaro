@@ -7,7 +7,7 @@ import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardRes
 const schema: InputSchema = [
   { key: "principal", label: "Deposit amount", type: "amount", unit: "INR", default: 1_000_000, min: 0, max: 1_000_000_000, help: "Lump sum placed in the FD on the start date." },
   { key: "ratePct", label: "Interest rate", type: "percent", unit: "% p.a.", default: 7.1, min: 0, max: 20, help: "Nominal annual rate quoted by the bank." },
-  { key: "tenureYears", label: "FD tenure", type: "duration", unit: "years", default: 10, min: 0.25, max: 40, help: "If shorter than the Workspace horizon the proceeds sit as cash (not reinvested); if longer, the FD is valued as accrued at the horizon." },
+  { key: "tenureYears", label: "FD tenure", type: "duration", unit: "years", default: 10, min: 0.25, max: 40, help: "If shorter than Years to look ahead the proceeds sit as cash (not reinvested); if longer, the FD is valued as accrued at the end of those years." },
   {
     key: "compounding", label: "Compounding", type: "select", default: "quarterly",
     options: [{ value: "monthly", label: "Monthly" }, { value: "quarterly", label: "Quarterly" }],
@@ -136,7 +136,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "What will my FD be worth at maturity?" },
+  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", barWords: "you have", blurb: "What will my FD be worth at maturity?" },
   schema,
   compute,
 });

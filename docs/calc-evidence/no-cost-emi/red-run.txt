@@ -1,0 +1,69 @@
+RED-EXIT: 1
+TESTS: 40
+- S5 Razorpay's example: ₹15,000 over 3 months at 15% has interest ₹367.33, loan ₹14,632.67, GST ₹66.12 and total paid ₹15,066.12
+- S6 emicalculator.net's example: ₹25,000 over 6 months at 13% with a ₹199 fee has interest ₹921.19, GST ₹165.81, fee with GST ₹234.82 and extra ₹400.63
+- S7 ClearTax's example: ₹30,000 over 3 months at 15% has interest ₹734.66 (365.82, 245.39, 123.46) and GST ₹132.24
+- S8 Toolisky's shape without interest: ₹40,000, 6 months, ₹2,000 off, ₹499 fee gives extra ₹2,588.82 and 23.35% a year (checked against a plain loop)
+- S1 defaults: loan ₹47,883.42, interest ₹2,116.58, GST ₹380.99, fee with GST ₹234.82, extra ₹1,615.81, 11.29% a year, one sentence and three tiles
+- S2 a truly free offer (no discount, no fee, no interest) costs nothing extra and has no GST or fee rows
+- S3 a fee only: ₹500 plus GST is ₹590 extra, 4.08% a year
+- S4 a discount only: ₹2,500 given up is ₹2,500 extra on a ₹47,500 cash price, 17.83% a year
+- S9 a discount larger than expected (₹5,000 on ₹50,000 over 3 months) costs ₹5,455.22 extra, 71.78% a year
+- S9 the headline's rate equals the rate of the plain-loop reference for a spread of plans
+- S10 months: 2 and 60 are accepted, 1.99 and 60.01 are rejected, 6.5 is counted as 7 with a warning, 6.0 gives none
+- S11 a 3-month plan lists months 0 to 3 only: one calendar-year row of 4 months, two year rows when it crosses a new year
+- S12 a 36-month plan on a 24-month horizon warns once, settles the rest at month 24 as an exit row, and still states the full-plan extra
+- S13 price: 1 and ₹10 crore are accepted, 0.99 and ₹10 crore + 1 are rejected
+- S14 a discount equal to or above the price is rejected, one just under it is accepted when the fee is 0
+- S15 a huge rate is spelled out: a cash price of ₹0.50 gives 'more than 10,00,000%' and finite numbers
+- S16 the fee rule: ₹8,474 (₹9,999.32 with GST) is accepted on a ₹10,000 price, ₹8,475 and ₹9,000 are rejected, and the discount message wins when both are wrong
+- S17 bank rate: 0 and 36 are accepted, -0.01 and 36.01 are rejected, and 0 means no GST on interest
+- S18 discount and fee: 0 is accepted, -1 and above ₹10 crore are rejected, decimals are used as typed
+- S19 a blank in any of the five fields is rejected with the shared message and never replaced by its default
+- S25 extreme values (₹10 crore, 60 months, ₹10 lakh fee, 36%) stay finite and give the case 2 sentence
+- S26 tax and real value: GST is not deductible so after-tax flows equal pre-tax flows at any slab, and real value is ₹0
+- S27 a start on the 31st uses the last day of shorter months, and the table rows and cashflow dates agree
+- S28 believable range on the default path and the samples: extra at least the discount and below the price, total paid at least the price, rate above 0 and below 100%
+- S30 the GST rule lives once in the constants file with its source, a quoted line and the day it was read, and the note and the numbers use it
+- S31 a plan that ends exactly at the horizon has no warning and no closing row; one month longer has both; the shortest horizon of 12 months
+- S32 a tiny extra reads 'less than ₹1' and 'less than 0.01%', and the loan is not collapsed to zero by rounding
+- S34 both warnings together: 36.5 months is counted as 37 and runs past the horizon, the whole-month warning first
+- S35 display branches: a rate between 1 lakh and 10 lakh % is written in full, a cash price that rounds to ₹0 reads ₹0
+- S1 the page shows the headline, the case 2 caption, the GST line with the rate used, and three tiles of different figures
+- S2 a free offer shows the nothing-extra sentence, its caption and three ₹0 tiles
+- S23 year-by-month table: January to July 2027 in one year row of 7 months, January holds only the fee, nothing is still to pay in July, the year sums to ₹50,616
+- S24 mobile: the headline sits above the detail (the phone audit and the scenario runner check 360px and 390px), and the compute result is the one the page draws
+- S29 warnings are drawn once by the shared card: the view prints none of them
+- S33 with no fee and no discount the month-0 paid cell reads 0, there is no fee row, and the discount tile reads ₹0
+- S19 the page draws nothing for a rejected input: the view is never rendered with an error (compute throws first)
+- S20 an FD added after the card is funded from it; an FD added first is not; every metric row is filled and the XIRR rows are n/a for the EMI card
+- S21 five cards (FD, SIP, CAGR, two No-cost EMI cards): 5 values in every row, nothing linked, n/a only in the XIRR rows of the two EMI cards
+- S22 a shared link with a No-cost EMI card restores its five inputs
+- S3 the manifest and schema: id, name, five fields with the exact labels, only the bank rate advanced, not standalone, a 2-year page horizon
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/no-cost-emi/no-cost-emi.test.ts [ src/calculators/no-cost-emi/no-cost-emi.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/no-cost-emi/no-cost-emi.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/no-cost-emi/no-cost-emi.test.ts:12:118
+  10 |  import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../co...
+  11 |  import { InputValidationError } from "../core/types";
+  12 |  ...neFor, longerThanHorizonWarning, wholeMonthsWarning } from "./index";
+     |                                                                 ^
+  13 |  import { rateText, rupeesText } from "./format";
+  14 |  import NoCostEmiView from "./view";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

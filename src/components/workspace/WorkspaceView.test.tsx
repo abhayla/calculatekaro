@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WorkspaceView } from "./WorkspaceView";
 import { addInstance, createWorkspace, serializeWorkspace } from "../../calculators/core/workspace";
@@ -9,6 +9,15 @@ beforeEach(() => {
 });
 
 describe("WorkspaceView", () => {
+  it("lists the calculators to add under their category headings, not as one flat wall", () => {
+    render(<WorkspaceView />);
+    const picker = document.querySelector(".ws-picker")!;
+    const headings = [...picker.querySelectorAll("h3")].map((h) => h.textContent);
+    expect(headings).toEqual(expect.arrayContaining(["Investing", "Loans"]));
+    expect(picker.querySelectorAll("h3 + .ws-picker-row button").length).toBe(picker.querySelectorAll("button").length);
+    expect(picker.textContent).not.toMatch(/Salary/);
+  });
+
   it("opens with FD and SIP compared on the default path, with a winner per metric", () => {
     render(<WorkspaceView />);
     const table = screen.getByRole("table", { name: "Summary metrics comparison" });
@@ -183,5 +192,110 @@ describe("WorkspaceView", () => {
     await user.clear(growth);
     expect(growth.value).toBe("");
     expect(xirr()).toBe("n/a");
+  });
+
+  it("shows whose cashflow an FD is funded from and lets the user switch to its own inputs and back", async () => {
+    const user = userEvent.setup();
+    const state = addInstance(addInstance(createWorkspace(), "home-loan"), "fd");
+    window.history.replaceState(null, "", `/compare-investments/#w=${serializeWorkspace(state)}`);
+    render(<WorkspaceView />);
+    const fd = screen.getByRole("article", { name: "Fixed Deposit" });
+    expect(within(fd).getByTestId("funding-linked")).toHaveTextContent("Funded from Home Loan");
+    await user.click(within(fd).getByRole("button", { name: "Use its own inputs for Fixed Deposit" }));
+    expect(within(fd).queryByTestId("funding-linked")).toBeNull();
+    expect(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" })).toBeInTheDocument();
+    await user.click(within(fd).getByRole("button", { name: "Fund Fixed Deposit from Home Loan" }));
+    expect(within(fd).getByTestId("funding-linked")).toBeInTheDocument();
+  });
+
+  it("offers no funding control when no card pays out every month (FD next to SIP)", () => {
+    render(<WorkspaceView />);
+    expect(screen.queryByTestId("funding-linked")).toBeNull();
+    expect(screen.queryByTestId("funding-unlinked")).toBeNull();
+  });
+
+  it("on a calculator's own page the answer comes right after the form, before shared assumptions and the picker", () => {
+    window.history.replaceState(null, "", "/home-loan-emi-calculator/");
+    render(<WorkspaceView calculatorId="home-loan" />);
+    const results = screen.getByRole("region", { name: /results/ });
+    const assumptions = screen.getByRole("region", { name: "Shared assumptions" });
+    const picker = screen.getByRole("region", { name: "Add calculator" });
+    expect(results.compareDocumentPosition(assumptions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(results.compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("on an own page the years box sits with the inputs, once, and drives the result; the Compare page keeps it in Shared assumptions", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", "/car-cost-calculator/");
+    const { unmount } = render(<WorkspaceView calculatorId="car" />);
+    const years = screen.getAllByRole("spinbutton", { name: "Years to look ahead" });
+    expect(years).toHaveLength(1);
+    expect(screen.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
+    const assumptions = screen.getByRole("region", { name: "Shared assumptions" });
+    expect(within(assumptions).queryByRole("spinbutton", { name: "Years to look ahead" })).toBeNull();
+    const card = screen.getByRole("region", { name: "Years to look ahead" });
+    expect(card.compareDocumentPosition(screen.getByRole("article", { name: "Car Buy" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const box = screen.getByRole("spinbutton", { name: "Years to look ahead" });
+    const before = screen.getByRole("region", { name: /results/ }).textContent;
+    await user.clear(box);
+    await user.type(box, "5");
+    expect(screen.getByRole("region", { name: /results/ }).textContent).not.toBe(before);
+    unmount();
+
+    window.history.replaceState(null, "", "/compare-investments/");
+    render(<WorkspaceView />);
+    const inAssumptions = within(screen.getByRole("region", { name: "Shared assumptions" }));
+    expect(inAssumptions.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
+  });
+
+  it("shows a bottom answer bar only while the headline is scrolled out of view", async () => {
+    let notify: (visible: boolean) => void = () => {};
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { notify = (v) => cb([{ isIntersecting: v }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/home-loan-emi-calculator/");
+    render(<WorkspaceView calculatorId="home-loan" />);
+    const headline = document.querySelector(".ws-results .rv-headline")!.textContent;
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    act(() => notify(false));
+    expect(screen.getByTestId("answer-bar")).toHaveTextContent(headline!);
+    act(() => notify(true));
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    vi.unstubAllGlobals();
+  });
+
+  it("the answer bar for a calculator with no headline says it in plain words: 'After 10 years you have ₹…'", () => {
+    let notify: (visible: boolean) => void = () => {};
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { notify = (v) => cb([{ isIntersecting: v }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/sip-calculator/");
+    render(<WorkspaceView calculatorId="sip" />);
+    act(() => notify(false));
+    const bar = screen.getByTestId("answer-bar");
+    expect(bar).toHaveTextContent(/^After 10 years you have ₹56,00,897$/);
+    expect(bar.textContent).not.toMatch(/horizon/i);
+    vi.unstubAllGlobals();
+  });
+
+  it("a calculator whose 'value at horizon' is not its answer (credit card) gets no fallback bar", () => {
+    let fired = false;
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { fired = true; cb([{ isIntersecting: false }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/credit-card-interest-calculator/");
+    render(<WorkspaceView calculatorId="credit-card" />);
+    expect(fired).toBe(false);
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    vi.unstubAllGlobals();
   });
 });
