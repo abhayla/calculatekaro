@@ -525,7 +525,7 @@ describe("8th Pay reference cases", () => {
   });
 
   it("S61 the year table is hidden for basic 0, for extra 0 and when the new pay starts at or after the horizon, and shown otherwise", () => {
-    for (const inputs of [{ currentBasic: 0 }, { fitment: 1.63 }, { appliesFrom: "2035-01-01", paidFrom: "2040-01-01" }]) {
+    for (const inputs of [{ currentBasic: 0 }, { fitment: 1.63 }, { appliesFrom: "2035-01-01", paidFrom: "2040-01-01" }] as InputValues[]) {
       const view = renderView(inputs);
       expect(screen.queryByRole("table")).toBeNull();
       view.unmount();

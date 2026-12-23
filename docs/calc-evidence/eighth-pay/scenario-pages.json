@@ -1,0 +1,708 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "currentBasic": 50000,
+      "fitment": 2,
+      "daNow": 50,
+      "appliesFrom": "2026-01-01",
+      "paidFrom": "2027-01-01"
+    },
+    "expect": [
+      "You could get about ₹25,000 (33.3%) more every month, plus about ₹3,00,000 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "currentBasic": 35400,
+      "fitment": 1.83
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
+      "₹64,782"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "currentBasic": 35400,
+      "fitment": 1.92,
+      "daNow": 60
+    },
+    "expect": [
+      "You could get about ₹11,328 (20.0%) more every month, plus about ₹2,71,872 arrears.",
+      "₹67,968"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "currentBasic": 30000,
+      "fitment": 2.28
+    },
+    "expect": [
+      "You could get about ₹19,500 (39.9%) more every month, plus about ₹4,68,000 arrears.",
+      "₹68,400"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "currentBasic": 18000,
+      "fitment": 1.83
+    },
+    "expect": [
+      "You could get about ₹3,600 (12.3%) more every month, plus about ₹86,400 arrears.",
+      "₹32,940"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "currentBasic": 40000,
+      "fitment": 1.5,
+      "daNow": 0
+    },
+    "expect": [
+      "You could get about ₹20,000 (50.0%) more every month, plus about ₹4,80,000 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "fitment": 1.63
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "fitment": 1.2
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise.",
+      "gives less than your pay now"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "fitment": 1,
+      "daNow": 0
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "currentBasic": 0
+    },
+    "expect": [
+      "Enter your basic pay"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "currentBasic": 1000000,
+      "fitment": 5
+    },
+    "expect": [
+      "You could get about ₹33,70,000 (206.7%) more every month, plus about ₹8,08,80,000 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "fitment": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "currentBasic": 1000001
+    },
+    "expect": [
+      "must be at most"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "appliesFrom": "2028-01-01",
+      "paidFrom": "2028-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "appliesFrom": "2029-01-01",
+      "paidFrom": "2028-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "appliesFrom": "2026-01-01",
+      "paidFrom": "2026-06-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹35,400 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "paidFrom": "2027-01-15"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹84,960 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "appliesFrom": "2035-01-01",
+      "paidFrom": "2040-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹4,24,800 arrears.",
+      "The new pay starts after this period"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "appliesFrom": "2035-01-01",
+      "paidFrom": "2036-12-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,62,840 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "appliesFrom": "2035-01-01",
+      "paidFrom": "2037-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
+      "The new pay starts after this period"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "appliesFrom": "2027-07-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹42,480 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "paidFrom": "2028-01-31"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
+      "Extra pay by year"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "fitment": 2.57
+    },
+    "expect": [
+      "You could get about ₹33,276 (57.7%) more every month, plus about ₹7,98,624 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "fitment": 2.575,
+      "daNow": 62.5,
+      "paidFrom": "2028-03-01"
+    },
+    "expect": [
+      "You could get about ₹33,630 (58.5%) more every month, plus about ₹8,74,380 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "currentBasic": 35400.5,
+      "fitment": 2.575,
+      "daNow": 62.5
+    },
+    "expect": [
+      "You could get about ₹33,630 (58.5%) more every month, plus about ₹8,07,132 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S37": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S39": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
+      "Estimate only",
+      "Rates as of 23 Dec 2026",
+      "3 May 2027"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S40": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S41": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "daNow": 200,
+      "fitment": 3
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S43": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S44": {
+    "inputs": {
+      "appliesFrom": "2026-01-01",
+      "paidFrom": "2026-02-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹7,080 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S45": {
+    "inputs": {
+      "fitment": 1
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise.",
+      "gives less than your pay now"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S46": {
+    "inputs": {
+      "paidFrom": ""
+    },
+    "expect": [
+      "must be an ISO date"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S47": {
+    "inputs": {
+      "paidFrom": "2028-06-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹2,05,320 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S48": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S49": {
+    "inputs": {
+      "appliesFrom": "2010-01-01",
+      "paidFrom": "2028-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹15,29,280 arrears.",
+      "more than 10 years of arrears"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S50": {
+    "inputs": {
+      "currentBasic": 0,
+      "fitment": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S51": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears.",
+      "Pay now (basic + DA)",
+      "New basic pay"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S52": {
+    "inputs": {
+      "appliesFrom": "2026-01-01",
+      "paidFrom": "2036-02-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹8,56,680 arrears.",
+      "more than 10 years of arrears"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S53": {
+    "inputs": {
+      "currentBasic": 100,
+      "fitment": 1.004,
+      "daNow": 0
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S54": {
+    "inputs": {
+      "appliesFrom": "2040-01-01",
+      "paidFrom": "2040-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month.",
+      "The new pay starts after this period"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S55": {
+    "inputs": {
+      "appliesFrom": "2035-01-01",
+      "paidFrom": "2040-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹4,24,800 arrears.",
+      "The new pay starts after this period"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S56": {
+    "inputs": {
+      "appliesFrom": "2027-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹84,960 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S57": {
+    "inputs": {
+      "currentBasic": 500,
+      "fitment": 1.001,
+      "daNow": 0
+    },
+    "expect": [
+      "You could get about ₹1 (0.1%) more every month, plus about ₹12 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S58": {
+    "inputs": {
+      "appliesFrom": "2010-01-01",
+      "paidFrom": "2040-01-01"
+    },
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹25,48,800 arrears.",
+      "The new pay starts after this period",
+      "more than 10 years of arrears"
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S59": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S60": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S61": {
+    "inputs": {
+      "fitment": 1.63
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S62": {
+    "inputs": {
+      "fitment": 1.63,
+      "appliesFrom": "2040-01-01",
+      "paidFrom": "2040-01-01"
+    },
+    "expect": [
+      "At this fitment factor your pay would not rise."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  },
+  "S63": {
+    "inputs": {},
+    "expect": [
+      "You could get about ₹7,080 (12.3%) more every month, plus about ₹1,69,920 arrears."
+    ],
+    "expectCompare": [
+      "8th Pay Commission"
+    ]
+  }
+}
