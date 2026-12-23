@@ -2,14 +2,14 @@
 Step 2. Answers one question: "I have this much, I take this much every month, how long does it last and what is left?"
 
 ## Fields
-The form is generated from the input schema. The period is the Workspace horizon ("Horizon (years)" in the shared assumptions, 1 to 40 whole years, this page opens at 20). The start date is the Workspace start date (shared assumptions, default today). The headline never depends on the horizon (see Formula, "Money lasts"), so the user does not have to find the horizon box to learn how long the money lasts.
+The form is generated from the input schema. The period is the Workspace horizon ("Horizon (years)" in the shared assumptions, 1 to 40 whole years, this page opens at 20). The start date is the Workspace start date (shared assumptions, default today; a start on the 29th to 31st uses the last day of shorter months). All cards in a Workspace share one horizon and one start date, so cards never compare on different horizons. The tax slab is the Workspace slab (0 to 45%, default 30%). The headline never depends on the horizon (see Formula, "Money lasts"), so the user does not have to find the horizon box to learn how long the money lasts.
 
-Typed values: a required field left blank, not a number, or outside its Min/Max shows an inline message that says what to enter (existing schema validation) and the result stays as it was until it is valid. Nothing is clamped silently and a blank is not replaced by the default (the user's numbers as typed). Min and Max are input sanity limits that stop overflow; they are not a limit on the number of fields. Decimals are allowed in every field; negatives only where Min is negative (Expected return).
+Typed values: a required field left blank, not a number, or outside its Min/Max shows an inline message that says what to enter (existing schema validation) and the result stays as it was until it is valid. Nothing is clamped silently and a blank is not replaced by the default (the user's numbers as typed). Min and Max are input sanity limits that stop overflow; they are not a limit on the number of fields. Decimals are allowed in every field except the horizon (whole years); negatives only where Min is negative (Expected return).
 
 | Field | Unit | Default | Min | Max | Blank or zero | Shown when | Effect | Interactions |
 |---|---|---|---|---|---|---|---|---|
 | Total investment | ₹ | 50,00,000 | 0 | 100 crore | Blank: message. 0: nothing invested, so no withdrawals and no run-out; all results 0 and a line says "Enter an amount to invest" | always | Lump sum put in on the start date | With 0 every other field has no effect (this rule wins over run-out) |
-| Monthly withdrawal | ₹ | 30,000 | 0 | 10 crore | Blank: message. 0: no withdrawals; the money only grows | always | First withdrawal on the start date, then every month | Rises by the yearly increase every 12 months; if it is more than the balance, the balance is paid out and the money has run out |
+| Monthly withdrawal | ₹ | 30,000 | 0 | 10 crore | Blank: message. 0: no withdrawals; the money only grows | always | The first withdrawal is taken on the start date (help text says so), then every month | Rises by the yearly increase every 12 months; if it is more than the balance, the balance is paid out and the money has run out |
 | Expected return | % p.a. | 10 | -50 | 50 | Blank: message. 0: no growth | always | Effective annual return, monthly rate (1+r)^(1/12)−1 | A gain share of 0 or less means no tax |
 | Increase withdrawal every year by | % | 0 | 0 | 50 | Blank: message. 0: flat withdrawal | under Advanced | Monthly withdrawal is multiplied by (1+g) after every 12 months | Makes the money run out sooner |
 | Fund type | select | Equity fund | – | – | – | always | Chooses the tax rule applied to the gain in each withdrawal. The "Tax on the gain in withdrawals" line is always shown, so the choice visibly changes a number even with the after-tax view off | Debt uses the Workspace tax slab; the after-tax view (Workspace "Show tax impact") deducts the same tax from the cashflows |
@@ -18,27 +18,28 @@ Typed values: a required field left blank, not a number, or outside its Min/Max 
 ## Formula
 i = (1+r)^(1/12) − 1. For month m = 0, 1, … (month 0 is the start date): the withdrawal W_m = W × (1+g)^floor(m/12) is taken at the start of the month, then the balance grows by i.
  paid = min(W_m, B); B_next = (B − paid) × (1+i).
+Months are counted from 0 at the start date (the first withdrawal is the 1st withdrawal, taken at month 0; the Nth withdrawal at month N−1). Everything shown to the user counts withdrawals and months from 1. The date of month m is the start date plus m months, day clamped to the month's length.
 Run-out: the first month m in which W_m is more than the balance B (more by more than ₹0.005) is the run-out month. In that month the whole balance is paid; later months pay nothing. A withdrawal that exactly equals the balance is paid in full and the next month is the run-out month.
 Money lasts: the number of full withdrawals paid before the run-out month, shown as years and months. It is found by running the same maths past the horizon, up to 100 years (1,200 months); if the balance is still positive then, it reads "more than 100 years". Cashflows, timeline and table stop at the horizon.
 At the horizon month H the balance left is redeemed once (exit).
-Tax on a withdrawal of amount A in month m: all units were bought on the start date, so the oldest units (FIFO) are all the same units and the gain share is 1 − 1/(1+i)^m, never below 0. Gain = A × that share. Equity: month 12 or earlier at 20%; later at 12.5% on the gain left after the ₹1.25 lakh exemption for that financial year (April to March, by the withdrawal date counted from the Workspace start date; one exemption shared by all withdrawals in the year). Debt: gain × slab. The balance redeemed at the horizon is taxed the same way. Assumes the user has no other long-term equity gains that year and no losses to set off (said in the README). No rounding inside the maths; amounts are displayed to the rupee.
+Tax on the Nth withdrawal of amount A, taken in month m = N−1 (the units have then been held m months): all units were bought on the start date, so the oldest units (FIFO) are all the same units and the gain share is 1 − 1/(1+i)^m, never below 0. Gain = A × that share. Equity: m of 12 or less at 20% (so the 13th withdrawal, m = 12, is still short-term); m above 12 at 12.5% on the gain left after the ₹1.25 lakh exemption for that financial year (April to March, by the withdrawal date counted from the Workspace start date; one exemption shared by all withdrawals in the year). Debt: gain × slab. The balance redeemed at the horizon (m = H) is taxed the same way and shares the exemption of its financial year with the withdrawals in that year. Assumes no other long-term equity gains that year and no losses to set off, and no surcharge or cess; this is said in the note of the tax line on the page and in the README. No rounding inside the maths; amounts are displayed to the rupee.
 
 ## Cashflows and timeline
 - Cashflows (pre-tax, dated monthly): −investment at month 0; +withdrawal in each month it is paid (month 0 to H−1); +balance left at month H, marked as exit. After-tax layer: the same with tax taken out of each withdrawal and the exit.
 - Timeline: month 0 to H, the balance at the start of the month before that month's withdrawal; at H the balance after the last growth.
 - Summary: total invested = the investment; money received = withdrawals plus the balance left; final value = balance at H; XIRR and gain as in the standard result. Risk is high for equity and low for debt (standard result field), so beside an FD the winner on risk is the FD for equity and a tie for debt.
-- Breakdown: total withdrawn (pre-tax); tax on the gain in withdrawals (the rule in the note); money lasts. The balance left is not repeated in the breakdown (it is the summary's final value).
-- Warning, only when the money runs out inside the horizon: "From month N the withdrawal is not paid in full; ₹Z of the planned withdrawals goes unpaid." N counts from 1 (the first withdrawal is month 1).
-- Headline sentence above the detail, one line, plus a second smaller line "At 10% a year, before tax, same every year" using the typed return. The headline is the only place "Money lasts" is shown on the page (the breakdown row is hidden by the SWP view; Compare uses the breakdown data). Wording: "Your money lasts 16 years 5 months." or "Your money lasts more than 100 years." and, when it lasts beyond the horizon, "At the end of 20 years ₹X is left." (the number is the horizon typed, not a fixed 20).
+- Breakdown: total withdrawn (pre-tax); "Tax on the gain in withdrawals and the balance left" (includes the exit redemption; the note gives the rule and the assumptions above); money lasts. The balance left is not repeated in the breakdown (it is the summary's final value).
+- Warning, only when the money runs out inside the horizon: "From withdrawal N the money is not enough; ₹Z of the planned withdrawals goes unpaid." N counts from 1. ₹Z is the sum, over the months inside the horizon, of the planned withdrawal minus what was paid (a partly paid month counts its shortfall).
+- Headline: one sentence above the detail, and it is the only place "Money lasts" is shown on the page (the SWP view hides the breakdown row; Compare uses the breakdown data). Wording: "Your money lasts 16 years 5 months." (singular "1 year", "5 months"; years alone "16 years"); "Your money lasts more than 100 years."; "Your money does not cover the first withdrawal." when the withdrawal is more than the investment at the start. Under it one smaller line: "Same return every year; before tax." (always true: the headline length is pre-tax whatever the after-tax view setting). The balance left is NOT in the headline (the Comparison card already shows the value at the horizon). Investment 0: the headline is replaced by "Enter an amount to invest"; XIRR and gain show as the standard result gives for no money invested (0).
 
 ## Year by month table
-From the shared year-by-month component, no table of our own. Columns: Withdrawn in the year (flow, summed), Balance at year end (balance, year-end value). Year rows open into at most 12 month rows.
+From the shared year-by-month component, no table of our own. Columns: Withdrawn in the year (flow, summed), Balance at year end (balance, year-end value). Year rows open into at most 12 month rows. The timeline has H+1 points (481 at 40 years).
 
 ## Out of scope
 Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawal; extra investments after the start; market ups and downs (constant return only); expense ratio and exit load beyond the return typed; surcharge and cess; senior-citizen or other slab differences (the Workspace slab is used); hybrid-fund tax; withdrawals from several funds; setting off losses or other gains against the exemption.
 
 ## Scenarios
-- S1: Default inputs: ₹50,00,000, ₹30,000, 10%, flat, equity, 20 years. Balance left at 20 years is positive; withdrawal (₹30,000) is below the monthly growth (about ₹39,900), so the balance rises, the headline says "more than 100 years" and shows the balance at year 20.
+- S1: Default inputs: ₹50,00,000, ₹30,000, 10%, flat, equity, 20 years. Balance left at 20 years is positive; the ₹30,000 withdrawal is below B·i/(1+i) = ₹39,555, so the balance rises, the headline says "more than 100 years" and shows the balance at year 20.
 - S2: Withdrawal equals B·i/(1+i) where B is the investment and i the monthly rate (the exact amount that leaves the balance unchanged with start-of-month timing): the balance stays at B for every month.
 - S3: Withdrawal is more than the balance can fund (₹10,00,000, ₹50,000, 6%): run-out month named, last month pays the remainder, later months pay 0, final balance 0, no exit cashflow, warning shown.
 - S4: Withdrawal 0: no withdrawal cashflows, balance grows to investment × (1+r)^(H/12), headline "more than 100 years".
@@ -56,7 +57,7 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 - S16: Debt fund: every withdrawal's gain at the slab, from month 1; slab 0% gives no tax.
 - S17: Balance redeemed at the horizon is taxed as in S12 to S16 (a horizon of 1 year makes the exit short-term for equity).
 - S18: Horizon 1 year (12 months): 12 withdrawals, exit at month 12.
-- S19: Horizon 40 years (maximum): finite, 480 rows, table by year.
+- S19: Horizon 40 years (maximum): finite, 481 timeline points, table by year.
 - S20: Investment at the maximum (100 crore) and withdrawal at the maximum (10 crore): finite numbers, the money lasts about 10 months, run-out warning shown.
 - S21: Blank investment, blank withdrawal, blank return, blank increase: each shows its message and no result is computed; no value is replaced by a default.
 - S22: Two SWP cards in one Workspace with different inputs (add twice), both shown in Compare with distinct colours.
@@ -64,8 +65,17 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 - S24: Share link: save the Workspace with an SWP card and reopen it; inputs are restored.
 - S25: Money runs out exactly at the last month of the horizon (balance equals the last withdrawal within ₹0.005): no warning, balance 0, "lasts" equals the horizon.
 - S26: Money lasts beyond the horizon (₹50,00,000, ₹50,000, 10%, horizon 10 years; lasts 16 yr 5 mo): headline gives the true length (past 10 years), the balance at year 10, no warning, because the maths runs past the horizon.
-- S27: Withdrawal below the monthly growth (never runs out with a flat withdrawal): headline "more than 100 years".
+- S27: Flat withdrawal at or below B·i/(1+i) (₹39,555 for ₹50,00,000 at 10%): the balance never falls, headline "more than 100 years".
 - S28: A value outside Min or Max (investment 101 crore, return 60%, increase 51%, negative investment): inline message, no result computed, no NaN shown.
 - S29: Non-number text in a number field: ignored by the number input; the field is blank, so S21.
 - S30: Decimal inputs (return 7.25%, withdrawal 25,000.50): accepted and used as typed.
 - S31: Month numbering: the warning and the table count the first withdrawal as month 1.
+- S32: Withdrawal just above B·i/(1+i) (₹39,600 on ₹50,00,000 at 10%, flat): the balance falls slowly; if it runs out after 1,200 months the headline says "more than 100 years", otherwise the true length.
+- S33: Withdrawal more than the investment at the start: headline "Your money does not cover the first withdrawal.", month 0 pays the whole balance, no exit cashflow.
+- S34: Withdrawal exactly equals the balance in a middle month: paid in full, next month is the run-out month.
+- S35: Debt fund with return 0 or below: no gain, no tax.
+- S36: Equity gain in a financial year exactly ₹1,25,000: tax 0; one rupee more taxes only that rupee at 12.5%.
+- S37: The exit redemption and withdrawals fall in the same financial year: they share one ₹1.25 lakh exemption.
+- S38: Start date on the 29th, 30th or 31st, and 29 February: month dates clamp to the month's length; the financial-year split uses those dates.
+- S39: Workspace "Show tax impact" on, with a run-out: after-tax cashflows are never negative and after-tax money received is at most the pre-tax amount.
+- S40: Mobile: the page and the result at 360px and 390px show no sideways scroll, 16px inputs, and the headline above the detail.
