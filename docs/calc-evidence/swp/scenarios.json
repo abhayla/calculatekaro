@@ -448,8 +448,8 @@
     {
       "id": "S11",
       "place": "page",
-      "result": "fail",
-      "asserted": "expected text not found: \"more than 100 years\""
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
     },
     {
       "id": "S11",
