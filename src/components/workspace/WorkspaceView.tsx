@@ -35,6 +35,7 @@ import { getCalculatorView } from "../../calculators/core/views";
 import { TAX_YEAR_CONTEXT } from "../../lib/tax-year";
 
 const SHARE_PARAM = "w=";
+const YEARS_LABEL = "Years to look ahead";
 const STARTER_CALCULATORS = ["fd", "sip"];
 
 function initialWorkspace(calculatorId?: string): WorkspaceState {
@@ -81,25 +82,25 @@ function HorizonInput({ state, onChange, label }: { state: WorkspaceState; onCha
 /** On a calculator's own page the number of years sits with the inputs, in plain words; it is the same value as the Workspace horizon. */
 function OwnPageHorizon({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
   return (
-    <section className="ws-card ws-horizon" aria-label="Years to look ahead">
-      <HorizonInput state={state} onChange={onChange} label="Years to look ahead" />
-      <small>Figures are worked out for this many years from the start date.</small>
+    <section className="ws-card ws-horizon" aria-label={YEARS_LABEL}>
+      <HorizonInput state={state} onChange={onChange} label={YEARS_LABEL} />
+      <small>Sets the period for the totals and comparison below. A loan or plan length you enter still applies.</small>
     </section>
   );
 }
 
 /** Slim bar at the bottom of a phone screen that repeats the page's headline answer, but only while the headline itself is scrolled out of view, so the figure is never on screen twice. */
-function AnswerBar({ watch }: { watch: unknown }) {
+function AnswerBar({ watch, enabled }: { watch: unknown; enabled: boolean }) {
   const [text, setText] = useState<string | null>(null);
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
+    if (!enabled || typeof IntersectionObserver === "undefined") { setText(null); return; }
     const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline, [aria-label=Comparison] td[data-metric=finalValue]");
     if (!headline) { setText(null); return; }
-    const words = () => (headline.matches("td") ? `${headline.parentElement!.querySelector("th")!.textContent}: ${headline.textContent}` : headline.textContent);
+    const words = () => (headline.matches("td") ? `${headline.parentElement?.querySelector("th")?.textContent ?? ""}: ${headline.textContent}` : headline.textContent);
     const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : words()), { threshold: 0.6 });
     observer.observe(headline);
     return () => observer.disconnect();
-  }, [watch]);
+  }, [watch, enabled]);
   return text ? <div className="ws-answerbar" aria-hidden="true" data-testid="answer-bar">{text}</div> : null;
 }
 
@@ -116,7 +117,7 @@ function AssumptionsBar({ state, onChange, hideHorizon }: { state: WorkspaceStat
           Start date
           <input type="date" value={a.startDate} onChange={(e) => e.target.value && set({ startDate: e.target.value })} />
         </label>
-        {hideHorizon ? null : <HorizonInput state={state} onChange={onChange} label="Horizon (years)" />}
+        {hideHorizon ? null : <HorizonInput state={state} onChange={onChange} label={YEARS_LABEL} />}
         <label>
           Inflation (% p.a.)
           <input type="number" step={0.1} min={0} max={30} value={a.inflationPct} onChange={(e) => set({ inflationPct: num(e.target.value) || 0 })} />
@@ -323,8 +324,11 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
   /** A calculator whose result view states its answer in a headline shows that first; one without (SIP, FD) shows the comparison table, whose "Value at horizon" row is its answer, before the year-by-year table. */
   const [headlineFirst, setHeadlineFirst] = useState(true);
   const mainRef = useRef<HTMLElement>(null);
+  const decided = useRef(false);
   useLayoutEffect(() => {
-    if (valid.length > 0) setHeadlineFirst(Boolean(mainRef.current?.querySelector(".ws-results .rv-headline")));
+    if (decided.current || valid.length === 0) return;
+    decided.current = true;
+    setHeadlineFirst(Boolean(mainRef.current?.querySelector(".ws-results .rv-headline")));
   }, [runs]);
 
   const comparisonSection = (ownStandalone ? null : comparison ? (
@@ -387,7 +391,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
       )}
 
       {own ? null : comparisonSection}
-      {own ? <AnswerBar watch={runs} /> : null}
+      {own ? <AnswerBar watch={runs} enabled={valid.length === 1} /> : null}
     </main>
   );
 }

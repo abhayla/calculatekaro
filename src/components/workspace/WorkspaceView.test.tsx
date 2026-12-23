@@ -219,11 +219,11 @@ describe("WorkspaceView", () => {
     const user = userEvent.setup();
     window.history.replaceState(null, "", "/car-cost-calculator/");
     const { unmount } = render(<WorkspaceView calculatorId="car" />);
-    const years = screen.getAllByRole("spinbutton", { name: /Years to look ahead|Horizon \(years\)/ });
+    const years = screen.getAllByRole("spinbutton", { name: "Years to look ahead" });
     expect(years).toHaveLength(1);
     expect(screen.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
     const assumptions = screen.getByRole("region", { name: "Shared assumptions" });
-    expect(within(assumptions).queryByLabelText(/Horizon/)).toBeNull();
+    expect(within(assumptions).queryByRole("spinbutton", { name: "Years to look ahead" })).toBeNull();
     const card = screen.getByRole("region", { name: "Years to look ahead" });
     expect(card.compareDocumentPosition(screen.getByRole("article", { name: "Car Buy" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     const box = screen.getByRole("spinbutton", { name: "Years to look ahead" });
@@ -235,8 +235,8 @@ describe("WorkspaceView", () => {
 
     window.history.replaceState(null, "", "/compare-investments/");
     render(<WorkspaceView />);
-    expect(screen.getByLabelText("Horizon (years)")).toBeInTheDocument();
-    expect(screen.queryByRole("spinbutton", { name: "Years to look ahead" })).toBeNull();
+    const inAssumptions = within(screen.getByRole("region", { name: "Shared assumptions" }));
+    expect(inAssumptions.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
   });
 
   it("shows a bottom answer bar only while the headline is scrolled out of view", async () => {
