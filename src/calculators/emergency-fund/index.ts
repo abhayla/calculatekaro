@@ -137,7 +137,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 export default defineCalculator({
   manifest: {
     id: "emergency-fund", name: "Emergency fund", category: "Investing", version: "1.0.0", icon: "🛟",
-    blurb: "How much to keep aside, and by when", defaultHorizonYears: 2,
+    blurb: "How much should I keep aside, and by when?", defaultHorizonYears: 2,
   },
   schema,
   compute,

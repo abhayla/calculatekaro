@@ -78,7 +78,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "salary", name: "Salary Take-home", category: "Tax", version: "1.0.0", icon: "🧾", blurb: "CTC to in-hand salary, new tax regime.", standalone: true, defaultHorizonYears: 1 },
+  manifest: { id: "salary", name: "Salary Take-home", category: "Tax", version: "1.0.0", icon: "🧾", blurb: "What will my in-hand salary be from my CTC?", standalone: true, defaultHorizonYears: 1 },
   schema: salarySchema,
   compute,
 });
