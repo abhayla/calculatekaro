@@ -100,6 +100,14 @@ On a calculator's own page the order is: form, answer (the module's results), th
 
 A schema field `{ type: "rows", columns, default, maxRows, addLabel }` is a list the user adds to and deletes from (a builder's payment stages). It is generic: every row has the same `columns` (`text`, `date` as ISO yyyy-mm-dd or "" until picked, `percent` with optional `min`/`max` and `runningTotal` to show the running sum beside each row). Values are `RowValue[]`, validated cell by cell by `validateInputs` (`core/schema-validation.ts`) with the row number in the message, serialised into the shared Workspace link like any input, and drawn by `components/workspace/RowsEditor.tsx` (one compact line per row, the tapped row opens full-size inputs). Combine with `showWhen` to open the list from a checkbox. First user: `under-construction` (Calc: pre-EMI on a builder's stage-wise plan).
 
+### Quantity field and fractional amounts (2026-12-23)
+
+`{ type: "quantity", unit: "shares", default, min, max, optional }` is a plain count with a unit taken from the schema (decimals as typed, decimal keypad, `step="any"`, null when blank and optional). `AmountField.fractional: true` is for per-unit prices typed with paise: any decimal step and no rounded-rupee hint. Both are covered by the generated matrix and the saved-reference variants. Existing fields do not change.
+
+### Rows: amount, quantity and choice columns, inline mode (2026-12-23)
+
+Three more column types: `amount` (`default`, `min`, `max`, `optional`; number cells always accept any decimal step, so paise are kept), `quantity` (`unit` text from the schema, such as "shares"; never fixed in code) and `choice` (exactly two `options`, drawn as two 44px buttons). A blank number cell is `null` and is valid only on a column marked `optional`; any other column gives the shared "must be a number" error. Two optional field flags: `inline: true` draws every row as a card with all cells visible and editable (no tapping a row open), each control named "<column label>, row n"; `addCopiesPrevious: true` makes "add" start from a copy of the last row with date columns one calendar month later (day clamped), blanks staying blank. Rows without these flags behave exactly as before. Rows fields stay out of the generated scenario matrix and saved reference variants. Planned first users: stock-average (quantity and price) and XIRR (amount, date, choice).
+
 ## Simplicity (2026-12-13)
 
 Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (render only while another input has a value); manifests may set `chartInResults`. Simplicity rules (general rules confirmed by the owner): `docs/plug-and-play/SIMPLICITY.md`.

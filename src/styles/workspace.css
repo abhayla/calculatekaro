@@ -202,3 +202,17 @@
     radial-gradient(farthest-side at 0 50%, rgba(30, 27, 75, 0.2), rgba(30, 27, 75, 0)) left / 10px 100% no-repeat scroll,
     radial-gradient(farthest-side at 100% 50%, rgba(30, 27, 75, 0.2), rgba(30, 27, 75, 0)) right / 10px 100% no-repeat scroll;
 }
+
+/* Inline rows: every row is a card with all its cells visible (stock purchases, cash-flow lists). */
+.wsf-row-card { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 4px 8px; align-items: start; padding: 10px 0; }
+.wsf-row-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; min-width: 0; }
+.wsf-cell { min-width: 0; position: relative; }
+.wsf-cell input[type="number"], .wsf-cell input[type="date"], .wsf-cell input[type="text"] { width: 100%; box-sizing: border-box; min-height: 44px; font-size: 16px; }
+.wsf-unit { font-size: 0.75rem; color: var(--ink-soft); }
+.wsf-cell-label { font-size: 0.8rem; font-weight: 600; color: var(--ink); }
+.wsf-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.wsf-choice-opt { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1px solid var(--line2); border-radius: var(--radius-sm); cursor: pointer; font-size: 0.85rem; }
+.wsf-choice-opt.on { border-color: var(--indigo); background: var(--bg); font-weight: 700; }
+.wsf-choice-opt:focus-within { outline: 2px solid var(--indigo); outline-offset: 1px; }
+.wsf-choice-opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wsf-row-card .wsf-row-delete { grid-column: 2; }

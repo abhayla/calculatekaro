@@ -4,7 +4,7 @@
  * only these types. Spec + rationale: docs/plug-and-play/CONTRACT.md.
  */
 
-export type FieldType = "amount" | "percent" | "duration" | "date" | "select" | "toggle" | "series" | "rows";
+export type FieldType = "amount" | "quantity" | "percent" | "duration" | "date" | "select" | "toggle" | "series" | "rows";
 
 export interface SelectOption {
   value: string;
@@ -32,6 +32,19 @@ export interface AmountField extends FieldBase {
   min?: number;
   max?: number;
   /** The user may leave it blank; compute() then receives `null`, which a typed 0 never is. Set `default: null`. */
+  optional?: boolean;
+  /** A per-unit price typed with paise (98.76): any decimal step, and no rounded-rupee hint under the box. */
+  fractional?: boolean;
+}
+
+/** A plain count with a unit named by the schema (shares, units); decimals as typed. */
+export interface QuantityField extends FieldBase {
+  type: "quantity";
+  unit: string;
+  /** `null` only on an `optional` field: left blank, no value. */
+  default: number | null;
+  min?: number;
+  max?: number;
   optional?: boolean;
 }
 
@@ -89,7 +102,10 @@ export interface SeriesField extends FieldBase {
   replaces?: string[];
 }
 
-/** One column of a repeating-rows input. `date` values are ISO yyyy-mm-dd, or "" while the user has not picked one. */
+/**
+ * One column of a repeating-rows input. `date` values are ISO yyyy-mm-dd, or "" while the user has not picked one.
+ * A blank number cell is `null` and is valid only on a column marked `optional`.
+ */
 export type RowColumn =
   | { key: string; label: string; type: "text"; default: string }
   | { key: string; label: string; type: "date" }
@@ -102,9 +118,21 @@ export type RowColumn =
       max?: number;
       /** Show the running total of this column beside each row (for lists where each row adds to a whole, such as payment stages). */
       runningTotal?: boolean;
-    };
+    }
+  | {
+      key: string;
+      label: string;
+      type: "amount";
+      default: number | null;
+      min?: number;
+      max?: number;
+      optional?: boolean;
+    }
+  | { key: string; label: string; type: "quantity"; unit: string; default: number | null; min?: number; max?: number; optional?: boolean }
+  /** Exactly two options, drawn as two side-by-side buttons (money in or out, for example). */
+  | { key: string; label: string; type: "choice"; options: [SelectOption, SelectOption]; default: string };
 
-export type RowValue = Record<string, string | number>;
+export type RowValue = Record<string, string | number | null>;
 
 /**
  * A list of rows the user adds and removes (a builder's payment stages, for example). Every row has the same
@@ -117,10 +145,15 @@ export interface RowsField extends FieldBase {
   default: RowValue[];
   maxRows: number;
   addLabel: string;
+  /** Every row is always open as a card with all its cells visible and editable; nothing to tap open. */
+  inline?: boolean;
+  /** A new row starts as a copy of the last row, its date columns moved one calendar month later (day clamped); blanks stay blank. */
+  addCopiesPrevious?: boolean;
 }
 
 export type InputField =
   | AmountField
+  | QuantityField
   | PercentField
   | DurationField
   | DateField
