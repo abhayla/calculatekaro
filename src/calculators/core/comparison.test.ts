@@ -56,4 +56,16 @@ describe("compareResults", () => {
     expect(xirr.values.find((v) => v.instanceId === entries[0].instanceId)!.notApplicable).toBeUndefined();
     expect(xirr.winnerIds).toEqual([]);
   });
+
+  it("shows -100% for a total loss (an exit of exactly 0), and still n/a with no outflow or no money back at all", () => {
+    const base = entries[0].result;
+    const withExit = (cashflows: typeof base.cashflows) => ({ instanceId: "t", name: "t", result: { ...base, cashflows } });
+    const cell = (e: ReturnType<typeof withExit>) => compareResults([entries[0], e]).metrics.find((m) => m.metric.key === "xirrPct")!.values.find((v) => v.instanceId === "t")!;
+    const out = { month: 0, date: base.startDate, amount: -1000, label: "In" };
+    const zeroExit = { month: 12, date: base.startDate, amount: 0, label: "Out", kind: "exit" as const };
+    expect(cell(withExit([out, zeroExit])).notApplicable).toBeUndefined();
+    expect(cell(withExit([out])).notApplicable).toBe(true);
+    expect(cell(withExit([zeroExit])).notApplicable).toBe(true);
+    expect(cell(withExit([{ ...out, amount: 1000 }, { ...zeroExit, kind: undefined }])).notApplicable).toBe(true);
+  });
 });

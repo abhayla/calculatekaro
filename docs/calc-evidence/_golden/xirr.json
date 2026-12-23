@@ -1,0 +1,262 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 70000,
+      "finalValue": 85000,
+      "totalGain": 30000,
+      "xirrPct": 15.51,
+      "moneyReceived": 100000,
+      "realValue": 85796.12,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 30000,
+      "moneyReceived": 100000,
+      "xirrPct": 15.51,
+      "realValue": 85796.12
+    },
+    "cashflowRows": 4,
+    "cashflowNet": 30000,
+    "timelineEveryYear": [
+      50000,
+      63772.05,
+      73663.83,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000
+    ],
+    "breakdown": [
+      [
+        "Yearly return (XIRR)",
+        "15.51%"
+      ],
+      [
+        "Money you put in",
+        70000
+      ],
+      [
+        "Money you got back",
+        100000
+      ],
+      [
+        "Gain",
+        30000
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 70000,
+      "finalValue": 127500,
+      "totalGain": 72500,
+      "xirrPct": 32.15,
+      "moneyReceived": 142500,
+      "realValue": 121479.94,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 72500,
+      "moneyReceived": 142500,
+      "xirrPct": 32.15,
+      "realValue": 121479.94
+    },
+    "cashflowRows": 4,
+    "cashflowNet": 72500,
+    "timelineEveryYear": [
+      50000,
+      73145.44,
+      96660.96,
+      127500,
+      127500,
+      127500,
+      127500,
+      127500,
+      127500,
+      127500,
+      127500
+    ],
+    "breakdown": [
+      [
+        "Yearly return (XIRR)",
+        "32.15%"
+      ],
+      [
+        "Money you put in",
+        70000
+      ],
+      [
+        "Money you got back",
+        142500
+      ],
+      [
+        "Gain",
+        72500
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 70000,
+      "finalValue": 42500,
+      "totalGain": -12500,
+      "xirrPct": -8.17,
+      "moneyReceived": 57500,
+      "realValue": 50112.3,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": -12500,
+      "moneyReceived": 57500,
+      "xirrPct": -8.17,
+      "realValue": 50112.3
+    },
+    "cashflowRows": 4,
+    "cashflowNet": -12500,
+    "timelineEveryYear": [
+      50000,
+      50363.91,
+      46248.12,
+      42500,
+      42500,
+      42500,
+      42500,
+      42500,
+      42500,
+      42500,
+      42500
+    ],
+    "breakdown": [
+      [
+        "Yearly return (XIRR)",
+        "−8.17%"
+      ],
+      [
+        "Money you put in",
+        70000
+      ],
+      [
+        "Money you got back",
+        57500
+      ],
+      [
+        "Gain",
+        -12500
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 70000,
+      "finalValue": 85000,
+      "totalGain": 30000,
+      "xirrPct": 15.51,
+      "moneyReceived": 100000,
+      "realValue": 85796.12,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 30000,
+      "moneyReceived": 100000,
+      "xirrPct": 15.51,
+      "realValue": 85796.12
+    },
+    "cashflowRows": 4,
+    "cashflowNet": 30000,
+    "timelineEveryYear": [
+      50000,
+      63772.05,
+      73663.83,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000
+    ],
+    "breakdown": [
+      [
+        "Yearly return (XIRR)",
+        "15.51%"
+      ],
+      [
+        "Money you put in",
+        70000
+      ],
+      [
+        "Money you got back",
+        100000
+      ],
+      [
+        "Gain",
+        30000
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 70000,
+      "finalValue": 85000,
+      "totalGain": 30000,
+      "xirrPct": 15.51,
+      "moneyReceived": 100000,
+      "realValue": 85796.12,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 30000,
+      "moneyReceived": 100000,
+      "xirrPct": 15.51,
+      "realValue": 85796.12
+    },
+    "cashflowRows": 4,
+    "cashflowNet": 30000,
+    "timelineEveryYear": [
+      50000,
+      63772.05,
+      73663.83,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000,
+      85000
+    ],
+    "breakdown": [
+      [
+        "Yearly return (XIRR)",
+        "15.51%"
+      ],
+      [
+        "Money you put in",
+        70000
+      ],
+      [
+        "Money you got back",
+        100000
+      ],
+      [
+        "Gain",
+        30000
+      ]
+    ],
+    "warnings": []
+  }
+}
