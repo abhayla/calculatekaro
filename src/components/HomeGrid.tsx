@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { MAX_INSTANCES, addInstance, createWorkspace, serializeWorkspace } from "../calculators/core/workspace";
-import { catalogueByCategory, listCatalogue } from "../lib/catalogue";
+import { catalogueByCategory, filterGroupsByQuery, listCatalogue } from "../lib/catalogue";
 import { pathForView } from "../lib/seo-routes";
 import { TAX_YEAR_CONTEXT } from "../lib/tax-year";
 
@@ -14,6 +14,7 @@ const MIN_TO_COMPARE = 2;
 /** Landing page: the one calculator list. Each card opens its calculator; comparable ones can be ticked and compared. */
 export function HomeGrid({ onOpen }: HomeGridProps) {
   const [picked, setPicked] = useState<string[]>([]);
+  const [query, setQuery] = useState("");
   const toggle = (id: string) =>
     setPicked((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length < MAX_INSTANCES ? [...cur, id] : cur));
 
@@ -25,6 +26,7 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
 
   const names = new Map(listCatalogue().map((e) => [e.id, e.name]));
   const pickedNames = picked.map((id) => names.get(id)).join(", ");
+  const groups = filterGroupsByQuery(catalogueByCategory(), query);
 
   return (
     <section className="home">
@@ -32,7 +34,13 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
       <p className="home-sub">Open one calculator, or tick up to {MAX_INSTANCES} and see them side by side. Free, no sign-up.</p>
       <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
 
-      {catalogueByCategory().map(({ category, entries }) => (
+      <input
+        type="search" className="home-search" placeholder="Search calculators, e.g. pension or EMI" aria-label="Search calculators"
+        value={query} onChange={(ev) => setQuery(ev.target.value)} data-track="home-search" data-section="home-list"
+      />
+      {groups.length === 0 ? <p className="home-none">No calculator matches “{query.trim()}”. Try a shorter word.</p> : null}
+
+      {groups.map(({ category, entries }) => (
         <div key={category} className="home-group">
           <h2 className="home-cat">{category}</h2>
           <ul className="home-list">

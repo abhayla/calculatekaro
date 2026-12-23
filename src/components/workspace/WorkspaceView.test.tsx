@@ -9,6 +9,15 @@ beforeEach(() => {
 });
 
 describe("WorkspaceView", () => {
+  it("lists the calculators to add under their category headings, not as one flat wall", () => {
+    render(<WorkspaceView />);
+    const picker = document.querySelector(".ws-picker")!;
+    const headings = [...picker.querySelectorAll("h3")].map((h) => h.textContent);
+    expect(headings).toEqual(expect.arrayContaining(["Investing", "Loans"]));
+    expect(picker.querySelectorAll("h3 + .ws-picker-row button").length).toBe(picker.querySelectorAll("button").length);
+    expect(picker.textContent).not.toMatch(/Salary/);
+  });
+
   it("opens with FD and SIP compared on the default path, with a winner per metric", () => {
     render(<WorkspaceView />);
     const table = screen.getByRole("table", { name: "Summary metrics comparison" });
