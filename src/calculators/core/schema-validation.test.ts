@@ -68,6 +68,31 @@ describe("rows fields", () => {
   });
 });
 
+describe("rows with amount, quantity and choice columns", () => {
+  const schema: InputSchema = [
+    {
+      key: "buys", label: "Purchases", type: "rows", maxRows: 5, addLabel: "+ Add", inline: true,
+      columns: [
+        { key: "qty", label: "Quantity", type: "quantity", unit: "shares", default: null, optional: true, min: 0 },
+        { key: "price", label: "Price", type: "amount", default: null, optional: true, fractional: true, min: 0 },
+        { key: "side", label: "Side", type: "choice", options: [{ value: "in", label: "Money in" }, { value: "out", label: "Money out" }], default: "out" },
+      ],
+      default: [{ qty: 100, price: 250.5, side: "out" }],
+    },
+    { key: "strict", label: "Strict", type: "rows", maxRows: 2, addLabel: "+", columns: [{ key: "amt", label: "Amount", type: "amount", default: 1 }], default: [] },
+  ];
+  const run = (buys: unknown) => validateInputs(schema, { buys: buys as never }).errors[0]?.message;
+  it("accepts blank (null) cells only on optional columns and keeps paise", () => {
+    expect(validateInputs(schema, { buys: [{ qty: null, price: 99.95, side: "in" }] }).errors).toEqual([]);
+    expect(validateInputs(schema, { strict: [{ amt: null }] }).errors[0]?.message).toMatch(/Amount must be a number/);
+  });
+  it("rejects bad numbers and choices, naming the row", () => {
+    expect(run([{ qty: -1, price: 1, side: "in" }])).toMatch(/row 1: Quantity must be at least 0/);
+    expect(run([{ qty: 1, price: Number.NaN, side: "in" }])).toMatch(/Price must be a number/);
+    expect(run([{ qty: 1, price: 1, side: "sideways" }])).toMatch(/row 1: Side must be one of Money in or Money out/);
+  });
+});
+
 describe("fields hidden by showWhen", () => {
   const gated: InputSchema = [
     { key: "on", label: "On", type: "toggle", default: false },

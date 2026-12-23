@@ -21,6 +21,9 @@ function checkRowCell(column: RowColumn, raw: unknown): string | undefined {
   if (column.type === "date") {
     return raw === "" || (typeof raw === "string" && ISO_DATE.test(raw) && !Number.isNaN(Date.parse(raw))) ? undefined : `${column.label} must be a date`;
   }
+  if (column.type === "choice") return column.options.some((o) => o.value === raw) ? undefined : `${column.label} must be one of ${column.options.map((o) => o.label).join(" or ")}`;
+  const mayBeBlank = (column.type === "amount" || column.type === "quantity") && column.optional === true;
+  if (raw === null && mayBeBlank) return undefined;
   if (typeof raw !== "number" || !Number.isFinite(raw)) return `${column.label} must be a number`;
   if (column.min !== undefined && raw < column.min) return `${column.label} must be at least ${column.min}`;
   if (column.max !== undefined && raw > column.max) return `${column.label} must be at most ${column.max}`;

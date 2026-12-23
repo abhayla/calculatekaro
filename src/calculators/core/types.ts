@@ -89,7 +89,10 @@ export interface SeriesField extends FieldBase {
   replaces?: string[];
 }
 
-/** One column of a repeating-rows input. `date` values are ISO yyyy-mm-dd, or "" while the user has not picked one. */
+/**
+ * One column of a repeating-rows input. `date` values are ISO yyyy-mm-dd, or "" while the user has not picked one.
+ * A blank number cell is `null` and is valid only on a column marked `optional`.
+ */
 export type RowColumn =
   | { key: string; label: string; type: "text"; default: string }
   | { key: string; label: string; type: "date" }
@@ -102,9 +105,23 @@ export type RowColumn =
       max?: number;
       /** Show the running total of this column beside each row (for lists where each row adds to a whole, such as payment stages). */
       runningTotal?: boolean;
-    };
+    }
+  | {
+      key: string;
+      label: string;
+      type: "amount";
+      default: number | null;
+      min?: number;
+      max?: number;
+      optional?: boolean;
+      /** Typed with paise: any decimal step, no rounded rupee hint. */
+      fractional?: boolean;
+    }
+  | { key: string; label: string; type: "quantity"; unit: string; default: number | null; min?: number; max?: number; optional?: boolean }
+  /** Exactly two options, drawn as two side-by-side buttons (money in or out, for example). */
+  | { key: string; label: string; type: "choice"; options: [SelectOption, SelectOption]; default: string };
 
-export type RowValue = Record<string, string | number>;
+export type RowValue = Record<string, string | number | null>;
 
 /**
  * A list of rows the user adds and removes (a builder's payment stages, for example). Every row has the same
@@ -117,6 +134,10 @@ export interface RowsField extends FieldBase {
   default: RowValue[];
   maxRows: number;
   addLabel: string;
+  /** Every row is always open as a card with all its cells visible and editable; nothing to tap open. */
+  inline?: boolean;
+  /** A new row starts as a copy of the last row, its date columns moved one calendar month later (day clamped); blanks stay blank. */
+  addCopiesPrevious?: boolean;
 }
 
 export type InputField =
