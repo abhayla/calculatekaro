@@ -1,0 +1,53 @@
+{
+  "slug": "xirr-calculator",
+  "name": "XIRR Calculator India",
+  "title": "XIRR Calculator India — Yearly Return on Money Put In and Taken Out",
+  "description": "Free XIRR calculator for India: add the dates and amounts you put in and took out, type what it is worth now, and see the yearly return. Works for SIPs, lump sums, withdrawals and losses. Put the result beside an FD or SIP to compare.",
+  "h1": "XIRR Calculator",
+  "intro": "Add a row for each date you put money in or took money out, then type what it is worth now. The answer is the yearly return, the same way Excel's XIRR works out. No minus signs to type. Add an FD or SIP next to it to see who did better.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Yearly return in one sentence, with money put in and gain",
+    "Dated rows: tap Put in or Took out, no minus signs",
+    "Adding a row copies the last one a month later, so a SIP takes seconds",
+    "Handles losses, a total loss, rows in any order and several amounts on one date"
+  ],
+  "faq": [
+    {
+      "q": "What is XIRR and how is it calculated?",
+      "a": "XIRR is the one yearly rate that makes all your dated cash flows add up to zero. Each amount is divided by (1 + rate) raised to the number of days since your first date, divided by 365. It is the same rule Excel and Google Sheets use for XIRR."
+    },
+    {
+      "q": "How do I enter a SIP or monthly investments?",
+      "a": "Add one row for the first instalment, then press Add a row again and again. Each new row copies the one above with its date a month later, so you only change what is different. Finally type what everything is worth now and the date."
+    },
+    {
+      "q": "Why does it say my dates do not give a yearly return?",
+      "a": "Usually one row has the wrong Put in or Took out choice, so the money never goes out and comes back in a way that can give a rate. Check each row. If you took out more than you ever put in and nothing is left, there may be no rate at all."
+    },
+    {
+      "q": "Can XIRR give more than one answer?",
+      "a": "Rarely, when money goes out, comes in and goes out again. The page then shows the rate closest to zero and lists the others so you can see them."
+    },
+    {
+      "q": "Does XIRR include tax?",
+      "a": "No. It works only from your dates and amounts, so it is a return before tax."
+    }
+  ],
+  "related": [
+    {
+      "href": "/cagr-calculator/",
+      "text": "CAGR calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare XIRR with other investments"
+    }
+  ]
+}
