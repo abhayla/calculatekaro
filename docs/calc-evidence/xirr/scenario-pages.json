@@ -1,0 +1,3231 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year.",
+      "₹70,000",
+      "+₹30,000"
+    ],
+    "expectCompare": [
+      "XIRR",
+      "15.51%"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "2023-06-18",
+          "kind": "in",
+          "amount": 20000
+        },
+        {
+          "date": "2023-09-05",
+          "kind": "out",
+          "amount": 15000
+        }
+      ],
+      "worthNow": 78000,
+      "worthDate": "2025-03-01"
+    },
+    "expect": [
+      "Your money grew 17.60% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "17.60%"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-09-05",
+          "kind": "out",
+          "amount": 15000
+        },
+        {
+          "date": "2023-06-18",
+          "kind": "in",
+          "amount": 20000
+        },
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        }
+      ],
+      "worthNow": 78000,
+      "worthDate": "2025-03-01"
+    },
+    "expect": [
+      "Your money grew 17.60% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "17.60%"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 50000
+        }
+      ],
+      "worthNow": 200000,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Your money grew 33.33% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "33.33%"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 50000,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Your money shrank 50.00% a year.",
+      "−₹50,000"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "You lost all the money you put in.",
+      "−₹1,00,000"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 200000,
+      "worthDate": "2028-01-01"
+    },
+    "expect": [
+      "Your money grew 14.86% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "out",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 500,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Add at least one row where you put money in."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "flows": [],
+      "worthNow": 500,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Add at least one row where you put money in."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2021-01-01",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2022-01-01",
+          "kind": "out",
+          "amount": 230000
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 132000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2023-01-01"
+    },
+    "expect": [
+      "Your money grew 10.00% a year.",
+      "10.00% and 20.00%"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2021-01-01",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2022-01-01",
+          "kind": "out",
+          "amount": 300000
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 300000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2023-01-01"
+    },
+    "expect": [
+      "do not give a yearly return"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 120000,
+      "worthDate": "2023-01-01"
+    },
+    "expect": [
+      "All your dates fall on one day"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "2023-06-18",
+          "kind": "in",
+          "amount": 20000
+        },
+        {
+          "date": "2026-02-01",
+          "kind": "out",
+          "amount": 15000
+        }
+      ],
+      "worthNow": 85000,
+      "worthDate": "2026-01-10"
+    },
+    "expect": [
+      "Row 3 is dated after the As on date"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 20000
+        },
+        {
+          "date": "2023-09-05",
+          "kind": "out",
+          "amount": 15000
+        }
+      ]
+    },
+    "expect": [
+      "Row 2: pick a date."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "2023-06-18",
+          "kind": "in",
+          "amount": 0
+        }
+      ]
+    },
+    "expect": [
+      "row 2: Amount must be at least 1"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 10000000001
+        }
+      ],
+      "worthNow": 5,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "must be at most 10000000000"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "worthNow": -1
+    },
+    "expect": [
+      "must be at least 0"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "1979-12-31",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 1100,
+      "worthDate": "2000-01-01"
+    },
+    "expect": [
+      "Row 1: the date must be between 1 Jan 1980 and 31 Dec 2100."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        }
+      ],
+      "worthNow": 30000,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "can have at most 200 rows"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 1
+        }
+      ],
+      "worthNow": 100000000000,
+      "worthDate": "2023-01-02"
+    },
+    "expect": [
+      "Your money grew more than 10,00,000% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 10000000000
+        }
+      ],
+      "worthNow": 1,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Your money shrank 99.99% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S21b": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 10000000000
+        }
+      ],
+      "worthNow": 1,
+      "worthDate": "2023-01-02"
+    },
+    "expect": [
+      "Your money shrank 99.99% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 100000,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Your money did not grow.",
+      "0.00%"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "1980-01-01",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 100000,
+      "worthDate": "2100-12-31"
+    },
+    "expect": [
+      "Your money grew 3.88% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "15.51%"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2025-01-10",
+          "kind": "in",
+          "amount": 50000
+        }
+      ],
+      "worthNow": 55000,
+      "worthDate": "2026-01-10"
+    },
+    "expect": [
+      "Your money grew 10.00% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "shorter than the 36 months"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2020-01-10",
+          "kind": "in",
+          "amount": 50000
+        }
+      ],
+      "worthNow": 90000,
+      "worthDate": "2026-01-10"
+    },
+    "expect": [
+      "Your money grew 10.28% a year.",
+      "longer than the 36 months"
+    ],
+    "expectCompare": [
+      "XIRR",
+      "longer than the 36 months"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S27b": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR",
+      "Funded from"
+    ]
+  },
+  "S27c": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 20000
+        }
+      ],
+      "worthNow": 100000,
+      "worthDate": "2024-01-10"
+    },
+    "expect": [
+      "Your money grew 42.86% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S28b": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2025-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-29",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-30",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-01-31",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-02-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-29",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-30",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-03-31",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-29",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-04-30",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-29",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-30",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-05-31",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-19",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-20",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-21",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-22",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-23",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-24",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-25",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-26",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-27",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-28",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-29",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-06-30",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-02",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-03",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-04",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-05",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-06",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-07",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-08",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-09",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-10",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-11",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-12",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-13",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-14",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-15",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-16",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-17",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-18",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "2025-07-19",
+          "kind": "in",
+          "amount": 100
+        }
+      ],
+      "worthNow": 25000,
+      "worthDate": "2025-12-31"
+    },
+    "expect": [
+      "Your money grew "
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 15.51% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "Money you put in and took out",
+      "+ Add a row",
+      "Delete row 1"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "+ Add a row"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 100100,
+      "worthDate": "2023-01-02"
+    },
+    "expect": [
+      "Your money grew 44.03% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S34": {
+    "inputs": {},
+    "expect": [
+      "Your money by year",
+      "2023",
+      "2026"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-10",
+          "kind": "in",
+          "amount": 50000
+        },
+        {
+          "date": "2023-06-18",
+          "kind": "in",
+          "amount": 20000
+        },
+        {
+          "date": "2023-09-05",
+          "kind": "in",
+          "amount": 15000
+        }
+      ]
+    },
+    "expect": [
+      "Your money did not grow."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "1990-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1991-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1992-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1993-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1994-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1995-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1996-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1997-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1998-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "1999-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2000-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2001-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2002-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2003-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2004-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2005-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2006-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2007-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2008-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2009-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2010-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2011-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2012-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2013-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2014-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2015-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2016-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2017-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2018-01-01",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2019-01-01",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 300000,
+      "worthDate": "2020-01-01"
+    },
+    "expect": [
+      "Your money grew 12.50% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 1010,
+      "worthDate": "2023-01-08"
+    },
+    "expect": [
+      "Your money grew "
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S38": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "out",
+          "amount": 10000
+        },
+        {
+          "date": "2023-07-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 85000,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S39": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "You lost all the money you put in."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S40": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "out",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "do not give a yearly return"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 1
+        }
+      ],
+      "worthNow": 100000000000,
+      "worthDate": "2023-01-02"
+    },
+    "expect": [
+      "more than 10,00,000%"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 0
+        }
+      ],
+      "worthNow": 100,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "row 1: Amount must be at least 1"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2100-12-15",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2101-01-15",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 2000,
+      "worthDate": "2100-12-31"
+    },
+    "expect": [
+      "Row 2: the date must be between 1 Jan 1980 and 31 Dec 2100."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S44": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-31",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2023-03-01",
+          "kind": "in",
+          "amount": 2222
+        }
+      ],
+      "worthNow": 3500,
+      "worthDate": "2023-06-30"
+    },
+    "expect": [
+      "Your money by year"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S45": {
+    "inputs": {},
+    "expect": [
+      "+ Add a row"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S46": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-02-31",
+          "kind": "in",
+          "amount": 1000
+        },
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 1000
+        }
+      ],
+      "worthNow": 2500,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "Row 1"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S47": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 100
+        },
+        {
+          "date": "",
+          "kind": "in",
+          "amount": 100
+        }
+      ],
+      "worthNow": 700,
+      "worthDate": "2024-01-01"
+    },
+    "expect": [
+      "and 2 more row problems"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S48": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2024-01-01",
+          "kind": "in",
+          "amount": 5000
+        }
+      ],
+      "worthNow": 0,
+      "worthDate": "2025-01-01"
+    },
+    "expect": [
+      "You lost all the money you put in."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S49": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-01",
+          "kind": "out",
+          "amount": 1000
+        },
+        {
+          "date": "2023-01-02",
+          "kind": "in",
+          "amount": 2500
+        }
+      ],
+      "worthNow": 1000,
+      "worthDate": "2023-01-03"
+    },
+    "expect": [
+      "Your money shrank 99.99% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S50": {
+    "inputs": {
+      "flows": [
+        {
+          "date": "2023-01-15",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2023-07-15",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2024-01-15",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2024-07-15",
+          "kind": "in",
+          "amount": 100000
+        },
+        {
+          "date": "2025-01-15",
+          "kind": "in",
+          "amount": 100000
+        }
+      ],
+      "worthNow": 680000,
+      "worthDate": "2026-03-22"
+    },
+    "expect": [
+      "Your money grew 14.86% a year."
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  },
+  "S51": {
+    "inputs": {},
+    "expect": [
+      "Amount"
+    ],
+    "expectCompare": [
+      "XIRR"
+    ]
+  }
+}
