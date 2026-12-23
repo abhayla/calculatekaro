@@ -1,0 +1,12 @@
+# User-friendly check: CAGR
+Step 10. Checked on 2026-12-23 from the built page at 390px (screens/S1-page.png, S17-page.png, S19-page.png) and by using the page in the scenario run.
+result: PASS
+- [x] U1 Opening the page with no edits shows a believable result: "Your money grew 14.87% a year." for ₹1,00,000 to ₹2,00,000 in 5 years (2^(1/5) − 1), with Total growth +100.00% and Gain +₹1,00,000.
+- [x] U2 Every field has a plain label, unit and one-line help: "Start value: What your money was worth at the start.", "End value: What it is worth now, or at the end.", "Period: How many years it took. Use decimals: 0.5 is 6 months." No jargon (CAGR is explained in the FAQ and the intro as "the yearly growth rate").
+- [x] U3 Numbers use lakh/crore style (₹1.00L hint under the field, +₹1,00,000, 9,900.00%, 10,00,000); the number fields use the decimal keyboard (the phone audit checks inputs are 16px and 44px).
+- [x] U4 Wrong input shows a message and no result: blank End value shows "must be a finite number" under the field and the result area is replaced by "Add a calculator above to get started" style empty state, never an old result (screens/S19-page.png); extreme input (₹1 to ₹1,000 crore in 3 months, S17) shows "more than 10,00,000%", no NaN, no exponent text, and the long tile numbers wrap (screens/S17-page.png). Wording note: the shared message for a blank is "must be a finite number"; it is the same on every calculator.
+- [x] U5 The headline is one sentence above the detail: "Your money grew 14.87% a year.", "Your money shrank 7.17% a year.", "Your money fell to zero." and so on, with a plain line under it ("Same growth every year, before tax.", and for a period under a year the line that explains the annualised rate).
+- [x] U6 One change updates the result at once; there is no Calculate button.
+- [x] U7 The table over time is by year and opens into months (shared YearMonthTable: Growth in the year, Value at year end); checked in tests S24 and S25 and in the screenshot.
+- [x] U8 The answer comes straight after the three fields: the headline sits right under the form, no shared assumptions or picker in between (screens/S1-page.png), so no scrolling past the form twice.
+- [x] U9 Fields: 3, against Groww 3, 5paisa 3, Aditya Birla Capital 3. No extra field; the page is better on the edges the three sites get wrong (a total loss reads −100% instead of 0.00% or a refusal, a start of 0 gets a message, a period under a year is accepted with a note, 1.5 years is read as 1.5, an invalid entry never leaves the old result on screen).

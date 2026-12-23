@@ -1,0 +1,372 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year.",
+      "+100.00%",
+      "+₹1,00,000"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "startValue": 50000,
+      "endValue": 40000,
+      "periodYears": 3
+    },
+    "expect": [
+      "Your money shrank 7.17% a year.",
+      "−₹10,000"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "startValue": 1000000,
+      "endValue": 1500000,
+      "periodYears": 1.5
+    },
+    "expect": [
+      "Your money grew 31.04% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "startValue": 100000,
+      "endValue": 100000,
+      "periodYears": 5
+    },
+    "expect": [
+      "Your money did not grow.",
+      "₹0"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "endValue": 0
+    },
+    "expect": [
+      "Your money fell to zero.",
+      "−100.00%"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "endValue": 99999.99
+    },
+    "expect": [
+      "Your money did not grow."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "startValue": 100000,
+      "endValue": 120000,
+      "periodYears": 0.5
+    },
+    "expect": [
+      "Your money grew 44.00% a year.",
+      "yearly rate if the same growth went on for a full year"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "startValue": 100000,
+      "endValue": 120000,
+      "periodYears": 0.25
+    },
+    "expect": [
+      "Your money grew 107.36% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "periodYears": 0.24
+    },
+    "expect": [
+      "must be at least 0.25"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "periodYears": 1
+    },
+    "expect": [
+      "Your money grew 100.00% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "startValue": 100000,
+      "endValue": 5000000,
+      "periodYears": 50
+    },
+    "expect": [
+      "Your money grew 8.14% a year.",
+      "This period is 600 months"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "periodYears": 3
+    },
+    "expect": [
+      "Your money grew 25.99% a year.",
+      "This period ended at month 36"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S13": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "periodYears": 10
+    },
+    "expect": [
+      "Your money grew 7.18% a year.",
+      "This period is 120 months"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "startValue": 0
+    },
+    "expect": [
+      "must be at least 1"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "startValue": 1,
+      "endValue": 10000000000,
+      "periodYears": 5
+    },
+    "expect": [
+      "Your money grew 9,900.00% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "startValue": 1,
+      "endValue": 10000000000,
+      "periodYears": 0.25
+    },
+    "expect": [
+      "Your money grew more than 10,00,000% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "startValue": 1000000000,
+      "endValue": 10000000000,
+      "periodYears": 1
+    },
+    "expect": [
+      "Your money grew 900.00% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "endValue": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "endValue": 10000000001
+    },
+    "expect": [
+      "must be at most"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "startValue": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "startValue": 99999.5,
+      "endValue": 200000.75,
+      "periodYears": 4.75
+    },
+    "expect": [
+      "Your money grew"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "startValue": 100000,
+      "endValue": 110000,
+      "periodYears": 1.04
+    },
+    "expect": [
+      "Your money grew 9.60% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "Value at year end"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "Growth in the year"
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S30": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "Your money grew 14.87% a year."
+    ],
+    "expectCompare": [
+      "CAGR"
+    ]
+  }
+}
