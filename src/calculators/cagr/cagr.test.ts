@@ -144,7 +144,7 @@ describe("CAGR scenarios in compute", () => {
   it("S9 period 0.24 and the other boundaries are rejected, the exact limits are accepted", () => {
     const bad: InputValues[] = [{ periodYears: 0.24 }, { startValue: 0.99 }, { endValue: -1 }, { startValue: 100e7 + 1 }, { endValue: 1000e7 + 1 }, { periodYears: 50.01 }];
     for (const b of bad) expect(() => run(b), JSON.stringify(b)).toThrow(InputValidationError);
-    for (const ok of [{ periodYears: 0.25 }, { startValue: 1 }, { endValue: 0 }, { startValue: 100e7 }, { endValue: 1000e7 }, { periodYears: 50 }]) {
+    for (const ok of <InputValues[]>[{ periodYears: 0.25 }, { startValue: 1 }, { endValue: 0 }, { startValue: 100e7 }, { endValue: 1000e7 }, { periodYears: 50 }]) {
       expect(() => run(ok), JSON.stringify(ok)).not.toThrow();
     }
   });
@@ -228,7 +228,7 @@ describe("CAGR scenarios in compute", () => {
   });
 
   it("S20 values outside the limits are rejected with a message and no result", () => {
-    for (const bad of [{ startValue: 100e7 + 1 }, { endValue: 1000e7 + 1 }, { periodYears: 51 }, { endValue: -5 }, { startValue: -1 }]) {
+    for (const bad of <InputValues[]>[{ startValue: 100e7 + 1 }, { endValue: 1000e7 + 1 }, { periodYears: 51 }, { endValue: -5 }, { startValue: -1 }]) {
       expect(() => run(bad)).toThrow(InputValidationError);
     }
   });
