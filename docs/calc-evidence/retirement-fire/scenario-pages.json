@@ -1,0 +1,464 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "You will fall short: you will have ₹5.9 crore at age 60 but need ₹7.68 crore (₹1.34 crore in today's money)"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "saving": 30000
+    },
+    "expect": [
+      "You are on track: you will have ₹7.98 crore at age 60 and need ₹7.68 crore"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "saved": 50000000,
+      "saving": 0
+    },
+    "expect": [
+      "You already have enough: what you have saved grows to ₹87.25 crore by age 60"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "age": 60,
+      "retireAge": 60,
+      "saved": 20000000
+    },
+    "expect": [
+      "You can retire now: you have ₹2 crore and need ₹1.34 crore to last until age 85."
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "age": 60,
+      "retireAge": 60
+    },
+    "expect": [
+      "You cannot retire now: you need ₹1.34 crore and have ₹10 lakh"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "age": 50,
+      "retireAge": 45
+    },
+    "expect": [
+      "You cannot retire now"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "endAge": 60
+    },
+    "expect": [
+      "Nothing to fund: your plan ends at age 60, which is not after the age you retire at (60)."
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "returnAfter": 3
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "returnBefore": 0,
+      "returnAfter": 0
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "stepUpPct": 10
+    },
+    "expect": [
+      "You are on track"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "saving": 0
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "saving": 0
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S13": {
+    "inputs": {},
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "age": 70,
+      "retireAge": 70,
+      "endAge": 80,
+      "saved": 20000000
+    },
+    "expect": [
+      "You can retire now"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "age": 30.5,
+      "retireAge": 60.5
+    },
+    "expect": [
+      "at age 61"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "retireAge": 40,
+      "saving": 60000
+    },
+    "expect": [
+      "You will fall short: you will have ₹1.47 crore at age 40"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "age": 60,
+      "retireAge": 60,
+      "saved": 0,
+      "saving": 0
+    },
+    "expect": [
+      "You cannot retire now"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "spend": 100000000
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S19": {
+    "inputs": {
+      "returnBefore": -20
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "goal": "education"
+    },
+    "expect": [
+      "You will fall short: you will have ₹35.41 lakh when the course starts but need ₹42.02 lakh for the fees"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "goal": "education",
+      "eduSaving": 20000
+    },
+    "expect": [
+      "You are on track: you will have ₹45.48 lakh when the course starts"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S22": {
+    "inputs": {
+      "goal": "education",
+      "eduSaved": 5000000,
+      "eduSaving": 0
+    },
+    "expect": [
+      "You already have enough: what you have saved grows to ₹1.3 crore"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S23": {
+    "inputs": {
+      "goal": "education",
+      "eduStartsIn": 0
+    },
+    "expect": [
+      "You do not have enough yet: the course needs ₹19.46 lakh and you have ₹2 lakh"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S24": {
+    "inputs": {
+      "goal": "education",
+      "eduYears": 1
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "goal": "education",
+      "eduYears": 2.5
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "goal": "education",
+      "eduFeeRise": 0,
+      "eduReturn": 0
+    },
+    "expect": [
+      "You are on track"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S27": {
+    "inputs": {
+      "goal": "education",
+      "stepUpPct": 10
+    },
+    "expect": [
+      "You are on track"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S28": {
+    "inputs": {
+      "goal": "education"
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S29": {
+    "inputs": {
+      "age": 18,
+      "retireAge": 18,
+      "spend": 1,
+      "saved": 0,
+      "saving": 0,
+      "returnBefore": -20,
+      "returnAfter": -20,
+      "endAge": 30
+    },
+    "expect": [
+      "You cannot retire now"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "age": 10
+    },
+    "expect": [
+      "must be at least 18"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "goal": "education",
+      "spend": 77000
+    },
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S33": {
+    "inputs": {},
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S34": {
+    "inputs": {},
+    "expect": [
+      "Money at year end"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S35": {
+    "inputs": {},
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "age": 18,
+      "retireAge": 90,
+      "endAge": 110
+    },
+    "expect": [
+      "The comparison below looks 40 years ahead."
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S37": {
+    "inputs": {},
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "You will fall short"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S39": {
+    "inputs": {
+      "age": 60,
+      "retireAge": 60,
+      "endAge": 60
+    },
+    "expect": [
+      "Nothing to fund"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S40": {
+    "inputs": {},
+    "expect": [
+      "Prices rise 6% a year"
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  },
+  "S41": {
+    "inputs": {
+      "goal": "education",
+      "eduStartsIn": 0,
+      "eduSaved": 10000000,
+      "eduSaving": 0
+    },
+    "expect": [
+      "You already have enough: you have ₹1 crore and the course needs ₹19.46 lakh."
+    ],
+    "expectCompare": [
+      "Retirement and FIRE"
+    ]
+  }
+}
