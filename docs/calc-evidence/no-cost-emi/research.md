@@ -4,7 +4,7 @@ Step 1 of docs/roadmap/LOOP.md. Wave 3, rank 16 (the last of the 13). A visitor 
 ## Sources
 | Site | URL | Opened on | Live run or printed example |
 |---|---|---|---|
-| 1. Toolisky, No-cost EMI calculator | https://toolisky.com/tools/loans-emi/no-cost-emi-calculator | 2026-12-23 | printed example (page text read; the calculator itself is JavaScript and could not be run from this session, see "Live runs") |
+| 1. Toolisky, No-cost EMI calculator | https://toolisky.com/tools/loans-emi/no-cost-emi-calculator | 2026-12-23 | printed example (page text read; the calculator is JavaScript and was not run, see "Live runs") |
 | 2. CardTrail, No Cost EMI Hidden Charges Calculator | https://cardtrail.in/tools/emi-cost/ | 2026-12-23 | printed formulas and examples only (same reason) |
 | 3. EaseMoney, No cost EMI calculator | https://easemoney.in/no-cost-emi-calculator/ | 2026-12-23 | printed example (same reason) |
 | Worked examples, not calculators: emicalculator.net, Razorpay docs, Zerodha Varsity, ClearTax | https://emicalculator.net/how-can-a-no-cost-emi-become-expensive/ , https://razorpay.com/docs/payment-gateway/affordability/no-cost-emi , https://zerodhavarsity.substack.com/p/the-actual-cost-of-no-cost-emi , https://cleartax.in/s/gst-on-no-cost-emi | 2026-12-23 | printed examples, used as reference cases |
@@ -37,7 +37,7 @@ All printed examples from the pages listed above (not live runs). "Ours" is fill
 | C | price ₹40,000, 6 months, paying in full gets 5% off (₹2,000), fee ₹499 | forgone discount ₹2,000; cash price ₹38,000; total via EMI ₹40,499; true cost ₹2,499; "effective APR about 22.5%"; GST excluded by the page | https://toolisky.com/tools/loans-emi/no-cost-emi-calculator |
 | D (extra) | price ₹30,000, 3 months, 15% | interest ₹734.66, GST ₹132.24 (monthly: 65.85, 44.17, 22.22) | https://cleartax.in/s/gst-on-no-cost-emi |
 | E (extra) | price ₹42,000, 6 months, 13%, fee ₹299 | page says interest ₹1,518, GST ₹273, fee with GST ₹353, real cost ₹42,626 | https://toolisky.com/blog/no-cost-emi-calculator |
-| F (extra) | price ₹1,28,000, 12 months, ₹8,000 off, fee ₹100 + GST | page says GST on interest ₹3,600, fee ₹118, discount really worth ₹4,282 | https://zerodhavarsity.substack.com/p/the-actual-cost-of-no-cost-emi |
+| F (extra, not used as a reference) | price ₹1,28,000, 12 months, ₹8,000 off, fee ₹100 + GST | page says the bank splits ₹1.2 lakh into ₹1 lakh principal and ₹20,000 interest, GST on interest ₹3,600, fee ₹118, discount really worth ₹4,282 | https://zerodhavarsity.substack.com/p/the-actual-cost-of-no-cost-emi |
 
 Hand checks of A, B and D with the plain reducing-balance formula (EMI = price ÷ months; loan = EMI × (1 − (1+i)^−n) ÷ i, i = rate ÷ 12; interest part = price − loan; GST 18% on each month's interest) match the printed figures to the paisa for B (₹367.33, ₹66.12) and D (₹734.66, ₹132.24), and to within a rupee for A (₹921.19 against ₹921.2; GST ₹165.81 against "about ₹166"). The yearly rate for A is 5.53% as a nominal rate (monthly rate × 12) against the page's 5.52%.
 
@@ -53,8 +53,9 @@ Titles of pages that rank for "no cost emi calculator": "no cost emi calculator"
 - **Toolisky leaves GST out and approximates the yearly rate** ("flat rate × 2 × tenure ÷ (tenure + 1)"); we add GST and solve the rate exactly from the payments. Sample C therefore differs on purpose: the page's ₹2,499 true cost is ₹2,000 + ₹499; ours is ₹2,000 + ₹499 + 18% on the fee, and with the bank rate at 0 there is no GST on interest. Who is right: the exact rate is the internal rate of the payments; the page itself says GST may apply to the fee.
 - **Toolisky takes the cash discount as a percent; we take rupees.** The checkout shows "₹X off on full payment"; converting is the visitor's job otherwise.
 - **The ₹42,000 example on toolisky.com/blog** puts the loan at ₹42,000 and gets interest ₹1,518; the standard no-cost method (EMI = price ÷ months, loan = what that EMI repays at the bank rate) gives ₹1,547.59 and GST ₹278.57, not ₹273. We follow the method of Razorpay and emicalculator.net, which our hand checks match to the paisa.
+- **Zerodha Varsity (sample F)** fixes the interest at ₹20,000 as a figure the seller chose; ours derives the interest from the bank rate, so F is not a reference case.
 - **EaseMoney** shows two different discounts for its own example (₹3,872 in the text, ₹4,740 in the widget) and a regular EMI that does not match its stated formula; not used.
 - **CardTrail** adds GST on the fee only, not on the interest.
 
 ## Live runs
-None yet: no browser was connected to this session. Inputs A, B and C above, on the three calculators, were sent to the quality-checks thread to run in a real browser. Until a live run is recorded here, the competitor figures are printed examples.
+Not run. No browser was connected to this session, and the quality-checks thread reported (2026-12-23) that Abhay's Chrome extension was offline and that toolisky.com, cardtrail.in and easemoney.in are blocked from the cloud (HTTP 403). So for inputs A, B and C the three calculators are marked **not run**; every competitor figure above is a printed example, and our checks rest on hand arithmetic (reference cases B and D match the printed figures to the paisa). A live run of A, B and C on the three sites is still owed before deploy: it needs Chrome reconnected on the computer or the three hosts allowed.
