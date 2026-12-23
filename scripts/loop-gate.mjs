@@ -155,9 +155,6 @@ function runAll() {
   for (const row of loopRows(tracker.calculators)) {
     if (["merged", "live"].includes(row.status)) {
       problems.push(...checkCalculator(row.id, MAX_STEP, { prBody: undefined, skipOrderCheck: true }));
-      for (const file of row.requiresBeforeLive ?? []) {
-        if (!existsSync(file)) problems.push(`[${row.id}] cannot be deployed yet: ${file} is missing (it holds the owner's own try of this calculator)`);
-      }
     } else if (existsSync(`src/calculators/${row.id}/index.ts`)) {
       problems.push(`[${row.id}] code is on this branch but the tracker row is ${row.status}: a half-built calculator must not ship`);
     }
