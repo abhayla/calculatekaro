@@ -1,0 +1,83 @@
+RED-EXIT: 1
+TESTS: 54
+- S1 default inputs: withdrawal below B·i/(1+i), so the money never runs out and a balance is left
+- S2 withdrawal equal to B·i/(1+i) leaves the balance unchanged for every month
+- S3 run-out: ₹10,00,000, ₹50,000, 6% pays 20 full withdrawals, the remainder in the 21st, then nothing
+- S4 withdrawal 0: no withdrawal cashflows, the balance grows at the return, headline says nothing is withdrawn
+- S5 investment 0: everything zero, no NaN, headline asks for an amount
+- S6 return 0%: the balance falls by exactly W a month and there is no tax
+- S7 negative return: the balance falls faster than at 0% and no tax is charged
+- S8 return at 50% and -50%: finite numbers, no NaN
+- S9 yearly increase 10%: withdrawals 1 to 12 are W, 13 to 24 are 1.1W, 25 to 36 are 1.21W
+- S10 yearly increase 50% over 40 years: finite, the money runs out early with a warning
+- S11 yearly increase 0 or blank behaves as a flat withdrawal
+- S12 equity withdrawals 1 to 13 are short-term: gain taxed at 20% (withdrawal 1 has no gain)
+- S13 equity long-term gain under ₹1.25 lakh in a financial year pays no tax
+- S14 equity gain above ₹1.25 lakh in a financial year: only the excess is taxed at 12.5%, and the exemption resets on 1 April
+- S15 the exemption follows the financial year of the withdrawal date: a 1 October start resets it at month 6 and 18
+- S16 debt fund: gain at the slab, withdrawal 1 has no gain and the first taxed gain is withdrawal 2; slab 0 gives no tax
+- S17 the balance redeemed at the horizon is taxed like a withdrawal (12 months is still short-term for equity)
+- S18 horizon of 1 year: 12 withdrawals in months 0 to 11 and the exit at month 12
+- S19 horizon of 40 years: 481 timeline points, finite values
+- S20 the largest investment and withdrawal: finite, the money lasts exactly 10 months, a warning is shown
+- S35 debt fund with a return of 0 or below: no gain, no tax
+- S36 equity gain of exactly ₹1,25,000 in a year pays no tax; one rupee more taxes one rupee at 12.5%
+- S37 the exit redemption and the withdrawals of the same financial year share one exemption
+- S42 short-term equity gain never uses the ₹1.25 lakh exemption
+- S43 a 1 April start: the exit falls on 1 April, the first day of a new financial year, and starts that year's exemption
+- S21 blank investment, withdrawal or return is rejected with a message naming the field
+- S22 two SWP cards in one Workspace with different inputs both run and keep their own inputs
+- S23 SWP next to an FD with monthly payout, then with three more cards: the table fills and the FD wins on risk
+- S24 a shared link with an SWP card restores its inputs
+- S25 the money runs out exactly at the last month of the horizon: no warning and the balance is 0
+- S26 the money lasts beyond the horizon: the length is the true one and there is no warning
+- S27 with a return above 0 and a flat withdrawal at or below B·i/(1+i) the balance never falls
+- S32 a withdrawal just above the limit runs out after 854 withdrawals (71 years 2 months)
+- S33 a withdrawal more than the investment: month 0 pays the whole balance, no exit, the headline says so
+- S34 a withdrawal exactly equal to the balance in a middle month is paid in full and the next month is the run-out month
+- S38 start dates on the 29th to 31st and 29 February clamp to the month's length
+- S39 with a run-out and tax on: after-tax withdrawals are never negative and never above the pre-tax ones
+- S41 exactly 1,200 full withdrawals reads 100 years; one more reads more than 100 years
+- S44 a yearly increase with a run-out after the horizon: the length uses the rising withdrawals
+- S45 a partly paid run-out month pays the remainder, then 0; the unpaid sum counts the shortfall only
+- S47 a withdrawal that exceeds the balance by no more than the tolerance counts as paid in full
+- S48 a run-out within the first year gives the length in months only
+- S49 the 1,201st withdrawal decides between 100 years and more than 100 years
+- S54 the Compare cell text for each special state is exact
+- S28 values outside Min or Max, or negative investment, are rejected naming the field
+- S29 a non-number in a number field is rejected like a blank
+- S30 decimal inputs are accepted and used as typed
+- S31 cashflows carry calendar dates and the warning counts withdrawals from 1
+- S46 the return and withdrawal help texts say what the numbers mean
+- S50 the yearly increase is an optional field under Advanced, so a blank is treated as 0 with no hidden error
+- S51 with tax on, whenever the tax is above 0 the after-tax gain is below the pre-tax gain
+- S52 start dates in the past or the future are accepted and the months follow them
+- S53 the horizon is owned by the shared assumptions: the workspace rejects 0 and 41 years
+- S40 the page shows the headline sentence above the detail (view renders first)
+
+--- last lines of the run ---
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/swp/swp.test.ts [ src/calculators/swp/swp.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/swp/swp.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/swp/swp.test.ts:6:64
+  4  |  import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../co...
+  5  |  import { InputValidationError } from "../core/types";
+  6  |  import swp, { headlineFor, lastsCell, moneyLasts } from "./index";
+     |                                                           ^
+  7  |  const G = (horizonMonths, over = {}) => ({
+  8  |  	startDate: "2026-04-01",
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

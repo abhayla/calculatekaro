@@ -1,0 +1,601 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts more than 100 years."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "monthlyWithdrawal": 39555.28
+    },
+    "expect": [
+      "more than 100 years"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "investment": 1000000,
+      "monthlyWithdrawal": 50000,
+      "returnPct": 6
+    },
+    "expect": [
+      "the money is not enough"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "monthlyWithdrawal": 0
+    },
+    "expect": [
+      "You are not withdrawing anything."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "investment": 0
+    },
+    "expect": [
+      "Enter an amount to invest"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "returnPct": 0,
+      "fundType": "equity"
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "returnPct": -10
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "returnPct": 50
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "withdrawalIncreasePct": 10
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "withdrawalIncreasePct": 50
+    },
+    "expect": [
+      "the money is not enough"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "withdrawalIncreasePct": 0
+    },
+    "expect": [
+      "more than 100 years"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S42": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "investment": 5000000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 12
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "fundType": "debt"
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S18": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S19": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S20": {
+    "inputs": {
+      "investment": 1000000000,
+      "monthlyWithdrawal": 100000000
+    },
+    "expect": [
+      "Your money lasts 10 months."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "investment": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S22": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S23": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "monthlyWithdrawal": 50000
+    },
+    "expect": [
+      "Your money lasts 16 years 5 months."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S27": {
+    "inputs": {
+      "monthlyWithdrawal": 39555
+    },
+    "expect": [
+      "more than 100 years"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S28": {
+    "inputs": {
+      "investment": 1010000000
+    },
+    "expect": [],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S29": {
+    "inputs": {
+      "investment": null
+    },
+    "expect": [],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "returnPct": 7.25,
+      "monthlyWithdrawal": 25000.5
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "investment": 1000000,
+      "monthlyWithdrawal": 50000,
+      "returnPct": 6
+    },
+    "expect": [
+      "withdrawal"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S32": {
+    "inputs": {
+      "monthlyWithdrawal": 39600
+    },
+    "expect": [
+      "Your money lasts 71 years 2 months."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "investment": 20000,
+      "monthlyWithdrawal": 30000
+    },
+    "expect": [
+      "Your money does not cover the first withdrawal."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "investment": 300000,
+      "monthlyWithdrawal": 100000,
+      "returnPct": 0
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S35": {
+    "inputs": {
+      "fundType": "debt",
+      "returnPct": 0
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S39": {
+    "inputs": {
+      "investment": 1000000,
+      "monthlyWithdrawal": 50000,
+      "returnPct": 6
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S40": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S41": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S44": {
+    "inputs": {
+      "withdrawalIncreasePct": 10,
+      "monthlyWithdrawal": 50000
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S45": {
+    "inputs": {
+      "investment": 1000000,
+      "monthlyWithdrawal": 50000,
+      "returnPct": 6
+    },
+    "expect": [
+      "the money is not enough"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S46": {
+    "inputs": {},
+    "expect": [
+      "10 means 10% a year",
+      "The first withdrawal is on the start date"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S47": {
+    "inputs": {
+      "investment": 100000,
+      "monthlyWithdrawal": 100000.001,
+      "returnPct": 0
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S48": {
+    "inputs": {
+      "investment": 350000,
+      "monthlyWithdrawal": 50000,
+      "returnPct": 0
+    },
+    "expect": [
+      "Your money lasts 7 months."
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S49": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S50": {
+    "inputs": {
+      "withdrawalIncreasePct": null
+    },
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S51": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S52": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S53": {
+    "inputs": {},
+    "expect": [
+      "Your money lasts"
+    ],
+    "expectCompare": [
+      "SWP"
+    ]
+  },
+  "S54": {
+    "inputs": {
+      "monthlyWithdrawal": 50000
+    },
+    "expect": [
+      "16 years 5 months"
+    ],
+    "expectCompare": [
+      "16 years 5 months"
+    ]
+  }
+}

@@ -11,3 +11,4 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - salary 23ccee1f 2026-12-23 initial saved reference results before the build loop starts
 - sip 47eb53c2 2026-12-23 initial saved reference results before the build loop starts
 - under-construction 5cfd1bcb 2026-12-23 initial saved reference results before the build loop starts
+- swp d8c5fb35 2026-12-23 first saved reference for the new SWP calculator (spec reviewed, version 2.0.0)

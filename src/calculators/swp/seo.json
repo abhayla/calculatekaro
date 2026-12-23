@@ -1,0 +1,49 @@
+{
+  "slug": "swp-calculator",
+  "name": "SWP Calculator India",
+  "title": "SWP Calculator India — How Long Will My Money Last",
+  "description": "Free SWP calculator for India: enter your investment and monthly withdrawal and see how long the money lasts, the balance left and the tax on withdrawals. Compare SWP with FD monthly interest side by side.",
+  "h1": "SWP Calculator",
+  "intro": "Put in what you have invested, what you take out each month and the return you expect. The answer is how long your money lasts. Returns are assumptions, not guarantees. Add an FD with monthly payout to compare on the same horizon.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Tells you how long the money lasts, in years and months",
+    "Monthly withdrawal with an optional yearly increase",
+    "Tax only on the gain inside each withdrawal, equity or debt fund",
+    "Compare with an FD monthly payout on one page"
+  ],
+  "faq": [
+    {
+      "q": "How is an SWP calculated?",
+      "a": "The first withdrawal is taken on the start date, then one every month. After each withdrawal the rest of the money grows at the expected return for a month. If the withdrawal is more than the growth, the balance falls until it reaches zero."
+    },
+    {
+      "q": "How is tax on SWP withdrawals calculated?",
+      "a": "Only the gain inside each withdrawal is taxed, not the whole amount. For equity funds, gain in units held up to 12 months is taxed at 20%, and longer-held gain at 12.5% above ₹1.25 lakh a financial year (Income-tax Act 2025, sections 196 and 198). Debt fund gains are taxed at your slab. The oldest units are sold first."
+    },
+    {
+      "q": "What happens if the money runs out?",
+      "a": "The page tells you how long the money lasts and from which withdrawal it is not enough. The last withdrawal pays whatever is left, and later months pay nothing."
+    },
+    {
+      "q": "Are SWP returns guaranteed?",
+      "a": "No. Mutual fund returns depend on the market. The return you enter is an assumption, used the same every year."
+    }
+  ],
+  "related": [
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare SWP with other investments"
+    }
+  ]
+}
