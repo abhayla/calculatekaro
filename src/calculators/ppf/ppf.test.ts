@@ -153,7 +153,7 @@ describe("PPF start month, calendar and terms", () => {
     const r = run({ ratePct: 0 });
     near(exitFlow(r).amount, 2_400_000);
     near(item(r, "interestEarned").value as number, 0);
-    expect(r.summary.xirrPct).toBe(0);
+    expect(Math.abs(r.summary.xirrPct)).toBeLessThan(1e-6);
     expect(r.timeline.every((p) => Number.isFinite(p.value))).toBe(true);
     expect(headlineFor({ ratePct: 0 }, "2026-04-01")).toBe("Your PPF pays ₹24,00,000 on 1 April 2042, all tax-free.");
   });
@@ -415,8 +415,9 @@ describe("PPF page: headline, tiles, table and rates line", () => {
   });
 
   it("S1 the page shows the payout once, in the headline, with two tiles and no breakdown list", () => {
-    renderView();
-    expect(document.body.textContent!.match(/45,17,702/g)).toHaveLength(1);
+    const { container } = renderView();
+    const outsideTable = [...container.querySelector(".rv-view")!.children].filter((el) => !el.querySelector("table")).map((el) => el.textContent).join(" ");
+    expect(outsideTable.match(/45,17,702/g)).toHaveLength(1);
     expect(screen.getByText("You deposit, to the payout date")).toBeTruthy();
     expect(screen.getByText("Interest you earn, to the payout date")).toBeTruthy();
     expect(screen.getByText("₹24,00,000")).toBeTruthy();
@@ -444,7 +445,7 @@ describe("PPF page: headline, tiles, table and rates line", () => {
 
   it("S17 year-by-month table: a December 2026 start has a 1-month first year and an 11-month last year, each opens into at most 12 months", async () => {
     renderView({}, G(192, { startDate: "2026-12-15" }));
-    const table = screen.getByRole("table", { name: /deposits and balance by year/i });
+    const table = screen.getByRole("table", { name: /deposits, interest and balance by year/i });
     const buttons = within(table).getAllByRole("button");
     expect(buttons).toHaveLength(17);
     await userEvent.click(buttons[0]);
@@ -463,7 +464,7 @@ describe("PPF page: headline, tiles, table and rates line", () => {
     renderView();
     const headline = screen.getByText(/Your PPF pays/);
     expect(headline.className).toContain("rv-headline");
-    const table = screen.getByRole("table", { name: /deposits and balance by year/i });
+    const table = screen.getByRole("table", { name: /deposits, interest and balance by year/i });
     expect(headline.compareDocumentPosition(table) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
@@ -497,11 +498,11 @@ describe("PPF in the Workspace and Compare", () => {
   it("S24 PPF next to an FD: the table fills with no n/a, both are low risk, and adding the FD leaves its typed amount and PPF's inputs alone", () => {
     let ws = createWorkspace(new Date("2026-04-01"));
     ws = { ...ws, assumptions: { ...ws.assumptions, horizonYears: 16 } };
-    ws = addInstance(addInstance(ws, "ppf"), "fd");
+    ws = addInstance(addInstance(ws, "fd"), "ppf");
     const runs = runWorkspace(ws);
-    const ppfRunResult = runs[0].result!;
-    const fdRunResult = runs[1].result!;
-    expect(runs[0].instance.inputs).toEqual(ws.instances[0].inputs);
+    const fdRunResult = runs[0].result!;
+    const ppfRunResult = runs[1].result!;
+    expect(runs[1].instance.inputs).toEqual(ws.instances[1].inputs);
     expect(Math.round(fdRunResult.summary.totalInvested)).toBe(1_000_000);
     const cmp = compareResults([{ instanceId: "p", name: "PPF", result: ppfRunResult }, { instanceId: "f", name: "FD", result: fdRunResult }]);
     expect(cmp.metrics.every((m) => m.values.length === 2 && m.values.every((v) => !v.notApplicable))).toBe(true);

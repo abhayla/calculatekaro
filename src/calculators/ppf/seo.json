@@ -1,0 +1,57 @@
+{
+  "slug": "ppf-calculator",
+  "name": "PPF Calculator India",
+  "title": "PPF Calculator India — Maturity Amount, Interest and Payout Date",
+  "description": "Free PPF calculator for India: enter your yearly or monthly deposit and see the maturity amount, interest earned and the exact payout date, with the current government rate. Compare PPF with an FD or SIP.",
+  "h1": "PPF Calculator",
+  "intro": "Type how much you deposit, choose once a year or every month, and see what your Public Provident Fund pays and on which date. The rate is the government's current rate and you can change it. Add an FD or SIP next to it to compare.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Payout amount and exact payout date in one sentence, all tax-free",
+    "Counts the 15 years the way the PPF scheme does, from the end of the financial year you open the account",
+    "Yearly or monthly deposits, and 5-year extensions up to 35 years",
+    "Year-by-year table that opens into months, and a side-by-side with FD or SIP"
+  ],
+  "faq": [
+    {
+      "q": "How much can I deposit in PPF each year?",
+      "a": "At least ₹500 and at most ₹1.5 lakh in a financial year (April to March), in multiples of ₹50. You can deposit in one go or in up to 12 instalments."
+    },
+    {
+      "q": "When does a PPF account mature?",
+      "a": "After 15 years counted from the end of the financial year in which you opened it. An account opened any time in 2026-27 therefore matures on 31 March 2042 and pays out from 1 April 2042, which is 16 financial years of deposits, not 15."
+    },
+    {
+      "q": "How is PPF interest calculated?",
+      "a": "For each month, interest is worked out on the lowest balance between the 5th and the end of that month, so a deposit that reaches your account by the 5th earns interest for that month. The interest is added to your balance once a year, on 31 March, and then earns interest from April."
+    },
+    {
+      "q": "Is PPF interest taxable?",
+      "a": "No. The interest and the payout are tax-free. The deduction for the deposit under section 80C is available only under the old tax regime, so under the new regime a PPF deposit gives no tax saving. These are planning figures, not tax advice."
+    },
+    {
+      "q": "Can I extend a PPF account after 15 years?",
+      "a": "Yes, in blocks of 5 years, with or without fresh deposits. To keep depositing, you must apply in the prescribed form within a year of maturity. The calculator shows terms of 20, 25, 30 and 35 years."
+    },
+    {
+      "q": "Does the PPF rate change?",
+      "a": "Yes. The government sets it every quarter. The page shows the rate and the date it was checked, and you can type a different rate to see its effect."
+    }
+  ],
+  "related": [
+    {
+      "href": "/fd-calculator/",
+      "text": "Fixed deposit calculator"
+    },
+    {
+      "href": "/sip-calculator/",
+      "text": "SIP calculator"
+    },
+    {
+      "href": "/compare-investments/",
+      "text": "Compare PPF with other investments"
+    }
+  ]
+}
