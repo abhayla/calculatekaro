@@ -1,5 +1,5 @@
 {
-  "codeTree": "fa55fe291c6585b1",
+  "codeTree": "7f26b2c7edeecc2d",
   "results": [
     {
       "id": "S1",
@@ -71,7 +71,7 @@
       "id": "S12",
       "place": "compute",
       "result": "pass",
-      "asserted": "1 test(s): S12 every date on one day: the one-day message on As on"
+      "asserted": "2 test(s): S12 every date on one day: the one-day message on As on; S12 extra: the one-day message never appears beside a row-date message (blank, not real, or outside the limits)"
     },
     {
       "id": "S13",
@@ -167,7 +167,7 @@
       "id": "S28",
       "place": "compute",
       "result": "pass",
-      "asserted": "1 test(s): S28 a share link with an XIRR card restores its rows, choices and amounts"
+      "asserted": "2 test(s): S28 a share link with an XIRR card restores its rows, choices and amounts; S28 five mixed cards (XIRR, FD, SIP, CAGR, a second XIRR): every metric has five values and the return winner is the highest XIRR"
     },
     {
       "id": "S29",
@@ -706,8 +706,8 @@
     {
       "id": "S34",
       "place": "page",
-      "result": "fail",
-      "asserted": "expected text not found: \"Your money by year\""
+      "result": "pass",
+      "asserted": "own page at 390px: 3 text checks, no console errors, no NaN, no sideways scroll"
     },
     {
       "id": "S34",
@@ -826,8 +826,8 @@
     {
       "id": "S44",
       "place": "page",
-      "result": "fail",
-      "asserted": "expected text not found: \"Your money by year\""
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
     },
     {
       "id": "S44",
