@@ -464,3 +464,12 @@ describe("Gratuity reference cases", () => {
     expect(c.metrics.find((m) => m.metric.key === "xirrPct")!.winnerIds).toEqual([]);
   });
 });
+
+describe("Gratuity page details", () => {
+  it("S35 the page shows the tax line, wages and years counted from the breakdown", () => {
+    const View = getCalculatorView("gratuity")!;
+    render(createElement(View, { instanceName: "Gratuity", inputs: {}, globals: G10, result: run({}), peers: [], showTax: false, whatIf: () => [] }));
+    const body = document.body.textContent ?? "";
+    for (const piece of ["Tax on this gratuity", "Pay counted as wages when you leave", "Years counted in the formula", "Service when you leave", "10 years"]) expect(body).toContain(piece);
+  });
+});
