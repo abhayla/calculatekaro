@@ -292,7 +292,7 @@ describe("SSY fields and validation", () => {
     expect((byKey.depositPerYear as { max: number }).max).toBe(150_000);
     expect((byKey.depositPerYear as { min: number }).min).toBe(250);
     expect(byKey.ratePct.help).not.toMatch(/\d/);
-    expect((byKey.ratePct as { default: number }).default).toBe(smallSavingsRate("ssy").ratePct);
+    expect((byKey.ratePct as { default: number }).default).toBe(smallSavingsRate("sukanya").ratePct);
     expect(ssy.schema).toHaveLength(4);
     expect(ssy.schema.map((f) => f.label)).toEqual(["Daughter's age at opening", "Deposit each year", "How you deposit", "Interest rate"]);
     expect(ssy.schema.some((f) => "advanced" in f && f.advanced)).toBe(false);
@@ -375,7 +375,7 @@ describe("SSY term against the horizon", () => {
     expect(item(r, "payout").label).toBe("SSY pays out, on the payout date");
     expect(item(r, "valueAt18").label).toBe("Account value when she is 18");
     expect(item(r, "payoutDate").value).toBe("1 April 2047");
-    expect(ssy.manifest.id).toBe("ssy");
+    expect(ssy.manifest.id).toBe("sukanya");
     expect(ssy.manifest.defaultHorizonYears).toBe(21);
     expect(ssy.manifest.securitiesExposure).toBeFalsy();
     expect(ssy.manifest.standalone).toBeFalsy();
@@ -406,17 +406,17 @@ describe("SSY term against the horizon", () => {
   });
 
   it("S26 the rates file holds a flat ssy entry with source, quote and check date; PPF's entry is unchanged", () => {
-    const entry = smallSavingsRate("ssy");
-    expect(entry.id).toBe("ssy");
+    const entry = smallSavingsRate("sukanya");
+    expect(entry.id).toBe("sukanya");
     expect(entry.ratePct).toBe(8.2);
     expect(entry.source).toMatch(/^https:\/\//);
     expect(entry.quote).toContain("Sukanya Samriddhi Account Scheme 8.2");
     expect(entry.checkedOn).toMatch(/^\d{4}-\d\d-\d\d$/);
     expect(entry.quarter).toBe("October to December 2026");
     expect(entry.notice).toContain("30 Sep 2026");
-    expect(SMALL_SAVINGS_RATES.map((e) => e.id)).toEqual(expect.arrayContaining(["ppf", "ssy"]));
+    expect(SMALL_SAVINGS_RATES.map((e) => e.id)).toEqual(expect.arrayContaining(["ppf", "sukanya"]));
     expect(smallSavingsRate("ppf").ratePct).toBe(7.1);
-    expect(constantsText).toMatch(/id:\s*"ssy"[^}]*?checkedOn:\s*"\d{4}-\d\d-\d\d"/s);
+    expect(constantsText).toMatch(/id:\s*"sukanya"[^}]*?checkedOn:\s*"\d{4}-\d\d-\d\d"/s);
     expect(constantsText).toMatch(/id:\s*"ppf"[^}]*?checkedOn:\s*"\d{4}-\d\d-\d\d"/s);
   });
 
@@ -494,7 +494,7 @@ describe("SSY in the Workspace and Compare", () => {
   it("S22 two SSY cards (yearly and monthly) keep their own inputs: ₹71,82,119 and ₹69,32,648", () => {
     let ws = createWorkspace(new Date("2026-04-01"));
     ws = { ...ws, assumptions: { ...ws.assumptions, horizonYears: 21 } };
-    ws = addInstance(addInstance(ws, "ssy"), "ssy");
+    ws = addInstance(addInstance(ws, "sukanya"), "sukanya");
     ws = updateInstance(ws, ws.instances[1].instanceId, { inputs: { payMode: "monthly" } });
     const runs = runWorkspace(ws);
     expect(runs).toHaveLength(2);
@@ -506,7 +506,7 @@ describe("SSY in the Workspace and Compare", () => {
   it("S23 SSY next to an FD: the table fills with no n/a, both are low risk, and adding the FD leaves its typed amount and SSY's inputs alone", () => {
     let ws = createWorkspace(new Date("2026-04-01"));
     ws = { ...ws, assumptions: { ...ws.assumptions, horizonYears: 21 } };
-    ws = addInstance(addInstance(ws, "fd"), "ssy");
+    ws = addInstance(addInstance(ws, "fd"), "sukanya");
     const runs = runWorkspace(ws);
     const fdResult = runs[0].result!;
     const ssyResult = runs[1].result!;
@@ -534,7 +534,7 @@ describe("SSY in the Workspace and Compare", () => {
   });
 
   it("S25 a shared link with an SSY card restores its inputs, including the selects and a changed rate", () => {
-    let ws = addInstance(createWorkspace(new Date("2026-04-01")), "ssy");
+    let ws = addInstance(createWorkspace(new Date("2026-04-01")), "sukanya");
     ws = updateInstance(ws, ws.instances[0].instanceId, { inputs: { girlAge: "2", depositPerYear: 60_000, payMode: "monthly", ratePct: 7.5 } });
     const back = parseWorkspace(serializeWorkspace(ws))!;
     expect(back.instances[0].inputs).toEqual({ girlAge: "2", depositPerYear: 60_000, payMode: "monthly", ratePct: 7.5 });
