@@ -1,0 +1,35 @@
+{
+  "slug": "swp-calculator",
+  "name": "SWP Calculator India",
+  "title": "SWP Calculator India — Monthly Income from Mutual Funds",
+  "description": "Free SWP calculator for India: how long your money lasts at a monthly withdrawal, the balance left and tax on withdrawals. Compare SWP with FD monthly interest side by side.",
+  "h1": "SWP Calculator (Systematic Withdrawal Plan)",
+  "intro": "Enter what you have invested, what you withdraw every month and the return you expect. See how long the money lasts and what is left. Returns are assumptions, not guarantees. Add an FD with monthly payout to compare on the same horizon.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.9",
+  "changefreq": "monthly",
+  "highlights": [
+    "Monthly withdrawal with optional yearly increase",
+    "Tells you the month the money runs out",
+    "Tax only on the gain inside each withdrawal"
+  ],
+  "faq": [
+    {
+      "q": "How is an SWP calculated?",
+      "a": "The investment grows at the expected return each month. At the end of every month the withdrawal is taken out, and what remains keeps growing. If the withdrawal is more than the growth, the balance falls until it reaches zero."
+    },
+    {
+      "q": "How is tax on SWP withdrawals calculated?",
+      "a": "Only the gain inside each withdrawal is taxed, not the full amount. For equity funds, gain on units held up to 12 months is taxed at 20%, and longer-held gain at 12.5% above ₹1.25 lakh a financial year. Debt fund gains are taxed at your slab. Units are sold first-in, first-out."
+    },
+    {
+      "q": "Are SWP returns guaranteed?",
+      "a": "No. Mutual fund returns depend on the market. The expected return you enter is an assumption for planning."
+    }
+  ],
+  "related": [
+    { "href": "/fd-calculator/", "text": "Fixed deposit calculator" },
+    { "href": "/sip-calculator/", "text": "SIP calculator" },
+    { "href": "/compare-investments/", "text": "Compare SWP with other investments" }
+  ]
+}

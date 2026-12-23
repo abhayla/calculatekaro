@@ -7,6 +7,13 @@
  * on/after 23-Jul-2024. https://www.businesstoday.in/personal-finance/tax/story/budget-2024-income-tax-dept-issues-faqs-on-new-capital-gains-tax-regime-check-details-438651-2024-07-24
  */
 export const EQUITY_LTCG_PCT = 12.5;
+/**
+ * Equity / equity-MF short-term capital-gains rate (%) for units sold within 12 months (s.111A, 20% from 23-Jul-2024).
+ * https://www.dspim.com/knowledge-hub/personal-finance-guide/capital-gains-filing-in-india-what-to-report-where-and-how/how-swp-is-taxed-in-mutual-funds
+ */
+export const EQUITY_STCG_PCT = 20;
+/** Units held longer than this many months are long-term for equity funds. */
+export const EQUITY_LONG_TERM_MONTHS = 12;
 export const EQUITY_EXEMPT = 125_000;
 
 /**
