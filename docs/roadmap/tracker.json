@@ -17,8 +17,7 @@
       "name": "Gratuity",
       "kind": "build",
       "requires": [
-        "docs/roadmap/pilot-review.md",
-        "docs/roadmap/pilot-phone-test.md"
+        "docs/roadmap/pilot-review.md"
       ]
     },
     {
