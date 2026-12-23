@@ -115,7 +115,7 @@
       "withdrawalIncreasePct": 0
     },
     "expect": [
-      "more than 100 years"
+      "16 years 5 months"
     ],
     "expectCompare": [
       "SWP"
