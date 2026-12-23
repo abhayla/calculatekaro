@@ -42,28 +42,28 @@ TESTS: 40
 - S4 the contract fields: risk medium, liquidity 3 days, opens at a 5-year horizon, no securities flag, not standalone, non-empty breakdown
 
 --- last lines of the run ---
-   ╭─[ vite.config.ts:4:25 ]
-   │
- 4 │ import tailwindcss from "@tailwindcss/vite";
-   │                         ─────────┬─────────  
-   │                                  ╰─────────── Module not found, treating it as an external dependency
-───╯
-
-failed to load config from /home/claude/calculatekaro/vite.config.ts
-
-⎯⎯⎯⎯⎯⎯⎯ Startup Error ⎯⎯⎯⎯⎯⎯⎯⎯
-Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'vite' imported from /home/claude/calculatekaro/vite.config.ts.timestamp-1798030890009-6d96fcd8b7316.mjs
-    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:314:9)
-    at packageResolve (node:internal/modules/esm/resolve:772:81)
-    at moduleResolve (node:internal/modules/esm/resolve:859:18)
-    at defaultResolve (node:internal/modules/esm/resolve:989:11)
-    at #cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
-    at ModuleLoader.resolve (node:internal/modules/esm/loader:724:38)
-    at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:320:38)
-    at ModuleJob._link (node:internal/modules/esm/module_job:182:49) {
-  code: 'ERR_MODULE_NOT_FOUND'
-}
 
 
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/calculators/cagr/cagr.test.ts [ src/calculators/cagr/cagr.test.ts ]
+Error: Failed to resolve import "./index" from "src/calculators/cagr/cagr.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /home/claude/calculatekaro/src/calculators/cagr/cagr.test.ts:11:43
+  9  |  import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../co...
+  10 |  import { InputValidationError } from "../core/types";
+  11 |  import cagr, { cagrPct, headlineFor } from "./index";
+     |                                              ^
+  12 |  import { cagrText, gainTileText, growthTileText, percentText } from "./format";
+  13 |  import CagrView from "./view";
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/node.js:30366:39
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/node.js:30363:14
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/node.js:27393:18
+ ❯ node_modules/vite/dist/node/chunks/node.js:27456:30
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/node.js:27424:4
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/node.js:30151:14
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/node.js:20098:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
 
