@@ -130,11 +130,33 @@ function isBase(instance: WorkspaceInstance): boolean {
 }
 
 /**
- * When a calculator with a funding input is added and the workspace already has a base card, link the
- * input to the first base (visible in the UI, removable with unlinkInput). Nothing is linked otherwise.
+ * Can this card fund another one? Only a card that keeps paying money out after day one (EMIs, SIP
+ * instalments, rent) has a monthly outflow for another card to be funded from. A card that pays income
+ * to the user (a withdrawal plan) or only has an opening and closing lump is compared on its own inputs.
+ */
+export function isMonthlyOutflow(net: number[]): boolean {
+  return net.slice(1).reduce((sum, n) => sum + n, 0) < 0;
+}
+
+export function paysOutEveryMonth(state: WorkspaceState, instance: WorkspaceInstance): boolean {
+  if (!isBase(instance)) return false;
+  const result = runWorkspace({ ...state, instances: [instance] })[0]?.result;
+  if (!result) return false;
+  return isMonthlyOutflow(monthlyNetSeries(result));
+}
+
+/** The first card a funding input may be linked to, or undefined. Shared by auto-link and the "Fund from" control. */
+export function fundingSourceFor(state: WorkspaceState, target: WorkspaceInstance): WorkspaceInstance | undefined {
+  return state.instances.find((i) => i.instanceId !== target.instanceId && paysOutEveryMonth(state, i));
+}
+
+/**
+ * When a calculator with a funding input is added and the workspace already has a card that pays out every
+ * month, link the input to the first such card (shown on the card, undone with "Use its own inputs").
+ * Otherwise nothing is linked and each card is compared on its own inputs.
  */
 function autoLinkNewInstance(state: WorkspaceState, added: WorkspaceInstance): WorkspaceState {
-  const base = state.instances.find((i) => i.instanceId !== added.instanceId && isBase(i));
+  const base = fundingSourceFor(state, added);
   const field = seriesFields(added.calculatorId).find((f) => f.accepts.includes(MONTHLY_NET_EXPORT));
   if (!base || !field) return state;
   return linkInput(state, added.instanceId, field.key, base.instanceId);
