@@ -31,7 +31,7 @@ Printed worked examples. "Ours" is filled in step 6.
 | # | Site | Inputs | Site result | How they compute |
 |---|---|---|---|---|
 | A | Groww | ₹50,000, ₹1,000 a month, 10%, 1 year | total return ₹4,565, so ending value ₹42,565 | Reproduces exactly with nominal 10%/12 a month and withdrawal at the start of the month (₹42,565.37). |
-| B | Finnovate | ₹50 lakh, ₹50,000 a month flat, 10% | lasts about 17 years | Page says withdrawals are at the start of the month, monthly rate (1+r)^(1/12)−1. Our start-of-month model gives 16 years 5 months (reproduced by hand). "About 17" is a static card, not a live run; the gap of 7 months is unexplained and is for the step-11 reviewer to re-run on the live site. |
+| B | Finnovate | ₹50 lakh, ₹50,000 a month flat, 10% | lasts about 17 years | Page says withdrawals are at the start of the month, monthly rate (1+r)^(1/12)−1. Our start-of-month effective model gives 16 years 5 months (reproduced by hand). The cards say "about 17" and "about 14" (C); a nominal 10%/12 rate gives 17 years 7 months and 14 years 0 months, which fits those cards better, so the cards may have been made with a nominal rate and the page text about (1+r)^(1/12)−1 may not describe them. Unresolved: they are static cards, not live runs. The step-11 reviewer must run B and C on the live site. |
 | C | Finnovate | ₹50 lakh, ₹40,000 a month, 6% yearly increase, 10% | lasts about 14 years | Ours: 13 years 7 months. |
 | D | Finnovate | ₹1 crore, ₹80,000 a month, 10% | "bad start" runs out in year 11; "good start" leaves ₹57.8 lakh (sequence-of-returns, not reproducible with a constant return) | Not used as a number; shows the constant-return limit (see out of scope). |
 | E | Motilal Oswal | ₹50 lakh, 13%, 1 year before SWP, ₹50,000 a month, 10% yearly increase, 13% during | ₹56,50,000 before SWP, ₹1,30,18,443 withdrawn over 12 years 1 month | Page formula is garbled; we do not model the delay phase. Used to check the order of magnitude only: our model with the delay removed and 13% gives about the same length. |
@@ -48,5 +48,5 @@ Pages that rank (web search 2026-12-23): "SWP Calculator - Systematic Withdrawal
 
 ## Differences
 Filled after step 6.
-- Withdrawal timing. Groww and Finnovate take the money at the start of the month; we adopt the same so our "how long it lasts" matches theirs (example B, C).
-- Return convention. Groww uses 10%/12 a month (nominal); Finnovate, ClearTax and this site use an effective annual rate. For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages.
+- Withdrawal timing. Groww and Finnovate take the money at the start of the month; we adopt the same.
+- Return convention. Groww uses 10%/12 a month (nominal); Finnovate, ClearTax and this site use an effective annual rate. For example A we show ₹42,359 against Groww's ₹42,565, a 0.5% difference that comes only from the convention. We keep effective so 10% means 10% a year, as on our SIP and FD pages. This is chosen for that reason alone, not to match any site; the return field says "10 means 10% a year" so the 0.5% gap to Groww is understood.
