@@ -122,3 +122,13 @@ describe("workspace link with repeating rows", () => {
     expect(after.result).toEqual(before.result);
   });
 });
+
+describe("workspace link with a blank optional number", () => {
+  it("keeps blank as blank (not 0) through a shared link", () => {
+    const ws = addInstance(createWorkspace(new Date("2026-04-01")), "under-construction");
+    const again = parseWorkspace(serializeWorkspace(ws))!;
+    expect(again.instances[0].inputs.growthPct).toBeNull();
+    const withZero = parseWorkspace(serializeWorkspace({ ...ws, instances: [{ ...ws.instances[0], inputs: { ...ws.instances[0].inputs, growthPct: 0 } }] }))!;
+    expect(withZero.instances[0].inputs.growthPct).toBe(0);
+  });
+});
