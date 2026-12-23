@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { compareResults } from "../../calculators/core/comparison";
 import { listCalculators } from "../../calculators/core/registry";
 import {
@@ -83,7 +83,7 @@ function OwnPageHorizon({ state, onChange }: { state: WorkspaceState; onChange: 
   return (
     <section className="ws-card ws-horizon" aria-label="Years to look ahead">
       <HorizonInput state={state} onChange={onChange} label="Years to look ahead" />
-      <small>Every figure below is worked out for this many years from the start date.</small>
+      <small>Figures are worked out for this many years from the start date.</small>
     </section>
   );
 }
@@ -93,9 +93,10 @@ function AnswerBar({ watch }: { watch: unknown }) {
   const [text, setText] = useState<string | null>(null);
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
-    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline");
+    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline, [aria-label=Comparison] td[data-metric=finalValue]");
     if (!headline) { setText(null); return; }
-    const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : headline.textContent), { threshold: 0.6 });
+    const words = () => (headline.matches("td") ? `${headline.parentElement!.querySelector("th")!.textContent}: ${headline.textContent}` : headline.textContent);
+    const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : words()), { threshold: 0.6 });
     observer.observe(headline);
     return () => observer.disconnect();
   }, [watch]);
@@ -319,8 +320,37 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
     </div>
   );
 
+  /** A calculator whose result view states its answer in a headline shows that first; one without (SIP, FD) shows the comparison table, whose "Value at horizon" row is its answer, before the year-by-year table. */
+  const [headlineFirst, setHeadlineFirst] = useState(true);
+  const mainRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    if (valid.length > 0) setHeadlineFirst(Boolean(mainRef.current?.querySelector(".ws-results .rv-headline")));
+  }, [runs]);
+
+  const comparisonSection = (ownStandalone ? null : comparison ? (
+        <section className="ws-card" aria-label="Comparison">
+          <div className="ws-head">
+            <h2>Comparison</h2>
+            <button type="button" className="ws-share" onClick={share}>
+              {copied ? "Link copied" : "Copy shareable link"}
+            </button>
+          </div>
+          {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
+          <ComparisonTable comparison={comparison} names={names} />
+          {chartInResults ? null : <ComparisonChart timelines={comparison.timelines} />}
+          <details className="ws-cf">
+            <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
+            <YearMonthTable ariaLabel="Cashflow table" columns={cashflowColumns} months={cashflowMonths} />
+          </details>
+          <p className="ws-disclaimer">Planning-grade estimates, not tax advice. Returns are assumptions, not guarantees.</p>
+          {hasSecuritiesExposure ? <ZerodhaReferralButton /> : null}
+        </section>
+      ) : (
+        <p className="ws-sub">Add a calculator above to get started.</p>
+      ));
+
   return (
-    <main className="ws">
+    <main className="ws" ref={mainRef}>
       {own ? (
         <>
           <p className="ws-crumb">
@@ -342,7 +372,9 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         <>
           {ownStandalone ? null : <OwnPageHorizon state={state} onChange={setState} />}
           {instances}
-          {results}
+          {headlineFirst ? results : null}
+          {comparisonSection}
+          {headlineFirst ? null : results}
         </>
       ) : null}
       {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} hideHorizon={own !== undefined} />}
@@ -354,27 +386,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         </>
       )}
 
-      {ownStandalone ? null : comparison ? (
-        <section className="ws-card" aria-label="Comparison">
-          <div className="ws-head">
-            <h2>Comparison</h2>
-            <button type="button" className="ws-share" onClick={share}>
-              {copied ? "Link copied" : "Copy shareable link"}
-            </button>
-          </div>
-          {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
-          <ComparisonTable comparison={comparison} names={names} />
-          {chartInResults ? null : <ComparisonChart timelines={comparison.timelines} />}
-          <details className="ws-cf">
-            <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
-            <YearMonthTable ariaLabel="Cashflow table" columns={cashflowColumns} months={cashflowMonths} />
-          </details>
-          <p className="ws-disclaimer">Planning-grade estimates, not tax advice. Returns are assumptions, not guarantees.</p>
-          {hasSecuritiesExposure ? <ZerodhaReferralButton /> : null}
-        </section>
-      ) : (
-        <p className="ws-sub">Add a calculator above to get started.</p>
-      )}
+      {own ? null : comparisonSection}
       {own ? <AnswerBar watch={runs} /> : null}
     </main>
   );
