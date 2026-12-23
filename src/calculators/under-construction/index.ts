@@ -37,7 +37,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
   const saleCounted = parsed.saleGrowthPct !== undefined && horizon >= params.possessionMonths;
   const saleAt = (month: number): number => params.price * Math.pow(1 + (parsed.saleGrowthPct ?? 0) / 100, month / MONTHS_PER_YEAR);
   if (saleCounted) cashflows.push(cashflowAt(globals, horizon, saleAt(horizon), "Sale of the flat", "exit"));
-  if (parsed.saleGrowthPct !== undefined && !saleCounted) warnings.push("The compare period ends before possession, so no sale is counted. Lengthen the horizon under Shared assumptions to include one.");
+  if (parsed.saleGrowthPct !== undefined && !saleCounted) warnings.push("The compare period ends before possession, so no sale is counted. Raise Years to look ahead to include one.");
   if (saleCounted) warnings.push("Capital gains tax on the sale is not counted.");
   if (cashflows.length === 0) cashflows.push(cashflowAt(globals, 0, 0, "Nothing to pay"));
 

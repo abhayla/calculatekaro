@@ -12,7 +12,7 @@ import {
 
 export const cashLoanSchema: InputSchema = [
   { key: "path", label: "Path to model", type: "select", default: "loan", options: [{ value: "cash", label: "Pay cash, invest the EMI as a SIP" }, { value: "loan", label: "Take the loan, keep the cash invested" }], help: "The result below always compares both paths. Add this card twice to chart them together or to compare two buyers." },
-  { key: "loanAmount", label: "Price of what you are buying", type: "amount", unit: "INR", default: 2_500_000, min: 0, max: 1_000_000_000, help: "The money in question: paid in cash, or borrowed while the cash stays invested. The loan runs for the horizon under Shared assumptions." },
+  { key: "loanAmount", label: "Price of what you are buying", type: "amount", unit: "INR", default: 2_500_000, min: 0, max: 1_000_000_000, help: "The money in question: paid in cash, or borrowed while the cash stays invested. The loan runs for the years set in 'Years to look ahead'." },
   { key: "loanRatePct", label: "Loan interest rate", type: "percent", unit: "% p.a.", default: 9, min: 0, max: 100 },
   { key: "expectedReturnPct", label: "Expected return on invested money", type: "percent", unit: "% p.a.", default: 10, min: 0, max: 100, help: "Nominal annual rate compounded monthly, as in the original Cash vs Loan tool." },
   { key: "assetClass", label: "Invested in", type: "select", default: "equity", options: [{ value: "equity", label: "Equity (LTCG 12.5%)" }, { value: "debt", label: "Debt fund (taxed at income rate)" }, { value: "fd", label: "Fixed deposit (taxed at income rate)" }] },

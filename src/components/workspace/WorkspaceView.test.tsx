@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { WorkspaceView } from "./WorkspaceView";
 import { addInstance, createWorkspace, serializeWorkspace } from "../../calculators/core/workspace";
@@ -213,5 +213,48 @@ describe("WorkspaceView", () => {
     const picker = screen.getByRole("region", { name: "Add calculator" });
     expect(results.compareDocumentPosition(assumptions) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(results.compareDocumentPosition(picker) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it("on an own page the years box sits with the inputs, once, and drives the result; the Compare page keeps it in Shared assumptions", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", "/car-cost-calculator/");
+    const { unmount } = render(<WorkspaceView calculatorId="car" />);
+    const years = screen.getAllByRole("spinbutton", { name: "Years to look ahead" });
+    expect(years).toHaveLength(1);
+    expect(screen.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
+    const assumptions = screen.getByRole("region", { name: "Shared assumptions" });
+    expect(within(assumptions).queryByRole("spinbutton", { name: "Years to look ahead" })).toBeNull();
+    const card = screen.getByRole("region", { name: "Years to look ahead" });
+    expect(card.compareDocumentPosition(screen.getByRole("article", { name: "Car Buy" })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    const box = screen.getByRole("spinbutton", { name: "Years to look ahead" });
+    const before = screen.getByRole("region", { name: /results/ }).textContent;
+    await user.clear(box);
+    await user.type(box, "5");
+    expect(screen.getByRole("region", { name: /results/ }).textContent).not.toBe(before);
+    unmount();
+
+    window.history.replaceState(null, "", "/compare-investments/");
+    render(<WorkspaceView />);
+    const inAssumptions = within(screen.getByRole("region", { name: "Shared assumptions" }));
+    expect(inAssumptions.getByRole("spinbutton", { name: "Years to look ahead" })).toBeInTheDocument();
+  });
+
+  it("shows a bottom answer bar only while the headline is scrolled out of view", async () => {
+    let notify: (visible: boolean) => void = () => {};
+    class FakeObserver {
+      constructor(cb: (e: { isIntersecting: boolean }[]) => void) { notify = (v) => cb([{ isIntersecting: v }]); }
+      observe() {}
+      disconnect() {}
+    }
+    vi.stubGlobal("IntersectionObserver", FakeObserver);
+    window.history.replaceState(null, "", "/home-loan-emi-calculator/");
+    render(<WorkspaceView calculatorId="home-loan" />);
+    const headline = document.querySelector(".ws-results .rv-headline")!.textContent;
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    act(() => notify(false));
+    expect(screen.getByTestId("answer-bar")).toHaveTextContent(headline!);
+    act(() => notify(true));
+    expect(screen.queryByTestId("answer-bar")).toBeNull();
+    vi.unstubAllGlobals();
   });
 });

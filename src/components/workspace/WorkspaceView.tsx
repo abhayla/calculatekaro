@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { compareResults } from "../../calculators/core/comparison";
 import { listCalculators } from "../../calculators/core/registry";
 import {
@@ -35,6 +35,7 @@ import { getCalculatorView } from "../../calculators/core/views";
 import { TAX_YEAR_CONTEXT } from "../../lib/tax-year";
 
 const SHARE_PARAM = "w=";
+const YEARS_LABEL = "Years to look ahead";
 const STARTER_CALCULATORS = ["fd", "sip"];
 
 function initialWorkspace(calculatorId?: string): WorkspaceState {
@@ -59,7 +60,51 @@ function formatBreakdown(item: BreakdownItem): string {
   return String(item.value);
 }
 
-function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+function HorizonInput({ state, onChange, label }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void; label: string }) {
+  const years = state.assumptions.horizonYears;
+  const [draft, setDraft] = useState<string | null>(null);
+  return (
+    <label>
+      {label}
+      <input
+        type="number" min={MIN_HORIZON_YEARS} max={MAX_HORIZON_YEARS} step={1} value={draft ?? (Number.isFinite(years) ? years : "")}
+        onBlur={() => setDraft(null)}
+        onChange={(e) => {
+          setDraft(e.target.value);
+          const v = e.target.value === "" ? Number.NaN : Number(e.target.value);
+          if (v >= MIN_HORIZON_YEARS && v <= MAX_HORIZON_YEARS) onChange({ ...state, assumptions: { ...state.assumptions, horizonYears: Math.round(v) } });
+        }}
+      />
+    </label>
+  );
+}
+
+/** On a calculator's own page the number of years sits with the inputs, in plain words; it is the same value as the Workspace horizon. */
+function OwnPageHorizon({ state, onChange }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void }) {
+  return (
+    <section className="ws-card ws-horizon" aria-label={YEARS_LABEL}>
+      <HorizonInput state={state} onChange={onChange} label={YEARS_LABEL} />
+      <small>Sets the period for the totals and comparison below. A loan or plan length you enter still applies.</small>
+    </section>
+  );
+}
+
+/** Slim bar at the bottom of a phone screen that repeats the page's headline answer, but only while the headline itself is scrolled out of view, so the figure is never on screen twice. */
+function AnswerBar({ watch, enabled }: { watch: unknown; enabled: boolean }) {
+  const [text, setText] = useState<string | null>(null);
+  useEffect(() => {
+    if (!enabled || typeof IntersectionObserver === "undefined") { setText(null); return; }
+    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline, [aria-label=Comparison] td[data-metric=finalValue]");
+    if (!headline) { setText(null); return; }
+    const words = () => (headline.matches("td") ? `${headline.parentElement?.querySelector("th")?.textContent ?? ""}: ${headline.textContent}` : headline.textContent);
+    const observer = new IntersectionObserver(([entry]) => setText(entry.isIntersecting ? null : words()), { threshold: 0.6 });
+    observer.observe(headline);
+    return () => observer.disconnect();
+  }, [watch, enabled]);
+  return text ? <div className="ws-answerbar" aria-hidden="true" data-testid="answer-bar">{text}</div> : null;
+}
+
+function AssumptionsBar({ state, onChange, hideHorizon }: { state: WorkspaceState; onChange: (s: WorkspaceState) => void; hideHorizon?: boolean }) {
   const a = state.assumptions;
   const set = (patch: Partial<typeof a>) => onChange({ ...state, assumptions: { ...a, ...patch } });
   const num = (v: string) => (v === "" ? Number.NaN : Number(v));
@@ -72,16 +117,7 @@ function AssumptionsBar({ state, onChange }: { state: WorkspaceState; onChange: 
           Start date
           <input type="date" value={a.startDate} onChange={(e) => e.target.value && set({ startDate: e.target.value })} />
         </label>
-        <label>
-          Horizon (years)
-          <input
-            type="number" min={MIN_HORIZON_YEARS} max={MAX_HORIZON_YEARS} step={1} value={Number.isFinite(a.horizonYears) ? a.horizonYears : ""}
-            onChange={(e) => {
-              const v = num(e.target.value);
-              if (v >= MIN_HORIZON_YEARS && v <= MAX_HORIZON_YEARS) set({ horizonYears: Math.round(v) });
-            }}
-          />
-        </label>
+        {hideHorizon ? null : <HorizonInput state={state} onChange={onChange} label={YEARS_LABEL} />}
         <label>
           Inflation (% p.a.)
           <input type="number" step={0.1} min={0} max={30} value={a.inflationPct} onChange={(e) => set({ inflationPct: num(e.target.value) || 0 })} />
@@ -254,7 +290,7 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
   );
 
   const results = (
-    <>
+    <div className="ws-results">
       {valid.map((run) => {
         const View = getCalculatorView(run.instance.calculatorId);
         if (!View) return null;
@@ -282,44 +318,20 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           </section>
         );
       })}
-    </>
+    </div>
   );
 
-  return (
-    <main className="ws">
-      {own ? (
-        <>
-          <p className="ws-crumb">
-            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {own.manifest.name}
-          </p>
-          <h1 className="home-head">{own.manifest.name} Calculator</h1>
-          <p className="home-sub">{own.manifest.blurb}</p>
-        </>
-      ) : (
-        <>
-          <h1 className="home-head">Compare side by side</h1>
-          <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
-        </>
-      )}
-      <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
+  /** A calculator whose result view states its answer in a headline shows that first; one without (SIP, FD) shows the comparison table, whose "Value at horizon" row is its answer, before the year-by-year table. */
+  const [headlineFirst, setHeadlineFirst] = useState(true);
+  const mainRef = useRef<HTMLElement>(null);
+  const decided = useRef(false);
+  useLayoutEffect(() => {
+    if (decided.current || valid.length === 0) return;
+    decided.current = true;
+    setHeadlineFirst(Boolean(mainRef.current?.querySelector(".ws-results .rv-headline")));
+  }, [runs]);
 
-      {/* A calculator's own page is form, then answer, then the optional shared assumptions and picker; the Workspace leads with the shared assumptions. */}
-      {own ? (
-        <>
-          {instances}
-          {results}
-        </>
-      ) : null}
-      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} />}
-      {ownStandalone ? null : picker}
-      {own ? null : (
-        <>
-          {instances}
-          {results}
-        </>
-      )}
-
-      {ownStandalone ? null : comparison ? (
+  const comparisonSection = (ownStandalone ? null : comparison ? (
         <section className="ws-card" aria-label="Comparison">
           <div className="ws-head">
             <h2>Comparison</h2>
@@ -339,7 +351,47 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
         </section>
       ) : (
         <p className="ws-sub">Add a calculator above to get started.</p>
+      ));
+
+  return (
+    <main className="ws" ref={mainRef}>
+      {own ? (
+        <>
+          <p className="ws-crumb">
+            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {own.manifest.name}
+          </p>
+          <h1 className="home-head">{own.manifest.name} Calculator</h1>
+          <p className="home-sub">{own.manifest.blurb}</p>
+        </>
+      ) : (
+        <>
+          <h1 className="home-head">Compare side by side</h1>
+          <p className="home-sub">Add any calculators, tweak their inputs, and compare them on the same start date and horizon.</p>
+        </>
       )}
+      <p className="tax-year-chip">{TAX_YEAR_CONTEXT}</p>
+
+      {/* A calculator's own page is form, then answer, then the optional shared assumptions and picker; the Workspace leads with the shared assumptions. */}
+      {own ? (
+        <>
+          {ownStandalone ? null : <OwnPageHorizon state={state} onChange={setState} />}
+          {instances}
+          {headlineFirst ? results : null}
+          {comparisonSection}
+          {headlineFirst ? null : results}
+        </>
+      ) : null}
+      {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} hideHorizon={own !== undefined} />}
+      {ownStandalone ? null : picker}
+      {own ? null : (
+        <>
+          {instances}
+          {results}
+        </>
+      )}
+
+      {own ? null : comparisonSection}
+      {own ? <AnswerBar watch={runs} enabled={valid.length === 1} /> : null}
     </main>
   );
 }
