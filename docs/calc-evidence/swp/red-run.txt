@@ -1,6 +1,6 @@
 RED-EXIT: 1
 TESTS: 54
-- S1 default inputs: withdrawal below B·i/(1+i), so the money never runs out and a balance is left
+- S1 default inputs: ₹50,000 a month from ₹50 lakh at 10% runs out inside the 20 years, after 197 full withdrawals
 - S2 withdrawal equal to B·i/(1+i) leaves the balance unchanged for every month
 - S3 run-out: ₹10,00,000, ₹50,000, 6% pays 20 full withdrawals, the remainder in the 21st, then nothing
 - S4 withdrawal 0: no withdrawal cashflows, the balance grows at the return, headline says nothing is withdrawn
@@ -80,4 +80,4 @@ Error: Failed to resolve import "./index" from "src/calculators/swp/swp.test.ts"
 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
-
+ADDENDUM 2026-12-23: S1 was rewritten when the default withdrawal changed from 30,000 to 50,000 (name above is the new one; the old name was "S1 default inputs: withdrawal below B·i/(1+i), so the money never runs out and a balance is left"). The new S1 was run against the old default (30,000) first and failed: "AssertionError: expected 11917897.904771345 to be +0" (final balance still positive). It passes with 50,000.

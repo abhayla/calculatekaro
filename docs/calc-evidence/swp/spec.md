@@ -41,7 +41,7 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 ## Scenarios
 - S1: Default inputs: ₹50,00,000, ₹50,000, 10%, flat, equity, 20 years. ₹50,000 is above B·i/(1+i) = ₹39,555.28, so the balance falls and the money runs out after 197 full withdrawals: the headline says "Your money lasts 16 years 5 months.", the run-out warning shows, and the Comparison card shows 0 at the horizon. (Changed 2026-12-23 from ₹30,000, which gave "more than 100 years", an odd first look; defaults are examples only, no formula changed. Same inputs as the Finnovate live run, which gives about 16 years 6 months.)
 - S2: Withdrawal equals B·i/(1+i) where B is the investment and i the monthly rate (return above 0; the exact amount that leaves the balance unchanged with start-of-month timing; tested within the tolerance): the balance stays at B for every month.
-- S3: Withdrawal is more than the balance can fund (₹10,00,000, ₹50,000, 6%): run-out month named, last month pays the remainder, later months pay 0, final balance 0, no exit cashflow, warning shown.
+- S3: Withdrawal is more than the balance can fund (₹10,00,000, ₹50,000, 6%): 20 full withdrawals, then a partial payment of about ₹49,267 in month 21; run-out month named, last month pays the remainder, later months pay 0, final balance 0, no exit cashflow, warning shown.
 - S4: Withdrawal 0: no withdrawal cashflows, balance grows to investment × (1+r)^(H/12), headline "You are not withdrawing anything."
 - S5: Investment 0: result all zero, note shown, no error, no NaN.
 - S6: Return 0%: balance falls by exactly W each month; tax 0.
@@ -49,7 +49,7 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 - S8: Return at the maximum (50%) and minimum (−50%): finite numbers, no NaN.
 - S9: Yearly increase 10%: withdrawals 1 to 12 are W, 13 to 24 are 1.1W, 25 to 36 are 1.21W.
 - S10: Yearly increase at the maximum (50%) over 40 years: finite, runs out early with the warning.
-- S11: Yearly increase 0 or blank: same as flat (S1).
+- S11: Yearly increase 0 or blank: same as the flat withdrawal of S1 (the money runs out after 197 full withdrawals, 16 years 5 months).
 - S12: Equity, withdrawals 1 to 13: all gain taxed at 20% (withdrawal 1 has no gain; the 13th is still short-term).
 - S13: Equity, withdrawals after month 12 with gain under ₹1.25 lakh in a financial year: no tax.
 - S14: Equity, gain above ₹1.25 lakh in a financial year: only the excess taxed at 12.5%; the exemption resets on 1 April.
