@@ -10,6 +10,8 @@ const COLUMNS: YearMonthColumn[] = [
   { key: "value", label: "Value at year end", kind: "balance" },
 ];
 const UNDER_A_YEAR = 1;
+/** A total growth of 9,99,99,99,99,900.00% is wider than a phone tile; let it break instead of being cut. */
+const WRAP_LONG_NUMBERS = { overflowWrap: "anywhere" } as const;
 
 /** One row per month: the change in value during that month and the value at its end. */
 function monthRows(result: CalculatorViewProps["result"], startDate: string): MonthRow[] {
@@ -28,10 +30,9 @@ export default function CagrView({ inputs, globals, result }: CalculatorViewProp
       <p className="rv-caption">Same growth every year, before tax.</p>
       {Number(typed.periodYears) < UNDER_A_YEAR ? <p className="rv-caption">For a period under a year this is the yearly rate if the same growth went on for a full year.</p> : null}
       <dl className="rv-tiles">
-        <div><dt>Total growth</dt><dd>{growthTileText(growth)}</dd></div>
-        <div><dt>Gain</dt><dd>{gainTileText(gain)}</dd></div>
+        <div><dt>Total growth</dt><dd style={WRAP_LONG_NUMBERS}>{growthTileText(growth)}</dd></div>
+        <div><dt>Gain</dt><dd style={WRAP_LONG_NUMBERS}>{gainTileText(gain)}</dd></div>
       </dl>
-      {result.warnings.map((w) => <p key={w} className="rv-caption" role="status">{w}</p>)}
       <YearMonthTable ariaLabel="Growth and value by year" columns={COLUMNS} months={monthRows(result, globals.startDate)} />
     </div>
   );
