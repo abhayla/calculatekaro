@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByYear, monthRowAtOffset, monthRowFromIso, type YearMonthColumn } from "./year-month-table";
+import { groupByYear, monthRowAtOffset, monthRowFromIso, monthsFromResult, RESULT_COLUMNS, type YearMonthColumn } from "./year-month-table";
 
 const COLUMNS: YearMonthColumn[] = [
   { key: "paid", label: "Paid", kind: "flow" },
@@ -39,5 +39,26 @@ describe("year-by-month grouping", () => {
   it("a year never holds more than 12 months", () => {
     const long = Array.from({ length: 30 }, (_, i) => monthRowAtOffset(i, "2027-01-01", i, { paid: 1 }));
     for (const g of groupByYear(long, COLUMNS)) expect(g.months.length).toBeLessThanOrEqual(12);
+  });
+});
+
+describe("table from a standard result", () => {
+  const result = {
+    cashflows: [
+      { month: 0, amount: -1000 },
+      { month: 1, amount: -100 },
+      { month: 1, amount: 40 },
+      { month: 13, amount: 1500 },
+    ],
+    timeline: Array.from({ length: 14 }, (_, m) => ({ month: m, date: `${2027 + Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, "0")}-01`, value: 1000 + m })),
+  };
+  it("sums money out and in per year and shows the year-end value", () => {
+    const [y2027, y2028] = groupByYear(monthsFromResult(result), RESULT_COLUMNS);
+    expect(y2027.values).toEqual({ out: 1100, in: 40, value: 1011 });
+    expect(y2028.values).toEqual({ out: 0, in: 1500, value: 1013 });
+  });
+  it("loses no money: every cashflow lands in exactly one year", () => {
+    const total = groupByYear(monthsFromResult(result), RESULT_COLUMNS).reduce((s, g) => s - (g.values.out ?? 0) + (g.values.in ?? 0), 0);
+    expect(total).toBe(result.cashflows.reduce((s, c) => s + c.amount, 0));
   });
 });

@@ -142,12 +142,9 @@
       "reason": "Compare does it with a gold return typed into SIP"
     }
   ],
-  "yearTablePending": [
-    "car",
-    "cash-loan",
-    "credit-card",
-    "rent-vs-buy",
-    "salary"
-  ],
-  "pilot": "swp"
+  "yearTablePending": [],
+  "pilot": "swp",
+  "yearTableNotNeeded": {
+    "salary": "One tax year, no raise or bonus assumed: the answer is a single in-hand figure with no series over time."
+  }
 }

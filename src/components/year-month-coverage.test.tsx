@@ -12,10 +12,11 @@ import { getCalculatorView } from "../calculators/core/views";
  * months, by the ONE shared table (src/components/YearMonthTable.tsx). Two checks, so a new calculator cannot skip it:
  *   1. no source file builds its own year table;
  *   2. every calculator with its own result view shows a year row that opens into at most 12 real months.
- * Calculators listed in PENDING still have a hand-made time view or none; they are moved to the shared table one by one
- * (docs/roadmap/tracker.json "yearTablePending" is the owner-facing list). Remove an id here when it is moved; the list can only shrink.
+ * A calculator may skip the table only when it is listed in NOT_TIME_BASED with the reason (mirrored in docs/roadmap/tracker.json "yearTableNotNeeded").
  */
-const PENDING = ["car", "cash-loan", "credit-card", "rent-vs-buy", "salary"];
+const NOT_TIME_BASED: Record<string, string> = {
+  salary: "One tax year, no raise or bonus assumed: the answer is a single in-hand figure with no series over time, so a year table would repeat one number.",
+};
 const ALLOWED_FILES = new Set(["src/components/YearMonthTable.tsx", "src/lib/year-month-table.ts"]);
 
 function sourceFiles(dir: string): string[] {
@@ -36,7 +37,7 @@ describe("one shared year-by-month table", () => {
   for (const calc of listCalculators()) {
     const id = calc.manifest.id;
     const View = getCalculatorView(id);
-    if (!View || PENDING.includes(id)) continue;
+    if (!View || id in NOT_TIME_BASED) continue;
     it(`${id}: default view has a year row that opens into at most 12 months`, () => {
       const inputs = defaultsFor(calc.schema);
       const { container } = render(<View instanceName={id} inputs={inputs} globals={globals} result={calc.compute(inputs, globals)} peers={[]} showTax={false} whatIf={() => []} />);

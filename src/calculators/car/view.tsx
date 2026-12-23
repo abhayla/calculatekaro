@@ -1,3 +1,4 @@
+import { ResultByYear } from "../../components/ResultByYear";
 import { useState } from "react";
 import type { CalculatorViewProps } from "../core/views";
 import { inr, inrShort } from "../../lib/format";
@@ -13,7 +14,7 @@ import { carEngineInputs, carTaxBands, holdYearsOf, resolveActor, resolveMode } 
 const MIN_CHART_YEARS = 6;
 
 /** Car Buy result: the chosen buyer's net cost and its parts, then the same car for other buyer types (ranking, chart, breakdown, depreciation). */
-export default function CarView({ instanceName, inputs, globals }: CalculatorViewProps) {
+export default function CarView({ instanceName, result, inputs, globals }: CalculatorViewProps) {
   const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set(DEFAULT_ON));
   const years = holdYearsOf(globals);
   const engineInputs = carEngineInputs(inputs, globals);
@@ -84,6 +85,8 @@ export default function CarView({ instanceName, inputs, globals }: CalculatorVie
       <h3>Cost by years owned</h3>
       <p className="rv-caption">Net cost if the car is sold after each year. Running costs pile up; resale recovers part at exit.</p>
       <div className="ws-scroll"><CumulativeChart rows={compared} inputs={engineInputs} horizon={Math.max(years, MIN_CHART_YEARS)} /></div>
+
+      <ResultByYear result={result} caption="This card only: money paid out and received each year, and what the car is worth. Open a year to see its months." />
 
       <h3>Full cost breakdown</h3>
       <div className="ws-scroll"><BreakdownTable rows={compared} years={years} inputs={engineInputs} /></div>

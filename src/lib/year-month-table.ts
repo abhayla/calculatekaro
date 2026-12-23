@@ -55,3 +55,26 @@ export function groupByYear(months: MonthRow[], columns: YearMonthColumn[]): Yea
     values: Object.fromEntries(columns.map((c) => [c.key, yearValue(rows, c)])),
   }));
 }
+
+/** Columns of the table built straight from a calculator's standard result. */
+export const RESULT_COLUMNS: YearMonthColumn[] = [
+  { key: "out", label: "Paid out", kind: "flow" },
+  { key: "in", label: "Received", kind: "flow" },
+  { key: "value", label: "Value", kind: "balance" },
+];
+
+interface ResultLike {
+  cashflows: { month: number; amount: number }[];
+  timeline: { month: number; date: string; value: number }[];
+}
+
+/** One row per month of the timeline: the money that left (shown as a positive amount), the money that arrived, and the value at the end of the month. */
+export function monthsFromResult(result: ResultLike): MonthRow[] {
+  const out = new Map<number, number>();
+  const into = new Map<number, number>();
+  for (const c of result.cashflows) {
+    const bucket = c.amount < 0 ? out : into;
+    bucket.set(c.month, (bucket.get(c.month) ?? 0) + Math.abs(c.amount));
+  }
+  return result.timeline.map((p) => monthRowFromIso(p.month, p.date, { out: out.get(p.month) ?? 0, in: into.get(p.month) ?? 0, value: p.value }));
+}
