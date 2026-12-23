@@ -559,7 +559,7 @@ describe("NPS manifest, schema and page strings", () => {
 
   it("field help texts say what the numbers mean", () => {
     const help = (key: string) => nps.schema.find((f) => f.key === key)!.help ?? "";
-    expect(help("returnPct")).toBe("10 means 10% a year, the same every year. Markets are not guaranteed.");
+    expect(help("returnPct")).toBe("10 means 10% a year, the same every year. Markets are not guaranteed. Some other sites divide the typed rate by 12 for each month, which shows a higher corpus when the return is above 0.");
     expect(help("annuityRatePct")).toMatch(/6 is only an illustration, not a quote/);
     expect(help("annuityPct")).toMatch(/Leave blank for the minimum the rules require/);
     expect(help("monthlyContribution")).toBe("Paid in at the start of every month until you take the money out.");

@@ -17,7 +17,7 @@
   "faq": [
     {
       "q": "How is the NPS corpus calculated?",
-      "a": "Each monthly contribution is paid at the start of the month and grows at the yearly return you type, the same every year, until your exit age. Returns are assumptions, not guarantees. Rules as of 23 Dec 2026."
+      "a": "Each monthly contribution is paid at the start of the month and grows at the yearly return you type, the same every year, until your exit age. Some other NPS calculators divide the typed rate by 12 for each month, which shows a higher corpus when the return is above 0; here a typed 10 means 10% a year. Returns are assumptions, not guarantees. Rules as of 23 Dec 2026."
     },
     {
       "q": "How much can I withdraw at 60 under the new rules?",

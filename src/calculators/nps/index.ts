@@ -5,7 +5,7 @@ import { inr, inrShort } from "../../lib/format";
 
 const schema: InputSchema = [
   { key: "monthlyContribution", label: "Monthly contribution", type: "amount", unit: "INR", default: 10_000, min: 0, max: 100_000_000, help: "Paid in at the start of every month until you take the money out." },
-  { key: "returnPct", label: "Expected return", type: "percent", unit: "% p.a.", default: 10, min: -50, max: 50, help: "10 means 10% a year, the same every year. Markets are not guaranteed." },
+  { key: "returnPct", label: "Expected return", type: "percent", unit: "% p.a.", default: 10, min: -50, max: 50, help: "10 means 10% a year, the same every year. Markets are not guaranteed. Some other sites divide the typed rate by 12 for each month, which shows a higher corpus when the return is above 0." },
   { key: "ageNow", label: "Your age now", type: "duration", unit: "years", default: 30, min: 18, max: 59, help: "Between 18 and 59." },
   { key: "exitAge", label: "Age when you take the money out", type: "duration", unit: "years", default: 60, min: 60, max: 85, help: "60 is the usual age; you can wait up to 85." },
   {
