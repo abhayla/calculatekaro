@@ -74,6 +74,10 @@ jobs:
         with:
           name: dist
           path: dist
+      - name: Install the live-check tools (before the key exists; a failure here never rolls back a healthy deploy)
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
       - name: Prepare ssh
         env:
           KEY: ${{ secrets.DEPLOY_SSH_KEY }}
@@ -116,8 +120,6 @@ jobs:
       - name: Answer check on the live site (saved reference numbers, phone width, extreme inputs)
         id: answers
         run: |
-          npm ci
-          npx playwright install --with-deps chromium
           BASE_URL="$SITE_URL" npm run check:answers
           BASE_URL="$SITE_URL" npm run test:mobile
       - name: Roll back after failed smoke or answer check

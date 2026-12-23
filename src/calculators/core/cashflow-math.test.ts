@@ -63,6 +63,27 @@ describe("xirrPct at extreme rates", () => {
   });
 });
 
+describe("summary return when everything is lost", () => {
+  it("shows -100% when money goes out and the exit pays exactly 0 (a total loss, not 0%)", () => {
+    const r = buildStandardResult({
+      calculatorId: "x", globals: G,
+      cashflows: [cashflowAt(G, 0, -1000, "in"), cashflowAt(G, 12, 0, "out", "exit")],
+      afterTaxCashflows: [cashflowAt(G, 0, -1000, "in"), cashflowAt(G, 12, 0, "out", "exit")],
+      timeline: [timelinePoint(G, 0, 1000), timelinePoint(G, 12, 0)], liquidityDays: 1, risk: "high", breakdown: [],
+    });
+    expect(r.summary.xirrPct).toBe(-100);
+    expect(r.afterTax.summary.xirrPct).toBe(-100);
+  });
+  it("still gives 0 (not applicable) when money only goes out and there is no exit", () => {
+    const r = buildStandardResult({
+      calculatorId: "x", globals: G,
+      cashflows: [cashflowAt(G, 0, -1000, "pay")], afterTaxCashflows: [cashflowAt(G, 0, -1000, "pay")],
+      timeline: [timelinePoint(G, 0, 0)], liquidityDays: 1, risk: "low", breakdown: [],
+    });
+    expect(r.summary.xirrPct).toBe(0);
+  });
+});
+
 describe("realValueOf", () => {
   it("discounts one year at 6%", () => {
     expect(realValueOf(106, 12, 6)).toBeCloseTo(100, 6);
