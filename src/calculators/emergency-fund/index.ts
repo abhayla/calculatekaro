@@ -1,7 +1,7 @@
 import { buildStandardResult, cashflowAt, monthlyRateFromAnnualPct, timelinePoint } from "../core/cashflow-math";
 import { defaultsFor, defineCalculator } from "../core/schema-validation";
 import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
-import { coverText, durationText } from "./format";
+import { coverText, durationText, rupeesText } from "./format";
 
 const schema: InputSchema = [
   { key: "monthlySpend", label: "Monthly spending", type: "amount", unit: "INR", default: 40_000, min: 1, max: 10_000_000, help: "Everything you spend in a month, including rent and EMIs." },
@@ -74,18 +74,21 @@ export function monthsToReach(inputs: InputValues): Reach {
 /** The one-sentence answer above the detail. */
 export function headlineFor(inputs: InputValues): string {
   const plan = planFrom(inputs);
-  const cover = coverText((({ ...defaultsFor(schema), ...inputs }).coverMonths) as number);
+  const fund = `your ${rupeesText(plan.needed)} emergency fund`;
   const reach = monthsToReach(inputs);
-  if (reach.kind === "enough") return `You already have enough for ${cover} of cover.`;
-  if (reach.kind === "months") return `${plan.saving > 0 ? "You will" : "Without saving more, you will"} have ${cover} of cover in ${durationText(reach.months)}.`;
-  if (plan.saving > 0) return `You will not reach ${cover} of cover within ${MAX_YEARS} years at this saving.`;
-  return `You are not saving anything, so you do not reach ${cover} of cover.`;
+  if (reach.kind === "enough") return `You already have ${fund}.`;
+  if (reach.kind === "months") return `${plan.saving > 0 ? "You will" : "Without saving more, you will"} reach ${fund} in ${durationText(reach.months)}.`;
+  if (plan.saving > 0) return `You will not reach ${fund} within ${MAX_YEARS} years at this saving.`;
+  return `You are not saving anything, so you will not reach ${fund}.`;
 }
 
-/** The second line under the headline applies only when something is saved or grows toward the target (cases 2, 3 and 5). */
-export function showsSavingNote(inputs: InputValues): boolean {
+/** The smaller line under the headline: cases 2 and 5 describe the monthly saving, case 3 (nothing saved, the money grows alone) says so; cases 1 and 4 have none. */
+export function captionFor(inputs: InputValues): string | null {
   const reach = monthsToReach(inputs);
-  return reach.kind === "months" || (reach.kind === "never" && planFrom(inputs).saving > 0);
+  const saving = planFrom(inputs).saving;
+  if (saving > 0 && reach.kind !== "enough") return "Each month's saving goes in at the start of the month and earns the return you typed.";
+  if (reach.kind === "months") return "Nothing more is added; your savings grow at the return you typed.";
+  return null;
 }
 
 export const notCompleteWarning = (horizon: number): string => `The fund is not complete within the ${horizon} months you are looking at.`;

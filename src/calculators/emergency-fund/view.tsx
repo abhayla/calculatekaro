@@ -2,7 +2,7 @@ import { defaultsFor } from "../core/schema-validation";
 import type { CalculatorViewProps } from "../core/views";
 import { YearMonthTable } from "../../components/YearMonthTable";
 import { monthRowAtOffset, type MonthRow, type YearMonthColumn } from "../../lib/year-month-table";
-import emergencyFund, { headlineFor, showsSavingNote } from "./index";
+import emergencyFund, { captionFor, headlineFor } from "./index";
 import { rupeesText } from "./format";
 
 const COLUMNS: YearMonthColumn[] = [
@@ -22,10 +22,11 @@ function monthRows(result: CalculatorViewProps["result"], startDate: string): Mo
 export default function EmergencyFundView({ inputs, globals, result }: CalculatorViewProps) {
   const typed = { ...defaultsFor(emergencyFund.schema), ...inputs };
   const breakdownValue = (key: string) => result.breakdown.find((b) => b.key === key)?.value ?? 0;
+  const caption = captionFor(typed);
   return (
     <div className="rv-view">
       <p className="rv-headline">{headlineFor(typed)}</p>
-      {showsSavingNote(typed) ? <p className="rv-caption">Each month&apos;s saving goes in at the start of the month and earns the return you typed.</p> : null}
+      {caption ? <p className="rv-caption">{caption}</p> : null}
       <dl className="rv-tiles">
         <div><dt>You need</dt><dd>{rupeesText(Number(breakdownValue("needed")))}</dd></div>
         <div><dt>Covered now</dt><dd>{String(breakdownValue("coveredNow"))}</dd></div>

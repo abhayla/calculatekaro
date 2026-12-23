@@ -61,7 +61,7 @@ describe("Emergency fund reference cases", () => {
     const r = run({ returnPct: 0 });
     expect(r.summary.finalValue).toBeCloseTo(240_000, 6);
     expect(deposits(r)).toHaveLength(19);
-    expect(headlineFor(inputsOf({ returnPct: 0 }))).toBe("You will have 6 months of cover in 1 year 7 months.");
+    expect(headlineFor(inputsOf({ returnPct: 0 }))).toBe("You will reach your ₹2,40,000 emergency fund in 1 year 7 months.");
   });
 
   it("S1 sample A: ₹40,000 a month for 6 months needs ₹2,40,000 on every site", () => {
@@ -105,7 +105,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S1 defaults: needed ₹2,40,000, reached after 18 months, balance ₹2,50,312 at month 24, 18 deposits, 25 timeline points, no warning", () => {
     const r = run();
     expect(reachedAt()).toBe(18);
-    expect(headlineFor(inputsOf())).toBe("You will have 6 months of cover in 1 year 6 months.");
+    expect(headlineFor(inputsOf())).toBe("You will reach your ₹2,40,000 emergency fund in 1 year 6 months.");
     expect(r.cashflows[0]).toMatchObject({ month: 0, amount: -50_000, label: "Already saved" });
     expect(deposits(r).map((c) => [c.month, c.amount])).toEqual(Array.from({ length: 18 }, (_, m) => [m, -10_000]));
     expect(exitFlow(r)).toMatchObject({ month: 24, label: "Fund balance" });
@@ -123,7 +123,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S2 nothing saved yet: reached after 23 months, 23 deposits, no Already saved row", () => {
     const r = run({ alreadySaved: 0 });
     expect(reachedAt({ alreadySaved: 0 })).toBe(23);
-    expect(headlineFor(inputsOf({ alreadySaved: 0 }))).toBe("You will have 6 months of cover in 1 year 11 months.");
+    expect(headlineFor(inputsOf({ alreadySaved: 0 }))).toBe("You will reach your ₹2,40,000 emergency fund in 1 year 11 months.");
     expect(deposits(r)).toHaveLength(23);
     expect(r.cashflows.some((c) => c.label === "Already saved")).toBe(false);
     expect(item(r, "coveredNow").value).toBe("0 months");
@@ -132,7 +132,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S3 already enough (₹3,00,000): no deposits, balance keeps earning to ₹3,37,080, nothing still to save", () => {
     const r = run({ alreadySaved: 300_000 });
     expect(monthsToReach(inputsOf({ alreadySaved: 300_000 })).kind).toBe("enough");
-    expect(headlineFor(inputsOf({ alreadySaved: 300_000 }))).toBe("You already have enough for 6 months of cover.");
+    expect(headlineFor(inputsOf({ alreadySaved: 300_000 }))).toBe("You already have your ₹2,40,000 emergency fund.");
     expect(deposits(r)).toHaveLength(0);
     expect(item(r, "stillToSave").value).toBe(0);
     expect(item(r, "coveredNow").value).toBe("7.5 months");
@@ -144,7 +144,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S4 saving nothing more: the money grows alone and reaches the amount after 324 months, with the not-complete warning at 24 months", () => {
     const r = run({ monthlySaving: 0 });
     expect(reachedAt({ monthlySaving: 0 })).toBe(324);
-    expect(headlineFor(inputsOf({ monthlySaving: 0 }))).toBe("Without saving more, you will have 6 months of cover in 27 years.");
+    expect(headlineFor(inputsOf({ monthlySaving: 0 }))).toBe("Without saving more, you will reach your ₹2,40,000 emergency fund in 27 years.");
     expect(deposits(r)).toHaveLength(0);
     expect(exitFlow(r).amount).toBeCloseTo(56_180, 4);
     expect(r.warnings).toEqual([notCompleteWarning(24)]);
@@ -154,7 +154,7 @@ describe("Emergency fund scenarios in compute", () => {
     const over = { alreadySaved: 0, monthlySaving: 0 };
     const r = run(over);
     expect(monthsToReach(inputsOf(over)).kind).toBe("never");
-    expect(headlineFor(inputsOf(over))).toBe("You are not saving anything, so you do not reach 6 months of cover.");
+    expect(headlineFor(inputsOf(over))).toBe("You are not saving anything, so you will not reach your ₹2,40,000 emergency fund.");
     expect(r.cashflows).toHaveLength(1);
     expect(exitFlow(r).amount).toBe(0);
     expect(r.summary.totalInvested).toBe(0);
@@ -175,7 +175,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S7 saving ₹1,000: reached after 115 months, so at 24 months the warning shows and ₹81,696 is in the fund", () => {
     const r = run({ monthlySaving: 1_000 });
     expect(reachedAt({ monthlySaving: 1_000 })).toBe(115);
-    expect(headlineFor(inputsOf({ monthlySaving: 1_000 }))).toBe("You will have 6 months of cover in 9 years 7 months.");
+    expect(headlineFor(inputsOf({ monthlySaving: 1_000 }))).toBe("You will reach your ₹2,40,000 emergency fund in 9 years 7 months.");
     expect(r.warnings).toEqual(["The fund is not complete within the 24 months you are looking at."]);
     expect(exitFlow(r).amount).toBeCloseTo(81_696.25, 1);
     expect(deposits(r)).toHaveLength(24);
@@ -186,7 +186,7 @@ describe("Emergency fund scenarios in compute", () => {
     const over = { monthlySpend: 1_000_000, coverMonths: 36, alreadySaved: 0, monthlySaving: 1_000 };
     const r = run(over);
     expect(monthsToReach(inputsOf(over)).kind).toBe("never");
-    expect(headlineFor(inputsOf(over))).toBe("You will not reach 36 months of cover within 50 years at this saving.");
+    expect(headlineFor(inputsOf(over))).toBe("You will not reach your ₹3,60,00,000 emergency fund within 50 years at this saving.");
     expect(item(r, "reachIn").value).toBe("not within 50 years");
     expect(r.warnings).toEqual([notCompleteWarning(24)]);
     expect(Object.values(r.summary).every((v) => typeof v !== "number" || Number.isFinite(v))).toBe(true);
@@ -196,7 +196,7 @@ describe("Emergency fund scenarios in compute", () => {
     const over = { coverMonths: 1, alreadySaved: 0 };
     expect(item(run(over), "needed").value).toBe(40_000);
     expect(reachedAt(over)).toBe(4);
-    expect(headlineFor(inputsOf(over))).toBe("You will have 1 month of cover in 4 months.");
+    expect(headlineFor(inputsOf(over))).toBe("You will reach your ₹40,000 emergency fund in 4 months.");
   });
 
   it("S10 months of cover: 36 accepted, 36.01 and 0.99 rejected", () => {
@@ -208,7 +208,7 @@ describe("Emergency fund scenarios in compute", () => {
   it("S11 4.5 months of cover: needed ₹1,80,000, reached after 13 months", () => {
     expect(item(run({ coverMonths: 4.5 }), "needed").value).toBe(180_000);
     expect(reachedAt({ coverMonths: 4.5 })).toBe(13);
-    expect(headlineFor(inputsOf({ coverMonths: 4.5 }))).toBe("You will have 4.5 months of cover in 1 year 1 month.");
+    expect(headlineFor(inputsOf({ coverMonths: 4.5 }))).toBe("You will reach your ₹1,80,000 emergency fund in 1 year 1 month.");
   });
 
   it("S12 monthly spending boundaries: 1 and ₹1,00,00,000 accepted, 0.99 and ₹1,00,00,001 rejected", () => {
@@ -320,10 +320,10 @@ describe("Emergency fund scenarios in compute", () => {
   it("S33 reached at exactly month 600 reads 50 years; ₹999 a month never gets there", () => {
     const over = { monthlySpend: 100_000, alreadySaved: 0, returnPct: 0 };
     expect(reachedAt({ ...over, monthlySaving: 1_000 })).toBe(600);
-    expect(headlineFor(inputsOf({ ...over, monthlySaving: 1_000 }))).toBe("You will have 6 months of cover in 50 years.");
+    expect(headlineFor(inputsOf({ ...over, monthlySaving: 1_000 }))).toBe("You will reach your ₹6,00,000 emergency fund in 50 years.");
     expect(run({ ...over, monthlySaving: 1_000 }).warnings).toEqual([notCompleteWarning(24)]);
     expect(monthsToReach(inputsOf({ ...over, monthlySaving: 999 })).kind).toBe("never");
-    expect(headlineFor(inputsOf({ ...over, monthlySaving: 999 }))).toBe("You will not reach 6 months of cover within 50 years at this saving.");
+    expect(headlineFor(inputsOf({ ...over, monthlySaving: 999 }))).toBe("You will not reach your ₹6,00,000 emergency fund within 50 years at this saving.");
   });
 });
 
@@ -344,7 +344,7 @@ describe("Emergency fund page", () => {
 
   it("S26 mobile: the headline sits above the detail (the phone audit and the scenario runner check 360px and 390px)", () => {
     renderView();
-    const headline = screen.getByText("You will have 6 months of cover in 1 year 6 months.");
+    const headline = screen.getByText("You will reach your ₹2,40,000 emergency fund in 1 year 6 months.");
     expect(headline.className).toContain("rv-headline");
     const detail = screen.getByRole("table", { name: /by year/i });
     expect(headline.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -358,13 +358,30 @@ describe("Emergency fund page", () => {
     expect(screen.getByText(/saving goes in at the start of the month/i)).toBeTruthy();
     cleanup();
     renderView({ alreadySaved: 300_000 });
-    expect(screen.getByText("You already have enough for 6 months of cover.")).toBeTruthy();
+    expect(screen.getByText("You already have your ₹2,40,000 emergency fund.")).toBeTruthy();
     expect(screen.queryByText(/saving goes in at the start of the month/i)).toBeNull();
+    expect(screen.queryByText(/savings grow at the return/i)).toBeNull();
     expect(screen.getByText("7.5 months")).toBeTruthy();
     expect(within(document.querySelector("dl.rv-tiles") as HTMLElement).getByText("₹0")).toBeTruthy();
     cleanup();
     renderView({ alreadySaved: 0, monthlySaving: 0 });
     expect(screen.queryByText(/saving goes in at the start of the month/i)).toBeNull();
+    expect(screen.queryByText(/savings grow at the return/i)).toBeNull();
+    cleanup();
+    renderView({ monthlySpend: 1_000_000, coverMonths: 36, alreadySaved: 0, monthlySaving: 1_000 });
+    expect(screen.getByText(/saving goes in at the start of the month/i)).toBeTruthy();
+    cleanup();
+    renderView({ monthlySaving: 0 });
+    expect(screen.getByText("Nothing more is added; your savings grow at the return you typed.")).toBeTruthy();
+    expect(screen.queryByText(/saving goes in at the start of the month/i)).toBeNull();
+  });
+
+  it("the headline names the rupee amount and never a bare 'months of cover' that reads like the time to reach it", () => {
+    for (const over of [{} as Record<string, number>, { alreadySaved: 300_000 }, { monthlySaving: 0 }, { alreadySaved: 0, monthlySaving: 0 }, { monthlySaving: 1 }]) {
+      const text = headlineFor(inputsOf(over));
+      expect(text).toMatch(/your ₹[\d,]+ emergency fund/);
+      expect(text).not.toMatch(/of cover/);
+    }
   });
 
   it("S29 the not-complete warning is drawn by the shared card, never printed by the view", () => {

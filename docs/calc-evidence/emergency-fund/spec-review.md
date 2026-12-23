@@ -3,7 +3,7 @@ Step 3. Written by a fresh reviewer who has read research.md and spec.md (plus s
 reviewer: fresh
 open-findings: 0
 verdict: PASS
-spec-sha256: 2acc7062df574ce39d30a71a490af5897ede24fb7eb1ade06fb410e0b82069af
+spec-sha256: c8ecc6ff5c5c1d9fff483244fd0e6b9817ebe16ff16ac8b0e623ca2fd02c69b6
 
 ## Checked
 - Fields: each of the five has default, min, max, blank, zero, effect and interaction. Limits match the shared validator and Workspace form: blank becomes NaN and gives "must be a finite number"; below min gives "must be at least N"; above max gives "must be at most N" (10000000, 1000000000, 10000000 for spending, saved, saving). Duration type with unit "months" exists, decimals as typed are accepted (the input step is only a hint). Nothing is clamped, a blank is never replaced by its default. The advanced Return field is hidden until "Advanced" is opened, so its message is only visible then (the spec says this itself).
@@ -35,3 +35,6 @@ None.
 8. Low. S28 closes with "(more precisely the standard result's real value of all positive flows)". Fix: state that the only positive flow is the exit, so the two figures are the same, and drop the hedge.
 9. Low. A blanked advanced field hides its own error: with Advanced closed the result vanishes and no message shows. The spec accepts this as shared behaviour; consider a one-line note in the README at step 5 for the build, or ask for a shared change later. No change to the spec is needed.
 10. Low. Case detection for the headline reads the text of `reachIn` ("already there", "not within 50 years"). Fix: say the module exports a pure function (as SWP exports `moneyLasts` and `headlineFor`) that returns a typed result for the headline, and that `reachIn` text is built from it, so a text change cannot break the cases.
+
+## Re-review after the headline wording change (2026-12-23)
+A second fresh reviewer, with no part in the first review or the build, read the changed spec (Headline section, scenario lines S1, S2, S3, S4, S5, S7, S8, S9, S11, S33) against `headlineFor` and `captionFor`, scenario-pages.json and the tests, and ran the Emergency fund tests (46 pass). Result: no High, no Medium. The change: the headline names the rupee amount ("You will reach your ₹2,40,000 emergency fund in 1 year 6 months.") so the only period in it is the time to reach the fund; case 3 has its own second line, which closes Low 1 above. The repeated amount in the "You need" tile was judged Low and kept. The five Low findings of that review were fixed (case 5 caption test, old wording in the site checklist, "each figure once" claims reworded, history note moved out of the headline definition). The spec hash at the top is the changed spec.
