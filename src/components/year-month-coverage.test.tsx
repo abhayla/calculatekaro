@@ -36,9 +36,11 @@ describe("one shared year-by-month table", () => {
   const globals = toGlobals({ ...defaultAssumptions(new Date("2027-01-01T00:00:00Z")), startDate: "2027-01-01" });
   for (const calc of listCalculators()) {
     const id = calc.manifest.id;
-    const View = getCalculatorView(id);
-    if (!View || id in NOT_TIME_BASED) continue;
+    if (id in NOT_TIME_BASED) continue;
     it(`${id}: default view has a year row that opens into at most 12 months`, () => {
+      const View = getCalculatorView(id);
+      expect(View, `${id} has no result view: add a view.tsx that shows the year-by-month table (or list it in NOT_TIME_BASED with the reason)`).toBeDefined();
+      if (!View) return;
       const inputs = defaultsFor(calc.schema);
       const { container } = render(<View instanceName={id} inputs={inputs} globals={globals} result={calc.compute(inputs, globals)} peers={[]} showTax={false} whatIf={() => []} />);
       const yearRows = container.querySelectorAll("tr.rv-year");

@@ -56,25 +56,46 @@ export function groupByYear(months: MonthRow[], columns: YearMonthColumn[]): Yea
   }));
 }
 
-/** Columns of the table built straight from a calculator's standard result. */
-export const RESULT_COLUMNS: YearMonthColumn[] = [
-  { key: "out", label: "Paid out", kind: "flow" },
-  { key: "in", label: "Received", kind: "flow" },
-  { key: "value", label: "Value", kind: "balance" },
-];
+/** How a calculator words its standard-result table. Defaults suit an investment: paid out, received, value. */
+export interface ResultTableOptions {
+  outLabel?: string;
+  /** null hides the "received" column (for example a card that only ever pays out). */
+  inLabel?: string | null;
+  valueLabel?: string;
+  /** -1 shows a liability stored as a negative value (credit card) as a positive "still owed". */
+  valueSign?: 1 | -1;
+  /** Leave out the settlement lump added at the horizon (an unpaid card balance), which the value column already shows. */
+  skipExit?: boolean;
+}
+
+export function resultColumns(options: ResultTableOptions = {}): YearMonthColumn[] {
+  return [
+    { key: "out", label: options.outLabel ?? "Paid out", kind: "flow" },
+    ...(options.inLabel === null ? [] : [{ key: "in", label: options.inLabel ?? "Received", kind: "flow" as const }]),
+    { key: "value", label: options.valueLabel ?? "Value", kind: "balance" },
+  ];
+}
 
 interface ResultLike {
-  cashflows: { month: number; amount: number }[];
+  cashflows: { month: number; amount: number; kind?: string }[];
   timeline: { month: number; date: string; value: number }[];
 }
 
-/** One row per month of the timeline: the money that left (shown as a positive amount), the money that arrived, and the value at the end of the month. */
-export function monthsFromResult(result: ResultLike): MonthRow[] {
+/**
+ * One row per month of the timeline: the money that left (shown as a positive amount), the money that arrived, and the
+ * value at the end of the month. The last month is tagged as the end of the horizon, because the exit lands there.
+ */
+export function monthsFromResult(result: ResultLike, options: ResultTableOptions = {}): MonthRow[] {
   const out = new Map<number, number>();
   const into = new Map<number, number>();
   for (const c of result.cashflows) {
+    if (options.skipExit && c.kind === "exit") continue;
     const bucket = c.amount < 0 ? out : into;
     bucket.set(c.month, (bucket.get(c.month) ?? 0) + Math.abs(c.amount));
   }
-  return result.timeline.map((p) => monthRowFromIso(p.month, p.date, { out: out.get(p.month) ?? 0, in: into.get(p.month) ?? 0, value: p.value }));
+  const sign = options.valueSign ?? 1;
+  const last = result.timeline.length - 1;
+  return result.timeline.map((p, i) =>
+    monthRowFromIso(p.month, p.date, { out: out.get(p.month) ?? 0, in: into.get(p.month) ?? 0, value: sign * p.value || 0 }, i === last && last > 0 ? "end of horizon" : undefined),
+  );
 }

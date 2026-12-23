@@ -86,7 +86,7 @@ export default function CarView({ instanceName, result, inputs, globals }: Calcu
       <p className="rv-caption">Net cost if the car is sold after each year. Running costs pile up; resale recovers part at exit.</p>
       <div className="ws-scroll"><CumulativeChart rows={compared} inputs={engineInputs} horizon={Math.max(years, MIN_CHART_YEARS)} /></div>
 
-      <ResultByYear result={result} caption="This card only: money paid out and received each year, and what the car is worth. Open a year to see its months." />
+      <ResultByYear result={result} caption="Before tax. This card only: paid out includes loan repayments; value is the car's worth minus any loan still owed. Open a year to see its months." />
 
       <h3>Full cost breakdown</h3>
       <div className="ws-scroll"><BreakdownTable rows={compared} years={years} inputs={engineInputs} /></div>

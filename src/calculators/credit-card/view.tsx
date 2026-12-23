@@ -5,7 +5,15 @@ import type { CalculatorViewProps } from "../core/views";
 export default function ResultView({ result }: CalculatorViewProps) {
   return (
     <div className="rv-view">
-      <ResultByYear result={result} />
+      <ResultByYear
+        result={result}
+        outLabel="Paid"
+        inLabel={null}
+        valueLabel="Still owed"
+        valueSign={-1}
+        skipExit
+        caption="What you pay the card each year and what you still owe at the end of it. Open a year to see its months."
+      />
     </div>
   );
 }

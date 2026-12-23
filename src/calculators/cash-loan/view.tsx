@@ -50,7 +50,7 @@ export default function CashLoanView({ inputs, globals, result: standardResult }
         <li>Tax uses the {globals.taxSlabPct}% income slab from Shared assumptions for individuals; firms and companies use their own rate.</li>
         <li>{Number.isFinite(breakEven) ? `Above a return of ${breakEven.toFixed(1)}% a year the loan wins; below it, cash wins.` : "The verdict does not flip at any return between 0% and 100%."}</li>
       </ul>
-      <ResultByYear result={standardResult} caption="The card you are looking at: money paid out and received each year, and what it is worth. Open a year to see its months." />
+      <ResultByYear result={standardResult} caption="Before tax. This card only. Paid out includes the money you put into investments, not only what you spend. Open a year to see its months." />
     </div>
   );
 }

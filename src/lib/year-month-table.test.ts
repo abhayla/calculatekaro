@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { groupByYear, monthRowAtOffset, monthRowFromIso, monthsFromResult, RESULT_COLUMNS, type YearMonthColumn } from "./year-month-table";
+import { groupByYear, monthRowAtOffset, monthRowFromIso, monthsFromResult, resultColumns, type YearMonthColumn } from "./year-month-table";
 
 const COLUMNS: YearMonthColumn[] = [
   { key: "paid", label: "Paid", kind: "flow" },
@@ -53,12 +53,28 @@ describe("table from a standard result", () => {
     timeline: Array.from({ length: 14 }, (_, m) => ({ month: m, date: `${2027 + Math.floor(m / 12)}-${String((m % 12) + 1).padStart(2, "0")}-01`, value: 1000 + m })),
   };
   it("sums money out and in per year and shows the year-end value", () => {
-    const [y2027, y2028] = groupByYear(monthsFromResult(result), RESULT_COLUMNS);
+    const [y2027, y2028] = groupByYear(monthsFromResult(result), resultColumns());
     expect(y2027.values).toEqual({ out: 1100, in: 40, value: 1011 });
     expect(y2028.values).toEqual({ out: 0, in: 1500, value: 1013 });
   });
   it("loses no money: every cashflow lands in exactly one year", () => {
-    const total = groupByYear(monthsFromResult(result), RESULT_COLUMNS).reduce((s, g) => s - (g.values.out ?? 0) + (g.values.in ?? 0), 0);
+    const total = groupByYear(monthsFromResult(result), resultColumns()).reduce((s, g) => s - (g.values.out ?? 0) + (g.values.in ?? 0), 0);
     expect(total).toBe(result.cashflows.reduce((s, c) => s + c.amount, 0));
+  });
+});
+
+describe("table from a standard result: wording options", () => {
+  const result = {
+    cashflows: [{ month: 1, amount: -100 }, { month: 2, amount: -500, kind: "exit" }],
+    timeline: [{ month: 0, date: "2027-01-01", value: -600 }, { month: 1, date: "2027-02-01", value: -500 }, { month: 2, date: "2027-03-01", value: 0 }],
+  };
+  it("a liability shows as a positive 'still owed', and the settlement lump can be left out", () => {
+    const months = monthsFromResult(result, { valueSign: -1, skipExit: true });
+    expect(months.map((m) => m.values)).toEqual([{ out: 0, in: 0, value: 600 }, { out: 100, in: 0, value: 500 }, { out: 0, in: 0, value: 0 }]);
+    expect(months.some((m) => Object.values(m.values).some((v) => Object.is(v, -0)))).toBe(false);
+  });
+  it("can hide the received column and the last month is tagged as the end of the horizon", () => {
+    expect(resultColumns({ inLabel: null }).map((c) => c.key)).toEqual(["out", "value"]);
+    expect(monthsFromResult(result).map((m) => m.note)).toEqual([undefined, undefined, "end of horizon"]);
   });
 });
