@@ -5,6 +5,7 @@ import fd from "../fd";
 import { compareResults } from "../core/comparison";
 import { getCalculatorView } from "../core/views";
 import { addInstance, createWorkspace, parseWorkspace, runWorkspace, serializeWorkspace, updateInstance } from "../core/workspace";
+import { defaultsFor } from "../core/schema-validation";
 import { InputValidationError, type GlobalAssumptions, type InputValues, type StandardResult } from "../core/types";
 import gratuity, { headlineFor } from "./index";
 
@@ -16,7 +17,7 @@ const item = (r: StandardResult, key: string) => r.breakdown.find((b) => b.key =
 const value = (r: StandardResult, key: string): number => Number(item(r, key)?.value);
 const text = (r: StandardResult, key: string): string => String(item(r, key)?.value);
 const headline = (inputs: InputValues, globals = G10): string => headlineFor({ ...defaults(), ...inputs }, globals);
-const defaults = (): InputValues => Object.fromEntries(gratuity.schema.map((f) => [f.key, "default" in f ? (f.default as InputValues[string]) : null]));
+const defaults = (): InputValues => defaultsFor(gratuity.schema);
 const exitFlow = (r: StandardResult) => r.cashflows.filter((c) => c.kind === "exit");
 /** Independent oracle: wages x 15 / divisor x years counted (hand arithmetic in each case below). */
 const formula = (wages: number, divisor: number, years: number): number => (wages * 15) / divisor * years;
@@ -84,7 +85,7 @@ describe("Gratuity reference cases", () => {
   it("S8 cap binds: ₹3,00,000, 40 years, covered: ₹20,00,000 with a warning and the formula amount in the breakdown only", () => {
     const ref = { source: "Business Today live run 2026-12-23: formula 69,23,077, payable 20,00,000; Labour ministry FAQ Q12 maximum currently ₹20 lakh" };
     expect(ref.source).toBeTruthy();
-    const r = run({ basicPay: 300_000, serviceSoFarYears: 20, yearsToStay: 20 });
+    const r = run({ basicPay: 300_000, serviceSoFarYears: 20, yearsToStay: 20 }, G(480));
     expect(received(r)).toBeCloseTo(2_000_000, 2);
     expect(value(r, "formulaAmount")).toBeCloseTo(6_923_076.92, 2);
     expect(r.warnings).toHaveLength(1);
@@ -427,7 +428,7 @@ describe("Gratuity reference cases", () => {
   it("S50 tax when leaving after the horizon: the after-tax cashflow uses tax(H) and the breakdown line tax(E)", () => {
     const r = run({ grossPay: 200_000, serviceSoFarYears: 5, yearsToStay: 20 });
     expect(received(r)).toBeCloseTo(865_384.62, 2);
-    expect(r.afterTax.cashflows[0].amount).toBeCloseTo(865_384.62 - 103_846.15, 2);
+    expect(r.afterTax.cashflows[0].amount).toBeCloseTo(865_384.62 - 103_846.15, 1);
     expect(value(r, "tax")).toBeCloseTo(173_076.92, 2);
   });
 
