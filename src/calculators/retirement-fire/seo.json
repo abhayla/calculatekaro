@@ -1,0 +1,44 @@
+{
+  "slug": "retirement-calculator",
+  "name": "Retirement and FIRE Calculator India",
+  "title": "Retirement and FIRE Calculator India — How Much Do I Need and Am I on Track?",
+  "description": "Free retirement and FIRE calculator for India: type your age, the age you want to retire, your monthly spending and what you save. See how much you need, whether you are on track and how much to save each month. Child's education goal included.",
+  "h1": "Retirement and FIRE Calculator",
+  "intro": "Type your age, the age you want to stop working and what you spend in a month today. Add what you have saved and what you put away each month, and the answer is how much you need, whether you are on track and how much to save. Switch to Child's education to plan for a course fee the same way.",
+  "appCategory": "FinanceApplication",
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "One sentence: are you on track, with the amount you need",
+    "Future rupees and today's rupees side by side",
+    "Monthly saving needed, the age your money lasts until, and a year-by-year table that opens into months",
+    "Child's education goal with fees that rise every year"
+  ],
+  "faq": [
+    {
+      "q": "How much do I need to retire?",
+      "a": "It is the money that pays your monthly spending, grown with inflation, from the age you retire until the age you want the money to last, while the rest keeps earning the return you typed. This page shows that amount in the rupees of the year you retire and in today's rupees."
+    },
+    {
+      "q": "How is the monthly saving needed worked out?",
+      "a": "It is the monthly saving that makes what you will have at retirement equal to what you need, given what you have already saved and the return until you retire. Saving goes in at the start of each month. You can raise it by a percentage every year under Advanced."
+    },
+    {
+      "q": "Why does another calculator show a lower monthly saving?",
+      "a": "Some calculators divide the yearly return by 12 and deposit at the end of the month. This page turns the yearly return into a true monthly rate and saves at the start of the month, the same as our SIP and FD pages, so it asks for about 5 to 10 percent more saving. Neither is wrong; ours agrees with the pages you compare it with."
+    },
+    {
+      "q": "What if my money runs out before the age I want?",
+      "a": "The page says you will fall short and shows the age your money lasts until. Raise the monthly saving, retire later or spend less and the answer changes at once."
+    },
+    {
+      "q": "How does the child's education goal work?",
+      "a": "Type the cost of the whole course in today's rupees, the years until it starts and how long it lasts. The cost is split equally over the years, each year's fee rises by the percentage you choose, and the page shows whether your savings pay every year."
+    }
+  ],
+  "related": [
+    { "href": "/sip-calculator/", "text": "SIP calculator" },
+    { "href": "/swp-calculator/", "text": "SWP calculator" },
+    { "href": "/compare-investments/", "text": "Compare the plan with other investments" }
+  ]
+}

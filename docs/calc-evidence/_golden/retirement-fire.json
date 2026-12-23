@@ -1,0 +1,298 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 3400000,
+      "finalValue": 6622894.44,
+      "totalGain": 3222894.44,
+      "xirrPct": 9.99,
+      "moneyReceived": 6622894.44,
+      "realValue": 3698189.67,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 3222894.44,
+      "moneyReceived": 6622894.44,
+      "xirrPct": 9.99,
+      "realValue": 3698189.67
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 3222894.44,
+    "timelineEveryYear": [
+      1000000,
+      1352810.73,
+      1740902.54,
+      2167803.52,
+      2637394.61,
+      3153944.8,
+      3722150.01,
+      4347175.75,
+      5034704.05,
+      5790985.19,
+      6622894.44
+    ],
+    "breakdown": [
+      [
+        "Needed at the goal date",
+        76817453.4
+      ],
+      [
+        "Needed, in today's money",
+        13374696.87
+      ],
+      [
+        "You will have at the goal date",
+        59035256.59
+      ],
+      [
+        "Gap",
+        17782196.81
+      ],
+      [
+        "Monthly saving needed",
+        28553
+      ],
+      [
+        "Money lasts",
+        "until about age 78"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 5100000,
+      "finalValue": 13958882.17,
+      "totalGain": 8858882.17,
+      "xirrPct": 14.98,
+      "moneyReceived": 13958882.17,
+      "realValue": 7794566.89,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 8858882.17,
+      "moneyReceived": 13958882.17,
+      "xirrPct": 14.98,
+      "realValue": 7794566.89
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 8858882.17,
+    "timelineEveryYear": [
+      1500000,
+      2113625.64,
+      2819295.13,
+      3630815.05,
+      4564062.95,
+      5637298.03,
+      6871518.38,
+      8290871.78,
+      9923128.19,
+      11800223.07,
+      13958882.17
+    ],
+    "breakdown": [
+      [
+        "Needed at the goal date",
+        168525317.26
+      ],
+      [
+        "Needed, in today's money",
+        12243376.83
+      ],
+      [
+        "You will have at the goal date",
+        2201426758.13
+      ],
+      [
+        "Gap",
+        0
+      ],
+      [
+        "Monthly saving needed",
+        0
+      ],
+      [
+        "Money lasts",
+        "to age 110"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 1700000,
+      "finalValue": 2364367.87,
+      "totalGain": 664367.87,
+      "xirrPct": 4.99,
+      "moneyReceived": 2364367.87,
+      "realValue": 1320250.67,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 664367.87,
+      "moneyReceived": 2364367.87,
+      "xirrPct": 4.99,
+      "realValue": 1320250.67
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 664367.87,
+    "timelineEveryYear": [
+      500000,
+      648225.78,
+      803862.84,
+      967281.76,
+      1138871.62,
+      1319040.98,
+      1508218.8,
+      1706855.52,
+      1915424.07,
+      2134421.05,
+      2364367.87
+    ],
+    "breakdown": [
+      [
+        "Needed at the goal date",
+        9192202.37
+      ],
+      [
+        "Needed, in today's money",
+        4568242.96
+      ],
+      [
+        "You will have at the goal date",
+        2859328.42
+      ],
+      [
+        "Gap",
+        6332873.95
+      ],
+      [
+        "Monthly saving needed",
+        42288
+      ],
+      [
+        "Money lasts",
+        "until about age 34"
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 2000000,
+      "finalValue": 3540612.48,
+      "totalGain": 1540612.48,
+      "xirrPct": 9.99,
+      "moneyReceived": 3540612.48,
+      "realValue": 1977059.52,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 1540612.48,
+      "moneyReceived": 3540612.48,
+      "xirrPct": 9.99,
+      "realValue": 1977059.52
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 1540612.48,
+    "timelineEveryYear": [
+      200000,
+      409608.05,
+      640176.9,
+      893802.64,
+      1172790.96,
+      1479678.1,
+      1817253.96,
+      2188587.41,
+      2597054.2,
+      3046367.66,
+      3540612.48
+    ],
+    "breakdown": [
+      [
+        "Needed at the goal date",
+        4201511.35
+      ],
+      [
+        "You will have at the goal date",
+        3540612.48
+      ],
+      [
+        "Gap",
+        660898.87
+      ],
+      [
+        "Monthly saving needed",
+        18281
+      ],
+      [
+        "Money lasts",
+        "3 of 4 years"
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 3400000,
+      "finalValue": 6622894.44,
+      "totalGain": 3222894.44,
+      "xirrPct": 9.99,
+      "moneyReceived": 6622894.44,
+      "realValue": 3698189.67,
+      "liquidityDays": 3,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 3222894.44,
+      "moneyReceived": 6622894.44,
+      "xirrPct": 9.99,
+      "realValue": 3698189.67
+    },
+    "cashflowRows": 122,
+    "cashflowNet": 3222894.44,
+    "timelineEveryYear": [
+      1000000,
+      1352810.73,
+      1740902.54,
+      2167803.52,
+      2637394.61,
+      3153944.8,
+      3722150.01,
+      4347175.75,
+      5034704.05,
+      5790985.19,
+      6622894.44
+    ],
+    "breakdown": [
+      [
+        "Needed at the goal date",
+        76817453.4
+      ],
+      [
+        "Needed, in today's money",
+        13374696.87
+      ],
+      [
+        "You will have at the goal date",
+        59035256.59
+      ],
+      [
+        "Gap",
+        17782196.81
+      ],
+      [
+        "Monthly saving needed",
+        28553
+      ],
+      [
+        "Money lasts",
+        "until about age 78"
+      ]
+    ],
+    "warnings": []
+  }
+}
