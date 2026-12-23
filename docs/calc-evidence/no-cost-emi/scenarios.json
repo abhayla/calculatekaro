@@ -406,8 +406,8 @@
     {
       "id": "S17",
       "place": "page",
-      "result": "fail",
-      "asserted": "expected text not found: \"You pay about ₹1,234 more than paying ₹49,000 today, like borrowing at 8.73% a year.\""
+      "result": "pass",
+      "asserted": "own page at 390px: 1 text checks, no console errors, no NaN, no sideways scroll"
     },
     {
       "id": "S17",
@@ -478,8 +478,8 @@
     {
       "id": "S23",
       "place": "page",
-      "result": "fail",
-      "asserted": "expected text not found: \"Paid and still to pay by year\""
+      "result": "pass",
+      "asserted": "own page at 390px: 2 text checks, no console errors, no NaN, no sideways scroll"
     },
     {
       "id": "S23",
