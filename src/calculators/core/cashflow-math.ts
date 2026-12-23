@@ -50,9 +50,20 @@ export function monthlyRateFromAnnualPct(annualPct: number): number {
   return Math.pow(1 + annualPct / 100, 1 / 12) - 1;
 }
 
+const XIRR_USUAL_LOW = -0.99;
+const XIRR_USUAL_HIGH = 10;
+/** Tried in order when -99% is not low enough: a near-total loss sits just above -100%. */
+const XIRR_LOWER_EDGES = [-0.9999, -0.999999, -0.999999999];
+/** Largest rate searched (100,000,000% a year); beyond it no real plan exists and 0 is returned. */
+const XIRR_HIGHEST_RATE = 1e6;
+const XIRR_BISECTION_STEPS = 200;
+
 /**
  * Annualised XIRR (%) over dated cashflows (Actual/365). Returns 0 when the flows
- * have no sign change or the solver cannot converge — never NaN/Infinity.
+ * have no sign change or no rate can be found — never NaN/Infinity.
+ * The usual range (-99% to 1,000%) is searched first, so every answer inside it is unchanged;
+ * only when that range holds no answer is it widened (down to -99.9999999% and up to 100,000,000%),
+ * so a huge gain or a near-total loss is solved instead of showing 0.
  */
 export function xirrPct(flows: Pick<Cashflow, "date" | "amount">[]): number {
   const hasOut = flows.some((f) => f.amount < 0);
@@ -63,12 +74,10 @@ export function xirrPct(flows: Pick<Cashflow, "date" | "amount">[]): number {
   const npv = (rate: number): number =>
     flows.reduce((sum, f, i) => sum + f.amount / Math.pow(1 + rate, years[i]), 0);
 
-  let lo = -0.99;
-  let hi = 10;
-  let fLo = npv(lo);
-  const fHi = npv(hi);
-  if (!Number.isFinite(fLo) || !Number.isFinite(fHi) || fLo * fHi > 0) return 0;
-  for (let i = 0; i < 200; i++) {
+  const bracket = findXirrBracket(npv);
+  if (!bracket) return 0;
+  let { lo, hi, fLo } = bracket;
+  for (let i = 0; i < XIRR_BISECTION_STEPS; i++) {
     const mid = (lo + hi) / 2;
     const fMid = npv(mid);
     if (fLo * fMid <= 0) hi = mid;
@@ -79,6 +88,30 @@ export function xirrPct(flows: Pick<Cashflow, "date" | "amount">[]): number {
   }
   const rate = (lo + hi) / 2;
   return Number.isFinite(rate) ? rate * 100 : 0;
+}
+
+interface XirrBracket {
+  lo: number;
+  hi: number;
+  fLo: number;
+}
+
+/** A rate range where the net present value changes sign, widened only when the usual range has none. */
+function findXirrBracket(npv: (rate: number) => number): XirrBracket | null {
+  const fUsualLo = npv(XIRR_USUAL_LOW);
+  const fUsualHi = npv(XIRR_USUAL_HIGH);
+  if (Number.isFinite(fUsualLo) && Number.isFinite(fUsualHi) && fUsualLo * fUsualHi <= 0) {
+    return { lo: XIRR_USUAL_LOW, hi: XIRR_USUAL_HIGH, fLo: fUsualLo };
+  }
+  const lowEdge = [...XIRR_LOWER_EDGES].reverse().find((rate) => Number.isFinite(npv(rate)) && Math.sign(npv(rate)) === -Math.sign(fUsualHi));
+  if (lowEdge !== undefined && Number.isFinite(fUsualHi)) return { lo: lowEdge, hi: XIRR_USUAL_HIGH, fLo: npv(lowEdge) };
+  if (!Number.isFinite(fUsualLo)) return null;
+  for (let hi = XIRR_USUAL_HIGH * 2; hi <= XIRR_HIGHEST_RATE; hi *= 2) {
+    const fHi = npv(hi);
+    if (!Number.isFinite(fHi)) return null;
+    if (Math.sign(fHi) !== Math.sign(fUsualLo)) return { lo: XIRR_USUAL_HIGH, hi, fLo: npv(XIRR_USUAL_HIGH) };
+  }
+  return null;
 }
 
 /** Discount a month-indexed amount to the start date at the inflation rate. */
