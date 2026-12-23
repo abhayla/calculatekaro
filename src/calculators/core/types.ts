@@ -158,6 +158,8 @@ export interface CalculatorManifest {
   standalone?: boolean;
   /** Horizon (whole years) the calculator's own page opens with, when the usual workspace default does not suit it (a car is kept about 6 years, not 10). A shared Workspace keeps its own horizon. */
   defaultHorizonYears?: number;
+  /** Plain words that finish "After N years ..." in the phone answer bar for a calculator with no headline sentence, e.g. "you have"; the bar shows Value at horizon after them. Leave unset when that figure is not the answer (a loan, a card balance). */
+  barWords?: string;
   /** True when this calculator's result view draws the overlay chart of every calculator itself (`CalculatorViewProps.chart`), so the Comparison card does not draw it a second time. */
   chartInResults?: boolean;
 }
