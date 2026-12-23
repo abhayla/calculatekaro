@@ -43,4 +43,11 @@ None. An emergency fund is a rule of thumb, not a law: the number of months is t
 Pages that rank (web search 2026-12-23, query "emergency fund calculator India"): "emergency calculator" (Standard Chartered), "Emergency Fund Calculator India" (Finnovate), "Emergency Funds Calculator" (Fi Money), "Emergency Fund Calculator" (Acko, gone), "HOW MUCH WE MIGHT NEED IN EMERGENCY" (PGIM India), "Emergency Fund Calculator: Check How Much Emergency Savings You Need" (LoansJagat). Ours: "Emergency Fund Calculator India — How Much to Save and By When", with the compare-with-FD angle (the same plan can be put beside an FD or a liquid-fund SIP).
 
 ## Differences
-Filled in after step 6.
+Step 6, 2026-12-23. Ours (`monthsToReach`, the timeline) against the sites:
+| Sample | Ours | Site | Who is right |
+|---|---|---|---|
+| A (₹40,000 × 6) | needed ₹2,40,000 | Finnovate ₹2.4 L, PGIM ₹2,40,000 | All agree |
+| B (PGIM: ₹19,625 for ₹60,000 in 3 months at 12%) | ₹19,626 gets there in 3 months, ₹19,625 takes 4 | PGIM shows ₹19,625 | PGIM rounds ₹19,625.20 down to the rupee, so ₹19,625 is ₹0.20 short; same maths |
+| C (PGIM: ₹18,799 for ₹2,40,000 in 12 months at 12%) | ₹18,800 gets there in 12 months, ₹18,799 takes 13 | PGIM ₹18,799 | Same rounding, same maths |
+| D (Finnovate: about 19 months) | 19 months at return 0; 18 months at our default 6% | Finnovate pays no interest | Both right for what they assume; we show the return as a field |
+Other PGIM runs (₹39,325, ₹74,938, ₹93,996, ₹78,501): our months match when ₹1 is added, ₹2 less takes longer. Differences on purpose: the visitor types the months of cover (Fi Money decides them from income source and dependants); the answer is the time to reach the fund at a given saving (PGIM asks for the time and solves the saving); an already-enough fund and a saving of 0 get their own plain sentence.
