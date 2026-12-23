@@ -26,21 +26,21 @@ Tax on the Nth withdrawal of amount A, taken in month m = N−1 (the units have 
 
 ## Cashflows and timeline
 - Cashflows (pre-tax, dated monthly): −investment at month 0; +withdrawal in each month it is paid (month 0 to H−1); +balance left at month H, marked as exit. After-tax layer: the same with tax taken out of each withdrawal and the exit.
-- Timeline: month 0 to H, the balance at the start of the month before that month's withdrawal; at H the balance after the last growth.
+- Timeline: month 0 to H, the balance at the start of the month before that month's withdrawal; at H the balance after the last growth. It is the same with or without "Show tax impact" (tax only changes the after-tax cashflows).
 - Summary: total invested = the investment; money received = withdrawals plus the balance left; final value = balance at H; XIRR and gain as in the standard result. Risk is high for equity and low for debt (standard result field), so beside an FD the winner on risk is the FD for equity and a tie for debt.
-- Breakdown: total withdrawn (pre-tax); "Tax on the gain in withdrawals and the balance left" (includes the exit redemption; the note gives the rule and the assumptions above); money lasts. The balance left is not repeated in the breakdown (it is the summary's final value).
+- Breakdown: total withdrawn (pre-tax); "Tax on the gain in withdrawals and the balance left" (includes the exit redemption; the note gives the rule and the assumptions above); money lasts (a text value; the same string as the headline minus "Your money" and the full stop, so the Compare cell reads "lasts 16 years 5 months" in the normal case). Special states, exact cell text: withdrawal 0: "no withdrawals"; over 100 years: "more than 100 years"; exactly 100 years: "100 years"; first withdrawal not covered: "not the first withdrawal"; investment 0: "no investment". Units: "1 year", "2 years", "1 month", "5 months", joined by " ". The balance left is not repeated in the breakdown (it is the summary's final value).
 - Warning, only when the money runs out inside the horizon: "From withdrawal N the money is not enough; ₹Z of the planned withdrawals goes unpaid." N counts from 1. ₹Z is the sum, over the months inside the horizon, of the planned withdrawal minus what was paid (a partly paid month counts its shortfall).
 - Headline: one sentence above the detail, and it is the only place "Money lasts" is shown on the page (the SWP view hides the breakdown row; Compare uses the breakdown data). Wording: "You are not withdrawing anything." when the monthly withdrawal is 0; "Your money lasts 16 years 5 months." (singular "1 year", "5 months"; years alone "16 years"); "Your money lasts more than 100 years."; "Your money does not cover the first withdrawal." when the withdrawal is more than the investment at the start. Under it one smaller line: "Same return every year; before tax." (always true: the headline length is pre-tax whatever the after-tax view setting). The balance left is NOT in the headline (the Comparison card already shows the value at the horizon). Investment 0: the headline is replaced by "Enter an amount to invest"; XIRR and gain show as the standard result gives for no money invested (0).
 
 ## Year by month table
-From the shared year-by-month component, no table of our own. Columns: Withdrawn in the year (flow, summed), Balance at year end (balance, year-end value). Year rows are calendar years from the start date; month 0 sits in the first year and month H in its calendar year, so the first and last year rows may hold fewer or more than 12 months (the last one has at most 13 points). Year rows open into the months they contain. The timeline has H+1 points (481 at 40 years).
+From the shared year-by-month component, no table of our own. Columns: Withdrawn in the year (flow, summed), Balance at the start of the year's last month (balance, taken from the timeline; labelled "Balance at year end" and equal to the timeline's last point in that calendar year). Year rows are calendar years from the start date; month 0 sits in the first year and month H in its calendar year, so the first and last year rows may hold fewer or more than 12 months (the last has 1 to 12 points). Year rows open into the months they contain. The timeline has H+1 points (481 at 40 years).
 
 ## Out of scope
 Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawal; extra investments after the start; market ups and downs (constant return only); expense ratio and exit load beyond the return typed; surcharge and cess; senior-citizen or other slab differences (the Workspace slab is used); hybrid funds with less than 65% equity; withdrawals from several funds; setting off losses or other gains against the exemption.
 
 ## Scenarios
 - S1: Default inputs: ₹50,00,000, ₹30,000, 10%, flat, equity, 20 years. Balance left at 20 years is positive; the ₹30,000 withdrawal is below B·i/(1+i) = ₹39,555.28, so the balance rises, the headline says "Your money lasts more than 100 years." and the Comparison card shows a positive value at the horizon.
-- S2: Withdrawal equals B·i/(1+i) where B is the investment and i the monthly rate (the exact amount that leaves the balance unchanged with start-of-month timing): the balance stays at B for every month.
+- S2: Withdrawal equals B·i/(1+i) where B is the investment and i the monthly rate (return above 0; the exact amount that leaves the balance unchanged with start-of-month timing; tested within the tolerance): the balance stays at B for every month.
 - S3: Withdrawal is more than the balance can fund (₹10,00,000, ₹50,000, 6%): run-out month named, last month pays the remainder, later months pay 0, final balance 0, no exit cashflow, warning shown.
 - S4: Withdrawal 0: no withdrawal cashflows, balance grows to investment × (1+r)^(H/12), headline "You are not withdrawing anything."
 - S5: Investment 0: result all zero, note shown, no error, no NaN.
@@ -65,13 +65,13 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 - S24: Share link: save the Workspace with an SWP card and reopen it; inputs are restored.
 - S25: Money runs out exactly at the last month of the horizon (balance equals the last withdrawal within the tolerance): no warning, balance 0, "lasts" equals the horizon.
 - S26: Money lasts beyond the horizon (₹50,00,000, ₹50,000, 10%, horizon 10 years; lasts 16 yr 5 mo): headline gives the true length (past 10 years), the Comparison card shows the balance at year 10, no warning, because the maths runs past the horizon.
-- S27: Flat withdrawal (increase 0) at or below B·i/(1+i) (₹39,555.28 for ₹50,00,000 at 10%; the unrounded figure is the limit): the balance never falls, headline "more than 100 years".
+- S27: Return above 0, flat withdrawal (increase 0) at or below B·i/(1+i) (₹39,555.28 for ₹50,00,000 at 10%; the unrounded figure is the limit): the balance never falls, headline "more than 100 years".
 - S28: A value outside Min or Max (investment 101 crore, return 60%, increase 51%, negative investment): inline message, no result computed, no NaN shown.
 - S29: Non-number text in a number field: ignored by the number input; the field is blank, so S21.
 - S30: Decimal inputs (return 7.25%, withdrawal 25,000.50): accepted and used as typed.
 - S31: Numbering: the warning counts withdrawals from 1 ("withdrawal N"); the chart, table and cashflow list use calendar dates only.
 - S32: Withdrawal just above B·i/(1+i) = ₹39,555.28 (₹39,600 on ₹50,00,000 at 10%, flat): the balance falls slowly and runs out after 854 withdrawals; the headline says "Your money lasts 71 years 2 months."
-- S33: Withdrawal more than the investment at the start: headline "Your money does not cover the first withdrawal.", month 0 pays the whole balance, no exit cashflow.
+- S33: Withdrawal more than the investment at the start by more than the tolerance: headline "Your money does not cover the first withdrawal.", month 0 pays the whole balance, no exit cashflow.
 - S34: Withdrawal exactly equals the balance in a middle month: paid in full, next month is the run-out month.
 - S35: Debt fund with return 0 or below: no gain, no tax.
 - S36: Equity gain in a financial year exactly ₹1,25,000: tax 0; one rupee more taxes only that rupee at 12.5%.
@@ -92,3 +92,4 @@ Quarterly, half-yearly or yearly withdrawals; a delay before the first withdrawa
 - S51: Workspace "Show tax impact" on: XIRR and gain in the after-tax layer fall below the pre-tax ones for equity with gain; headline unchanged (pre-tax).
 - S52: Start date in the past or the future: accepted; months and financial years follow those dates, and the 2026-27 rates and rules are applied to every date (said in the tax note).
 - S53: Horizon out of range (0 or 41) or blank: rejected by the shared assumptions' own validation; not owned by this calculator.
+- S54: Compare "Money lasts" cell text for each state: normal (lasts 16 years 5 months), 1 year 1 month, 5 months, withdrawal 0, more than 100 years, exactly 100 years, first withdrawal not covered, investment 0.
