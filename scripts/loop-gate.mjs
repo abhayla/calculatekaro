@@ -21,7 +21,7 @@ const BASE = process.env.LOOP_BASE || "origin/main";
 const git = (...args) => execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
 const gitOrNull = (...args) => {
   try {
-    return git(...args);
+    return execFileSync("git", args, { encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
   } catch {
     return null;
   }
