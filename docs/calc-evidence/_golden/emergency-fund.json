@@ -1,0 +1,262 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 230000,
+      "finalValue": 398959.24,
+      "totalGain": 168959.24,
+      "xirrPct": 5.99,
+      "moneyReceived": 398959.24,
+      "realValue": 222776.76,
+      "liquidityDays": 1,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 118271.47,
+      "moneyReceived": 348271.47,
+      "xirrPct": 4.48,
+      "realValue": 194472.97
+    },
+    "cashflowRows": 20,
+    "cashflowNet": 168959.24,
+    "timelineEveryYear": [
+      50000,
+      176865.28,
+      250311.97,
+      265330.68,
+      281250.52,
+      298125.56,
+      316013.09,
+      334973.87,
+      355072.31,
+      376376.65,
+      398959.24
+    ],
+    "breakdown": [
+      [
+        "Fund needed",
+        240000
+      ],
+      [
+        "Months covered now",
+        "1.3 months"
+      ],
+      [
+        "Still to save",
+        190000
+      ],
+      [
+        "Time to reach the fund",
+        "1 year 6 months"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 495000,
+      "finalValue": 1081493,
+      "totalGain": 586493,
+      "xirrPct": 8.99,
+      "moneyReceived": 1081493,
+      "realValue": 603900.04,
+      "liquidityDays": 1,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 410545.1,
+      "moneyReceived": 905545.1,
+      "xirrPct": 6.88,
+      "realValue": 505651.65
+    },
+    "cashflowRows": 30,
+    "cashflowNet": 586493,
+    "timelineEveryYear": [
+      75000,
+      270409.48,
+      483405.82,
+      591613.71,
+      644858.94,
+      702896.24,
+      766156.91,
+      835111.03,
+      910271.02,
+      992195.41,
+      1081493
+    ],
+    "breakdown": [
+      [
+        "Fund needed",
+        540000
+      ],
+      [
+        "Months covered now",
+        "1.3 months"
+      ],
+      [
+        "Still to save",
+        465000
+      ],
+      [
+        "Time to reach the fund",
+        "2 years 4 months"
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 60000,
+      "finalValue": 80289.24,
+      "totalGain": 20289.24,
+      "xirrPct": 3,
+      "moneyReceived": 80289.24,
+      "realValue": 44833.09,
+      "liquidityDays": 1,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 14202.47,
+      "moneyReceived": 74202.47,
+      "xirrPct": 2.18,
+      "realValue": 41434.27
+    },
+    "cashflowRows": 9,
+    "cashflowNet": 20289.24,
+    "timelineEveryYear": [
+      25000,
+      61535.02,
+      63381.07,
+      65282.5,
+      67240.97,
+      69258.2,
+      71335.95,
+      73476.03,
+      75680.31,
+      77950.72,
+      80289.24
+    ],
+    "breakdown": [
+      [
+        "Fund needed",
+        60000
+      ],
+      [
+        "Months covered now",
+        "1.3 months"
+      ],
+      [
+        "Still to save",
+        35000
+      ],
+      [
+        "Time to reach the fund",
+        "7 months"
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 230000,
+      "finalValue": 398959.24,
+      "totalGain": 168959.24,
+      "xirrPct": 5.99,
+      "moneyReceived": 398959.24,
+      "realValue": 222776.76,
+      "liquidityDays": 1,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 118271.47,
+      "moneyReceived": 348271.47,
+      "xirrPct": 4.48,
+      "realValue": 194472.97
+    },
+    "cashflowRows": 20,
+    "cashflowNet": 168959.24,
+    "timelineEveryYear": [
+      50000,
+      176865.28,
+      250311.97,
+      265330.68,
+      281250.52,
+      298125.56,
+      316013.09,
+      334973.87,
+      355072.31,
+      376376.65,
+      398959.24
+    ],
+    "breakdown": [
+      [
+        "Fund needed",
+        240000
+      ],
+      [
+        "Months covered now",
+        "1.3 months"
+      ],
+      [
+        "Still to save",
+        190000
+      ],
+      [
+        "Time to reach the fund",
+        "1 year 6 months"
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 230000,
+      "finalValue": 398959.24,
+      "totalGain": 168959.24,
+      "xirrPct": 5.99,
+      "moneyReceived": 398959.24,
+      "realValue": 222776.76,
+      "liquidityDays": 1,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 118271.47,
+      "moneyReceived": 348271.47,
+      "xirrPct": 4.48,
+      "realValue": 194472.97
+    },
+    "cashflowRows": 20,
+    "cashflowNet": 168959.24,
+    "timelineEveryYear": [
+      50000,
+      176865.28,
+      250311.97,
+      265330.68,
+      281250.52,
+      298125.56,
+      316013.09,
+      334973.87,
+      355072.31,
+      376376.65,
+      398959.24
+    ],
+    "breakdown": [
+      [
+        "Fund needed",
+        240000
+      ],
+      [
+        "Months covered now",
+        "1.3 months"
+      ],
+      [
+        "Still to save",
+        190000
+      ],
+      [
+        "Time to reach the fund",
+        "1 year 6 months"
+      ]
+    ],
+    "warnings": []
+  }
+}
