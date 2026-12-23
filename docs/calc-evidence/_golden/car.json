@@ -1,0 +1,302 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 4328097.64,
+      "finalValue": 393748.81,
+      "totalGain": -3934348.83,
+      "xirrPct": -40.88,
+      "moneyReceived": 393748.81,
+      "realValue": 219867.28,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -3914348.83,
+      "moneyReceived": 413748.81,
+      "xirrPct": -40.6,
+      "realValue": 234587.45
+    },
+    "cashflowRows": 194,
+    "cashflowNet": -3934348.83,
+    "timelineEveryYear": [
+      500000,
+      450000,
+      445000,
+      478250,
+      544012.5,
+      637410.63,
+      754299.03,
+      641154.18,
+      544981.05,
+      463233.89,
+      393748.81
+    ],
+    "breakdown": [
+      [
+        "Net after-tax cost of owning (incl. return given up)",
+        4748774.83
+      ],
+      [
+        "Return given up on locked-up money",
+        834426
+      ],
+      [
+        "Loan interest paid",
+        473666.61
+      ],
+      [
+        "Running costs",
+        1634431.03
+      ],
+      [
+        "Resale value",
+        393748.81
+      ],
+      [
+        "Tax saved (tax impact)",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 7686379.64,
+      "finalValue": 234497.53,
+      "totalGain": -7451882.11,
+      "xirrPct": -78.56,
+      "moneyReceived": 234497.53,
+      "realValue": 130942.2,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -7421882.11,
+      "moneyReceived": 264497.53,
+      "xirrPct": -78.17,
+      "realValue": 153022.46
+    },
+    "cashflowRows": 230,
+    "cashflowNet": -7451882.11,
+    "timelineEveryYear": [
+      750000,
+      325000,
+      51875,
+      -103546.87,
+      -167748.83,
+      -161255.34,
+      -99972.89,
+      3771.01,
+      140422.53,
+      302577.46,
+      234497.53
+    ],
+    "breakdown": [
+      [
+        "Net after-tax cost of owning (incl. return given up)",
+        10012075.41
+      ],
+      [
+        "Return given up on locked-up money",
+        2590193.3
+      ],
+      [
+        "Loan interest paid",
+        1754733.1
+      ],
+      [
+        "Running costs",
+        2451646.54
+      ],
+      [
+        "Resale value",
+        234497.53
+      ],
+      [
+        "Tax saved (tax impact)",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 1923402.62,
+      "finalValue": 458582.34,
+      "totalGain": -1464820.28,
+      "xirrPct": -20.94,
+      "moneyReceived": 458582.34,
+      "realValue": 256069.98,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -1464820.28,
+      "moneyReceived": 458582.34,
+      "xirrPct": -20.94,
+      "realValue": 256069.98
+    },
+    "cashflowRows": 158,
+    "cashflowNet": -1464820.28,
+    "timelineEveryYear": [
+      250000,
+      425000,
+      605625,
+      791453.13,
+      732094.14,
+      677187.08,
+      626398.05,
+      579418.2,
+      535961.83,
+      495764.69,
+      458582.34
+    ],
+    "breakdown": [
+      [
+        "Net after-tax cost of owning (incl. return given up)",
+        1608893.57
+      ],
+      [
+        "Return given up on locked-up money",
+        144073.29
+      ],
+      [
+        "Loan interest paid",
+        56187.11
+      ],
+      [
+        "Running costs",
+        817215.51
+      ],
+      [
+        "Resale value",
+        458582.34
+      ],
+      [
+        "Tax saved (tax impact)",
+        0
+      ]
+    ],
+    "warnings": []
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 2000000,
+      "finalValue": 393748.81,
+      "totalGain": -1606251.19,
+      "xirrPct": -14.99,
+      "moneyReceived": 393748.81,
+      "realValue": 219867.28,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -1034822.62,
+      "moneyReceived": 965177.38,
+      "xirrPct": -8.96,
+      "realValue": 640443.68
+    },
+    "cashflowRows": 2,
+    "cashflowNet": -1606251.19,
+    "timelineEveryYear": [
+      2000000,
+      1700000,
+      1445000,
+      1228250,
+      1044012.5,
+      887410.62,
+      754299.03,
+      641154.18,
+      544981.05,
+      463233.89,
+      393748.81
+    ],
+    "breakdown": [
+      [
+        "Net after-tax cost of owning (incl. return given up)",
+        3352672.61
+      ],
+      [
+        "Return given up on locked-up money",
+        2317849.99
+      ],
+      [
+        "Loan interest paid",
+        0
+      ],
+      [
+        "Running costs",
+        0
+      ],
+      [
+        "Resale value",
+        393748.81
+      ],
+      [
+        "Tax saved (tax impact)",
+        571428.57
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 4328097.64,
+      "finalValue": 393748.81,
+      "totalGain": -3934348.83,
+      "xirrPct": -40.88,
+      "moneyReceived": 393748.81,
+      "realValue": 219867.28,
+      "liquidityDays": 30,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": -3914348.83,
+      "moneyReceived": 413748.81,
+      "xirrPct": -40.6,
+      "realValue": 234587.45
+    },
+    "cashflowRows": 194,
+    "cashflowNet": -3934348.83,
+    "timelineEveryYear": [
+      500000,
+      450000,
+      445000,
+      478250,
+      544012.5,
+      637410.63,
+      754299.03,
+      641154.18,
+      544981.05,
+      463233.89,
+      393748.81
+    ],
+    "breakdown": [
+      [
+        "Net after-tax cost of owning (incl. return given up)",
+        4748774.83
+      ],
+      [
+        "Return given up on locked-up money",
+        834426
+      ],
+      [
+        "Loan interest paid",
+        473666.61
+      ],
+      [
+        "Running costs",
+        1634431.03
+      ],
+      [
+        "Resale value",
+        393748.81
+      ],
+      [
+        "Tax saved (tax impact)",
+        0
+      ]
+    ],
+    "warnings": []
+  }
+}

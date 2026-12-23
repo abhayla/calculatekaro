@@ -1,0 +1,59 @@
+name: Loop gate
+
+# Calculator build loop checks (docs/roadmap/LOOP.md section 5).
+# pull_request_target on purpose: GitHub runs THIS file and the gate scripts from the BASE branch,
+# so a PR cannot edit them to pass. The PR's files are checked out as data only and no PR code is executed
+# (the gate is plain git and file reads). No path filter: a docs-only PR is checked too.
+# Required status check name: "loop-gate".
+on:
+  pull_request_target:
+    types: [opened, synchronize, edited, reopened, ready_for_review, converted_to_draft]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: loop-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  loop-gate:
+    runs-on: ubuntu-latest
+    env:
+      BASE_REF: ${{ github.base_ref }}
+    steps:
+      - name: Check out the PR as data
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.event.pull_request.head.repo.full_name }}
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the base branch
+        run: git fetch --no-tags "https://github.com/${{ github.repository }}.git" "$BASE_REF:refs/remotes/origin/$BASE_REF"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Take the gate from the base branch
+        id: base
+        run: |
+          if git cat-file -e "origin/$BASE_REF:scripts/loop-gate.mjs" 2>/dev/null; then
+            mkdir -p "$RUNNER_TEMP/gate"
+            git archive "origin/$BASE_REF" scripts | tar -x -C "$RUNNER_TEMP/gate"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::The base branch has no loop gate yet (this PR introduces it); nothing to check."
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Guard (the gate, workflows and checklist cannot be changed by a PR)
+        if: steps.base.outputs.found == 'true'
+        env:
+          LOOP_BASE: origin/${{ github.base_ref }}
+        run: node "$RUNNER_TEMP/gate/scripts/loop-gate.mjs" --guard
+      - name: Loop gate
+        if: steps.base.outputs.found == 'true'
+        env:
+          LOOP_BASE: origin/${{ github.base_ref }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+        run: node "$RUNNER_TEMP/gate/scripts/loop-gate.mjs"

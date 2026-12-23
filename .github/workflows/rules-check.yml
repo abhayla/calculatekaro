@@ -1,0 +1,36 @@
+name: Rules check
+
+# Daily. Opens a GitHub issue (assigned to the repo owner) when a rule or rate needs rechecking,
+# on fixed review dates, and 14 days after a calculator goes live. See docs/roadmap/LOOP.md section 6.
+on:
+  schedule:
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  rules-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Open the issues that are due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          node scripts/rules-check.mjs > "$RUNNER_TEMP/issues.json"
+          node -e '
+            const issues = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+            const { execFileSync } = require("child_process");
+            const existing = JSON.parse(execFileSync("gh", ["issue", "list", "--state", "all", "--limit", "500", "--json", "title"], { encoding: "utf8" })).map((x) => x.title);
+            for (const i of issues) {
+              if (existing.includes(i.title)) { console.log("exists: " + i.title); continue; }
+              execFileSync("gh", ["issue", "create", "--title", i.title, "--body", i.body + "\n\n_Opened by the rules-check workflow._", "--assignee", process.env.OWNER], { stdio: "inherit" });
+            }
+          ' "$RUNNER_TEMP/issues.json"

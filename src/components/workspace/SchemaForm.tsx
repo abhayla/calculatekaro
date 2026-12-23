@@ -49,7 +49,7 @@ function FieldControl({ field, value, id, onChange }: { field: Exclude<InputFiel
           min={field.min}
           max={field.max}
           step={field.type === "amount" ? 1000 : field.type === "duration" ? 0.25 : 0.1}
-          onChange={(e) => onChange(e.target.value === "" ? Number.NaN : Number(e.target.value))}
+          onChange={(e) => onChange(e.target.value === "" ? (field.optional ? null : Number.NaN) : Number(e.target.value))}
         />
       );
   }

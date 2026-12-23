@@ -1,0 +1,13 @@
+# Saved reference results: changes ledger
+A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md section 15 item 3). Format: `- <id> <hash of the json> <date> <reason>`. Keep old lines.
+
+- apartment 8bdea003 2026-12-23 initial saved reference results before the build loop starts
+- car d70f1e00 2026-12-23 initial saved reference results before the build loop starts
+- cash-loan aa3f33e2 2026-12-23 initial saved reference results before the build loop starts
+- credit-card f148fa62 2026-12-23 initial saved reference results before the build loop starts
+- fd 4e936387 2026-12-23 initial saved reference results before the build loop starts
+- home-loan 6c693bea 2026-12-23 initial saved reference results before the build loop starts
+- rent-vs-buy 818c329a 2026-12-23 initial saved reference results before the build loop starts
+- salary 23ccee1f 2026-12-23 initial saved reference results before the build loop starts
+- sip 47eb53c2 2026-12-23 initial saved reference results before the build loop starts
+- under-construction 5cfd1bcb 2026-12-23 initial saved reference results before the build loop starts

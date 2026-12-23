@@ -82,3 +82,19 @@ describe("fields hidden by showWhen", () => {
     expect(validateInputs(gated, { on: false, n: 9 }).values.n).toBe(9);
   });
 });
+
+describe("optional numbers (blank is null, never 0)", () => {
+  const schema: InputSchema = [
+    { key: "growth", label: "Growth", type: "percent", unit: "%", default: null, optional: true, min: -20, max: 30 },
+    { key: "must", label: "Must", type: "amount", unit: "INR", default: 5 },
+  ];
+  it("defaults to null and accepts null and a typed 0 as different things", () => {
+    expect(defaultsFor(schema)).toEqual({ growth: null, must: 5 });
+    expect(validateInputs(schema, { growth: null }).values.growth).toBeNull();
+    expect(validateInputs(schema, { growth: 0 }).values.growth).toBe(0);
+  });
+  it("still range-checks a typed value and refuses null on a field that is not optional", () => {
+    expect(validateInputs(schema, { growth: 99 }).errors[0].key).toBe("growth");
+    expect(validateInputs(schema, { must: null }).errors[0].key).toBe("must");
+  });
+});
