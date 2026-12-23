@@ -47,8 +47,8 @@ export function headlineFor(inputs: InputValues, startDate: string): string {
     }
     case 2: return `Switching saves you ${saving} in total, and there is no cost to get back.`;
     case 3: {
-      const clause = `switching costs you ${saving} more in total because the new loan runs ${durationText(plan.n1 - plan.n0)} longer.`;
-      return emiChange === 0 ? `You pay ${saving} more in total because the new loan runs ${durationText(plan.n1 - plan.n0)} longer.` : `Your EMI falls by ${inr(emiChange)}, but ${clause}`;
+      const longer = `the new loan runs ${durationText(plan.n1 - plan.n0)} longer.`;
+      return emiChange === 0 ? `Switching costs you ${saving} more in total because ${longer}` : `Your EMI falls by ${inr(emiChange)}, but switching costs you ${saving} more in total because ${longer}`;
     }
     case 4: return `Not worth it: the ${cost} cost is more than the ${rupees(plan.interestSaved)} of interest you would save, so you would lose ${saving}.`;
     case 5: return `Not worth it: you would pay ${saving} more in total.`;
