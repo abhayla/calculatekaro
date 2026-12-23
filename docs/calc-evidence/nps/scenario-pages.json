@@ -1,0 +1,506 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about ₹2.08Cr",
+      "₹20,793",
+      "Paid in until you exit"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 50
+    },
+    "expect": [
+      "₹12.00L",
+      "₹3,000",
+      "between ₹8 lakh and ₹12 lakh"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "subscriber": "government"
+    },
+    "expect": [
+      "₹41,586",
+      "Tax on the lump sum",
+      "₹0"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S4": {
+    "inputs": {
+      "returnPct": 0,
+      "monthlyContribution": 5000,
+      "ageNow": 50
+    },
+    "expect": [
+      "all of it available as a lump sum"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "returnPct": 0,
+      "monthlyContribution": 10001,
+      "ageNow": 50
+    },
+    "expect": [
+      "At 60 you would have about ₹12.00L"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S6": {
+    "inputs": {
+      "annuityPct": 50
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "annuityPct": 10
+    },
+    "expect": [
+      "at least 20%"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S8": {
+    "inputs": {
+      "annuityPct": 0
+    },
+    "expect": [
+      "at least 20%"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "annuityPct": 100
+    },
+    "expect": [
+      "all of your corpus goes into an annuity paying about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "annuityRatePct": 0
+    },
+    "expect": [
+      "pays nothing at a 0% rate"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 57,
+      "stepUpPct": 10
+    },
+    "expect": [
+      "₹3.97L"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "exitAge": 65
+    },
+    "expect": [
+      "At 65 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S13": {
+    "inputs": {
+      "ageNow": 59,
+      "exitAge": 85
+    },
+    "expect": [
+      "At 85 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S14": {
+    "inputs": {
+      "ageNow": 59
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S15": {
+    "inputs": {
+      "ageNow": 18
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S16": {
+    "inputs": {
+      "monthlyContribution": 0
+    },
+    "expect": [
+      "Enter a monthly contribution."
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "monthlyContribution": 100000000,
+      "returnPct": 50,
+      "ageNow": 18
+    },
+    "expect": [
+      "Cr"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S18": {
+    "inputs": {
+      "returnPct": -50
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S19": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S21": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S22": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S23": {
+    "inputs": {},
+    "expect": [
+      "Tax on the lump sum",
+      "₹12,47,576"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S24": {
+    "inputs": {
+      "subscriber": "government"
+    },
+    "expect": [
+      "Tax on the lump sum"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S25": {
+    "inputs": {},
+    "expect": [
+      "Tax on the lump sum"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S26": {
+    "inputs": {
+      "ageNow": 60
+    },
+    "expect": [
+      "must be at most 59"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about ₹2.08Cr"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "Same return every year, before tax. Rules as of 23 Dec 2026.",
+      "₹1,20,000",
+      "₹1,26,405",
+      "as we read the Income-tax Act 2025"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "NPS"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 52
+    },
+    "expect": [
+      "₹9.60L",
+      "₹3.60L"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S31": {
+    "inputs": {
+      "returnPct": 0,
+      "monthlyContribution": 10000,
+      "ageNow": 50
+    },
+    "expect": [
+      "between ₹8 lakh and ₹12 lakh"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S32": {
+    "inputs": {
+      "exitAge": null
+    },
+    "expect": [
+      "must be a finite number"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 57,
+      "stepUpPct": 50
+    },
+    "expect": [
+      "₹5.70L"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "exitAge": 65
+    },
+    "expect": [
+      "At 65"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S35": {
+    "inputs": {},
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S36": {
+    "inputs": {
+      "returnPct": 0,
+      "monthlyContribution": 5000,
+      "ageNow": 50
+    },
+    "expect": [
+      "₹72,000"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S37": {
+    "inputs": {
+      "annuityPct": 100,
+      "annuityRatePct": 0
+    },
+    "expect": [
+      "pays nothing at a 0% rate"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S38": {
+    "inputs": {
+      "ageNow": 30.125,
+      "exitAge": 60.25
+    },
+    "expect": [
+      "At 60.25"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S39": {
+    "inputs": {
+      "stepUpPct": 10
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S40": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 52
+    },
+    "expect": [
+      "₹7,200"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S41": {
+    "inputs": {},
+    "expect": [
+      "Jan 2027",
+      "₹1,26,405"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S42": {
+    "inputs": {},
+    "expect": [
+      "₹36,00,000",
+      "₹41,58,585"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S43": {
+    "inputs": {
+      "returnPct": 0,
+      "ageNow": 52,
+      "annuityPct": 10
+    },
+    "expect": [
+      "between ₹8 lakh and ₹12 lakh"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S45": {
+    "inputs": {
+      "ageNow": 18
+    },
+    "expect": [
+      "At 60 you would have about"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  },
+  "S46": {
+    "inputs": {
+      "annuityPct": 150
+    },
+    "expect": [
+      "must be at most 100"
+    ],
+    "expectCompare": [
+      "NPS"
+    ]
+  }
+}
