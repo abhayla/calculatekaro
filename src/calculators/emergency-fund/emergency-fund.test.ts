@@ -192,7 +192,7 @@ describe("Emergency fund scenarios in compute", () => {
     expect(Object.values(r.summary).every((v) => typeof v !== "number" || Number.isFinite(v))).toBe(true);
   });
 
-  it("S9 one month of cover (minimum): needed ₹40,000, reached after 4 months, the headline states the ₹ amount", () => {
+  it("S9 one month of cover (minimum): needed ₹40,000, reached after 4 months, headline uses the singular", () => {
     const over = { coverMonths: 1, alreadySaved: 0 };
     expect(item(run(over), "needed").value).toBe(40_000);
     expect(reachedAt(over)).toBe(4);
@@ -350,7 +350,7 @@ describe("Emergency fund page", () => {
     expect(headline.compareDocumentPosition(detail) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it("S1 the page shows each figure once: three tiles (the target amount is also in the headline), the second line only for cases 2, 3 and 5", () => {
+  it("S1 the page shows each figure once: three tiles, the headline sentence, the second line only for cases 2, 3 and 5", () => {
     renderView();
     expect(screen.getByText("₹2,40,000")).toBeTruthy();
     expect(screen.getByText("1.3 months")).toBeTruthy();
