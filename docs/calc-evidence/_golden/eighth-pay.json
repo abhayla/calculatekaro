@@ -1,0 +1,324 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 934560,
+      "totalGain": 934560,
+      "xirrPct": 0,
+      "moneyReceived": 934560,
+      "realValue": 723023.99,
+      "liquidityDays": 0,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 654192,
+      "moneyReceived": 654192,
+      "xirrPct": 0,
+      "realValue": 506116.79
+    },
+    "cashflowRows": 109,
+    "cashflowNet": 934560,
+    "timelineEveryYear": [
+      0,
+      177000,
+      261960,
+      346920,
+      431880,
+      516840,
+      601800,
+      686760,
+      771720,
+      856680,
+      934560
+    ],
+    "breakdown": [
+      [
+        "Pay now (basic + DA)",
+        57702
+      ],
+      [
+        "New basic pay",
+        64782
+      ],
+      [
+        "Extra pay every month",
+        7080
+      ],
+      [
+        "Rise in pay",
+        12.27
+      ],
+      [
+        "Months of arrears",
+        24
+      ],
+      [
+        "Arrears (one payment)",
+        169920
+      ],
+      [
+        "Total extra pay in this period",
+        934560
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 5642406,
+      "totalGain": 5642406,
+      "xirrPct": 0,
+      "moneyReceived": 5642406,
+      "realValue": 4365257.33,
+      "liquidityDays": 0,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 3949684.2,
+      "moneyReceived": 3949684.2,
+      "xirrPct": 0,
+      "realValue": 3055680.13
+    },
+    "cashflowRows": 109,
+    "cashflowNet": 5642406,
+    "timelineEveryYear": [
+      0,
+      1068637.5,
+      1581583.5,
+      2094529.5,
+      2607475.5,
+      3120421.5,
+      3633367.5,
+      4146313.5,
+      4659259.5,
+      5172205.5,
+      5642406
+    ],
+    "breakdown": [
+      [
+        "Pay now (basic + DA)",
+        103279.5
+      ],
+      [
+        "New basic pay",
+        146025
+      ],
+      [
+        "Extra pay every month",
+        42745.5
+      ],
+      [
+        "Rise in pay",
+        41.39
+      ],
+      [
+        "Months of arrears",
+        24
+      ],
+      [
+        "Arrears (one payment)",
+        1025892
+      ],
+      [
+        "Total extra pay in this period",
+        5642406
+      ]
+    ],
+    "warnings": []
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 0,
+      "totalGain": 0,
+      "xirrPct": 0,
+      "moneyReceived": 0,
+      "realValue": 0,
+      "liquidityDays": 0,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 0,
+      "moneyReceived": 0,
+      "xirrPct": 0,
+      "realValue": 0
+    },
+    "cashflowRows": 1,
+    "cashflowNet": 0,
+    "timelineEveryYear": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "breakdown": [
+      [
+        "Pay now (basic + DA)",
+        23275.5
+      ],
+      [
+        "New basic pay",
+        17700
+      ],
+      [
+        "Extra pay every month",
+        0
+      ],
+      [
+        "Rise in pay",
+        0
+      ],
+      [
+        "Months of arrears",
+        24
+      ],
+      [
+        "Arrears (one payment)",
+        0
+      ],
+      [
+        "Total extra pay in this period",
+        0
+      ]
+    ],
+    "warnings": [
+      "This fitment factor gives less than your pay now (basic plus DA), so no rise is shown."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 934560,
+      "totalGain": 934560,
+      "xirrPct": 0,
+      "moneyReceived": 934560,
+      "realValue": 723023.99,
+      "liquidityDays": 0,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 654192,
+      "moneyReceived": 654192,
+      "xirrPct": 0,
+      "realValue": 506116.79
+    },
+    "cashflowRows": 109,
+    "cashflowNet": 934560,
+    "timelineEveryYear": [
+      0,
+      177000,
+      261960,
+      346920,
+      431880,
+      516840,
+      601800,
+      686760,
+      771720,
+      856680,
+      934560
+    ],
+    "breakdown": [
+      [
+        "Pay now (basic + DA)",
+        57702
+      ],
+      [
+        "New basic pay",
+        64782
+      ],
+      [
+        "Extra pay every month",
+        7080
+      ],
+      [
+        "Rise in pay",
+        12.27
+      ],
+      [
+        "Months of arrears",
+        24
+      ],
+      [
+        "Arrears (one payment)",
+        169920
+      ],
+      [
+        "Total extra pay in this period",
+        934560
+      ]
+    ],
+    "warnings": []
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 0,
+      "finalValue": 934560,
+      "totalGain": 934560,
+      "xirrPct": 0,
+      "moneyReceived": 934560,
+      "realValue": 723023.99,
+      "liquidityDays": 0,
+      "risk": "medium"
+    },
+    "afterTax": {
+      "totalGain": 654192,
+      "moneyReceived": 654192,
+      "xirrPct": 0,
+      "realValue": 506116.79
+    },
+    "cashflowRows": 109,
+    "cashflowNet": 934560,
+    "timelineEveryYear": [
+      0,
+      177000,
+      261960,
+      346920,
+      431880,
+      516840,
+      601800,
+      686760,
+      771720,
+      856680,
+      934560
+    ],
+    "breakdown": [
+      [
+        "Pay now (basic + DA)",
+        57702
+      ],
+      [
+        "New basic pay",
+        64782
+      ],
+      [
+        "Extra pay every month",
+        7080
+      ],
+      [
+        "Rise in pay",
+        12.27
+      ],
+      [
+        "Months of arrears",
+        24
+      ],
+      [
+        "Arrears (one payment)",
+        169920
+      ],
+      [
+        "Total extra pay in this period",
+        934560
+      ]
+    ],
+    "warnings": []
+  }
+}
