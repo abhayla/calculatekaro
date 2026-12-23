@@ -2,7 +2,7 @@
  * https://www.business-standard.com/budget/news/budget-2026-ltcg-tax-rates-unchanged-for-fy27-fm-sitharaman-126020100424_1.html). Single source of truth. */
 
 /**
- * Equity / equity-MF long-term capital-gains rate (%) and annual exemption (₹), applied once at exit.
+ * Equity / equity-MF long-term capital-gains rate (%) and annual exemption (₹), taxed on each withdrawal and on the balance redeemed at the horizon.
  * Source: Budget 2024 (Finance (No.2) Act 2024), s.112A — 12.5% and ₹1.25 lakh, effective transfers
  * on/after 23-Jul-2024. https://www.businesstoday.in/personal-finance/tax/story/budget-2024-income-tax-dept-issues-faqs-on-new-capital-gains-tax-regime-check-details-438651-2024-07-24
  */
