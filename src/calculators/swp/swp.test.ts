@@ -255,7 +255,7 @@ describe("SWP tax", () => {
     expect(pre[12].amount - post[12].amount).toBeCloseTo(gainOf(pre[12].amount, 12, 12) * 0.2, 4);
   });
 
-  it("S43 a 1 April start: the exit falls on 1 April, the first day of a new financial year, and has a fresh exemption", () => {
+  it("S43 a 1 April start: the exit falls on 1 April, the first day of a new financial year, and starts that year's exemption", () => {
     const r = run({ investment: 20_000_000, monthlyWithdrawal: 100_000, returnPct: 12 }, G(24));
     const exit = r.cashflows.find((c) => c.kind === "exit")!;
     expect(exit.date).toBe("2028-04-01");
@@ -285,7 +285,7 @@ describe("SWP run-out and lasting", () => {
     expect(runs[0].result!.summary.moneyReceived).not.toBe(runs[1].result!.summary.moneyReceived);
   });
 
-  it("S23 SWP next to an FD with monthly payout, then with three more cards: the table fills and the FD wins on risk (a tie highlights nobody)", () => {
+  it("S23 SWP next to an FD with monthly payout, then with three more cards: the table fills and the FD wins on risk", () => {
     const g = G(120, { taxSlabPct: 0 });
     const fdRun = fd.compute({ payout: "monthly", ratePct: 7.1 }, g);
     const swpRun = swp.compute({ investment: 1_000_000, monthlyWithdrawal: (1_000_000 * 0.071) / 12, returnPct: 7.1 }, g);

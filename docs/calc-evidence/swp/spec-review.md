@@ -1,6 +1,6 @@
 # Spec review: SWP (systematic withdrawal plan)
 Step 3. Written by fresh reviewers who had read only research.md and spec.md. No test and no code before this says PASS.
-reviewer: fresh (eight separate fresh reviewers, one per round, none shared context)
+reviewer: fresh
 open-findings: 0
 verdict: PASS
 spec-sha256: 5bb14ecdf57c5fdf955b120e7a3552e3e33f0ae7c93eb340ac8a560a598c094a
@@ -9,6 +9,7 @@ spec-sha256: 5bb14ecdf57c5fdf955b120e7a3552e3e33f0ae7c93eb340ac8a560a598c094a
 Every field behaviour is stated and unambiguous; nothing contradicts the sites or the official rule; the scenario list is complete; simplicity rules hold; the maths was re-derived by hand and in code by the reviewers.
 
 ## Findings
+Eight separate fresh reviewers, one per round, none sharing context.
 Round history (each round was a new reviewer who saw only research.md and spec.md):
 1. FAIL: 4 High, 7 Medium. Start date source, field maximums vs "no cap", horizon minimum vs a 6-month scenario, period hidden in shared box, wrong S20, investment 0 vs run-out, figures shown twice, blank-as-default vs numbers-as-typed, ClearTax research wrong.
 2. FAIL: 1 High, 8 Medium. Balance in headline duplicated the summary, month numbering, never-runs-out threshold wrong (B*i/(1+i) is the limit), tax line scope, date clamping, on-page tax note, shared fields.
