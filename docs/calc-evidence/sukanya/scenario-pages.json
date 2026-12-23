@@ -1,0 +1,542 @@
+{
+  "S1": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S2": {
+    "inputs": {
+      "depositPerYear": 10000
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹4,79,366 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹1,50,000",
+      "₹3,29,366",
+      "₹2,35,917"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S3": {
+    "inputs": {
+      "depositPerYear": 6000,
+      "ratePct": 7.6
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹2,63,988 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹90,000",
+      "₹1,73,988",
+      "₹1,35,334",
+      "You are using 7.6%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S4": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S5": {
+    "inputs": {
+      "payMode": "monthly"
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹69,36,621 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹22,50,000",
+      "₹46,86,621",
+      "₹34,13,755"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S6": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S7": {
+    "inputs": {
+      "payMode": "monthly",
+      "depositPerYear": 100000
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹46,24,414 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹15,00,000",
+      "₹31,24,414",
+      "₹22,75,837"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S8": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S9": {
+    "inputs": {
+      "ratePct": 0
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹22,50,000 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹0",
+      "₹19,50,000",
+      "You are using 0%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S10": {
+    "inputs": {
+      "ratePct": 8.5
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹75,05,629 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹52,55,629",
+      "₹36,19,343",
+      "You are using 8.5%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S11": {
+    "inputs": {
+      "depositPerYear": 249.99
+    },
+    "expect": [
+      "must be at least 250"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S12": {
+    "inputs": {
+      "girlAge": "9"
+    },
+    "expect": [
+      "When your daughter is 30, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹20,46,113"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S13": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S14": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S15": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S16": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S17": {
+    "inputs": {
+      "ratePct": 8.5
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹75,05,629 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹52,55,629",
+      "₹36,19,343",
+      "You are using 8.5%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S18": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S19": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S20": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S21": {
+    "inputs": {
+      "ratePct": 15,
+      "payMode": "monthly"
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹1,78,81,564 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹22,50,000",
+      "₹1,56,31,564",
+      "₹55,81,192",
+      "You are using 15%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S22": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S23": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S24": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S25": {
+    "inputs": {
+      "girlAge": "2",
+      "depositPerYear": 60000,
+      "payMode": "monthly",
+      "ratePct": 7.5
+    },
+    "expect": [
+      "When your daughter is 23, SSY pays ₹25,17,979 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹9,00,000",
+      "₹16,17,979",
+      "₹17,53,920",
+      "You are using 7.5%. The government rate as of 23 Dec 2026 is 8.2%."
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S26": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S27": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S28": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S29": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S30": {
+    "inputs": {
+      "girlAge": "10"
+    },
+    "expect": [
+      "must be one of 0, 1, 2, 3, 4, 5, 6, 7, 8, 9"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S31": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S32": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S33": {
+    "inputs": {
+      "payMode": "monthly"
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹69,36,621 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹22,50,000",
+      "₹46,86,621",
+      "₹34,13,755"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S34": {
+    "inputs": {
+      "depositPerYear": 250,
+      "payMode": "monthly"
+    },
+    "expect": [
+      "When your daughter is 26, SSY pays ₹11,561 on 1 January 2048, all tax-free.",
+      "That is after 180 monthly deposits.",
+      "₹3,750",
+      "₹7,811",
+      "₹5,690"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S35": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S36": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S37": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S38": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  },
+  "S39": {
+    "inputs": {},
+    "expect": [
+      "When your daughter is 26, SSY pays ₹71,90,488 on 1 January 2048, all tax-free.",
+      "That is after 15 yearly deposits.",
+      "₹22,50,000",
+      "₹49,40,488",
+      "₹35,38,752"
+    ],
+    "expectCompare": [
+      "Sukanya Samriddhi"
+    ]
+  }
+}

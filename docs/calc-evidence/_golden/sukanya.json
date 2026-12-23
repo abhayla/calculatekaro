@@ -1,0 +1,332 @@
+{
+  "defaults": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 2376383.27,
+      "totalGain": 876383.27,
+      "xirrPct": 8.21,
+      "moneyReceived": 2376383.27,
+      "realValue": 1326960.01,
+      "liquidityDays": 7670,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 876383.27,
+      "moneyReceived": 2376383.27,
+      "xirrPct": 8.21,
+      "realValue": 1326960.01
+    },
+    "cashflowRows": 11,
+    "cashflowNet": 876383.27,
+    "timelineEveryYear": [
+      0,
+      162489.11,
+      338302.33,
+      528532.24,
+      734360.99,
+      957067.71,
+      1198036.37,
+      1458764.46,
+      1740872.26,
+      2046112.9,
+      2376383.27
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2250000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        4940487.8
+      ],
+      [
+        "SSY pays out, on the payout date",
+        7190487.8
+      ],
+      [
+        "Payout date",
+        "1 January 2048"
+      ],
+      [
+        "Account value when she is 18",
+        3538752.46
+      ],
+      [
+        "Interest rate used",
+        "8.2% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "SSY cannot normally be closed before it matures on 1 January 2048 (month 252 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 21 or more to see the payout."
+    ]
+  },
+  "numbers x1.5": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 3006877.12,
+      "totalGain": 1506877.12,
+      "xirrPct": 12.33,
+      "moneyReceived": 3006877.12,
+      "realValue": 1679024.48,
+      "liquidityDays": 7670,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 1506877.12,
+      "moneyReceived": 3006877.12,
+      "xirrPct": 12.33,
+      "realValue": 1679024.48
+    },
+    "cashflowRows": 11,
+    "cashflowNet": 1506877.12,
+    "timelineEveryYear": [
+      0,
+      168875.5,
+      358522.69,
+      571496.49,
+      810666.06,
+      1079253.49,
+      1380877.17,
+      1719600.56,
+      2099986.94,
+      2527160.83,
+      3006877.12
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2250000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        10686638.35
+      ],
+      [
+        "SSY pays out, on the payout date",
+        12936638.35
+      ],
+      [
+        "Payout date",
+        "1 January 2048"
+      ],
+      [
+        "Account value when she is 18",
+        4829979.79
+      ],
+      [
+        "Interest rate used",
+        "12.3% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "SSY cannot normally be closed before it matures on 1 January 2048 (month 252 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 21 or more to see the payout."
+    ]
+  },
+  "numbers x0.5": {
+    "summary": {
+      "totalInvested": 750000,
+      "finalValue": 942020.35,
+      "totalGain": 192020.35,
+      "xirrPct": 4.1,
+      "moneyReceived": 942020.35,
+      "realValue": 526019.24,
+      "liquidityDays": 7670,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 192020.35,
+      "moneyReceived": 942020.35,
+      "xirrPct": 4.1,
+      "realValue": 526019.24
+    },
+    "cashflowRows": 11,
+    "cashflowNet": 192020.35,
+    "timelineEveryYear": [
+      0,
+      78098.64,
+      159399.32,
+      244033.33,
+      332137.34,
+      423853.61,
+      519330.25,
+      618721.43,
+      722187.64,
+      829895.98,
+      942020.35
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        1125000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        880021.2
+      ],
+      [
+        "SSY pays out, on the payout date",
+        2005021.2
+      ],
+      [
+        "Payout date",
+        "1 January 2048"
+      ],
+      [
+        "Account value when she is 18",
+        1306737.72
+      ],
+      [
+        "Interest rate used",
+        "4.1% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "SSY cannot normally be closed before it matures on 1 January 2048 (month 252 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 21 or more to see the payout."
+    ]
+  },
+  "last option of every select": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 2292424.53,
+      "totalGain": 792424.53,
+      "xirrPct": 8.21,
+      "moneyReceived": 2292424.53,
+      "realValue": 1280077.88,
+      "liquidityDays": 7670,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 792424.53,
+      "moneyReceived": 2292424.53,
+      "xirrPct": 8.21,
+      "realValue": 1280077.88
+    },
+    "cashflowRows": 121,
+    "cashflowNet": 792424.53,
+    "timelineEveryYear": [
+      0,
+      156694.02,
+      326299.98,
+      509813.64,
+      708375.41,
+      923219.25,
+      1155680.29,
+      1407203.13,
+      1679350.84,
+      1973814.67,
+      2292424.53
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2250000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        4686620.75
+      ],
+      [
+        "SSY pays out, on the payout date",
+        6936620.75
+      ],
+      [
+        "Payout date",
+        "1 January 2048"
+      ],
+      [
+        "Account value when she is 18",
+        1973814.67
+      ],
+      [
+        "Interest rate used",
+        "8.2% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "SSY cannot normally be closed before it matures on 1 January 2048 (month 252 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 21 or more to see the payout."
+    ]
+  },
+  "every toggle flipped": {
+    "summary": {
+      "totalInvested": 1500000,
+      "finalValue": 2376383.27,
+      "totalGain": 876383.27,
+      "xirrPct": 8.21,
+      "moneyReceived": 2376383.27,
+      "realValue": 1326960.01,
+      "liquidityDays": 7670,
+      "risk": "low"
+    },
+    "afterTax": {
+      "totalGain": 876383.27,
+      "moneyReceived": 2376383.27,
+      "xirrPct": 8.21,
+      "realValue": 1326960.01
+    },
+    "cashflowRows": 11,
+    "cashflowNet": 876383.27,
+    "timelineEveryYear": [
+      0,
+      162489.11,
+      338302.33,
+      528532.24,
+      734360.99,
+      957067.71,
+      1198036.37,
+      1458764.46,
+      1740872.26,
+      2046112.9,
+      2376383.27
+    ],
+    "breakdown": [
+      [
+        "Total you deposit, to the payout date",
+        2250000
+      ],
+      [
+        "Interest you earn (tax-free)",
+        4940487.8
+      ],
+      [
+        "SSY pays out, on the payout date",
+        7190487.8
+      ],
+      [
+        "Payout date",
+        "1 January 2048"
+      ],
+      [
+        "Account value when she is 18",
+        3538752.46
+      ],
+      [
+        "Interest rate used",
+        "8.2% a year, the same every year"
+      ],
+      [
+        "Tax",
+        "Tax-free"
+      ]
+    ],
+    "warnings": [
+      "SSY cannot normally be closed before it matures on 1 January 2048 (month 252 of the comparison). The figures stop at month 120 and show what the account is worth then. Set Years to look ahead to 21 or more to see the payout."
+    ]
+  }
+}
