@@ -377,7 +377,7 @@ describe("Emergency fund page", () => {
   });
 
   it("the headline names the rupee amount and never a bare 'months of cover' that reads like the time to reach it", () => {
-    for (const over of [{}, { alreadySaved: 300_000 }, { monthlySaving: 0 }, { alreadySaved: 0, monthlySaving: 0 }, { monthlySaving: 1 }]) {
+    for (const over of [{} as Record<string, number>, { alreadySaved: 300_000 }, { monthlySaving: 0 }, { alreadySaved: 0, monthlySaving: 0 }, { monthlySaving: 1 }]) {
       const text = headlineFor(inputsOf(over));
       expect(text).toMatch(/your ₹[\d,]+ emergency fund/);
       expect(text).not.toMatch(/of cover/);
