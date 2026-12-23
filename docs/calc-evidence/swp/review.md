@@ -17,7 +17,7 @@ Explanation of gaps: (1) nominal against effective annual rate (Groww; Finnovate
 
 ## Checked again
 - Site checklist, 13 rows: read `view.tsx`, `index.ts`, `seo.json`, `README.md`, and the S3 390px screenshot. Rows 2, 3, 4, 5, 8, 9, 10, 11, 12, 13 agree with the code (own folder, imports only `core/` and `lib/`; schema-driven; maths only in `index.ts`; `YearMonthTable` used; tax note with "Rates as of 23 Dec 2026"; `securitiesExposure: true`; Zerodha block visible in the screenshot). Rows 1, 6, 7 rest on the author's screenshots and tests; the 390px screenshot shows no sideways overflow, headline directly under the form, table inside its card. `npm test -- swp`: 54 passed.
-- U1 to U9: U1 default gives "more than 100 years" (correct, ₹30,000 is under ₹39,555). U4/U5/U6/U8/U9 agree with the code and screenshot. U7 holds. U2/U3 are consistent with the schema help texts.
+- U1 to U9: U1 default (then ₹30,000, now ₹50,000 since 2026-12-23) gives a believable result. U4/U5/U6/U8/U9 agree with the code and screenshot. U7 holds. U2/U3 are consistent with the schema help texts.
 - Five scenarios recomputed independently in Python from the spec recurrence (B_next = (B − paid)(1+i), i = (1+r)^(1/12) − 1, start-of-month withdrawal, tax rules written again from the spec) and compared with the code's `runSwp`. Final balance, total withdrawn, total tax, first short withdrawal and unpaid sum agree to floating-point precision in all seven cases run:
   | Case | Final balance | Total withdrawn | Tax | First short withdrawal |
   |---|---|---|---|---|

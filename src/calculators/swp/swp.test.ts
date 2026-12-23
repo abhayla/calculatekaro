@@ -24,15 +24,15 @@ function closedFormLastsMonths(investment: number, withdrawal: number, ratePct: 
 }
 
 describe("SWP reference cases", () => {
-  it("S1 default inputs: withdrawal below B·i/(1+i), so the money never runs out and a balance is left", () => {
-    const ref = { source: "hand-derived: limit B*i/(1+i) = 39,555.28 for 50,00,000 at 10% effective (balance unchanged when W equals it)" };
-    const i = monthly(10);
-    expect((5_000_000 * i) / (1 + i)).toBeCloseTo(39_555.28, 2);
+  it("S1 default inputs: ₹50,000 a month from ₹50 lakh at 10% runs out inside the 20 years, after 197 full withdrawals", () => {
+    const ref = { source: "independent closed form: 197 full withdrawals (16 years 5 months); Finnovate live run 2026-12-23 for the same inputs gives about 16 years 6 months, total withdrawn 98,57,903" };
     expect(ref.source).toBeTruthy();
+    expect(closedFormLastsMonths(5_000_000, 50_000, 10)).toBe(197);
     const r = run({});
-    expect(r.summary.finalValue).toBeGreaterThan(5_000_000);
-    expect(r.warnings).toHaveLength(0);
-    expect(moneyLasts({}, G20)).toEqual({ kind: "over100" });
+    expect(moneyLasts({}, G20)).toEqual({ kind: "months", months: 197 });
+    expect(headlineFor({ kind: "months", months: 197 })).toBe("Your money lasts 16 years 5 months.");
+    expect(r.summary.finalValue).toBe(0);
+    expect(r.warnings.length).toBeGreaterThan(0);
     expect(r.timeline).toHaveLength(241);
   });
 

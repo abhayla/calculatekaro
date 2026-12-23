@@ -19,7 +19,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S2": {
@@ -36,7 +36,7 @@
       "Your average price is ₹250.00 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S3": {
@@ -129,7 +129,7 @@
       "Your average price is ₹168.33 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S4": {
@@ -154,7 +154,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S5": {
@@ -179,7 +179,7 @@
       "Buys 2 and 3 are left out: each needs shares above 0 and a price."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S6": {
@@ -196,7 +196,7 @@
       "Type the shares and the price of at least one purchase."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S7": {
@@ -217,7 +217,7 @@
       "Buy 2 is left out: it needs shares above 0 and a price."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S8": {
@@ -238,7 +238,7 @@
       "Your average price is ₹333.33 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S9": {
@@ -260,7 +260,7 @@
       "₹2,500.25"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S10": {
@@ -281,7 +281,7 @@
       "Your average price is ₹107.40 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S11": {
@@ -298,7 +298,7 @@
       "Your average price is ₹250.00 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S12": {
@@ -321,7 +321,7 @@
       "Type the current price"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S13": {
@@ -342,7 +342,7 @@
       "−₹80,000 (−100.00%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S14": {
@@ -363,7 +363,7 @@
       "−₹20,000 (−25.00%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S15": {
@@ -380,7 +380,7 @@
       "Your average price is ₹300.00 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S16": {
@@ -403,7 +403,7 @@
       "After buying 100 more at ₹300.00: 400 shares, ₹1,10,000 spent, worth ₹1,20,000."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S17": {
@@ -427,7 +427,7 @@
       "After buying 100 more at ₹200.00: 400 shares, ₹1,00,000 spent, worth ₹1,20,000."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S18": {
@@ -449,7 +449,7 @@
       "Type a price for the extra shares, or the current price above."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S19": {
@@ -472,7 +472,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S20": {
@@ -495,7 +495,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S21": {
@@ -518,7 +518,7 @@
       "Your average price is ₹266.67 a share, and ₹200.00 after buying 100 more."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S22": {
@@ -541,7 +541,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S23": {
@@ -564,7 +564,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S24": {
@@ -585,7 +585,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S25": {
@@ -608,7 +608,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S26": {
@@ -631,7 +631,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S27": {
@@ -654,7 +654,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S28": {
@@ -677,7 +677,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S29": {
@@ -700,7 +700,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S30": {
@@ -733,7 +733,7 @@
       "Your average price is ₹1,00,00,000.00 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S31": {
@@ -756,7 +756,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S32": {
@@ -779,7 +779,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S33": {
@@ -802,7 +802,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S34": {
@@ -825,7 +825,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S35": {
@@ -849,7 +849,7 @@
       "After buying 100 more at ₹200.00: 400 shares, ₹1,00,000 spent, worth ₹1,20,000."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S36": {
@@ -870,7 +870,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S37": {
@@ -891,7 +891,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S38": {
@@ -914,7 +914,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S39": {
@@ -937,7 +937,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S40": {
@@ -960,7 +960,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S41": {
@@ -983,7 +983,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S42": {
@@ -1000,7 +1000,7 @@
       "−₹0.30 (−0.03%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S43": {
@@ -1023,7 +1023,7 @@
       "After buying 100 more at ₹200.00: 110 shares, ₹20,200 spent."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S44": {
@@ -1046,7 +1046,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S45": {
@@ -1139,7 +1139,7 @@
       "Your average price is ₹168.33 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S46": {
@@ -1172,7 +1172,7 @@
       "Buys 2, 3 and 5 are left out: each needs shares above 0 and a price."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S47": {
@@ -1193,7 +1193,7 @@
       "Your average price is ₹266.67 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S48": {
@@ -1212,7 +1212,7 @@
       "Type a price for the extra shares, or the current price above."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S49": {
@@ -1235,7 +1235,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S50": {
@@ -1252,7 +1252,7 @@
       "Your average price is ₹100.00 a share."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S51": {
@@ -1273,7 +1273,7 @@
       "Buy 2 is left out: it needs shares above 0 and a price."
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S52": {
@@ -1296,7 +1296,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S53": {
@@ -1314,7 +1314,7 @@
       "+₹10 (+99,99,99,900.00%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S54": {
@@ -1337,7 +1337,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   },
   "S55": {
@@ -1360,7 +1360,7 @@
       "+₹10,000 (+12.50%)"
     ],
     "expectCompare": [
-      "Stock average price"
+      "Stock Average Price"
     ]
   }
 }

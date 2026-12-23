@@ -2,47 +2,47 @@
   "defaults": {
     "summary": {
       "totalInvested": 5000000,
-      "finalValue": 6924984.33,
-      "totalGain": 5524984.33,
+      "finalValue": 2895832.34,
+      "totalGain": 3895832.34,
       "xirrPct": 9.99,
-      "moneyReceived": 10524984.33,
-      "realValue": 6601852.88,
+      "moneyReceived": 8895832.34,
+      "realValue": 6175314,
       "liquidityDays": 3,
       "risk": "high"
     },
     "afterTax": {
-      "totalGain": 4957882.94,
-      "moneyReceived": 9957882.94,
-      "xirrPct": 9.3,
-      "realValue": 6281719.86
+      "totalGain": 3544121.32,
+      "moneyReceived": 8544121.32,
+      "xirrPct": 9.37,
+      "realValue": 5965097.42
     },
     "cashflowRows": 122,
-    "cashflowNet": 5524984.33,
+    "cashflowNet": 3895832.34,
     "timelineEveryYear": [
       5000000,
-      5120783.9,
-      5253646.19,
-      5399794.71,
-      5560558.09,
-      5737397.8,
-      5931921.48,
-      6145897.53,
-      6381271.18,
-      6640182.2,
-      6924984.33
+      4867973.17,
+      4722743.66,
+      4562991.19,
+      4387263.48,
+      4193963,
+      3981332.47,
+      3747438.88,
+      3490155.94,
+      3207144.7,
+      2895832.34
     ],
     "breakdown": [
       [
         "Total withdrawn (pre-tax)",
-        3600000
+        6000000
       ],
       [
         "Tax on the gain in withdrawals and the balance left",
-        567101.39
+        351711.03
       ],
       [
         "Money lasts",
-        "more than 100 years"
+        "16 years 5 months"
       ]
     ],
     "warnings": []
@@ -50,43 +50,43 @@
   "numbers x1.5": {
     "summary": {
       "totalInvested": 7500000,
-      "finalValue": 18505864.67,
-      "totalGain": 16405864.67,
+      "finalValue": 10615319.11,
+      "totalGain": 12115319.11,
       "xirrPct": 14.99,
-      "moneyReceived": 23905864.67,
-      "realValue": 14436044.88,
+      "moneyReceived": 19615319.11,
+      "realValue": 12764983.26,
       "liquidityDays": 3,
       "risk": "high"
     },
     "afterTax": {
-      "totalGain": 14493139.5,
-      "moneyReceived": 21993139.5,
-      "xirrPct": 13.94,
-      "realValue": 13347851.11
+      "totalGain": 10739386.15,
+      "moneyReceived": 18239386.15,
+      "xirrPct": 13.92,
+      "realValue": 11948000.95
     },
     "cashflowRows": 122,
-    "cashflowNet": 16405864.67,
+    "cashflowNet": 12115319.11,
     "timelineEveryYear": [
       7500000,
-      8042061.53,
-      8665432.3,
-      9382308.68,
-      10206716.52,
-      11154785.53,
-      12245064.89,
-      13498886.16,
-      14940780.62,
-      16598959.25,
-      18505864.67
+      7653435.89,
+      7829887.17,
+      8032806.13,
+      8266162.94,
+      8534523.28,
+      8843137.66,
+      9198044.2,
+      9606186.72,
+      10075550.62,
+      10615319.11
     ],
     "breakdown": [
       [
         "Total withdrawn (pre-tax)",
-        5400000
+        9000000
       ],
       [
         "Tax on the gain in withdrawals and the balance left",
-        1912725.17
+        1375932.96
       ],
       [
         "Money lasts",
@@ -98,47 +98,47 @@
   "numbers x0.5": {
     "summary": {
       "totalInvested": 2500000,
-      "finalValue": 1747355.73,
-      "totalGain": 1047355.73,
+      "finalValue": 197435.17,
+      "totalGain": 697435.17,
       "xirrPct": 5,
-      "moneyReceived": 3547355.73,
-      "realValue": 2343203.21,
+      "moneyReceived": 3197435.17,
+      "realValue": 2389394.94,
       "liquidityDays": 3,
       "risk": "high"
     },
     "afterTax": {
-      "totalGain": 971414.5,
-      "moneyReceived": 3471414.5,
-      "xirrPct": 4.71,
-      "realValue": 2300421.85
+      "totalGain": 691469.51,
+      "moneyReceived": 3191469.51,
+      "xirrPct": 4.96,
+      "realValue": 2385436.77
     },
     "cashflowRows": 122,
-    "cashflowNet": 1047355.73,
+    "cashflowNet": 697435.17,
     "timelineEveryYear": [
       2500000,
-      2440161.34,
-      2377330.74,
-      2311358.62,
-      2242087.88,
-      2169353.61,
-      2092982.63,
-      2012793.1,
-      1928594.09,
-      1840185.13,
-      1747355.73
+      2316935.56,
+      2124717.9,
+      1922889.36,
+      1710969.39,
+      1488453.42,
+      1254811.65,
+      1009487.8,
+      751897.75,
+      481428.2,
+      197435.17
     ],
     "breakdown": [
       [
         "Total withdrawn (pre-tax)",
-        1800000
+        3000000
       ],
       [
         "Tax on the gain in withdrawals and the balance left",
-        75941.22
+        5965.66
       ],
       [
         "Money lasts",
-        "23 years 1 month"
+        "10 years 8 months"
       ]
     ],
     "warnings": []
@@ -146,47 +146,47 @@
   "last option of every select": {
     "summary": {
       "totalInvested": 5000000,
-      "finalValue": 6924984.33,
-      "totalGain": 5524984.33,
+      "finalValue": 2895832.34,
+      "totalGain": 3895832.34,
       "xirrPct": 9.99,
-      "moneyReceived": 10524984.33,
-      "realValue": 6601852.88,
+      "moneyReceived": 8895832.34,
+      "realValue": 6175314,
       "liquidityDays": 3,
       "risk": "low"
     },
     "afterTax": {
-      "totalGain": 3867489.03,
-      "moneyReceived": 8867489.03,
-      "xirrPct": 7.69,
-      "realValue": 5623917.7
+      "totalGain": 2727082.64,
+      "moneyReceived": 7727082.64,
+      "xirrPct": 7.59,
+      "realValue": 5435359.49
     },
     "cashflowRows": 122,
-    "cashflowNet": 5524984.33,
+    "cashflowNet": 3895832.34,
     "timelineEveryYear": [
       5000000,
-      5120783.9,
-      5253646.19,
-      5399794.71,
-      5560558.09,
-      5737397.8,
-      5931921.48,
-      6145897.53,
-      6381271.18,
-      6640182.2,
-      6924984.33
+      4867973.17,
+      4722743.66,
+      4562991.19,
+      4387263.48,
+      4193963,
+      3981332.47,
+      3747438.88,
+      3490155.94,
+      3207144.7,
+      2895832.34
     ],
     "breakdown": [
       [
         "Total withdrawn (pre-tax)",
-        3600000
+        6000000
       ],
       [
         "Tax on the gain in withdrawals and the balance left",
-        1657495.3
+        1168749.7
       ],
       [
         "Money lasts",
-        "more than 100 years"
+        "16 years 5 months"
       ]
     ],
     "warnings": []
@@ -194,47 +194,47 @@
   "every toggle flipped": {
     "summary": {
       "totalInvested": 5000000,
-      "finalValue": 6924984.33,
-      "totalGain": 5524984.33,
+      "finalValue": 2895832.34,
+      "totalGain": 3895832.34,
       "xirrPct": 9.99,
-      "moneyReceived": 10524984.33,
-      "realValue": 6601852.88,
+      "moneyReceived": 8895832.34,
+      "realValue": 6175314,
       "liquidityDays": 3,
       "risk": "high"
     },
     "afterTax": {
-      "totalGain": 4957882.94,
-      "moneyReceived": 9957882.94,
-      "xirrPct": 9.3,
-      "realValue": 6281719.86
+      "totalGain": 3544121.32,
+      "moneyReceived": 8544121.32,
+      "xirrPct": 9.37,
+      "realValue": 5965097.42
     },
     "cashflowRows": 122,
-    "cashflowNet": 5524984.33,
+    "cashflowNet": 3895832.34,
     "timelineEveryYear": [
       5000000,
-      5120783.9,
-      5253646.19,
-      5399794.71,
-      5560558.09,
-      5737397.8,
-      5931921.48,
-      6145897.53,
-      6381271.18,
-      6640182.2,
-      6924984.33
+      4867973.17,
+      4722743.66,
+      4562991.19,
+      4387263.48,
+      4193963,
+      3981332.47,
+      3747438.88,
+      3490155.94,
+      3207144.7,
+      2895832.34
     ],
     "breakdown": [
       [
         "Total withdrawn (pre-tax)",
-        3600000
+        6000000
       ],
       [
         "Tax on the gain in withdrawals and the balance left",
-        567101.39
+        351711.03
       ],
       [
         "Money lasts",
-        "more than 100 years"
+        "16 years 5 months"
       ]
     ],
     "warnings": []

@@ -5,7 +5,7 @@ import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardRes
 
 const schema: InputSchema = [
   { key: "investment", label: "Total investment", type: "amount", unit: "INR", default: 5_000_000, min: 0, max: 1_000_000_000, help: "Lump sum you invest on the start date." },
-  { key: "monthlyWithdrawal", label: "Monthly withdrawal", type: "amount", unit: "INR", default: 30_000, min: 0, max: 100_000_000, help: "The first withdrawal is on the start date, then one every month." },
+  { key: "monthlyWithdrawal", label: "Monthly withdrawal", type: "amount", unit: "INR", default: 50_000, min: 0, max: 100_000_000, help: "The first withdrawal is on the start date, then one every month." },
   { key: "returnPct", label: "Expected return", type: "percent", unit: "% p.a.", default: 10, min: -50, max: 50, help: "10 means 10% a year, the same every year. Markets are not guaranteed." },
   { key: "withdrawalIncreasePct", label: "Increase withdrawal every year by", type: "percent", unit: "%", default: 0, optional: true, min: 0, max: 50, advanced: true, help: "Raises the monthly withdrawal by this % after every 12 months. Leave blank for none." },
   {
@@ -54,7 +54,7 @@ function payable(balance: number, planned: number): { paid: number; short: boole
 
 /** How long the money lasts, looking up to 100 years ahead whatever the horizon (a pure function of the typed numbers, no tax). */
 export function moneyLasts(inputs: InputValues, _globals: GlobalAssumptions): MoneyLasts {
-  const plan = planFrom({ investment: 5_000_000, monthlyWithdrawal: 30_000, returnPct: 10, ...inputs });
+  const plan = planFrom({ investment: 5_000_000, monthlyWithdrawal: 50_000, returnPct: 10, ...inputs });
   if (plan.investment <= 0) return { kind: "noInvestment" };
   if (plan.withdrawal <= 0) return { kind: "none" };
   let balance = plan.investment;
