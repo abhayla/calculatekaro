@@ -61,4 +61,21 @@ None. XIRR is arithmetic: the rate r for which the sum of amount ÷ (1 + r)^(day
 Pages that rank (search 2026-12-23, "XIRR calculator India"): "XIRR Calculator" (Kotak Neo, Kotak Securities, 5paisa, Dhan, mysiponline, Ventura), "XIRR Returns Calculator" (freefincal). Ours: "XIRR Calculator India — Yearly Return on Money Put In and Taken Out" with the angle that rows are typed without minus signs and the result sits beside an FD or SIP.
 
 ## Differences
-Filled after step 6.
+Step 6, run 2026-12-23 against the finished page. "Ours" is the yearly return our calculator gives for the same dated amounts (tests S50, S2, S3, S4, S5, S6).
+| # | Case | Site's answer | Ours | Same? |
+|---|---|---|---|---|
+| A | Kotak Neo default, 60 rows built by pressing Add a row 59 times | 20.53% | 20.53% | yes |
+| B | Dhan default, 36 rows | 15.0% | 15.00% | yes |
+| C | 5paisa default, 36 rows | 11.04% | 11.04% | yes |
+| D | sum.money default, 5 rows plus worth now | 14.86% | 14.86% | yes |
+| E, F | Three rows, worth 78,000, typed forward and in reverse | 17.60% | 17.60% both | yes |
+| G | Two amounts on one date | 33.33% | 33.33% | yes |
+| H | A loss to half in a year | −50.00% | −50.00% | yes |
+
+Where we differ on purpose:
+- The three broker pages only take one repeating amount; ours takes any dated rows, in any order, and a row can be money taken out.
+- Total loss: sum.money shows "—"; we show −100.00% and "You lost all the money you put in."
+- Everything on one day: sum.money shows 1000.00%; we say a yearly return cannot be worked out and ask for a later As on date.
+- Only money out: sum.money shows "—"; we say to add a row where money was put in.
+- No minus signs to type: a Put in / Took out choice per row.
+- Our Amount cell is the shared rows editor's number box: no commas while typing (spec said Indian grouping while typing; every figure is unchanged).

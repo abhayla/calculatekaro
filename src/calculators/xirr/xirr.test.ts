@@ -586,6 +586,20 @@ describe("XIRR in Compare: dates onto the shared start date and horizon", () => 
     expect(back.instances[0].inputs).toEqual(DEFAULT);
   });
 
+  it("S28 five mixed cards (XIRR, FD, SIP, CAGR, a second XIRR): every metric has five values and the return winner is the highest XIRR", () => {
+    let ws = createWorkspace(new Date("2026-01-01"));
+    ws = { ...ws, assumptions: { ...ws.assumptions, horizonYears: 3 } };
+    for (const id of ["xirr", "fd", "sip", "cagr", "xirr"]) ws = addInstance(ws, id);
+    ws = updateInstance(ws, ws.instances[4].instanceId, { inputs: { ...ws.instances[4].inputs, worthNow: 60_000 } });
+    const runs = runWorkspace(ws);
+    expect(runs.every((r) => r.result)).toBe(true);
+    const cmp = compareResults(runs.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })));
+    expect(cmp.metrics.every((m) => m.values.length === 5)).toBe(true);
+    const best = [...runs].sort((a, b) => b.result!.summary.xirrPct - a.result!.summary.xirrPct)[0].instance.instanceId;
+    expect(cmp.metrics.find((m) => m.metric.key === "xirrPct")!.winnerIds).toEqual([best]);
+    expect(cmp.timelines).toHaveLength(5);
+  });
+
   it("S28b 200 rows put in a Workspace come back identical from the share link", () => {
     const rows = Array.from({ length: 200 }, (_, i) => R(new Date(Date.UTC(2023, 0, 1 + i)).toISOString().slice(0, 10), i % 7 === 3 ? "out" : "in", 100 + i));
     let ws = addInstance(createWorkspace(new Date("2026-01-01")), "xirr");

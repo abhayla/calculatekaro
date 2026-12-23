@@ -2684,7 +2684,7 @@
   "S34": {
     "inputs": {},
     "expect": [
-      "Your money by year",
+      "Got back",
       "2023",
       "2026"
     ],
@@ -3049,7 +3049,7 @@
       "worthDate": "2023-06-30"
     },
     "expect": [
-      "Your money by year"
+      "Got back"
     ],
     "expectCompare": [
       "XIRR"
