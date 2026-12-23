@@ -29,6 +29,7 @@ Site checklist (13 rows), user-friendly items U1 to U9, five scenarios from scen
 - Spec vs code: headline wording and case order, the second line only for cases 2, 3 and 5, tile labels, breakdown keys and labels, warning text, durations ("1 year", "50 years") and the 600-month search all match spec.md.
 
 ## Findings
+Update 2026-12-23: Low 1 and Low 2 below are resolved by the wording change (headline names the rupee amount; case 3 has its own second line), re-reviewed in spec-review.md.
 No High or Medium findings. Three Low notes, none blocks PASS.
 1. Low. src/calculators/emergency-fund/index.ts `headlineFor`. A headline of "You will have 6 months of cover in 3 months." (S17 style inputs) reads slightly oddly, "months" twice. Fix (needs a spec edit and a new spec review, so batch it with the next spec change): "You will have 6 months of cover after 3 months." Already close to spec-review territory; not wrong.
 2. Low. Spec-review Low 1 is still open in the build: for case 3 (saving 0, the money grows alone) the second line says "Each month's saving goes in at the start of the month..." although nothing is saved. `showsSavingNote` returns true for case 3 as the spec says. Fix with the next spec change: use "Nothing more is added; your savings grow at the return you typed." for case 3.
