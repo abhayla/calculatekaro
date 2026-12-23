@@ -43,4 +43,11 @@ None. CAGR is arithmetic, not a tax or regulatory rule: CAGR = (end value ÷ sta
 Pages that rank (web search 2026-12-23, query "CAGR calculator India"): "CAGR Calculator (Compound Annual Growth Rate)" (5paisa), "CAGR Calculator" (Groww, Aditya Birla Capital, PolicyBazaar), "cagr calculator" (FundsIndia, IIFL, Dhan). Ours: "CAGR Calculator India — Yearly Growth Rate of Your Investment" with the compare-with-FD angle (the same result can be put beside an FD or SIP).
 
 ## Differences
-Filled in after step 6.
+Step 6, 2026-12-23. Ours against the three sites on samples A, B and C (our numbers from `cagrPct` and the headline):
+| Sample | Ours | Groww | 5paisa | Aditya Birla Capital | Who is right |
+|---|---|---|---|---|---|
+| A | 14.87% | 14.87% | 14.87% | 14.9% | All agree; ABC rounds to 1 decimal |
+| B | −7.17% | −7.17% | −7.17% | −7.2% | All agree |
+| C | 31.04% | 31.04% | 31.04% | 50.0% | We, Groww and 5paisa are right; 1.5 years is 18 months. ABC read the 1.5 as 1 year |
+The independent reviewer (step 11) re-ran A, B and C on all three sites in a real Chrome and got the same numbers; see review.md.
+Other differences, all on purpose: a total loss (end 0) reads −100% on ours (Groww showed 0.00%, 5paisa and ABC would not take it); a start of 0 and a blank give a message and no result (Groww and ABC kept the old result); a period from 3 months is accepted (5paisa and ABC refuse under 1 year). The XIRR in Compare (14.86% for sample A) differs from the headline by under 0.01 points because XIRR counts actual days over 365; the headline is the exact formula.
