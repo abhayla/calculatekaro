@@ -37,7 +37,7 @@ export interface AmountField extends FieldBase {
 
 export interface PercentField extends FieldBase {
   type: "percent";
-  unit: "% p.a." | "%";
+  unit: "% p.a." | "%" | "×";
   /** `null` only on an `optional` field: left blank, no value. */
   default: number | null;
   min?: number;
