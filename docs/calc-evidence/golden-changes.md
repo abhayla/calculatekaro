@@ -15,3 +15,4 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - gratuity b617a835 2026-12-23 first saved reference for the new Gratuity calculator (spec reviewed, version 1.0.0)
 - eighth-pay 69554087 2026-12-23 first saved reference for the new 8th Pay calculator (spec reviewed, version 1.0.0)
 - cagr 271598d6 2026-12-23 first saved reference for the new CAGR calculator (spec reviewed, version 1.0.0)
+- ppf 37d454c7 2026-12-23 first saved reference for the new PPF calculator (spec reviewed, version 1.0.0)
