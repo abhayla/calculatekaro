@@ -1,11 +1,11 @@
 {
-  "codeTree": "8ff4dc9ffa0a9bab",
+  "codeTree": "a95b837744d797c0",
   "results": [
     {
       "id": "S1",
       "place": "compute",
       "result": "pass",
-      "asserted": "3 test(s): S1 sample A: ₹40,000 a month for 6 months needs ₹2,40,000 on every site; S1 defaults: needed ₹2,40,000, reached after 18 months, balance ₹2,50,312 at month 24, 18 deposits, 25 timeline points, no warning; S1 the page shows each figure once: three tiles, the headline sentence, the second line only for cases 2, 3 and 5"
+      "asserted": "3 test(s): S1 sample A: ₹40,000 a month for 6 months needs ₹2,40,000 on every site; S1 defaults: needed ₹2,40,000, reached after 18 months, balance ₹2,50,312 at month 24, 18 deposits, 25 timeline points, no warning; S1 the page shows each figure once: three tiles (the target amount is also in the headline), the second line only for cases 2, 3 and 5"
     },
     {
       "id": "S2",
@@ -53,7 +53,7 @@
       "id": "S9",
       "place": "compute",
       "result": "pass",
-      "asserted": "1 test(s): S9 one month of cover (minimum): needed ₹40,000, reached after 4 months, headline uses the singular"
+      "asserted": "1 test(s): S9 one month of cover (minimum): needed ₹40,000, reached after 4 months, the headline states the ₹ amount"
     },
     {
       "id": "S10",
