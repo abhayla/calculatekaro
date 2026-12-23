@@ -136,7 +136,7 @@ function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResul
 }
 
 export default defineCalculator({
-  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", blurb: "What will my FD be worth at maturity?" },
+  manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", barWords: "you have", blurb: "What will my FD be worth at maturity?" },
   schema,
   compute,
 });
