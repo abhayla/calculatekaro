@@ -265,3 +265,16 @@ export const GATE_FILES = [
   /^docs\/roadmap\/(SITE-CHECKLIST|LOOP|blocked|tracker)\.(md|json)$/,
 ];
 export const guardViolations = (changedFiles) => changedFiles.filter((f) => GATE_FILES.some((re) => re.test(f)));
+
+/** Calculator ids a PR changes, from its changed files. A progress file does not count when that row is `live`: marking a
+ * merged calculator live is a tracker-only change (see checkTrackerChange), so it must not look like building it. */
+export function touchedCalculatorIds(files, liveIds = new Set()) {
+  const touched = new Set();
+  for (const f of files) {
+    const progress = f.match(/^docs\/roadmap\/progress\/([^/]+)\.json$/);
+    if (progress && liveIds.has(progress[1])) continue;
+    const m = f.match(/^src\/calculators\/([^/]+)\//) ?? f.match(/^docs\/calc-evidence\/([^/_][^/]*)\//) ?? progress;
+    if (m && m[1] !== "core") touched.add(m[1]);
+  }
+  return touched;
+}

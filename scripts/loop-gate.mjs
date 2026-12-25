@@ -11,6 +11,7 @@ import {
   checkCommitOrder, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch,
   checkReview, checkScenarioTests, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
   checkTrackerChange, checkUsability, guardViolations, scenarioIds, testNames,
+  touchedCalculatorIds,
 } from "./loop-gate-checks.mjs";
 import { codeTreeHash } from "./loop-code-tree.mjs";
 import { loadTracker } from "./loop-tracker.mjs";
@@ -120,11 +121,8 @@ function runPr() {
   const blockedIds = JSON.parse(gitOrNull("show", `${BASE}:docs/roadmap/blocked.json`) ?? '{"blocked":[]}').blocked;
   const problems = [];
 
-  const touched = new Set();
-  for (const f of files) {
-    const m = f.match(/^src\/calculators\/([^/]+)\//) ?? f.match(/^docs\/calc-evidence\/([^/_][^/]*)\//) ?? f.match(/^docs\/roadmap\/progress\/([^/]+)\.json$/);
-    if (m && m[1] !== "core") touched.add(m[1]);
-  }
+  const liveIds = new Set(headTracker.calculators.filter((r) => r.status === "live").map((r) => r.id));
+  const touched = touchedCalculatorIds(files, liveIds);
   const knownBuild = new Set(loopRows(rows).map((r) => r.id));
   const existingFolders = new Set(git("ls-tree", "-d", "--name-only", `${BASE}:src/calculators/`).split("\n").filter(Boolean));
   const touchedLoop = [...touched].filter((id) => knownBuild.has(id) || !existingFolders.has(id));

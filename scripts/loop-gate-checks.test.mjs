@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadTracker } from "./loop-tracker.mjs";
 import {
   checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
-  checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
+  checkScenarios, touchedCalculatorIds, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
   checkUsability, guardViolations, scenarioIds, sha256, testNames,
 } from "./loop-gate-checks.mjs";
 
@@ -140,6 +140,12 @@ describe("tracker rules", () => {
     expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), [])).toEqual([]);
     expect(checkTrackerChange(rows(), with_("a", { status: "live" }), []).join()).toMatch(/does not build it/);
     expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), ["b"]).join()).toMatch(/does not build it/);
+  });
+  it("a progress file of a live row is not counted as building that calculator", () => {
+    const files = ["docs/roadmap/progress/a.json", "docs/roadmap/progress/b.json"];
+    expect([...touchedCalculatorIds(files, new Set(["a", "b"]))]).toEqual([]);
+    expect([...touchedCalculatorIds(files, new Set(["a"]))]).toEqual(["b"]);
+    expect([...touchedCalculatorIds(["src/calculators/a/index.ts"], new Set(["a"]))]).toEqual(["a"]);
   });
   it("blocks skipped ideas and unknown ids", () => {
     expect(checkSkipAhead(rows(), "d").join()).toMatch(/not a build row/);
