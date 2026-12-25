@@ -11,7 +11,7 @@ import {
   checkCommitOrder, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch,
   checkReview, checkScenarioTests, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
   checkTrackerChange, checkUsability, guardViolations, scenarioIds, testNames,
-  touchedCalculatorIds,
+  touchedCalculatorIds, evidenceRefreshIds,
 } from "./loop-gate-checks.mjs";
 import { codeTreeHash } from "./loop-code-tree.mjs";
 import { loadTracker } from "./loop-tracker.mjs";
@@ -127,7 +127,8 @@ function runPr() {
   const existingFolders = new Set(git("ls-tree", "-d", "--name-only", `${BASE}:src/calculators/`).split("\n").filter(Boolean));
   const touchedLoop = [...touched].filter((id) => knownBuild.has(id) || !existingFolders.has(id));
 
-  if (touchedLoop.length > 1) problems.push(`this PR touches ${touchedLoop.length} loop calculators (${touchedLoop.join(", ")}); one calculator per PR`);
+  const refreshIds = evidenceRefreshIds(files, rows);
+  if (touchedLoop.length > 1 && !refreshIds) problems.push(`this PR touches ${touchedLoop.length} loop calculators (${touchedLoop.join(", ")}); one calculator per PR`);
   problems.push(...checkTrackerChange(rows, headTracker.calculators, touchedLoop));
 
   for (const id of touchedLoop) {
