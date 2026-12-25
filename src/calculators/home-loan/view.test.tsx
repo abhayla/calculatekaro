@@ -32,4 +32,17 @@ describe("home loan result view", () => {
     renderView({ yearlyPrepayment: 0 });
     expect(screen.getByText(/No prepayment, so nothing is saved yet/)).toBeTruthy();
   });
+
+  it("links to the ready-made prepay-versus-invest comparison", () => {
+    renderView();
+    const link = screen.getByRole("link", { name: /Compare prepaying this loan with investing/ }) as HTMLAnchorElement;
+    expect(link.getAttribute("href")).toMatch(/^\/compare-investments\/#w=/);
+  });
+
+  it("when the extra money is invested, states what you hold, what you owe and the net, not a prepayment saving", () => {
+    renderView({ yearlyPrepayment: 10_000, extraFrequency: "monthly", extraGoesTo: "invest", investReturnPct: 12 });
+    expect(screen.getByText(/Extra money invested, loan runs its full term: after 10 years you hold ₹[\d.]+(L|Cr) and owe ₹[\d.]+(L|Cr), a net of −?₹[\d.]+(L|Cr)\./)).toBeTruthy();
+    expect(screen.queryByText(/nothing is saved yet/)).toBeNull();
+    expect(screen.getByRole("table", { name: "Loan repayment schedule" })).toBeTruthy();
+  });
 });
