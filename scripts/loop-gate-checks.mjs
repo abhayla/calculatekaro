@@ -265,3 +265,37 @@ export const GATE_FILES = [
   /^docs\/roadmap\/(SITE-CHECKLIST|LOOP|blocked|tracker)\.(md|json)$/,
 ];
 export const guardViolations = (changedFiles) => changedFiles.filter((f) => GATE_FILES.some((re) => re.test(f)));
+
+/** Calculator ids a PR changes, from its changed files. A progress file does not count when that row is `live`: marking a
+ * merged calculator live is a tracker-only change (see checkTrackerChange), so it must not look like building it. */
+export function touchedCalculatorIds(files, liveIds = new Set()) {
+  const touched = new Set();
+  for (const f of files) {
+    const progress = f.match(/^docs\/roadmap\/progress\/([^/]+)\.json$/);
+    if (progress && liveIds.has(progress[1])) continue;
+    const m = f.match(/^src\/calculators\/([^/]+)\//) ?? f.match(/^docs\/calc-evidence\/([^/_][^/]*)\//) ?? progress;
+    if (m && m[1] !== "core") touched.add(m[1]);
+  }
+  return touched;
+}
+
+const EVIDENCE_REFRESH_FILE = /^docs\/calc-evidence\/([^/_][^/]*)\/(?:scenarios\.json|screens\/[^/]+)$/;
+
+/** A PR that only re-runs scenarios for calculators that are already merged or live (after shared code changed their
+ * code tree). Returns the calculator ids, or null when the PR changes anything else, so mixed changes fall back to the
+ * normal one-calculator-per-PR rule. Each id still has to pass the full calculator check (every scenario passes and the
+ * code tree matches), and scenario-pages.json, the spec and the tracker are not in the allowed list. */
+export function evidenceRefreshIds(files, rows) {
+  if (files.length === 0) return null;
+  const ids = new Set();
+  for (const f of files) {
+    const m = f.match(EVIDENCE_REFRESH_FILE);
+    if (!m) return null;
+    ids.add(m[1]);
+  }
+  for (const id of ids) {
+    const row = rows.find((r) => r.id === id);
+    if (!row || !["merged", "live"].includes(row.status)) return null;
+  }
+  return [...ids];
+}

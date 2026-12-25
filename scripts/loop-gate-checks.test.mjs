@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { loadTracker } from "./loop-tracker.mjs";
 import {
   checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
-  checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
+  checkScenarios, touchedCalculatorIds, evidenceRefreshIds, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
   checkUsability, guardViolations, scenarioIds, sha256, testNames,
 } from "./loop-gate-checks.mjs";
 
@@ -140,6 +140,23 @@ describe("tracker rules", () => {
     expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), [])).toEqual([]);
     expect(checkTrackerChange(rows(), with_("a", { status: "live" }), []).join()).toMatch(/does not build it/);
     expect(checkTrackerChange(rows(), with_("a", { status: "live", liveOn: "2027-01-02" }), ["b"]).join()).toMatch(/does not build it/);
+  });
+  it("a progress file of a live row is not counted as building that calculator", () => {
+    const files = ["docs/roadmap/progress/a.json", "docs/roadmap/progress/b.json"];
+    expect([...touchedCalculatorIds(files, new Set(["a", "b"]))]).toEqual([]);
+    expect([...touchedCalculatorIds(files, new Set(["a"]))]).toEqual(["b"]);
+    expect([...touchedCalculatorIds(["src/calculators/a/index.ts"], new Set(["a"]))]).toEqual(["a"]);
+  });
+  it("an evidence refresh is only scenarios.json and screens of merged or live calculators", () => {
+    const rs = [{ id: "a", status: "merged" }, { id: "b", status: "live" }, { id: "c", status: "in_progress" }];
+    const ok = ["docs/calc-evidence/a/scenarios.json", "docs/calc-evidence/a/screens/S1-page.png", "docs/calc-evidence/b/scenarios.json"];
+    expect(evidenceRefreshIds(ok, rs)).toEqual(["a", "b"]);
+    expect(evidenceRefreshIds([...ok, "src/calculators/a/index.ts"], rs)).toBeNull();
+    expect(evidenceRefreshIds([...ok, "docs/calc-evidence/a/scenario-pages.json"], rs)).toBeNull();
+    expect(evidenceRefreshIds([...ok, "docs/calc-evidence/a/spec.md"], rs)).toBeNull();
+    expect(evidenceRefreshIds([...ok, "docs/roadmap/progress/a.json"], rs)).toBeNull();
+    expect(evidenceRefreshIds([...ok, "docs/calc-evidence/c/scenarios.json"], rs)).toBeNull();
+    expect(evidenceRefreshIds([], rs)).toBeNull();
   });
   it("blocks skipped ideas and unknown ids", () => {
     expect(checkSkipAhead(rows(), "d").join()).toMatch(/not a build row/);
