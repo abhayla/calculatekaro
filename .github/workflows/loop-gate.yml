@@ -1,15 +1,15 @@
 name: Loop gate
 
-# Calculator build loop checks (docs/roadmap/LOOP.md section 5).
-# pull_request_target on purpose: GitHub runs THIS file and the gate scripts from the BASE branch (main),
-# so a PR cannot edit them to pass. The PR's files are checked out as data only and no PR code is executed
-# (the gate is plain git and file reads). No path filter: a docs-only PR is checked too.
-# Required status check name: "loop-gate".
-# PRs into a branch other than main are checked by loop-gate-integration.yml, because GitHub starts
-# pull_request_target only for the default branch. They are kept in a separate file so no PR ever gets a
-# skipped "loop-gate" check next to a real one.
+# Calculator build loop checks (docs/roadmap/LOOP.md section 5). Required status check name: "loop-gate".
+# Runs on every PR, whatever its base branch, with no path filter (a docs-only PR is checked too).
+# It uses plain pull_request, not pull_request_target: since 2 Dec 2026 GitHub blocks pull_request_target on public
+# repositories unless an Actions policy allows it (our run ended in startup_failure for that reason).
+# Honest limit: pull_request runs the workflow file from the PR itself, so a PR could edit this file to pass.
+# The gate scripts are still taken from the base branch below, and the guard step flags any PR that changes the
+# gate, the workflows, the PR template, LOOP.md, SITE-CHECKLIST.md or blocked.json, but a PR that removes the
+# guard step from this file removes the flag too. The real lock is that Abhay merges any PR touching the checks.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, edited, reopened, ready_for_review, converted_to_draft]
 
 permissions:
