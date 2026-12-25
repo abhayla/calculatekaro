@@ -24,7 +24,7 @@ Decisions already made by Abhay: run through the list without stopping for a des
 You asked for all calculators. These five overlap pages that already exist. Say "build it anyway" for any of them.
 | # | Item | Proposal | Reason |
 |---|---|---|---|
-| 12 | Prepay home loan vs invest in SIP | Do not build a calculator. Ready-made comparison link (built 2026-12-25, `docs/roadmap/prepay-vs-invest.md`) | The existing pages did not answer it fairly: a SIP beside a loan is funded by the EMIs, not by spare money |
+| 12 | Prepay home loan vs invest in SIP | Do not build. Add a link and a preset from Cash vs Loan and Compare | Those pages already answer it |
 | 13 | Old vs new job offer | Defer. Better as a "compare two offers" mode inside Salary Take-home | Overlaps Salary |
 | 15 | Buy or lease a car | Do not build | Car calculator already has lease mode |
 | 17 | Child education cost | Merge into Retirement/FIRE as a goal mode | Low volume, same maths |

@@ -1,6 +1,6 @@
 # Prepay home loan vs SIP: ready-made comparison
 
-Decision 2026-12-25. Roadmap item 12 of `LOOP.md`, approved by Abhay on 2026-12-23 as a link, not a calculator.
+Decision 2026-12-25. Roadmap item 12 of `LOOP.md` (that table row still says "link and preset only"; LOOP.md is gate-guarded and Abhay edits it), approved by Abhay on 2026-12-23 as a link, not a calculator.
 
 ## Goal contract
 - Done: one link (home page list, and from the Home Loan result) opens the Compare page with two Home Loan cards, defaults filled in (₹50 lakh, 8.75%, 20 years, ₹10,000 extra every month, 12% return, 10 years). The table and chart say which leaves the visitor better off.
