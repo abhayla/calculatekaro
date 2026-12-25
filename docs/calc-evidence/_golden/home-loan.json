@@ -210,35 +210,35 @@
   },
   "last option of every select": {
     "summary": {
-      "totalInvested": 8473490.44,
-      "finalValue": -2695499.07,
-      "totalGain": -8473490.44,
-      "xirrPct": 0,
-      "moneyReceived": 0,
-      "realValue": 0,
-      "liquidityDays": 0,
-      "risk": "low"
+      "totalInvested": 20827891.09,
+      "finalValue": 18667377.3,
+      "totalGain": 1365113.05,
+      "xirrPct": 1.52,
+      "moneyReceived": 22193004.14,
+      "realValue": 12392457.59,
+      "liquidityDays": 3,
+      "risk": "high"
     },
     "afterTax": {
-      "totalGain": -8473490.44,
-      "moneyReceived": 0,
-      "xirrPct": 0,
-      "realValue": 0
+      "totalGain": 106612.53,
+      "moneyReceived": 20934503.62,
+      "xirrPct": 0.12,
+      "realValue": 11689717.48
     },
-    "cashflowRows": 131,
-    "cashflowNet": -8473490.44,
+    "cashflowRows": 242,
+    "cashflowNet": 1365113.05,
     "timelineEveryYear": [
       -5000000,
-      -4803462.97,
-      -4600279.92,
-      -4390092.56,
-      -4172545.15,
-      -3947291.51,
-      -3714004.47,
-      -3472388.55,
-      -3222197.32,
-      -2963256.96,
-      -2695499.07
+      -3638813.18,
+      -2117074.27,
+      -415771.2,
+      1486366.39,
+      3613136.03,
+      5991163.39,
+      8650239.16,
+      11623696.06,
+      14948830.97,
+      18667377.3
     ],
     "breakdown": [
       [
@@ -246,40 +246,36 @@
         44185.54
       ],
       [
-        "EMI at the end",
-        6602.94
-      ],
-      [
         "Loan is cleared in",
         "20 years"
       ],
       [
-        "Total interest without prepayment",
-        5604528.51
+        "Money paid out each month, in total",
+        17302264.25
       ],
       [
-        "Total interest with prepayment",
-        4613661.22
+        "Of which invested",
+        12000000
       ],
       [
-        "Interest saved",
-        990867.29
+        "Investment value at the horizon",
+        22193004.14
       ],
       [
-        "Total prepaid",
-        1900000
+        "Loan balance at the horizon",
+        3525626.83
       ],
       [
-        "Balance at the compare horizon",
-        2695499.07
+        "Investment value minus loan balance",
+        18667377.3
       ],
       [
-        "Tax impact",
-        "None under the new regime"
+        "Tax on the investment gain",
+        1258500.52
       ]
     ],
     "warnings": [
-      "The loan runs 20 years, longer than the 10 years compared here; the balance is treated as paid off at that point so every card is settled on the same date. Loan-life figures below cover the full loan."
+      "The extra money is invested from day one and the loan runs its full term; once the loan ends, the EMI is invested too."
     ]
   },
   "every toggle flipped": {

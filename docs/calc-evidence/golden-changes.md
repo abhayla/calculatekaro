@@ -25,3 +25,4 @@ A saved reference changes only with a line here saying why (docs/roadmap/LOOP.md
 - xirr 378e0072 2026-12-23 first saved reference for the new XIRR calculator (spec reviewed, version 1.0.0)
 - swp 13af36fa 2026-12-23 opening example changed from ₹30,000 to ₹50,000 a month (the old default read "more than 100 years"); inputs default only, no formula changed
 - no-cost-emi baf69f8d 2026-12-23 first saved reference for the new No-cost EMI calculator (spec reviewed, version 1.0.0)
+- home-loan 578888e9 2026-12-25 new extra-money inputs (frequency, destination, return); only the every-toggle-flipped variant moved because it now picks the last destination (invest); default and every other variant unchanged
