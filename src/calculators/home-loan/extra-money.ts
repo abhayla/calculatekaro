@@ -33,11 +33,11 @@ export function runExtraMoney(params: LoanParams, destination: ExtraDestination,
   const { plan, baseline } = summarizeLoan(params);
   const loan = destination === "invest" ? baseline : plan;
   const monthlyRate = monthlyRateFromAnnualPct(returnPct);
-  const lastBaselineEmi = baseline.rows.at(-1)?.emi ?? 0;
+  const fullEmiAfterLoan = baseline.lastEmi;
   const run: ExtraMoneyRun = { outgo: [], emi: [], prepayment: [], invested: [], corpus: [0], outstanding: [params.loanAmount], totalInvested: 0, netWorth: 0 };
   let corpus = 0;
   for (let month = 1; month <= horizonMonths; month++) {
-    const budgetEmi = baseline.rows[month - 1]?.emi ?? lastBaselineEmi;
+    const budgetEmi = baseline.rows[month - 1]?.emi ?? fullEmiAfterLoan;
     const budget = budgetEmi + extraDue(params, month) + oneTimeDue(params, month);
     const row = loan.rows[month - 1];
     const emi = row?.emi ?? 0;

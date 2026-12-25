@@ -50,6 +50,16 @@ describe("prepay versus invest, same money (the fair-comparison invariant)", () 
   });
 });
 
+describe("after the loan ends the whole EMI keeps being invested", () => {
+  it("a rate cut does not shrink the monthly payout once the no-prepayment loan is over", () => {
+    const cut: LoanParams = { ...LOAN, ratePct: 8.75, newRatePct: 6, rateChangeAfterMonths: 60 };
+    const run = runExtraMoney(cut, "invest", 12, 300);
+    const lastLoanMonth = buildSchedule({ ...cut, yearlyPrepayment: 0 }).rows.length;
+    expect(lastLoanMonth).toBeLessThan(300);
+    expect(run.outgo[lastLoanMonth + 5]).toBeCloseTo(run.outgo[lastLoanMonth - 5], 6);
+  });
+});
+
 describe("home loan card with extra money going to a SIP-style investment", () => {
   const globals: GlobalAssumptions = { startDate: "2026-04-01", horizonMonths: 120, inflationPct: 6, taxSlabPct: 30 };
   const inputs = (over: InputValues): InputValues => ({ loanAmount: 5_000_000, ratePct: 8.75, tenureYears: 20, yearlyPrepayment: 10_000, extraFrequency: "monthly", extraGoesTo: "invest", investReturnPct: 12, ...over });
