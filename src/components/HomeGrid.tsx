@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { MAX_INSTANCES, addInstance, createWorkspace, serializeWorkspace } from "../calculators/core/workspace";
 import { catalogueByCategory, filterGroupsByQuery, listCatalogue } from "../lib/catalogue";
+import { READY_MADE_COMPARISONS, readyMadeHref } from "../lib/ready-made-comparisons";
 import { pathForView } from "../lib/seo-routes";
 import { TAX_YEAR_CONTEXT } from "../lib/tax-year";
 
@@ -38,6 +39,25 @@ export function HomeGrid({ onOpen }: HomeGridProps) {
         type="search" className="home-search" placeholder="Search calculators, e.g. pension or EMI" aria-label="Search calculators"
         value={query} onChange={(ev) => setQuery(ev.target.value)} data-track="home-search" data-section="home-list"
       />
+      {query.trim() === "" ? (
+        <div className="home-group">
+          <h2 className="home-cat">Ready-made comparisons</h2>
+          <ul className="home-list">
+            {READY_MADE_COMPARISONS.map((example) => (
+              <li key={example.id} className="home-row">
+                <a className="home-open" href={readyMadeHref(example)} data-track={`example-${example.id}`} data-section="home-list">
+                  <span className="hr-ic" aria-hidden="true">⚖️</span>
+                  <span className="hr-tx">
+                    <strong>{example.title}</strong>
+                    <small>{example.blurb}</small>
+                    <span className="hr-go" aria-hidden="true">Open ›</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
       {groups.length === 0 ? <p className="home-none">No calculator matches “{query.trim()}”. Try a shorter word.</p> : null}
 
       {groups.map(({ category, entries }) => (

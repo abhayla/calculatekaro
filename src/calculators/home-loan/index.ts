@@ -1,6 +1,7 @@
 import { buildStandardResult, cashflowAt, timelinePoint } from "../core/cashflow-math";
 import { defineCalculator } from "../core/schema-validation";
 import type { BreakdownItem, Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
+import { computeWithInvestment } from "./invest-result";
 import { MAX_LOAN_MONTHS, durationText, summarizeLoan, type LoanParams, type PrepaymentMode } from "./schedule";
 
 const MONTHS_PER_YEAR = 12;
@@ -9,7 +10,21 @@ export const homeLoanSchema: InputSchema = [
   { key: "loanAmount", label: "Loan amount", type: "amount", unit: "INR", default: 5_000_000, min: 0, max: 1_000_000_000, help: "The amount the bank lends, not the price of the home." },
   { key: "ratePct", label: "Interest rate", type: "percent", unit: "% p.a.", default: 8.75, min: 0, max: 30, help: "Yearly rate on the reducing balance, charged monthly." },
   { key: "tenureYears", label: "Loan tenure", type: "duration", unit: "years", default: 20, min: 1, max: 40 },
-  { key: "yearlyPrepayment", label: "Extra prepayment each year", type: "amount", unit: "INR", default: 100_000, min: 0, max: 1_000_000_000, help: "Paid on top of the EMI at the end of every loan year. Set 0 for none." },
+  { key: "yearlyPrepayment", label: "Extra money", type: "amount", unit: "INR", default: 100_000, min: 0, max: 1_000_000_000, help: "Paid on top of the EMI, once a year or every month as chosen next. Set 0 for none." },
+  {
+    key: "extraFrequency", label: "Extra money is paid", type: "select", default: "yearly",
+    options: [{ value: "yearly", label: "Once a year (year end)" }, { value: "monthly", label: "Every month" }],
+  },
+  {
+    key: "extraGoesTo", label: "Extra money goes to", type: "select", default: "prepay",
+    options: [
+      { value: "prepay", label: "Prepaying the loan" },
+      { value: "prepayThenInvest", label: "Prepaying, then investing what the loan no longer takes" },
+      { value: "invest", label: "Investing it (the loan runs its full term)" },
+    ],
+    help: "To compare prepaying with investing, add this card twice with the same numbers and pick the last two choices. Both then pay out the same money every month.",
+  },
+  { key: "investReturnPct", label: "Return on invested money", type: "percent", unit: "% p.a.", default: 12, min: -50, max: 50, showWhen: { key: "extraGoesTo", equals: ["prepayThenInvest", "invest"] }, help: "Yearly return of an equity fund; markets are not guaranteed. Gains are taxed at 12.5% above ₹1.25 lakh in the tax view." },
   {
     key: "prepaymentMode", label: "Prepayment reduces", type: "select", default: "tenure",
     options: [{ value: "tenure", label: "Tenure (EMI stays)" }, { value: "emi", label: "EMI (end date stays)" }],
@@ -27,6 +42,7 @@ export function toLoanParams(inputs: InputValues): LoanParams {
     ratePct: inputs.ratePct as number,
     tenureMonths: Math.round((inputs.tenureYears as number) * MONTHS_PER_YEAR),
     yearlyPrepayment: inputs.yearlyPrepayment as number,
+    extraEveryMonth: inputs.extraFrequency === "monthly",
     mode: inputs.prepaymentMode as PrepaymentMode,
     oneTimePrepayment: inputs.oneTimePrepayment as number,
     oneTimePrepaymentMonth: Math.round((inputs.oneTimePrepaymentAfterYears as number) * MONTHS_PER_YEAR),
@@ -37,6 +53,7 @@ export function toLoanParams(inputs: InputValues): LoanParams {
 
 function compute(inputs: InputValues, globals: GlobalAssumptions): StandardResult {
   const params = toLoanParams(inputs);
+  if (inputs.extraGoesTo !== "prepay") return computeWithInvestment(inputs, params, globals);
   const { plan, baseline, interestSaved, monthsSaved } = summarizeLoan(params);
   const horizon = globals.horizonMonths;
   const loanMonths = plan.rows.length;

@@ -15,8 +15,10 @@ export interface LoanParams {
   loanAmount: number;
   ratePct: number;
   tenureMonths: number;
-  /** Paid at the end of every loan year (month 12, 24, ...) while a balance remains. */
+  /** Paid at the end of every loan year (month 12, 24, ...) while a balance remains, or with every EMI when `extraEveryMonth`. */
   yearlyPrepayment: number;
+  /** The extra money is paid every month instead of once a year. */
+  extraEveryMonth?: boolean;
   /** "tenure": the EMI stays and the loan ends sooner. "emi": the end date stays and the EMI falls. */
   mode: PrepaymentMode;
   oneTimePrepayment: number;
@@ -47,6 +49,12 @@ export interface LoanSchedule {
   totalPrepaid: number;
   /** The EMI a rate rise forced, when the old EMI could no longer repay the loan within MAX_LOAN_MONTHS; undefined otherwise. */
   raisedEmi?: number;
+}
+
+/** The extra money (not the one-time lump) due with the EMI of this month. */
+export function extraDue(p: Pick<LoanParams, "yearlyPrepayment" | "extraEveryMonth">, month: number): number {
+  if (p.yearlyPrepayment <= 0) return 0;
+  return p.extraEveryMonth || month % MONTHS_PER_YEAR === 0 ? p.yearlyPrepayment : 0;
 }
 
 /** Months a fixed EMI needs to clear a balance; Infinity when the EMI does not even cover the interest. */
@@ -97,7 +105,7 @@ export function buildSchedule(p: LoanParams, floorEmiAfterRateChange?: number): 
     if (balance <= residue) balance = 0;
 
     let wanted = 0;
-    if (p.yearlyPrepayment > 0 && month % MONTHS_PER_YEAR === 0) wanted += p.yearlyPrepayment;
+    wanted += extraDue(p, month);
     if (p.oneTimePrepayment > 0 && month === p.oneTimePrepaymentMonth) wanted += p.oneTimePrepayment;
     const prepayment = Math.min(balance, wanted);
     balance -= prepayment;

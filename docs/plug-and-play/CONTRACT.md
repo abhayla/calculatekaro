@@ -115,3 +115,8 @@ Input fields may carry `hidden` (stress-only, never rendered) and `showWhen` (re
 ## Optional numbers (blank is not zero)
 
 An `amount`, `percent` or `duration` field may set `optional: true` with `default: null`. The form shows an empty box; clearing it gives `null`, typing 0 gives 0, and the two mean different things to `compute()`. `null` is valid only on optional fields (any other field rejects it), a typed value is range-checked as usual, and `null` survives the shared Workspace link (`#w=`) because it is plain JSON. Use it only when "no value" is a real answer (for example "no expected sale price"), never to hide a default. First user: under-construction home, expected yearly price growth.
+
+## Fair comparison of a liability and an investment (2026-12-25)
+
+Auto-link funds an FD or SIP from a card's whole monthly payout (EMI included). That answers "invest what I would have paid", not "prepay with my spare money or invest it". Rule: when two paths are meant to be compared they are two cards of the same calculator that pay out the same total money every month and settle at the horizon on net worth (holdings minus what is still owed), so the generic `finalValue` and `totalGain` rows decide the winner. No comparison code knows the pair. First user: Home Loan `extraGoesTo` (decision in `docs/roadmap/prepay-vs-invest.md`). A ready-made comparison is plain data in `src/lib/ready-made-comparisons.ts` (calculator ids + inputs), opened by a link to the Workspace; the Workspace never imports it.
+
