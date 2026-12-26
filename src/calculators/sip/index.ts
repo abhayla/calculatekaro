@@ -1,5 +1,6 @@
 import { buildStandardResult, cashflowAt, monthlyRateFromAnnualPct, timelinePoint } from "../core/cashflow-math";
 import { buildFundedResult } from "../core/funded-account";
+import { inr, inrWords } from "../../lib/format";
 import { defineCalculator } from "../core/schema-validation";
 import { EQUITY_EXEMPT, EQUITY_LTCG_PCT } from "../core/tax-constants";
 import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
@@ -119,4 +120,9 @@ export default defineCalculator({
   manifest: { id: "sip", name: "Mutual Fund SIP", category: "Investing", version: "1.0.0", icon: "📈", barWords: "you have", securitiesExposure: true, blurb: "How much can a monthly SIP grow to?" },
   schema,
   compute,
+  shareAnswer: (inputs, result) => ({
+    question: `${inr(inputs.monthlyAmount as number)} a month for ${inputs.sipYears} years at ${inputs.returnPct}%`,
+    answer: inrWords(result.summary.finalValue),
+    note: `you put in ${inrWords(result.summary.totalInvested)} · before tax`,
+  }),
 });

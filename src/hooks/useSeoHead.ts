@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import {
-  DEFAULT_OG_IMAGE,
   canonicalFor,
+  ogImageUrlFor,
   routeForView,
   NOT_FOUND_VIEW,
 } from "../lib/seo-routes";
@@ -26,7 +26,7 @@ export function useSeoHead(view: string): void {
     }
     const route = routeForView(view);
     const canonical = canonicalFor(route);
-    const ogImage = route.ogImage ?? DEFAULT_OG_IMAGE;
+    const ogImage = ogImageUrlFor(route);
 
     document.title = route.title;
     setMeta("name", "description", route.description);

@@ -9,7 +9,6 @@
     "CTC is not salary. Employer provident fund and the gratuity provision are counted in your CTC but never reach your bank account, and your own PF contribution and income tax come out of what is left. This calculator walks from CTC to in-hand salary line by line so you can check an offer letter before you sign it.",
     "It uses the new tax regime only, which is the default regime: a standard deduction of ₹75,000, slabs of 5% to 30% in steps of ₹4 lakh, and no tax when taxable income is within ₹12 lakh. Two salary levers still cut tax in the new regime, employer NPS up to 14% of basic pay and an employer car lease, and the calculator shows what each would save you and how it changes your in-hand pay."
   ],
-  "ogImage": "https://calculatekaro.in/og-car-calculator.png",
   "appCategory": "FinanceApplication",
   "priority": "0.9",
   "changefreq": "monthly",

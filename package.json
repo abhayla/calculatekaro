@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:mobile": "node scripts/mobile-audit.mjs",
+    "og": "node scripts/og-images.mjs",
     "loop:status": "node scripts/loop-gate.mjs --status",
     "loop:gate": "node scripts/loop-gate.mjs",
     "loop:red": "node scripts/loop-red-run.mjs",
