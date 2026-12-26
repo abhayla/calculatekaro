@@ -321,6 +321,17 @@ describe("WorkspaceView", () => {
       expect(screen.getByText(/All figures are before tax/)).toBeInTheDocument();
     });
 
+    it("offers Send on WhatsApp, titled with the page heading", async () => {
+      window.history.replaceState(null, "", "/prepay-home-loan-vs-sip/");
+      const open = vi.spyOn(window, "open").mockReturnValue(null);
+      render(<WorkspaceView comparisonView="comparison-prepay-vs-invest" />);
+      await userEvent.click(screen.getByRole("button", { name: "Send on WhatsApp" }));
+      const text = new URL(open.mock.calls[0][0] as string).searchParams.get("text")!;
+      expect(text).toMatch(/^Prepay your home loan or invest in a SIP/);
+      expect(text).toContain("/prepay-home-loan-vs-sip/");
+      open.mockRestore();
+    });
+
     it("a shared #w= link on that address still wins, so saved links and edited numbers survive a reload", () => {
       const own = ["fd", "sip"].reduce(addInstance, createWorkspace());
       window.history.replaceState(null, "", `/prepay-home-loan-vs-sip/#w=${serializeWorkspace(own)}`);
