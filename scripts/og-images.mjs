@@ -1,7 +1,7 @@
 // Share-preview images: one 1200x630 PNG per page, drawn from that page's own data
 // (src/lib/share-card.ts: title, and the calculator's default answer when it has one),
 // so a new calculator folder gets its image with no hand work.
-//   npm run og                      writes public/og/<slug>.png and public/og/cards.json
+//   npm run og                      writes public/og/<slug>.png and src/lib/share-cards.json
 //   node scripts/og-images.mjs --out <dir> [--only stem,stem]   (samples; does not touch cards.json)
 // The PNGs are committed so the build needs no browser; src/lib/share-card.test.ts fails
 // when a page has no image or cards.json is out of date.
@@ -26,7 +26,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const answerSize = (answer) => (answer.length <= 10 ? 180 : answer.length <= 13 ? 150 : 120);
 const titleSize = (title) => (title.length <= 30 ? 104 : 92);
 
-export function cardHtml(card) {
+function cardHtml(card) {
   const body = card.answer
     ? `<div class="t">${esc(card.title)}</div><div class="q">${esc(card.question)}</div>
 <div class="big" style="font-size:${answerSize(card.answer)}px">${esc(card.answer)}</div>${card.note ? `<div class="cap">${esc(card.note)}</div>` : ""}`
@@ -85,7 +85,7 @@ async function main() {
     await browser.close();
     await rm(work, { recursive: true, force: true });
   }
-  if (!outArg && !only) await writeFile(join(outDir, "cards.json"), JSON.stringify(Object.fromEntries(cards.map((c) => [c.stem, c])), null, 2) + "\n");
+  if (!outArg && !only) await writeFile(join(ROOT, "src/lib/share-cards.json"), JSON.stringify(Object.fromEntries(cards.map((c) => [c.stem, c])), null, 2) + "\n");
   console.log(`[og] wrote ${picked.length} image(s) to ${outDir}`);
 }
 

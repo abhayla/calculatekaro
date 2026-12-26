@@ -34,14 +34,17 @@ describe("share cards (the data behind each page's share image)", () => {
 });
 
 describe("committed share images", () => {
-  const committed: Record<string, unknown> = JSON.parse(readFileSync("public/og/cards.json", "utf8"));
-  it("cards.json matches what the pages produce now (run `npm run og` after changing a page or answer)", () => {
+  const committed: Record<string, unknown> = JSON.parse(readFileSync("src/lib/share-cards.json", "utf8"));
+  it("share-cards.json matches what the pages produce now (run `npm run og` after changing a page or answer)", () => {
     expect(committed).toEqual(Object.fromEntries(allShareCards().map((c) => [c.stem, c])));
   });
-  it.each(SEO_ROUTES.map((r) => [r.slug || "home", r] as const))("%s has a 1200x630 PNG that its page points to", (stem, r) => {
+  it.each(SEO_ROUTES.map((r) => [r.slug || "home", r] as const))("%s has a 1200x630 PNG and the URL rule is /og/<slug>.png", (stem, r) => {
     const png = readFileSync(`public/og/${stem}.png`);
     expect(png.subarray(0, 8).toString("hex")).toBe(PNG_SIGNATURE);
     expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
     expect(ogImageUrlFor(r)).toBe(`https://calculatekaro.in/og/${stem}.png`);
+  });
+  it("the build-time prerender uses the same URL rule as the app", () => {
+    expect(readFileSync("scripts/prerender.mjs", "utf8")).toContain('`${BASE}/og/${r.slug || "home"}.png`');
   });
 });

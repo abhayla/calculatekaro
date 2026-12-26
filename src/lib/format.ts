@@ -27,6 +27,7 @@ export function inrShort(value: number): string {
 
 /** Lakh/crore written out for a share image, e.g. 5600897 -> "₹56 lakh", 12345678 -> "₹1.23 crore"; under a lakh stays in grouped rupees. */
 export function inrWords(value: number): string {
+  if (!Number.isFinite(value)) throw new Error(`[format.inrWords] cannot write ${value} as rupees`);
   const n = Math.round(value);
   const abs = Math.abs(n);
   const sign = n < 0 ? "−" : "";

@@ -16,6 +16,10 @@ describe("inrWords", () => {
     expect(inrWords(25_000)).toBe("₹25,000");
     expect(inrWords(99_999)).toBe("₹99,999");
   });
+  it("refuses NaN and Infinity instead of printing them", () => {
+    expect(() => inrWords(NaN)).toThrow(/cannot write/);
+    expect(() => inrWords(Infinity)).toThrow(/cannot write/);
+  });
   it("puts the minus sign on negative amounts", () => {
     expect(inrWords(-1_234_567)).toBe("−₹12.3 lakh");
   });
