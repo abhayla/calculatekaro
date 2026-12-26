@@ -152,5 +152,11 @@
     "address": "calculatekaro.in/xirr-calculator/",
     "title": "XIRR Calculator",
     "subtitle": "Add a row for each date you put money in or took money out, then type what it is worth now."
+  },
+  "prepay-home-loan-vs-sip": {
+    "stem": "prepay-home-loan-vs-sip",
+    "address": "calculatekaro.in/prepay-home-loan-vs-sip/",
+    "title": "Prepay your home loan or invest in a SIP?",
+    "subtitle": "Both choices below start with the same loan and the same extra money every month."
   }
 }
