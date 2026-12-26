@@ -244,6 +244,12 @@ export const MAX_PARALLEL = 3;
  * Start rule. The pilot calculator goes first and alone. After that a calculator may start when at most
  * MAX_PARALLEL - 1 build rows with a lower rank are still unfinished, so the next three in list order can run together.
  */
+/** A PR ready for review may only touch a calculator that is finished: "merged" while its PR is open, "live" once it is deployed (a refresh or fix on a live calculator is maintenance). Returns problem strings. */
+export function checkReadyForReview(id, status, isDraft) {
+  if (isDraft || ["merged", "live"].includes(status)) return [];
+  return [`[${id}] this PR is ready for review but the tracker row is ${status}: only a finished calculator (merged or live) may leave draft`];
+}
+
 export function checkSkipAhead(baseRows, id, blockedIds = [], pilotId = null) {
   const row = baseRows.find((r) => r.id === id);
   if (!row) return [`"${id}" is not in the tracker; new calculators come from the approved plan`];
