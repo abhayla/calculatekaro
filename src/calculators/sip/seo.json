@@ -32,5 +32,49 @@
       "href": "/compare-investments/",
       "text": "Compare SIP with other investments"
     }
-  ]
+  ],
+  "article": {
+    "asOf": "26 December 2026",
+    "sections": [
+      {
+        "heading": "How this SIP calculator works",
+        "paragraphs": [
+          "Each monthly instalment is assumed to go in on the first day of the month and to grow at the return you enter, as an effective yearly rate. The calculator converts that yearly rate into a monthly rate, (1 + yearly rate)^(1/12) − 1, grows every instalment for the months it stays invested and adds them up. This is the same method most fund-house calculators use, so your figure should land close to theirs.",
+          "Two optional inputs change the answer a lot. A yearly step-up raises the instalment by a fixed percentage every twelve months. SIP duration lets the instalments stop while the corpus keeps growing until the end of the years you look ahead."
+        ]
+      },
+      {
+        "heading": "A worked example",
+        "paragraphs": [
+          "Take ₹25,000 a month for 10 years at an assumed 12% a year, with no step-up. You put in ₹30,00,000 in total. The calculator shows a corpus of ₹56,00,897, so the market gain is ₹26,00,897. Your effective return works out to 11.99% a year, slightly under 12% because the money goes in month by month, not all on day one.",
+          "Now raise the instalment by 10% every year. You put in ₹47,81,227 and the corpus becomes ₹81,72,246. Stepping up costs you more each year, and that is where the extra ₹25.7 lakh comes from, not from a better return.",
+          "In today's money the first example is worth about ₹31.3 lakh if prices rise 6% a year. That is the number to compare with a goal such as a child's fee, not the ₹56 lakh on the screen."
+        ]
+      },
+      {
+        "heading": "Tax on an equity SIP",
+        "paragraphs": [
+          "For an equity fund, gains on units held for more than 12 months are taxed at 12.5% on the part above ₹1,25,000 a year. Units sold within 12 months are taxed at 20%. The Budget 2026 left these rates unchanged for Tax Year 2026-27. In the example above, redeeming everything at the end gives an exit tax of ₹3,09,487 and ₹52,91,410 in hand.",
+          "The calculator treats the whole corpus as one redemption at the end. If you sell in parts across several years, you can use the ₹1,25,000 exemption each year and pay less. Debt funds are taxed at your slab, with no exemption. This page assumes the new tax regime."
+        ]
+      },
+      {
+        "heading": "What the number leaves out",
+        "paragraphs": [
+          "The return you type is an assumption, not a promise. Real equity returns swing from year to year, and a fund that averages 12% over ten years can be well below that at the moment you need the money. The calculator uses one constant return, so it also leaves out the fund's expense ratio, exit load and any gap between your assumed and actual return. Try 8%, 10% and 12% before you plan around a single figure.",
+          "This is a scenario tool, not advice on any fund."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "text": "Equity LTCG 12.5% and ₹1.25 lakh exemption: Income Tax Department, determination of tax in certain special cases",
+        "url": "https://www.incometaxindia.gov.in/w/determination-of-tax-in-certain-special-cases"
+      },
+      {
+        "text": "Budget 2026: capital gains rates unchanged for FY27 (Business Standard)",
+        "url": "https://www.business-standard.com/budget/news/budget-2026-ltcg-tax-rates-unchanged-for-fy27-fm-sitharaman-126020100424_1.html"
+      }
+    ]
+  }
 }

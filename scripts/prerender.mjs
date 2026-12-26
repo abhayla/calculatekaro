@@ -186,6 +186,14 @@ function seoContentFor(route) {
   if (route.body?.length) {
     parts.push(route.body.map((p) => `<p>${escapeHtml(p)}</p>`).join(""));
   }
+  if (route.article) {
+    const a = route.article;
+    parts.push(
+      a.sections.map((x) => `<h2>${escapeHtml(x.heading)}</h2>` + x.paragraphs.map((t) => `<p>${escapeHtml(t)}</p>`).join("")).join("") +
+        `<h2>Sources</h2><p>Rates and rules checked on ${escapeHtml(a.asOf)}.</p><ul>` +
+        a.sources.map((x) => `<li><a href="${escapeHtml(x.url)}" rel="noopener">${escapeHtml(x.text)}</a></li>`).join("") + `</ul>`,
+    );
+  }
   if (route.view === "home") {
     const links = routes
       .filter((r) => r.view !== "home")

@@ -9,6 +9,13 @@ import { COMPARISON_ROUTES } from "./ready-made-comparisons";
  * (`useSeoHead`), and the build-time prerender + sitemap script
  * (`scripts/prerender.mjs`). Keep new calculators here, never hard-code a slug.
  */
+export interface SeoArticle {
+  /** Date the rates and rules in the text were last checked, e.g. "26 December 2026". */
+  asOf: string;
+  sections: { heading: string; paragraphs: string[] }[];
+  sources: { text: string; url: string }[];
+}
+
 export interface SeoRoute {
   view: string;
   /** URL path without leading slash; "" is the site root (home hub). */
@@ -25,6 +32,8 @@ export interface SeoRoute {
   body?: string[];
   highlights?: string[];
   faq?: { q: string; a: string }[];
+  /** Reader-facing guide shown under the calculator and in the pre-render: worked example, rules, sources. */
+  article?: SeoArticle;
   /** Lateral cross-links to related calculators (descriptive anchor text). */
   related?: { href: string; text: string }[];
 }

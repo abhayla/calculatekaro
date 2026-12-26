@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { GuideSection } from "../GuideSection";
 import { compareResults } from "../../calculators/core/comparison";
 import { catalogueByCategory } from "../../lib/catalogue";
 import {
@@ -470,6 +471,7 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
 
       {own || readyMade ? null : comparisonSection}
       {readyMade ? <ComparisonAbout page={readyMade.page} /> : null}
+      {own ? <GuideSection view={calculatorId!} /> : null}
       {own ? <AnswerBar watch={runs} enabled={valid.length === 1} years={state.assumptions.horizonYears} barWords={valid.length === 1 ? getCalculator(valid[0].instance.calculatorId)?.manifest.barWords : undefined} /> : null}
     </main>
   );
