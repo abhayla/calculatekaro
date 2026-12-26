@@ -299,3 +299,18 @@ describe("WorkspaceView", () => {
     vi.unstubAllGlobals();
   });
 });
+
+describe("WhatsApp share", () => {
+  it("opens a wa.me link carrying the comparison result and the same-inputs link", async () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    render(<WorkspaceView />);
+    await userEvent.click(screen.getByRole("button", { name: "Send on WhatsApp" }));
+    const url = new URL(open.mock.calls[0][0] as string);
+    const text = url.searchParams.get("text")!;
+    expect(url.origin).toBe("https://wa.me");
+    expect(text).toMatch(/^Comparison: .*₹.*after \d+ years/);
+    expect(text).toContain("#w=");
+    expect(open.mock.calls[0][2]).toContain("noopener");
+    open.mockRestore();
+  });
+});
