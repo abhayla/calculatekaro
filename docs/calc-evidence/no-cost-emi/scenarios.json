@@ -1,5 +1,5 @@
 {
-  "codeTree": "5406fcc5a9c35c86",
+  "codeTree": "5b833891cf86224b",
   "results": [
     {
       "id": "S1",
@@ -125,7 +125,7 @@
       "id": "S21",
       "place": "compute",
       "result": "pass",
-      "asserted": "1 test(s): S21 five cards (FD, SIP, CAGR, two No-cost EMI cards): 5 values in every row, nothing linked, n/a only in the XIRR rows of the two EMI cards"
+      "asserted": "1 test(s): S21 five cards (FD, SIP, CAGR, two No-cost EMI cards): 5 values in every row, nothing linked, n/a only in the XIRR and days-to-cash rows of the two EMI cards (they pay out and nothing comes back)"
     },
     {
       "id": "S22",
