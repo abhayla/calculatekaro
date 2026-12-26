@@ -9,7 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import {
   CODE_FILES, CODE_STEP, EVIDENCE, MAX_STEP, TEST_STEP,
   checkCommitOrder, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch,
-  checkReview, checkScenarioTests, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
+  checkReadyForReview, checkReview, checkScenarioTests, checkScenarios, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource,
   checkTrackerChange, checkUsability, guardViolations, scenarioIds, testNames,
   touchedCalculatorIds, evidenceRefreshIds,
 } from "./loop-gate-checks.mjs";
@@ -140,7 +140,7 @@ function runPr() {
     const headRow = headTracker.calculators.find((r) => r.id === id);
     if (!headRow) continue;
     const step = headRow.status === "merged" ? MAX_STEP : headRow.step ?? 0;
-    if (process.env.PR_DRAFT === "false" && headRow.status !== "merged") problems.push(`[${id}] this PR is ready for review but the tracker row is ${headRow.status}: only a finished calculator (merged) may leave draft`);
+    problems.push(...checkReadyForReview(id, headRow.status, process.env.PR_DRAFT !== "false"));
     const maintenance = ["merged", "live"].includes(baseRow?.status);
     problems.push(...checkCalculator(id, step, { prBody: maintenance ? undefined : process.env.PR_BODY, skipOrderCheck: maintenance || EXCEPTIONS[id] === "commit-order" }));
   }

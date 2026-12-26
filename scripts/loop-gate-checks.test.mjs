@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { loadTracker } from "./loop-tracker.mjs";
 import {
-  checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview,
+  checkCommitOrder, checkScenarioTests, checkComparison, checkFinalReview, checkPrBoxes, checkRedRun, checkResearch, checkReview, checkReadyForReview,
   checkScenarios, touchedCalculatorIds, evidenceRefreshIds, checkSiteChecklist, checkSkipAhead, checkSpec, checkTestSource, checkTrackerChange,
   checkUsability, guardViolations, scenarioIds, sha256, testNames,
 } from "./loop-gate-checks.mjs";
@@ -195,5 +195,16 @@ describe("gate guard", () => {
     expect(guardViolations(["src/x.ts", "scripts/loop-gate.mjs", ".github/workflows/deploy.yml", "docs/roadmap/SITE-CHECKLIST.md", "scripts/loop-gate-checks.mjs", "scripts/loop-red-run.mjs", "docs/roadmap/blocked.json", "docs/roadmap/LOOP.md"]).length).toBe(7);
     expect(guardViolations(["docs/roadmap/tracker.json"]).length).toBe(1);
     expect(guardViolations(["docs/roadmap/progress/cagr.json", "scripts/mobile-audit.mjs"])).toEqual([]);
+  });
+});
+
+describe("ready for review", () => {
+  it("lets a finished calculator (merged or live) leave draft, since a refresh or fix on a live calculator is maintenance", () => {
+    expect(checkReadyForReview("ppf", "merged", false)).toEqual([]);
+    expect(checkReadyForReview("ppf", "live", false)).toEqual([]);
+  });
+  it("still blocks an unfinished calculator from leaving draft, and never blocks a draft", () => {
+    expect(checkReadyForReview("ppf", "in_progress", false)).toHaveLength(1);
+    expect(checkReadyForReview("ppf", "in_progress", true)).toEqual([]);
   });
 });
