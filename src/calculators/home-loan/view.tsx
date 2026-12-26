@@ -49,7 +49,7 @@ export default function HomeLoanView({ inputs, globals, result }: CalculatorView
         </p>
         <dl className="rv-tiles">
           <div><dt>Loan cleared in</dt><dd>{durationText(shown.rows.length)}</dd></div>
-          <div><dt>Invested in total</dt><dd>{inrShort(figure("totalInvested"))}</dd></div>
+          <div><dt>Put into the SIP</dt><dd>{inrShort(figure("totalInvested"))}</dd></div>
           <div><dt>Investment value</dt><dd>{inrShort(figure("corpus"))}</dd></div>
           <div><dt>Loan balance</dt><dd>{inrShort(figure("balance"))}</dd></div>
         </dl>

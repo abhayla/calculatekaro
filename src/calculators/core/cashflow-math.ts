@@ -134,6 +134,24 @@ export interface ResultParts {
   warnings?: string[];
 }
 
+/**
+ * The cashflows as they settle: exit lumps falling in the same month are netted into one, so an investment cashed out
+ * and a loan balance closed on the same day are one payment, not a receipt plus a separate "investment". Everything else is unchanged.
+ * A net exit below zero is money still OWED at the horizon (a loan), not money invested.
+ */
+export function settledFlows(flows: Cashflow[]): Cashflow[] {
+  const exitsByMonth = new Map<number, Cashflow[]>();
+  const rest: Cashflow[] = [];
+  for (const c of flows) {
+    if (c.kind !== "exit") rest.push(c);
+    else exitsByMonth.set(c.month, [...(exitsByMonth.get(c.month) ?? []), c]);
+  }
+  const netted = [...exitsByMonth.values()].map((group) =>
+    group.length === 1 ? group[0] : { ...group[0], amount: group.reduce((t, c) => t + c.amount, 0), label: group.map((c) => c.label).join(" and ") },
+  );
+  return [...rest, ...netted];
+}
+
 /** XIRR for the summary: money that went out and an exit of exactly 0 is a total loss (-100%); with no exit at all there is no return, so 0 (shown as not applicable). */
 function summaryReturnPct(flows: Cashflow[]): number {
   const lostEverything =
@@ -141,13 +159,15 @@ function summaryReturnPct(flows: Cashflow[]): number {
   return lostEverything ? TOTAL_LOSS_PCT : xirrPct(flows);
 }
 
-function summarise(flows: Cashflow[], globals: GlobalAssumptions): AfterTaxLayer["summary"] & { totalInvested: number } {
-  const totalInvested = flows.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0);
+function summarise(rawFlows: Cashflow[], globals: GlobalAssumptions): AfterTaxLayer["summary"] & { totalInvested: number } {
+  const flows = settledFlows(rawFlows).sort((a, b) => a.month - b.month);
+  const owedAtHorizon = flows.filter((c) => c.kind === "exit" && c.amount < 0).reduce((s, c) => s - c.amount, 0);
+  const totalInvested = flows.filter((c) => c.amount < 0).reduce((s, c) => s - c.amount, 0) - owedAtHorizon;
   const moneyReceived = flows.filter((c) => c.amount > 0).reduce((s, c) => s + c.amount, 0);
   const realValue = flows
     .filter((c) => c.amount > 0)
     .reduce((s, c) => s + realValueOf(c.amount, c.month, globals.inflationPct), 0);
-  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested, xirrPct: summaryReturnPct(flows), realValue };
+  return { totalInvested, moneyReceived, totalGain: moneyReceived - totalInvested - owedAtHorizon, xirrPct: summaryReturnPct(flows), realValue };
 }
 
 /**

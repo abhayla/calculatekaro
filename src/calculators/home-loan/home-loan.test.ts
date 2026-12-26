@@ -165,9 +165,10 @@ describe("home loan calculator (default path)", () => {
     expect(exit.amount).toBeCloseTo(r.timeline[120].value, 6);
     expect(item(r, "outstandingAtHorizon").value).toBeCloseTo(-exit.amount, 6);
     expect(r.warnings.join(" ")).toMatch(/longer than the 10 years compared here/);
-    // Paid by the horizon = principal + the interest charged in those 120 months.
-    const interest10y = buildSchedule({ ...PLAIN, ratePct: 8.75, newRatePct: 8.75 }).rows.slice(0, 120).reduce((t, x) => t + x.interest, 0);
-    expect(r.summary.totalInvested).toBeCloseTo(5_000_000 + interest10y, 2);
+    // Paid in by the horizon = the 120 EMIs; the balance still owed is not money paid in, but it lowers the gain.
+    const paid10y = buildSchedule({ ...PLAIN, ratePct: 8.75, newRatePct: 8.75 }).rows.slice(0, 120).reduce((t, x) => t + x.emi, 0);
+    expect(r.summary.totalInvested).toBeCloseTo(paid10y, 2);
+    expect(r.summary.totalGain).toBeCloseTo(-(paid10y - exit.amount), 2);
   });
 
   it("has no tax effect under the new regime: the after-tax layer equals the core", () => {

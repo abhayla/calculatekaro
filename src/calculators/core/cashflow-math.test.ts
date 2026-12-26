@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addMonthsIso, buildStandardResult, cashflowAt, realValueOf, timelinePoint, xirrPct } from "./cashflow-math";
+import { addMonthsIso, buildStandardResult, cashflowAt, realValueOf, settledFlows, timelinePoint, xirrPct } from "./cashflow-math";
 import type { GlobalAssumptions } from "./types";
 
 const G: GlobalAssumptions = { startDate: "2026-01-31", horizonMonths: 12, inflationPct: 6, taxSlabPct: 30 };
@@ -81,6 +81,32 @@ describe("summary return when everything is lost", () => {
       timeline: [timelinePoint(G, 0, 0)], liquidityDays: 1, risk: "low", breakdown: [],
     });
     expect(r.summary.xirrPct).toBe(0);
+  });
+});
+
+describe("money still owed at the horizon (a loan closed on the last day)", () => {
+  const build = (cashflows: ReturnType<typeof cashflowAt>[]) =>
+    buildStandardResult({ calculatorId: "x", globals: G, cashflows, afterTaxCashflows: cashflows, timeline: [timelinePoint(G, 0, 0), timelinePoint(G, 12, -130)], liquidityDays: 1, risk: "low", breakdown: [] });
+
+  it("is not money invested: totalInvested counts only what was paid in, and the balance lowers the gain", () => {
+    const r = build([cashflowAt(G, 1, -100, "paid"), cashflowAt(G, 12, -80, "balance closed", "exit")]);
+    expect(r.summary.totalInvested).toBe(100);
+    expect(r.summary.moneyReceived).toBe(0);
+    expect(r.summary.totalGain).toBe(-180);
+  });
+
+  it("is netted against an investment cashed out the same day, so a loan plus its investments settle as one lump", () => {
+    const r = build([cashflowAt(G, 1, -100, "paid"), cashflowAt(G, 12, 50, "corpus", "exit"), cashflowAt(G, 12, -80, "balance closed", "exit")]);
+    expect(r.summary.totalInvested).toBe(100);
+    expect(r.summary.moneyReceived).toBe(0);
+    expect(r.summary.totalGain).toBe(-130);
+    expect(r.summary.xirrPct).toBe(0);
+    expect(settledFlows(r.cashflows).filter((c) => c.kind === "exit").map((c) => c.amount)).toEqual([-30]);
+  });
+
+  it("an exit that is a plain receipt is unchanged", () => {
+    const r = build([cashflowAt(G, 0, -100, "in"), cashflowAt(G, 12, 110, "out", "exit")]);
+    expect(r.summary).toMatchObject({ totalInvested: 100, moneyReceived: 110, totalGain: 10 });
   });
 });
 
