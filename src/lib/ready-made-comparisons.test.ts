@@ -60,4 +60,37 @@ describe("ready-made comparisons", () => {
       expect(example.build(TODAY).assumptions.horizonYears).toBe(10);
     });
   }
+
+  it("prepay vs invest: the table agrees with an independent month-by-month calculation, and compares like with like", () => {
+    const loan = 5_000_000, annual = 8.75, months = 240, extra = 10_000, horizon = 120, returnPct = 12;
+    const r = annual / 100 / 12;
+    const emi = (loan * r * (1 + r) ** months) / ((1 + r) ** months - 1);
+    const growth = (1 + returnPct / 100) ** (1 / 12) - 1;
+    const simulate = (prepay: boolean) => {
+      let balance = loan, corpus = 0, paidIn = 0;
+      for (let m = 1; m <= horizon; m++) {
+        const interest = balance * r;
+        const toLoan = balance > 0 ? Math.min(balance + interest, emi + (prepay ? extra : 0)) : 0;
+        balance = Math.max(0, balance + interest - toLoan);
+        corpus = corpus * (1 + growth) + (emi + extra - toLoan);
+        paidIn += emi + extra;
+      }
+      return { balance, corpus, paidIn, netWorth: corpus - balance };
+    };
+    const state = READY_MADE_COMPARISONS.find((e) => e.id === "prepay-vs-invest")!.build(TODAY);
+    const [prepayRun, investRun] = runWorkspace(state).map((c) => c.result!);
+    const expected = [simulate(true), simulate(false)];
+    [prepayRun, investRun].forEach((result, i) => {
+      expect(result.summary.finalValue).toBeCloseTo(expected[i].netWorth, 0);
+      expect(result.summary.totalInvested).toBeCloseTo(expected[i].paidIn, 0);
+      expect(result.summary.totalGain).toBeCloseTo(expected[i].netWorth - expected[i].paidIn, 0);
+    });
+    const rows = compareResults(runWorkspace(state).map((c) => ({ instanceId: c.instance.instanceId, name: c.instance.name, result: c.result! })));
+    const row = (key: string) => rows.metrics.find((m) => m.metric.key === key)!;
+    const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
+    expect(row("xirrPct").values.every((v) => v.notApplicable)).toBe(true);
+    expect(row("finalValue").winnerIds.map((id) => names[id])).toEqual(["Invest in a SIP"]);
+    expect(row("totalGain").winnerIds).toEqual(row("finalValue").winnerIds);
+    expect(row("totalInvested").values[0].value).toBeCloseTo(row("totalInvested").values[1].value as number, 4);
+  });
 });

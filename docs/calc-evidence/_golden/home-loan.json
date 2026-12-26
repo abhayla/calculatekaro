@@ -1,7 +1,7 @@
 {
   "defaults": {
     "summary": {
-      "totalInvested": 8300629.26,
+      "totalInvested": 6302264.25,
       "finalValue": -1998365.01,
       "totalGain": -8300629.26,
       "xirrPct": 0,
@@ -71,7 +71,7 @@
   },
   "numbers x1.5": {
     "summary": {
-      "totalInvested": 16268403.09,
+      "totalInvested": 11890367.09,
       "finalValue": -4378036,
       "totalGain": -16268403.09,
       "xirrPct": 0,
@@ -210,20 +210,20 @@
   },
   "last option of every select": {
     "summary": {
-      "totalInvested": 20827891.09,
+      "totalInvested": 17302264.25,
       "finalValue": 18667377.3,
       "totalGain": 1365113.05,
       "xirrPct": 1.52,
-      "moneyReceived": 22193004.14,
-      "realValue": 12392457.59,
+      "moneyReceived": 18667377.3,
+      "realValue": 10423765.98,
       "liquidityDays": 3,
       "risk": "high"
     },
     "afterTax": {
       "totalGain": 106612.53,
-      "moneyReceived": 20934503.62,
+      "moneyReceived": 17408876.78,
       "xirrPct": 0.12,
-      "realValue": 11689717.48
+      "realValue": 9721025.87
     },
     "cashflowRows": 242,
     "cashflowNet": 1365113.05,
@@ -280,7 +280,7 @@
   },
   "every toggle flipped": {
     "summary": {
-      "totalInvested": 8300629.26,
+      "totalInvested": 6302264.25,
       "finalValue": -1998365.01,
       "totalGain": -8300629.26,
       "xirrPct": 0,

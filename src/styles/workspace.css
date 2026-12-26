@@ -238,3 +238,4 @@
 .ws-sharebar { display: flex; gap: 8px; margin: 12px 0; }
 .ws-sharebar > * { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; }
 .ws-wa { font: inherit; font-size: 0.9rem; font-weight: 700; border-radius: 999px; background: #25d366; color: #06361a; padding: 8px 14px; border: 0; cursor: pointer; }
+.ws-lead { font-weight: 700; margin: 8px 0; overflow-wrap: anywhere; }

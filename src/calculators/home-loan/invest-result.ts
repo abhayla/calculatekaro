@@ -51,6 +51,6 @@ export function computeWithInvestment(inputs: InputValues, params: LoanParams, g
   ];
   return buildStandardResult({
     calculatorId: "home-loan", globals, cashflows, afterTaxCashflows, timeline,
-    liquidityDays: 3, risk: "high", warnings, breakdown,
+    ...(run.totalInvested > 0 ? { liquidityDays: 3, risk: "high" as const } : { liquidityDays: 0, risk: "low" as const }), warnings, breakdown,
   });
 }

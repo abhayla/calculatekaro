@@ -68,4 +68,16 @@ describe("compareResults", () => {
     expect(cell(withExit([zeroExit])).notApplicable).toBe(true);
     expect(cell(withExit([{ ...out, amount: 1000 }, { ...zeroExit, kind: undefined }])).notApplicable).toBe(true);
   });
+
+  it("two loan cards with the same payments show the same Total invested, and no rate of return that does not exist", () => {
+    const state = ["home-loan", "home-loan"].reduce(addInstance, createWorkspace(new Date("2026-04-01")));
+    const withDestination = (destination: string, i: number) => ({ ...state.instances[i], inputs: { ...state.instances[i].inputs, yearlyPrepayment: 10_000, extraFrequency: "monthly", extraGoesTo: destination } });
+    const runs = runWorkspace({ ...state, assumptions: { ...state.assumptions, horizonYears: 10 }, instances: [withDestination("prepayThenInvest", 0), withDestination("invest", 1)] });
+    const rows = compareResults(runs.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })));
+    const row = (key: string) => rows.metrics.find((m) => m.metric.key === key)!;
+    const [a, b] = row("totalInvested").values.map((v) => v.value as number);
+    expect(a).toBeCloseTo(b, 4);
+    expect(row("xirrPct").values.every((v) => v.notApplicable)).toBe(true);
+    expect(row("xirrPct").winnerIds).toEqual([]);
+  });
 });

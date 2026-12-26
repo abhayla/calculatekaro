@@ -1,9 +1,12 @@
-import type { Comparison, MetricFormat } from "../../calculators/core/comparison";
+import type { MetricFormat } from "../../calculators/core/comparison";
+import type { DisplayTable } from "../../lib/comparison-display";
 import type { RiskLevel } from "../../calculators/core/types";
 import { inr } from "../../lib/format";
 
 interface ComparisonTableProps {
-  comparison: Comparison;
+  table: DisplayTable;
+  /** Instance ids in column order. */
+  ids: string[];
   names: Record<string, string>;
 }
 
@@ -22,9 +25,10 @@ function formatMetric(format: MetricFormat, value: number | RiskLevel): string {
 }
 
 /** Side-by-side summary metrics with a "winner by metric" highlight. */
-export function ComparisonTable({ comparison, names }: ComparisonTableProps) {
-  const ids = comparison.timelines.map((t) => t.instanceId);
+export function ComparisonTable({ table, ids, names }: ComparisonTableProps) {
   return (
+    <>
+    {table.lead ? <p className="ws-lead">{table.lead}</p> : null}
     <div className="ws-scroll">
       <table className="ws-table" aria-label="Summary metrics comparison">
         <thead>
@@ -38,9 +42,9 @@ export function ComparisonTable({ comparison, names }: ComparisonTableProps) {
           </tr>
         </thead>
         <tbody>
-          {comparison.metrics.map((row) => (
+          {table.rows.map((row) => (
             <tr key={row.metric.key}>
-              <th scope="row">{row.metric.label}</th>
+              <th scope="row">{row.label}</th>
               {row.values.map((v) => {
                 const win = row.winnerIds.includes(v.instanceId);
                 return (
@@ -55,5 +59,7 @@ export function ComparisonTable({ comparison, names }: ComparisonTableProps) {
         </tbody>
       </table>
     </div>
+    <p className="ws-sub">{table.taxNote}</p>
+    </>
   );
 }

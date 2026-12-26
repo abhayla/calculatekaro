@@ -1,7 +1,7 @@
 {
   "defaults": {
     "summary": {
-      "totalInvested": 15000726.17,
+      "totalInvested": 7950551.52,
       "finalValue": -7050174.65,
       "totalGain": -15000726.17,
       "xirrPct": 0,
@@ -67,7 +67,7 @@
   },
   "numbers x1.5": {
     "summary": {
-      "totalInvested": 24362034.43,
+      "totalInvested": 12440926.45,
       "finalValue": -11921107.98,
       "totalGain": -24362034.43,
       "xirrPct": 0,
@@ -133,7 +133,7 @@
   },
   "numbers x0.5": {
     "summary": {
-      "totalInvested": 6100792.03,
+      "totalInvested": 4718151.12,
       "finalValue": -1382640.91,
       "totalGain": -6100792.03,
       "xirrPct": 0,
@@ -199,7 +199,7 @@
   },
   "last option of every select": {
     "summary": {
-      "totalInvested": 14824781.77,
+      "totalInvested": 8065713.83,
       "finalValue": -6759067.94,
       "totalGain": -14824781.77,
       "xirrPct": 0,

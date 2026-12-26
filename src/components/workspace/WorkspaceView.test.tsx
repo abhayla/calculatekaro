@@ -185,13 +185,14 @@ describe("WorkspaceView", () => {
     const card = screen.getByRole("article", { name: /Under-construction Home/ });
     const growth = within(card).getByLabelText(/Expected yearly price growth/) as HTMLInputElement;
     expect(growth.value).toBe("");
-    const xirr = () => document.querySelector('td[data-metric="xirrPct"]')!.textContent;
-    expect(xirr()).toBe("n/a");
+    const xirr = () => document.querySelector('td[data-metric="xirrPct"]')?.textContent ?? null;
+    // No sale, so no return exists: the row is left out rather than showing n/a on every card.
+    expect(xirr()).toBeNull();
     await user.type(growth, "6");
     expect(xirr()).toMatch(/^-?\d+\.\d+%$/);
     await user.clear(growth);
     expect(growth.value).toBe("");
-    expect(xirr()).toBe("n/a");
+    expect(xirr()).toBeNull();
   });
 
   it("shows whose cashflow an FD is funded from and lets the user switch to its own inputs and back", async () => {
@@ -308,6 +309,16 @@ describe("WorkspaceView", () => {
       expect(screen.getByRole("article", { name: "Invest in a SIP" })).toBeInTheDocument();
       expect(screen.getByRole("heading", { level: 2, name: /Is it better to prepay a home loan or invest in a SIP/ })).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Home loan EMI calculator" })).toHaveAttribute("href", "/home-loan-emi-calculator/");
+    });
+
+    it("shows the table in plain words with the lead sentence and the tax note, and no gain, XIRR or ₹0 rows", () => {
+      window.history.replaceState(null, "", "/prepay-home-loan-vs-sip/");
+      render(<WorkspaceView comparisonView="comparison-prepay-vs-invest" />);
+      const table = screen.getByRole("table", { name: "Summary metrics comparison" });
+      expect(within(table).getByRole("rowheader", { name: "Savings minus loan still owed at the end" })).toBeInTheDocument();
+      for (const gone of [/Net gain/, /XIRR/, /Money received/, /Real value/]) expect(within(table).queryByRole("rowheader", { name: gone })).toBeNull();
+      expect(screen.getByText(/Invest in a SIP ends ₹3,11,271 ahead of Prepay the loan, before tax\./)).toBeInTheDocument();
+      expect(screen.getByText(/All figures are before tax/)).toBeInTheDocument();
     });
 
     it("offers Send on WhatsApp, titled with the page heading", async () => {

@@ -251,7 +251,9 @@ describe("No-cost EMI answers", () => {
     expect(r.timeline[0].value).toBeCloseTo(-103_576.37, 2);
     expect(r.timeline[24].value).toBeCloseTo(closing.amount, 6);
     expect(r.cashflows.every((c) => c.month >= 0 && c.month <= 24)).toBe(true);
-    expect(r.summary.totalInvested).toBeCloseTo(103_576.37, 2);
+    // The rest of the EMIs is still owed at the horizon, not money paid in; paid in plus owed is the whole plan.
+    expect(r.summary.totalInvested).toBeCloseTo(103_576.37 + closing.amount, 2);
+    expect(r.summary.totalGain).toBeCloseTo(-103_576.37, 2);
   });
 
   it("S13 price: 1 and ₹10 crore are accepted, 0.99 and ₹10 crore + 1 are rejected", () => {
@@ -512,7 +514,8 @@ describe("No-cost EMI in the Workspace and Compare", () => {
     expect(cmp.metrics.every((m) => m.values.length === 5)).toBe(true);
     for (const row of cmp.metrics) {
       const naIds = row.values.filter((v) => v.notApplicable).map((v) => v.instanceId);
-      if (row.metric.key === "xirrPct") expect(naIds).toEqual(expect.arrayContaining(["e1", "e2"]));
+      // Days to cash is n/a for them too: they pay out and nothing comes back to cash out.
+      if (row.metric.key === "xirrPct" || row.metric.key === "liquidityDays") expect(naIds).toEqual(expect.arrayContaining(["e1", "e2"]));
       else expect(naIds.filter((id) => id.startsWith("e")).length).toBeLessThanOrEqual(0);
     }
     let ws = horizon2();
