@@ -502,7 +502,7 @@ describe("No-cost EMI in the Workspace and Compare", () => {
     expect(Object.keys(first.instances[0].links ?? {})).toEqual([]);
   });
 
-  it("S21 five cards (FD, SIP, CAGR, two No-cost EMI cards): 5 values in every row, nothing linked, n/a only in the XIRR and days-to-cash rows of the two EMI cards (they pay out and nothing comes back)", () => {
+  it("S21 five cards (FD, SIP, CAGR, two No-cost EMI cards): 5 values in every row, nothing linked, n/a only in the XIRR rows of the two EMI cards", () => {
     const entries = [
       { instanceId: "fd", name: "FD", result: fd.compute({}, G24) },
       { instanceId: "sip", name: "SIP", result: sip.compute({}, G24) },
@@ -514,6 +514,7 @@ describe("No-cost EMI in the Workspace and Compare", () => {
     expect(cmp.metrics.every((m) => m.values.length === 5)).toBe(true);
     for (const row of cmp.metrics) {
       const naIds = row.values.filter((v) => v.notApplicable).map((v) => v.instanceId);
+      // Days to cash is n/a for them too: they pay out and nothing comes back to cash out.
       if (row.metric.key === "xirrPct" || row.metric.key === "liquidityDays") expect(naIds).toEqual(expect.arrayContaining(["e1", "e2"]));
       else expect(naIds.filter((id) => id.startsWith("e")).length).toBeLessThanOrEqual(0);
     }
