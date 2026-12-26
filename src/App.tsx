@@ -7,11 +7,13 @@ import { WorkspaceView } from "./components/workspace/WorkspaceView";
 import { SiteFooter } from "./components/SiteFooter";
 import { useSeoHead } from "./hooks/useSeoHead";
 import { getCalculator } from "./calculators/core/registry";
+import { comparisonForView } from "./lib/ready-made-comparisons";
 
 type Navigate = (view: string) => void;
 
 function pageFor(view: string, navigate: Navigate): ReactNode {
   if (view === "home") return <HomeGrid onOpen={navigate} />;
+  if (comparisonForView(view)) return <WorkspaceView key={view} comparisonView={view} onNavigate={navigate} />;
   if (view === "workspace") return <WorkspaceView onNavigate={navigate} />;
   // Every registered calculator gets its own page with no code here: the Workspace opened with it alone.
   if (getCalculator(view)) return <WorkspaceView key={view} calculatorId={view} onNavigate={navigate} />;

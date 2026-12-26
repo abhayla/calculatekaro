@@ -226,6 +226,15 @@
 .wsf-row-card .wsf-row-delete { grid-column: 2; }
 .wsf-cell-has-unit input { padding-right: 64px; }
 .wsf-cell-unit { position: absolute; right: 12px; bottom: 0; height: 44px; display: flex; align-items: center; font-size: 0.75rem; color: var(--ink-soft); pointer-events: none; }
+
+/* Text section under a ready-made comparison (same words the build writes into the static page). */
+.ws-about { margin-top: 18px; min-width: 0; }
+.ws-about h2 { font-size: 1.05rem; margin: 18px 0 6px; }
+.ws-about h2:first-of-type { margin-top: 14px; }
+.ws-about p, .ws-about li { line-height: 1.55; overflow-wrap: anywhere; }
+.ws-about ul { padding-left: 20px; margin: 6px 0; }
+.ws-about a { min-height: 44px; display: inline-flex; align-items: center; }
+
 .ws-sharebar { display: flex; gap: 8px; margin: 12px 0; }
 .ws-sharebar > * { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; }
 .ws-wa { font: inherit; font-size: 0.9rem; font-weight: 700; border-radius: 999px; background: #25d366; color: #06361a; padding: 8px 14px; border: 0; cursor: pointer; }

@@ -103,9 +103,9 @@ describe("HomeGrid: search", () => {
   it("offers the ready-made prepay-versus-invest comparison as a link, and hides it while searching", async () => {
     const user = userEvent.setup();
     render(<HomeGrid onOpen={() => {}} />);
-    const link = screen.getByRole("link", { name: /Prepay home loan or invest in a SIP/ }) as HTMLAnchorElement;
-    expect(link.getAttribute("href")).toMatch(/^\/compare-investments\/#w=/);
+    const link = screen.getByRole("link", { name: /Prepay your home loan or invest in a SIP/ }) as HTMLAnchorElement;
+    expect(link.getAttribute("href")).toBe("/prepay-home-loan-vs-sip/");
     await user.type(screen.getByRole("searchbox"), "ppf");
-    expect(screen.queryByRole("link", { name: /Prepay home loan or invest/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Prepay your home loan or invest/ })).toBeNull();
   });
 });

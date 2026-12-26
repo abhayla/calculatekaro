@@ -36,7 +36,7 @@ describe("home loan result view", () => {
   it("links to the ready-made prepay-versus-invest comparison", () => {
     renderView();
     const link = screen.getByRole("link", { name: /Compare prepaying this loan with investing/ }) as HTMLAnchorElement;
-    expect(link.getAttribute("href")).toMatch(/^\/compare-investments\/#w=/);
+    expect(link.getAttribute("href")).toBe("/prepay-home-loan-vs-sip/");
   });
 
   it("when the extra money is invested, states what you hold, what you owe and the net, not a prepayment saving", () => {

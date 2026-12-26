@@ -38,7 +38,14 @@ for (const id of (await readdir(CALC_DIR)).sort()) {
     if (err.code !== "ENOENT" && err.code !== "ENOTDIR") throw err;
   }
 }
-const routes = [...data.routes, ...calculatorRoutes];
+// Ready-made comparisons (src/comparisons/<id>.json) carry the same page fields; view id = "comparison-<id>" (see src/lib/ready-made-comparisons.ts).
+const COMPARISON_DIR = join(ROOT, "src/comparisons");
+const comparisonRoutes = [];
+for (const file of (await readdir(COMPARISON_DIR)).filter((f) => f.endsWith(".json")).sort()) {
+  const page = JSON.parse(await readFile(join(COMPARISON_DIR, file), "utf8"));
+  comparisonRoutes.push({ ...page, view: `comparison-${file.replace(/\.json$/, "")}` });
+}
+const routes = [...data.routes, ...calculatorRoutes, ...comparisonRoutes];
 for (const key of ["slug", "view"]) {
   const seen = new Set();
   for (const r of routes) {
