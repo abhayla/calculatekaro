@@ -2,7 +2,7 @@
  * What the Comparison table SHOWS, decided from the full contract result (which stays complete in code).
  * Generic for any mix of calculators: it reads only StandardResults and the metric rows, never a calculator id.
  * Rules, for the plain reader:
- *  - a row is hidden when it means nothing for any card (a rate or amount that is n/a or exactly 0 on every card);
+ *  - a row is hidden when it means nothing for any card (n/a on every card, or a money row that is exactly 0 on every card; a zero gain or a 0.00% rate is a real answer and stays);
  *  - when a loan is still owed at the horizon, "gain" rows are hidden (ordinary loan payments are not a loss to read
  *    against the other card) and two rows are relabelled in plain words; one sentence says who ends ahead and by how much;
  *  - one line says whether the figures are before or after tax.
@@ -27,14 +27,15 @@ const LABELS_WHEN_OWED: Partial<Record<MetricKey, string>> = {
   finalValue: "Savings minus loan still owed at the end",
 };
 const HIDDEN_WHEN_OWED: MetricKey[] = ["totalGain", "afterTaxGain"];
-const EMPTY_WHEN_ZERO = new Set(["inr", "percent"]);
+/** Money rows that are exactly 0 on every card say nothing. A zero gain or a 0.00% return is a real answer (money in, same money back), so those always show. */
+const EMPTY_WHEN_ZERO = new Set<MetricKey>(["totalInvested", "finalValue", "moneyReceived", "realValue"]);
 
 const BEFORE_TAX_NOTE = "All figures are before tax. Switch on “Show tax impact” above for an after-tax estimate.";
 const AFTER_TAX_NOTE = "Rows marked after tax include tax at your slab, new regime; every other row is before tax.";
 
 function meansNothing(row: MetricRow): boolean {
   if (row.values.every((v) => v.notApplicable)) return true;
-  return EMPTY_WHEN_ZERO.has(row.metric.format) && row.values.every((v) => v.notApplicable || v.value === 0);
+  return EMPTY_WHEN_ZERO.has(row.metric.key) && row.values.every((v) => v.notApplicable || v.value === 0);
 }
 
 function leadSentence(row: MetricRow | undefined, names: Record<string, string>): string | undefined {
