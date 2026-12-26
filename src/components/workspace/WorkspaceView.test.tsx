@@ -298,4 +298,24 @@ describe("WorkspaceView", () => {
     expect(screen.queryByTestId("answer-bar")).toBeNull();
     vi.unstubAllGlobals();
   });
+
+  describe("a ready-made comparison's own page", () => {
+    it("opens with the declared cards filled in, the declared heading, and the page text below the comparison", () => {
+      window.history.replaceState(null, "", "/prepay-home-loan-vs-sip/");
+      render(<WorkspaceView comparisonView="comparison-prepay-vs-invest" />);
+      expect(screen.getByRole("heading", { level: 1, name: /Prepay your home loan or invest in a SIP/ })).toBeInTheDocument();
+      expect(screen.getByRole("article", { name: "Prepay the loan" })).toBeInTheDocument();
+      expect(screen.getByRole("article", { name: "Invest in a SIP" })).toBeInTheDocument();
+      expect(screen.getByRole("heading", { level: 2, name: /Is it better to prepay a home loan or invest in a SIP/ })).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Home loan EMI calculator" })).toHaveAttribute("href", "/home-loan-emi-calculator/");
+    });
+
+    it("a shared #w= link on that address still wins, so saved links and edited numbers survive a reload", () => {
+      const own = ["fd", "sip"].reduce(addInstance, createWorkspace());
+      window.history.replaceState(null, "", `/prepay-home-loan-vs-sip/#w=${serializeWorkspace(own)}`);
+      render(<WorkspaceView comparisonView="comparison-prepay-vs-invest" />);
+      expect(screen.getByRole("article", { name: "Fixed Deposit" })).toBeInTheDocument();
+      expect(screen.queryByRole("article", { name: "Prepay the loan" })).toBeNull();
+    });
+  });
 });

@@ -33,12 +33,13 @@ import { SchemaForm } from "./SchemaForm";
 import { ZerodhaReferralButton } from "../ZerodhaReferralButton";
 import { getCalculatorView } from "../../calculators/core/views";
 import { TAX_YEAR_CONTEXT } from "../../lib/tax-year";
+import { comparisonForView, type ReadyMadeComparison } from "../../lib/ready-made-comparisons";
 
 const SHARE_PARAM = "w=";
 const YEARS_LABEL = "Years to look ahead";
 const STARTER_CALCULATORS = ["fd", "sip"];
 
-function initialWorkspace(calculatorId?: string): WorkspaceState {
+function initialWorkspace(calculatorId?: string, comparison?: ReadyMadeComparison): WorkspaceState {
   const shared = window.location.hash.startsWith(`#${SHARE_PARAM}`)
     ? parseWorkspace(window.location.hash.slice(SHARE_PARAM.length + 1))
     : null;
@@ -49,6 +50,7 @@ function initialWorkspace(calculatorId?: string): WorkspaceState {
     const kept = shared.instances.filter((i) => i.calculatorId === calculatorId || getCalculator(i.calculatorId)?.manifest.standalone !== true);
     return shared.instances.filter((i) => !kept.includes(i)).reduce((s, i) => removeInstance(s, i.instanceId), shared);
   }
+  if (comparison) return comparison.build();
   if (ownPage) return createOwnPageWorkspace(calculatorId);
   return STARTER_CALCULATORS.filter((id) => getCalculator(id)).reduce(addInstance, createWorkspace());
 }
@@ -225,18 +227,45 @@ function InstanceCard({ run, index, state, onChange, removable }: { run: Instanc
   );
 }
 
+/** The same text the build writes into the static page, so people and no-JS crawlers read one thing. */
+function ComparisonAbout({ page }: { page: ReadyMadeComparison["page"] }) {
+  return (
+    <section className="ws-card ws-about" aria-label="About this comparison">
+      <p>{page.intro}</p>
+      <h2>What this compares</h2>
+      <ul>{(page.highlights ?? []).map((h) => <li key={h}>{h}</li>)}</ul>
+      {(page.body ?? []).map((p) => <p key={p}>{p}</p>)}
+      {(page.faq ?? []).map((f) => (
+        <div key={f.q}>
+          <h2>{f.q}</h2>
+          <p>{f.a}</p>
+        </div>
+      ))}
+      {page.related?.length ? (
+        <>
+          <h2>Related calculators</h2>
+          <ul>{page.related.map((l) => <li key={l.href}><a href={l.href}>{l.text}</a></li>)}</ul>
+        </>
+      ) : null}
+    </section>
+  );
+}
+
 interface WorkspaceViewProps {
   /** Set on a calculator's own page: the Workspace opens with just that calculator and its name as the heading. */
   calculatorId?: string;
+  /** Set on a ready-made comparison's own page: the Workspace opens with its declared cards and shows its page text. */
+  comparisonView?: string;
   onNavigate?: (view: string) => void;
 }
 
 /** Workspace: add any registered calculators, set shared assumptions once, compare side by side. */
-export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps = {}) {
+export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: WorkspaceViewProps = {}) {
+  const readyMade = comparisonView ? comparisonForView(comparisonView) : undefined;
   const own = calculatorId ? getCalculator(calculatorId) : undefined;
   /** A standalone tool's own page is just its form and result: no shared assumptions, picker or comparison. */
   const ownStandalone = own?.manifest.standalone === true;
-  const [state, setState] = useState<WorkspaceState>(() => initialWorkspace(calculatorId));
+  const [state, setState] = useState<WorkspaceState>(() => initialWorkspace(calculatorId, readyMade));
   const [copied, setCopied] = useState(false);
   const runs = useMemo(() => runWorkspace(state), [state]);
   const valid = runs.filter((r) => r.result);
@@ -376,6 +405,14 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           <h1 className="home-head">{own.manifest.name} Calculator</h1>
           <p className="home-sub">{own.manifest.blurb}</p>
         </>
+      ) : readyMade ? (
+        <>
+          <p className="ws-crumb">
+            <button type="button" onClick={() => onNavigate?.("home")}>All calculators</button> › {readyMade.page.name}
+          </p>
+          <h1 className="home-head">{readyMade.page.h1}</h1>
+          <p className="home-sub">{readyMade.blurb}</p>
+        </>
       ) : (
         <>
           <h1 className="home-head">Compare side by side</h1>
@@ -394,16 +431,24 @@ export function WorkspaceView({ calculatorId, onNavigate }: WorkspaceViewProps =
           {headlineFirst ? null : results}
         </>
       ) : null}
+      {readyMade ? (
+        <>
+          {instances}
+          {results}
+          {comparisonSection}
+        </>
+      ) : null}
       {ownStandalone ? null : <AssumptionsBar state={state} onChange={setState} hideHorizon={own !== undefined} />}
       {ownStandalone ? null : picker}
-      {own ? null : (
+      {own || readyMade ? null : (
         <>
           {instances}
           {results}
         </>
       )}
 
-      {own ? null : comparisonSection}
+      {own || readyMade ? null : comparisonSection}
+      {readyMade ? <ComparisonAbout page={readyMade.page} /> : null}
       {own ? <AnswerBar watch={runs} enabled={valid.length === 1} years={state.assumptions.horizonYears} barWords={valid.length === 1 ? getCalculator(valid[0].instance.calculatorId)?.manifest.barWords : undefined} /> : null}
     </main>
   );

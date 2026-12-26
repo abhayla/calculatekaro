@@ -1,4 +1,5 @@
 import seoRoutesData from "./seo-routes.json";
+import { COMPARISON_ROUTES } from "./ready-made-comparisons";
 
 /**
  * Route SSOT bridge. `seo-routes.json` (site pages: home and the compare Workspace) plus each
@@ -42,7 +43,7 @@ const CALCULATOR_ROUTES: SeoRoute[] = Object.entries(calculatorSeo).flatMap(([pa
   return id ? [{ ...seo, view: id }] : [];
 });
 
-export const SEO_ROUTES: SeoRoute[] = [...seoRoutesData.routes, ...CALCULATOR_ROUTES];
+export const SEO_ROUTES: SeoRoute[] = [...seoRoutesData.routes, ...CALCULATOR_ROUTES, ...COMPARISON_ROUTES];
 
 const DEFAULT_VIEW = "home";
 /** View shown for a URL that matches no route. */

@@ -1,0 +1,59 @@
+{
+  "slug": "prepay-home-loan-vs-sip",
+  "name": "Prepay Home Loan vs SIP",
+  "blurb": "₹10,000 extra every month on a ₹50 lakh loan: see which leaves you better off after 10 years.",
+  "title": "Prepay Home Loan or Invest in a SIP? Side-by-Side Calculator India",
+  "description": "Compare prepaying a home loan with investing the same extra money in a SIP, side by side. Example: ₹10,000 extra every month on a ₹50 lakh loan at 8.75% for 20 years, looked at over 10 years. Change any number.",
+  "h1": "Prepay your home loan or invest in a SIP?",
+  "intro": "Both choices below start with the same loan and the same extra money every month. One uses the extra money to prepay the loan. The other puts it in a SIP. The comparison shows which one leaves you with more after the number of years you choose. Every number can be changed.",
+  "horizonYears": 10,
+  "instances": [
+    {
+      "calculatorId": "home-loan",
+      "name": "Prepay the loan",
+      "inputs": { "loanAmount": 5000000, "ratePct": 8.75, "tenureYears": 20, "yearlyPrepayment": 10000, "extraFrequency": "monthly", "investReturnPct": 12, "extraGoesTo": "prepayThenInvest" }
+    },
+    {
+      "calculatorId": "home-loan",
+      "name": "Invest in a SIP",
+      "inputs": { "loanAmount": 5000000, "ratePct": 8.75, "tenureYears": 20, "yearlyPrepayment": 10000, "extraFrequency": "monthly", "investReturnPct": 12, "extraGoesTo": "invest" }
+    }
+  ],
+  "priority": "0.8",
+  "changefreq": "monthly",
+  "highlights": [
+    "Loan: ₹50 lakh at 8.75% a year for 20 years",
+    "Extra money: ₹10,000 every month, the same in both choices",
+    "Choice 1: use it to prepay the loan, and once the loan ends invest what the EMI freed",
+    "Choice 2: put it in a SIP at an assumed 12% a year and keep paying the EMI",
+    "Looked at after 10 years: money you hold minus the loan you still owe"
+  ],
+  "body": [
+    "Prepaying earns you the loan's interest rate with no risk: each rupee prepaid stops costing the loan rate from then on. A SIP only comes out ahead if its return, after any tax on the gains, beats that rate over the years you look at, and a SIP return is an assumption, not a promise.",
+    "The two choices pay out exactly the same money every month, so the totals are directly comparable. What differs is where the extra money goes. The result that matters is net worth at the end: what you have invested minus what you still owe the bank.",
+    "Try a lower return such as 8% or a higher one such as 14%, a different loan rate, or a longer horizon, and watch which side moves ahead. The home loan interest deduction that exists only under the old tax regime is not modelled here; this site works with the new regime."
+  ],
+  "faq": [
+    {
+      "q": "Is it better to prepay a home loan or invest in a SIP?",
+      "a": "It depends on the loan rate, the return you assume on the SIP and how long you look ahead. Prepaying gives a certain return equal to the loan rate. A SIP can return more or less, and its gains may be taxed. Change those numbers in the comparison above to see where the answer flips."
+    },
+    {
+      "q": "How does this comparison keep the two choices fair?",
+      "a": "Both choices pay the same EMI and the same extra amount every month. Only the destination of the extra money differs, so the final figure for each, investments minus the loan still owed, can be compared directly."
+    },
+    {
+      "q": "Does it include tax?",
+      "a": "The headline figure is before tax. Tax on SIP gains, treated like an equity fund, appears in the tax view of the comparison. The old-regime deduction on home loan interest is not modelled."
+    },
+    {
+      "q": "Can I change the loan, the extra amount or the return?",
+      "a": "Yes. Every input on both cards can be edited, and the link in your browser then carries your numbers so you can save or share it."
+    }
+  ],
+  "related": [
+    { "href": "/home-loan-emi-calculator/", "text": "Home loan EMI calculator" },
+    { "href": "/sip-calculator/", "text": "Mutual fund SIP calculator" },
+    { "href": "/compare-investments/", "text": "Compare any investments side by side" }
+  ]
+}
