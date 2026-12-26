@@ -66,6 +66,15 @@ describe("a calculator's own page", () => {
     expect(document.title).toMatch(/not found/i);
     expect(document.head.querySelector('link[rel="canonical"]')).toBeNull();
   });
+
+  it("offers a way back: all calculators plus real links to popular calculators and the compare page", () => {
+    window.history.pushState({}, "", "/no-such-page/");
+    render(<App />);
+    expect(screen.getByRole("link", { name: "See all calculators" })).toHaveAttribute("href", "/");
+    const popular = within(screen.getByRole("region", { name: "Popular calculators" }));
+    const hrefs = popular.getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(["/sip-calculator/", "/fd-calculator/", "/home-loan-emi-calculator/", "/salary-tax-optimizer/", "/compare-investments/"]);
+  });
 });
 
 describe("HomeGrid: search", () => {

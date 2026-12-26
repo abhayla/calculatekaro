@@ -12,6 +12,26 @@ change is needed: the existing SPA fallback `try_files $uri $uri/ /index.html` s
 `location.pathname`). Routes are defined in `src/lib/seo-routes.json` (home, workspace) and each calculator folder's `seo.json` (together the SSOT), which also
 regenerates `dist/sitemap.xml`.
 
+## Unknown addresses answer a real 404
+`prerender.mjs` also writes `dist/404.html` (noindex, no canonical, links from the same route list).
+nginx must serve it with status 404 instead of falling back to the home page. `nginx.conf` in this
+repo does that for the Docker image. The live VPS serves `/var/www/calculatekaro` with its own nginx
+site file, which the deploy never touches, so change it once by hand inside the `server { }` block:
+```
+location / {
+  try_files $uri $uri/ =404;
+}
+error_page 404 /404.html;
+location = /404.html {
+  internal;
+}
+```
+Then `sudo nginx -t && sudo systemctl reload nginx`. Rollback: put `try_files $uri $uri/ /index.html;`
+back. Check from any machine: `BASE_URL=https://calculatekaro.in npm run check:404` (every sitemap page
+must answer 200, an unknown address 404). Deploy the new build (it carries `404.html`) before editing
+nginx, or the error page is missing. Shared comparison links (`/compare-investments/#w=...`) are
+unaffected: the part after `#` never reaches the server.
+
 ## Build & run locally
 ```
 docker build -t calculator .
