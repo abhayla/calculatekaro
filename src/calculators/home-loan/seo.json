@@ -36,5 +36,45 @@
       "href": "/compare-investments/",
       "text": "Compare prepaying with investing"
     }
-  ]
+  ],
+  "article": {
+    "asOf": "26 December 2026",
+    "sections": [
+      {
+        "heading": "How this home loan calculator works",
+        "paragraphs": [
+          "Banks charge interest every month on what you still owe. The EMI is fixed so that, after the last instalment, the balance is exactly zero: EMI = P × r × (1 + r)^n ÷ ((1 + r)^n − 1), where P is the loan, r is the yearly rate ÷ 12 and n is the number of months. Early EMIs are mostly interest and later ones mostly principal, which is why a prepayment made early saves far more than one made late.",
+          "The calculator takes your loan amount, rate and tenure, then applies any extra money you pay each year or once, and shows the new end date, the interest saved and a year-by-year schedule."
+        ]
+      },
+      {
+        "heading": "A worked example",
+        "paragraphs": [
+          "Take a ₹50,00,000 loan at 8.75% for 20 years. The EMI is ₹44,186. Over 20 years you pay ₹56,04,529 in interest, so the total outgo is ₹1,06,04,529, a little more than twice the loan.",
+          "Now add ₹1,00,000 of extra money every year. The loan ends in 13 years and 11 months, six years and one month early. You pay ₹36,68,884 in interest, which is ₹19,35,645 less. You paid in ₹13,00,000 of extra money to save ₹19.36 lakh, because each rupee prepaid early stops earning interest for the bank for the rest of the loan.",
+          "Whether prepaying beats investing the same money is a separate question. The ready-made comparison linked above puts the same extra money into a mutual fund SIP and shows which leaves you with more."
+        ]
+      },
+      {
+        "heading": "Rate, prepayment charges and tax",
+        "paragraphs": [
+          "Most home loans are floating rate, so the bank can change your rate, and with it your EMI or your tenure. Use the rate-change input to see what a rise would do. The RBI's Pre-payment Charges Directions, 2025 bar lenders from charging a prepayment fee on a floating-rate loan to an individual for a non-business purpose, from any source of funds. They apply to loans sanctioned or renewed on or after 1 January 2026, so check your sanction letter if your loan is older. A fixed-rate loan may carry a charge.",
+          "Under the new tax regime there is no deduction for interest on a home you live in, so this page shows no tax saving. The interest and principal deductions you may have heard about apply only to the old regime."
+        ]
+      },
+      {
+        "heading": "What the number leaves out",
+        "paragraphs": [
+          "Processing fees, insurance bundled into the loan and any gap between the sanction date and your first EMI are not modelled. A bank's schedule can differ by a few rupees because of how it counts days in a month. Use the EMI here to plan and your bank's schedule to pay.",
+          "This is a scenario tool, not advice."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "text": "Reserve Bank of India (Pre-payment Charges on Loans) Directions, 2025",
+        "url": "https://www.rbi.org.in/scripts/FS_Notification.aspx?Id=12878"
+      }
+    ]
+  }
 }
