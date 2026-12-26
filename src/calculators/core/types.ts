@@ -243,7 +243,7 @@ export interface BreakdownItem {
 }
 
 export interface SummaryMetrics {
-  /** Σ money put in (positive number). */
+  /** Σ money paid in (positive number). Money still owed at the horizon, such as a loan balance closed there, is not paid in: it lowers totalGain instead. */
   totalInvested: number;
   /** Pre-tax value of the holding / liability at the horizon (last timeline point). */
   finalValue: number;
