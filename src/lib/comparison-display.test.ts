@@ -39,13 +39,15 @@ describe("displayComparison for a loan that is still owed", () => {
     expect(table.taxNote).toMatch(/before tax/i);
   });
 
-  it("does not claim high risk or a 3-day exit for a card that only prepays the loan", () => {
+  it("does not claim high risk or a quick exit for a card that only prepays the loan: days to cash is n/a and nothing is starred", () => {
     const risk = table.rows.find((r) => r.metric.key === "risk");
-    const liquidity = table.rows.find((r) => r.metric.key === "liquidityDays");
-    const prepay = entries[0].instanceId;
+    const liquidity = table.rows.find((r) => r.metric.key === "liquidityDays")!;
+    const [prepay, invest] = entries.map((e) => e.instanceId);
     expect(risk?.values.find((v) => v.instanceId === prepay)?.value).toBe("low");
-    expect(liquidity?.values.find((v) => v.instanceId === prepay)?.value).toBe(0);
-    expect(risk?.values.find((v) => v.instanceId === entries[1].instanceId)?.value).toBe("high");
+    expect(risk?.values.find((v) => v.instanceId === invest)?.value).toBe("high");
+    expect(liquidity.values.find((v) => v.instanceId === prepay)?.notApplicable).toBe(true);
+    expect(liquidity.values.find((v) => v.instanceId === invest)?.notApplicable).toBeUndefined();
+    expect(liquidity.winnerIds).toEqual([]);
   });
 });
 

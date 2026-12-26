@@ -60,8 +60,9 @@ function metricValue(result: StandardResult, key: MetricKey): number | RiskLevel
 
 const RETURN_RATE_KEYS: MetricKey[] = ["xirrPct", "afterTaxXirrPct"];
 
-/** A rate of return only exists when money goes out AND comes back; otherwise "0.00%" would be a lie. An exit of exactly 0 is money that came back as nothing: a total loss, -100%. */
+/** Days to cash only exist when something comes back to cash out: prepaid loan money cannot be taken back, so such a card has none. A rate of return only exists when money goes out AND comes back; otherwise "0.00%" would be a lie. An exit of exactly 0 is money that came back as nothing: a total loss, -100%. */
 function isNotApplicable(result: StandardResult, key: MetricKey): boolean {
+  if (key === "liquidityDays") return !result.cashflows.some((c) => c.amount > 0);
   if (!RETURN_RATE_KEYS.includes(key)) return false;
   const flows = settledFlows(result.cashflows);
   const hasOutflow = flows.some((c) => c.amount < 0);
