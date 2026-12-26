@@ -14,7 +14,8 @@
     "loop:gate": "node scripts/loop-gate.mjs",
     "loop:red": "node scripts/loop-red-run.mjs",
     "scenarios": "node scripts/scenario-runner.mjs",
-    "check:answers": "node scripts/live-answer-check.mjs"
+    "check:answers": "node scripts/live-answer-check.mjs",
+    "check:404": "node scripts/live-404-check.mjs"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.1",
