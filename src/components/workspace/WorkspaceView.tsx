@@ -34,6 +34,7 @@ import { SchemaForm } from "./SchemaForm";
 import { ZerodhaReferralButton } from "../ZerodhaReferralButton";
 import { getCalculatorView } from "../../calculators/core/views";
 import { TAX_YEAR_CONTEXT } from "../../lib/tax-year";
+import { displayComparison } from "../../lib/comparison-display";
 import { comparisonForView, type ReadyMadeComparison } from "../../lib/ready-made-comparisons";
 
 const SHARE_PARAM = "w=";
@@ -277,6 +278,10 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
         : null,
     [runs, state.assumptions.taxImpact],
   );
+  const comparisonTable = useMemo(
+    () => (comparison ? displayComparison(comparison, valid.map((r) => ({ instanceId: r.instance.instanceId, name: r.instance.name, result: r.result! })), { taxImpact: state.assumptions.taxImpact === true }) : null),
+    [comparison],
+  );
   const cashflowColumns = useMemo(() => (comparison?.timelines ?? []).map((t) => ({ key: t.instanceId, label: t.name, kind: "flow" as const })), [comparison]);
   const cashflowMonths = useMemo(() => (comparison?.cashflowRows ?? []).map((row) => monthRowFromIso(row.month, row.date, row.amounts)), [comparison]);
   const names = Object.fromEntries(state.instances.map((i) => [i.instanceId, i.name]));
@@ -399,7 +404,7 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
             <h2>Comparison</h2>
           </div>
           {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
-          <ComparisonTable comparison={comparison} names={names} />
+          <ComparisonTable table={comparisonTable!} ids={comparison.timelines.map((t) => t.instanceId)} names={names} />
           {chartInResults ? null : <ComparisonChart timelines={comparison.timelines} />}
           <details className="ws-cf">
             <summary>Monthly cashflows ({comparison.cashflowRows.length} dated rows)</summary>
