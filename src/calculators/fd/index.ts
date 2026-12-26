@@ -1,6 +1,7 @@
 import { buildStandardResult, cashflowAt, timelinePoint } from "../core/cashflow-math";
 import { FD_TDS_PCT, FD_TDS_THRESHOLD } from "../core/tax-constants";
 import { buildFundedResult } from "../core/funded-account";
+import { inrWords } from "../../lib/format";
 import { defineCalculator } from "../core/schema-validation";
 import type { Cashflow, GlobalAssumptions, InputSchema, InputValues, StandardResult, TimelinePoint } from "../core/types";
 
@@ -139,5 +140,10 @@ export default defineCalculator({
   manifest: { id: "fd", name: "Fixed Deposit", category: "Investing", version: "1.0.0", icon: "🏦", barWords: "you have", blurb: "What will my FD be worth at maturity?" },
   schema,
   compute,
+  shareAnswer: (inputs, result) => ({
+    question: `${inrWords(inputs.principal as number)} for ${inputs.tenureYears} years at ${inputs.ratePct}%`,
+    answer: inrWords(result.summary.finalValue),
+    note: `you put in ${inrWords(result.summary.totalInvested)} · before tax`,
+  }),
 });
 

@@ -121,6 +121,7 @@ export function defineCalculator(def: CalculatorDefinition): CalculatorModule {
   return {
     manifest: def.manifest,
     schema: def.schema,
+    shareAnswer: def.shareAnswer,
     compute: (rawInputs, globals) => {
       const { values, errors } = validateInputs(def.schema, rawInputs);
       if (errors.length > 0) throw new InputValidationError(def.manifest.id, errors);

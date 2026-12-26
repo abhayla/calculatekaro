@@ -25,6 +25,7 @@ import type { BreakdownItem, InputValue, SeriesField } from "../../calculators/c
 import { defaultsFor } from "../../calculators/core/schema-validation";
 import { getCalculator } from "../../calculators/core/registry";
 import { inr } from "../../lib/format";
+import { whatsappShareUrl } from "../../lib/whatsapp-share";
 import { monthRowFromIso } from "../../lib/year-month-table";
 import { YearMonthTable } from "../YearMonthTable";
 import { ComparisonChart, SERIES_COLORS } from "./ComparisonChart";
@@ -298,6 +299,25 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
     }
   };
 
+  /** Result in words: the page's own headline when it has one, else each calculator's value at the horizon. */
+  const shareParts = () => {
+    const headline = document.querySelector<HTMLElement>(".ws-results .rv-headline")?.textContent;
+    const years = state.assumptions.horizonYears;
+    const answer = headline && valid.length === 1
+      ? headline
+      : valid.map((r) => `${r.instance.name} ${inr(r.result!.summary.finalValue)}`).join(", ") + ` after ${years} ${years === 1 ? "year" : "years"}`;
+    const title = own && valid.length === 1 ? own.manifest.name : "Comparison";
+    return { title, answer, url: window.location.href };
+  };
+  const shareBar = valid.length > 0 ? (
+    <div className="ws-sharebar" data-track data-section="share">
+      <button type="button" className="ws-wa" onClick={() => window.open(whatsappShareUrl(shareParts()), "_blank", "noopener,noreferrer")}>
+        Send on WhatsApp
+      </button>
+      <button type="button" className="ws-share" onClick={share}>{copied ? "Link copied" : "Copy link"}</button>
+    </div>
+  ) : null;
+
   const picker = (
     <section className="ws-card" aria-label="Add calculator">
       <details className="ws-picker-fold" open={!own}>
@@ -377,9 +397,6 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
         <section className="ws-card" aria-label="Comparison">
           <div className="ws-head">
             <h2>Comparison</h2>
-            <button type="button" className="ws-share" onClick={share}>
-              {copied ? "Link copied" : "Copy shareable link"}
-            </button>
           </div>
           {valid.length < 2 ? <p className="ws-sub">Add a second calculator to compare.</p> : null}
           <ComparisonTable comparison={comparison} names={names} />
@@ -427,7 +444,9 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
           {ownStandalone ? null : <OwnPageHorizon state={state} onChange={setState} />}
           {instances}
           {headlineFirst ? results : null}
+          {headlineFirst ? shareBar : null}
           {comparisonSection}
+          {headlineFirst ? null : shareBar}
           {headlineFirst ? null : results}
         </>
       ) : null}
@@ -444,6 +463,7 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
         <>
           {instances}
           {results}
+          {shareBar}
         </>
       )}
 

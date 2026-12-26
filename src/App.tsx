@@ -17,7 +17,7 @@ function pageFor(view: string, navigate: Navigate): ReactNode {
   if (view === "workspace") return <WorkspaceView onNavigate={navigate} />;
   // Every registered calculator gets its own page with no code here: the Workspace opened with it alone.
   if (getCalculator(view)) return <WorkspaceView key={view} calculatorId={view} onNavigate={navigate} />;
-  return <NotFound onNavigate={navigate} />;
+  return <NotFound />;
 }
 
 /** Thin path-based router: every view maps to its own indexable URL through the route

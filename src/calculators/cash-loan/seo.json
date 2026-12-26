@@ -9,7 +9,6 @@
     "Paying cash for a big purchase feels safe, but it carries a hidden cost: the money you hand over could have stayed invested and compounded. This calculator treats the choice as an opportunity-cost race. Both paths deploy the same rupees and end up owning the same asset, so the asset value cancels out — what is left is a straight contest between two investment corpuses over your loan tenure.",
     "The honest answer hinges on tax. If your buyer type can set the loan interest off against income, borrowing carries a tax shield that a salaried personal buyer never gets — which is why the same purchase can favour cash for one person and a loan for another. The tool computes each path's after-tax corpus for Tax Year 2026-27 and shows the break-even return at which the verdict flips."
   ],
-  "ogImage": "https://calculatekaro.in/og-car-calculator.png",
   "appCategory": "FinanceApplication",
   "priority": "0.9",
   "changefreq": "monthly",

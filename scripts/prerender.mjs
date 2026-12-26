@@ -65,7 +65,7 @@ function escapeHtml(s) {
 }
 
 const canonicalFor = (r) => (r.slug ? `${BASE}/${r.slug}/` : `${BASE}/`);
-const ogImageFor = (r) => r.ogImage ?? DEFAULT_OG;
+const ogImageFor = (r) => `${BASE}/og/${r.slug || "home"}.png`;
 
 // Remove the SEO tags we regenerate; leave charset/viewport/robots/author/
 // theme-color/favicon and the analytics <script> blocks untouched.
@@ -254,10 +254,30 @@ function sitemapXml() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
+// dist/404.html: what nginx sends (with status 404) for an address that matches no page. Same
+// shell as every page, marked noindex with no canonical; the SPA then shows its Page not found view.
+function notFoundHtml() {
+  const links = routes
+    .filter((r) => r.view !== "home")
+    .map((r) => `<li><a href="/${r.slug}/">${escapeHtml(r.name)}</a></li>`)
+    .join("");
+  const content =
+    `<div id="seo-content"><h1>Page not found</h1>` +
+    `<p>We could not find that address. It may have been mistyped or moved. Try one of these instead.</p>` +
+    `<p><a href="/">See all calculators</a></p><ul>${links}</ul></div>`;
+  let html = stripSeo(template).replace(/<meta\s+name="robots"[^>]*>\s*/gi, "");
+  html = html.replace(
+    /<\/head>/i,
+    `  <title>Page not found | CalculateKaro</title>\n    <meta name="robots" content="noindex" />\n  </head>`,
+  );
+  return html.replace(/<div id="root">\s*<\/div>/i, `<div id="root">${content}</div>`);
+}
+
 const written = [];
 for (const route of routes) written.push(await writeRoute(route));
+await writeFile(join(DIST, "404.html"), notFoundHtml(), "utf8");
 await writeFile(join(DIST, "sitemap.xml"), sitemapXml(), "utf8");
 
 console.log(
-  `prerender: wrote ${written.length} route page(s) → ${written.join(", ")} + sitemap.xml`,
+  `prerender: wrote ${written.length} route page(s) → ${written.join(", ")} + 404.html + sitemap.xml`,
 );
