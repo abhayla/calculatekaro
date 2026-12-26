@@ -306,7 +306,7 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
     const answer = headline && valid.length === 1
       ? headline
       : valid.map((r) => `${r.instance.name} ${inr(r.result!.summary.finalValue)}`).join(", ") + ` after ${years} ${years === 1 ? "year" : "years"}`;
-    const title = own && valid.length === 1 ? own.manifest.name : "Comparison";
+    const title = readyMade ? readyMade.title : own && valid.length === 1 ? own.manifest.name : "Comparison";
     return { title, answer, url: window.location.href };
   };
   const shareBar = valid.length > 0 ? (
@@ -454,6 +454,7 @@ export function WorkspaceView({ calculatorId, comparisonView, onNavigate }: Work
         <>
           {instances}
           {results}
+          {shareBar}
           {comparisonSection}
         </>
       ) : null}
