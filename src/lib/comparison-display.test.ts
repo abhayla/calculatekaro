@@ -68,3 +68,25 @@ describe("displayComparison when nothing is owed", () => {
     expect(withTax.rows.map((r) => r.label)).toContain("Net gain after tax (estimate)");
   });
 });
+
+describe("displayComparison keeps a real zero answer", () => {
+  const flat = {
+    flows: [{ date: "2023-01-01", kind: "in", amount: 100000 }],
+    worthNow: 100000,
+    worthDate: "2024-01-01",
+  };
+  const state = (() => {
+    const s = addInstance(createWorkspace(TODAY), "xirr");
+    return { ...s, instances: s.instances.map((i) => ({ ...i, inputs: { ...i.inputs, ...flat } })) };
+  })();
+  const entries = entriesFor(state);
+  const table = displayComparison(compareResults(entries), entries, { taxImpact: false });
+
+  it("shows XIRR 0.00% and Net gain ₹0 when money in equals money back (XIRR scenario S22)", () => {
+    const xirrRow = table.rows.find((r) => r.metric.key === "xirrPct");
+    const gainRow = table.rows.find((r) => r.metric.key === "totalGain");
+    expect(xirrRow?.values[0].notApplicable).toBeUndefined();
+    expect(xirrRow?.values[0].value).toBe(0);
+    expect(gainRow?.values[0].value).toBe(0);
+  });
+});
