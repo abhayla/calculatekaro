@@ -25,6 +25,17 @@ export function inrShort(value: number): string {
   return `${sign}₹${abs.toLocaleString("en-IN")}`;
 }
 
+/** Lakh/crore written out for a share image, e.g. 5600897 -> "₹56 lakh", 12345678 -> "₹1.23 crore"; under a lakh stays in grouped rupees. */
+export function inrWords(value: number): string {
+  const n = Math.round(value);
+  const abs = Math.abs(n);
+  const sign = n < 0 ? "−" : "";
+  const trim = (x: number, digits: number) => String(Number(x.toFixed(digits)));
+  if (abs >= 1e7 || Number(trim(abs / 1e5, 1)) >= 100) return `${sign}₹${trim(abs / 1e7, 2)} crore`;
+  if (abs >= 1e5) return `${sign}₹${trim(abs / 1e5, 1)} lakh`;
+  return `${sign}₹${abs.toLocaleString("en-IN")}`;
+}
+
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "2027-01-15" -> "Jan 2027"; "" when the date is missing or malformed. */

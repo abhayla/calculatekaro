@@ -1,6 +1,6 @@
 {
   "base": "https://calculatekaro.in",
-  "defaultOgImage": "https://calculatekaro.in/og-car-calculator.png",
+  "defaultOgImage": "https://calculatekaro.in/og/home.png",
   "routes": [
     {
       "view": "home",

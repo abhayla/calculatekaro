@@ -120,3 +120,6 @@ An `amount`, `percent` or `duration` field may set `optional: true` with `defaul
 
 Auto-link funds an FD or SIP from a card's whole monthly payout (EMI included). That answers "invest what I would have paid", not "prepay with my spare money or invest it". Rule: when two paths are meant to be compared they are two cards of the same calculator that pay out the same total money every month and settle at the horizon on net worth (holdings minus what is still owed), so the generic `finalValue` and `totalGain` rows decide the winner. No comparison code knows the pair. First user: Home Loan `extraGoesTo` (decision in `docs/roadmap/prepay-vs-invest.md`). A ready-made comparison is plain data in `src/lib/ready-made-comparisons.ts` (calculator ids + inputs), opened by a link to the Workspace; the Workspace never imports it.
 
+## Optional: share answer
+
+A calculator module may define `shareAnswer(inputs, result)` returning `{ question, answer, note? }` for the big line on its share-preview image, computed from its default inputs. See `docs/share-images/README.md`.

@@ -283,11 +283,24 @@ export interface StandardResult {
   afterTax: AfterTaxLayer;
 }
 
+/** The one line a page's share image leads with: the question asked, the answer in big type, and a small note under it. */
+export interface ShareAnswer {
+  /** The inputs in words, e.g. "₹25,000 a month for 10 years at 12%". */
+  question: string;
+  /** The result in words, short enough for huge type, e.g. "₹56 lakh". */
+  answer: string;
+  note?: string;
+}
+
+/** Builds a calculator's ShareAnswer from its default inputs and the result they give. Optional: a page without one gets a title-only share image. */
+export type ShareAnswerFn = (inputs: InputValues, result: StandardResult) => ShareAnswer;
+
 /** What a calculator author writes. compute() receives already-validated values. */
 export interface CalculatorDefinition {
   manifest: CalculatorManifest;
   schema: InputSchema;
   compute: (inputs: InputValues, globals: GlobalAssumptions) => StandardResult;
+  shareAnswer?: ShareAnswerFn;
 }
 
 /** What the registry holds. compute() validates raw inputs against the schema first. */
@@ -296,6 +309,7 @@ export interface CalculatorModule {
   schema: InputSchema;
   /** Throws InputValidationError listing every problem; otherwise returns a valid StandardResult. */
   compute: (rawInputs: InputValues, globals: GlobalAssumptions) => StandardResult;
+  shareAnswer?: ShareAnswerFn;
 }
 
 export class InputValidationError extends Error {

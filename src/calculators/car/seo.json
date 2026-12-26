@@ -5,7 +5,6 @@
   "description": "Compare the real after-tax cost of owning a car in India — loan vs cash, company car vs personal — for salaried, self-employed and business buyers.",
   "h1": "Car Buy Calculator",
   "intro": "See the true after-tax total cost of owning the same car across buyer types and financing modes. The calculator nets out GST input credit, depreciation, loan-interest set-off and TCS so you can compare loan vs lease vs cash — and company car vs personal — on a like-for-like basis over your chosen ownership period.",
-  "ogImage": "https://calculatekaro.in/og-car-calculator.png",
   "appCategory": "FinanceApplication",
   "priority": "0.9",
   "changefreq": "monthly",

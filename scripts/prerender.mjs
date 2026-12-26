@@ -58,7 +58,7 @@ function escapeHtml(s) {
 }
 
 const canonicalFor = (r) => (r.slug ? `${BASE}/${r.slug}/` : `${BASE}/`);
-const ogImageFor = (r) => r.ogImage ?? DEFAULT_OG;
+const ogImageFor = (r) => `${BASE}/og/${r.slug || "home"}.png`;
 
 // Remove the SEO tags we regenerate; leave charset/viewport/robots/author/
 // theme-color/favicon and the analytics <script> blocks untouched.

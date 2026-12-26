@@ -17,7 +17,6 @@ export interface SeoRoute {
   description: string;
   h1: string;
   intro: string;
-  ogImage?: string;
   appCategory?: string;
   priority: string;
   changefreq: string;
@@ -31,6 +30,11 @@ export interface SeoRoute {
 
 export const SEO_BASE: string = seoRoutesData.base;
 export const DEFAULT_OG_IMAGE: string = seoRoutesData.defaultOgImage;
+
+/** Each page's share image is generated from its own data and committed at /og/<slug>.png ("home" for the root); `scripts/prerender.mjs` uses the same rule. */
+export function ogImageUrlFor(route: Pick<SeoRoute, "slug">): string {
+  return `${SEO_BASE}/og/${route.slug || "home"}.png`;
+}
 /**
  * A calculator folder may carry its own page record, `src/calculators/<id>/seo.json` (a SeoRoute
  * without `view`; the folder name is the view id). Adding the folder adds the page, the URL and

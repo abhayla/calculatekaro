@@ -1,0 +1,156 @@
+{
+  "home": {
+    "stem": "home",
+    "address": "calculatekaro.in",
+    "title": "Compare any two money decisions",
+    "subtitle": "Free, India-specific calculators you can open on their own or compare side by side on the same horizon"
+  },
+  "compare-investments": {
+    "stem": "compare-investments",
+    "address": "calculatekaro.in/compare-investments/",
+    "title": "Compare side by side",
+    "subtitle": "Put a fixed deposit, a mutual fund SIP and more into one workspace, set the start date, horizon, inflation and tax slab once"
+  },
+  "pre-leased-apartment-calculator": {
+    "stem": "pre-leased-apartment-calculator",
+    "address": "calculatekaro.in/pre-leased-apartment-calculator/",
+    "title": "Pre-leased Apartment Calculator",
+    "subtitle": "Test a builder's rent-guarantee offer before you sign"
+  },
+  "home-loan-balance-transfer-calculator": {
+    "stem": "home-loan-balance-transfer-calculator",
+    "address": "calculatekaro.in/home-loan-balance-transfer-calculator/",
+    "title": "Home Loan Balance Transfer Calculator",
+    "subtitle": "Type what you still owe, the years left and the two rates, plus one number for everything switching costs you."
+  },
+  "cagr-calculator": {
+    "stem": "cagr-calculator",
+    "address": "calculatekaro.in/cagr-calculator/",
+    "title": "CAGR Calculator",
+    "subtitle": "Type what your money was worth at the start, what it is worth now and how many years it took."
+  },
+  "car-cost-calculator": {
+    "stem": "car-cost-calculator",
+    "address": "calculatekaro.in/car-cost-calculator/",
+    "title": "Car Buy Calculator",
+    "subtitle": "See the true after-tax total cost of owning the same car across buyer types and financing modes."
+  },
+  "cash-vs-loan": {
+    "stem": "cash-vs-loan",
+    "address": "calculatekaro.in/cash-vs-loan/",
+    "title": "Cash vs Loan Calculator",
+    "subtitle": "Pay cash, or take a loan and invest the difference?"
+  },
+  "credit-card-interest-calculator": {
+    "stem": "credit-card-interest-calculator",
+    "address": "calculatekaro.in/credit-card-interest-calculator/",
+    "title": "Credit Card Calculator",
+    "subtitle": "See what a credit card balance really costs."
+  },
+  "8th-pay-commission-calculator": {
+    "stem": "8th-pay-commission-calculator",
+    "address": "calculatekaro.in/8th-pay-commission-calculator/",
+    "title": "8th Pay Commission Calculator",
+    "subtitle": "Type your current basic pay, the fitment factor you want to try and the date you expect the new pay to start."
+  },
+  "emergency-fund-calculator": {
+    "stem": "emergency-fund-calculator",
+    "address": "calculatekaro.in/emergency-fund-calculator/",
+    "title": "Emergency Fund Calculator",
+    "subtitle": "Type what you spend in a month and how many months of cover you want."
+  },
+  "fd-calculator": {
+    "stem": "fd-calculator",
+    "address": "calculatekaro.in/fd-calculator/",
+    "title": "Fixed Deposit Calculator",
+    "question": "₹10 lakh for 10 years at 7.1%",
+    "answer": "₹20.2 lakh",
+    "note": "you put in ₹10 lakh · before tax"
+  },
+  "gratuity-calculator": {
+    "stem": "gratuity-calculator",
+    "address": "calculatekaro.in/gratuity-calculator/",
+    "title": "Gratuity Calculator",
+    "subtitle": "Enter your monthly basic + DA and how long you have worked."
+  },
+  "home-loan-emi-calculator": {
+    "stem": "home-loan-emi-calculator",
+    "address": "calculatekaro.in/home-loan-emi-calculator/",
+    "title": "Home Loan Calculator",
+    "subtitle": "Work out your home loan EMI and see what an extra prepayment each year does"
+  },
+  "no-cost-emi-calculator": {
+    "stem": "no-cost-emi-calculator",
+    "address": "calculatekaro.in/no-cost-emi-calculator/",
+    "title": "No-cost EMI Calculator",
+    "subtitle": "A no-cost EMI looks free"
+  },
+  "nps-calculator": {
+    "stem": "nps-calculator",
+    "address": "calculatekaro.in/nps-calculator/",
+    "title": "NPS Calculator",
+    "subtitle": "Put in what you invest each month, the return you expect and the age you exit."
+  },
+  "ppf-calculator": {
+    "stem": "ppf-calculator",
+    "address": "calculatekaro.in/ppf-calculator/",
+    "title": "PPF Calculator",
+    "subtitle": "Type how much you deposit, choose once a year or every month, and see what your Public Provident Fund pays and on which date."
+  },
+  "rent-vs-buy-calculator": {
+    "stem": "rent-vs-buy-calculator",
+    "address": "calculatekaro.in/rent-vs-buy-calculator/",
+    "title": "Rent vs Buy Calculator",
+    "subtitle": "Should you rent or buy your home?"
+  },
+  "retirement-calculator": {
+    "stem": "retirement-calculator",
+    "address": "calculatekaro.in/retirement-calculator/",
+    "title": "Retirement and FIRE Calculator",
+    "subtitle": "Type your age, the age you want to stop working and what you spend in a month today."
+  },
+  "salary-tax-optimizer": {
+    "stem": "salary-tax-optimizer",
+    "address": "calculatekaro.in/salary-tax-optimizer/",
+    "title": "Salary Take-home Calculator",
+    "subtitle": "Enter your CTC and see what reaches your bank account each month under the new tax regime for Tax Year 2026-27."
+  },
+  "sip-calculator": {
+    "stem": "sip-calculator",
+    "address": "calculatekaro.in/sip-calculator/",
+    "title": "Mutual Fund SIP Calculator",
+    "question": "₹25,000 a month for 10 years at 12%",
+    "answer": "₹56 lakh",
+    "note": "you put in ₹30 lakh · before tax"
+  },
+  "stock-average-price-calculator": {
+    "stem": "stock-average-price-calculator",
+    "address": "calculatekaro.in/stock-average-price-calculator/",
+    "title": "Stock Average Price Calculator",
+    "subtitle": "Bought the same share more than once?"
+  },
+  "sukanya-samriddhi-calculator": {
+    "stem": "sukanya-samriddhi-calculator",
+    "address": "calculatekaro.in/sukanya-samriddhi-calculator/",
+    "title": "Sukanya Samriddhi Calculator",
+    "subtitle": "Pick your daughter's age, type how much you deposit each year and whether you pay once a year or every month."
+  },
+  "swp-calculator": {
+    "stem": "swp-calculator",
+    "address": "calculatekaro.in/swp-calculator/",
+    "title": "SWP Calculator",
+    "subtitle": "Put in what you have invested, what you take out each month and the return you expect."
+  },
+  "under-construction-home-calculator": {
+    "stem": "under-construction-home-calculator",
+    "address": "calculatekaro.in/under-construction-home-calculator/",
+    "title": "Under-construction Home Calculator",
+    "subtitle": "The builder's price is not what an under-construction flat costs you."
+  },
+  "xirr-calculator": {
+    "stem": "xirr-calculator",
+    "address": "calculatekaro.in/xirr-calculator/",
+    "title": "XIRR Calculator",
+    "subtitle": "Add a row for each date you put money in or took money out, then type what it is worth now."
+  }
+}
