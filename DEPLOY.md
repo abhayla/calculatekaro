@@ -16,7 +16,14 @@ regenerates `dist/sitemap.xml`.
 `prerender.mjs` also writes `dist/404.html` (noindex, no canonical, links from the same route list).
 nginx must serve it with status 404 instead of falling back to the home page. `nginx.conf` in this
 repo does that for the Docker image. The live VPS serves `/var/www/calculatekaro` with its own nginx
-site file, which the deploy never touches, so change it once by hand inside the `server { }` block:
+site file, which the deploy never touches (its key can only run check, deploy and rollback). Easiest: in any
+terminal on the VPS (for example Hostinger's browser terminal) run as root:
+```
+curl -fsSL https://raw.githubusercontent.com/abhayla/calculatekaro/main/scripts/server/apply-404-nginx.sh | bash
+```
+It finds the one site file for `/var/www/calculatekaro`, backs it up, applies the change below, runs
+`nginx -t`, reloads, checks 404/200 locally, and restores the backup if any step fails (safe to re-run).
+By hand, the change inside the `server { }` block is:
 ```
 location / {
   try_files $uri $uri/ =404;
