@@ -395,7 +395,7 @@ describe("SSY term against the horizon", () => {
     expect(r.afterTax.cashflows.map((c) => c.amount)).toEqual(r.cashflows.map((c) => c.amount));
     expect(item(r, "tax").value).toBe("Tax-free");
     expect(item(r, "tax").note).toContain("new regime");
-    expect(item(r, "rateUsed").note).toContain("Rates as of 23 Dec 2026");
+    expect(item(r, "rateUsed").note).toContain("Rates as of 1 Jan 2027");
     expect(item(r, "rateUsed").value).toBe("8.2% a year, the same every year");
   });
 
@@ -410,10 +410,10 @@ describe("SSY term against the horizon", () => {
     expect(entry.id).toBe("sukanya");
     expect(entry.ratePct).toBe(8.2);
     expect(entry.source).toMatch(/^https:\/\//);
-    expect(entry.quote).toContain("Sukanya Samriddhi Account Scheme 8.2");
+    expect(entry.quote).toContain("unchanged from the third quarter");
     expect(entry.checkedOn).toMatch(/^\d{4}-\d\d-\d\d$/);
-    expect(entry.quarter).toBe("October to December 2026");
-    expect(entry.notice).toContain("30 Sep 2026");
+    expect(entry.quarter).toBe("January to March 2027");
+    expect(entry.notice).toContain("31 Dec 2026");
     expect(SMALL_SAVINGS_RATES.map((e) => e.id)).toEqual(expect.arrayContaining(["ppf", "sukanya"]));
     expect(smallSavingsRate("ppf").ratePct).toBe(7.1);
     expect(constantsText).toMatch(/id:\s*"sukanya"[^}]*?checkedOn:\s*"\d{4}-\d\d-\d\d"/s);
@@ -440,7 +440,7 @@ describe("SSY page: headline, tiles, table and rates line", () => {
     expect(r.warnings).toEqual([]);
     expect(r.summary.liquidityDays).toBe(7670);
     near(exitFlow(r).amount, 7_192_037.55);
-    expect(screen.getByText(/8\.2% for October to December 2026/)).toBeTruthy();
+    expect(screen.getByText(/8\.2% for January to March 2027/)).toBeTruthy();
   });
 
   it("S37 each displayed figure is rounded from its own unrounded value: ₹71,82,119, ₹22,50,000, ₹49,32,119 and ₹35,34,634", () => {
@@ -456,12 +456,12 @@ describe("SSY page: headline, tiles, table and rates line", () => {
 
   it("S17 the Rates as of line gives the date, the quarter and the notice; a changed rate also names the government rate", () => {
     renderView();
-    expect(screen.getByText(/Rates as of 23 Dec 2026/)).toBeTruthy();
-    expect(document.body.textContent).toContain("October to December 2026");
+    expect(screen.getByText(/Rates as of 1 Jan 2027/)).toBeTruthy();
+    expect(document.body.textContent).toContain("January to March 2027");
     expect(document.body.textContent).toContain("Ministry of Finance");
     cleanup();
     renderView({ ratePct: 8.5 });
-    expect(screen.getByText("You are using 8.5%. The government rate as of 23 Dec 2026 is 8.2%.")).toBeTruthy();
+    expect(screen.getByText("You are using 8.5%. The government rate as of 1 Jan 2027 is 8.2%.")).toBeTruthy();
   });
 
   it("S16 year-by-month table: a December 2026 start has 22 year rows, a 1-month first year and an 11-month last year, each opens into at most 12 months", async () => {
