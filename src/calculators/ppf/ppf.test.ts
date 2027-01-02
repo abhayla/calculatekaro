@@ -379,7 +379,7 @@ describe("PPF term against the horizon", () => {
     expect(r.afterTax.cashflows.map((c) => c.amount)).toEqual(r.cashflows.map((c) => c.amount));
     expect(item(r, "tax").value).toBe("Tax-free");
     expect(item(r, "tax").note).toContain("new regime");
-    expect(item(r, "rateUsed").note).toContain("Rates as of 23 Dec 2026");
+    expect(item(r, "rateUsed").note).toContain("Rates as of 1 Jan 2027");
   });
 
   it("S20 with 6% inflation the real value of the payout is below the payout", () => {
@@ -393,9 +393,9 @@ describe("PPF term against the horizon", () => {
     expect(entry.id).toBe("ppf");
     expect(entry.ratePct).toBe(7.1);
     expect(entry.source).toMatch(/^https:\/\//);
-    expect(entry.quote).toContain("Public Provident Fund Scheme 7.1");
+    expect(entry.quote).toContain("unchanged from the third quarter");
     expect(entry.checkedOn).toMatch(/^\d{4}-\d\d-\d\d$/);
-    expect(entry.quarter).toBe("October to December 2026");
+    expect(entry.quarter).toBe("January to March 2027");
     expect(SMALL_SAVINGS_RATES.map((e) => e.id)).toContain("ppf");
   });
 });
@@ -435,12 +435,12 @@ describe("PPF page: headline, tiles, table and rates line", () => {
 
   it("S18 the Rates as of line gives the date, the quarter and the source; a changed rate also names the government rate", () => {
     renderView();
-    expect(screen.getByText(/Rates as of 23 Dec 2026/)).toBeTruthy();
-    expect(document.body.textContent).toContain("October to December 2026");
+    expect(screen.getByText(/Rates as of 1 Jan 2027/)).toBeTruthy();
+    expect(document.body.textContent).toContain("January to March 2027");
     expect(document.body.textContent).toContain("Ministry of Finance");
     cleanup();
     renderView({ ratePct: 7.5 });
-    expect(screen.getByText("You are using 7.5%. The government rate as of 23 Dec 2026 is 7.1%.")).toBeTruthy();
+    expect(screen.getByText("You are using 7.5%. The government rate as of 1 Jan 2027 is 7.1%.")).toBeTruthy();
   });
 
   it("S17 year-by-month table: a December 2026 start has a 1-month first year and an 11-month last year, each opens into at most 12 months", async () => {

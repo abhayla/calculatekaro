@@ -17,15 +17,20 @@ export interface SmallSavingsRate {
 }
 
 export const SMALL_SAVINGS_RATES: SmallSavingsRate[] = [
+  // January to March 2027, read 1 Jan 2027. `source` is a third-party copy of the memo's text: it has no rate table and says
+  // the third-quarter rates stay, so 7.1% is the third-quarter figure, also reported by Business Today:
+  // https://www.businesstoday.in/personal-finance/story/ppf-at-7-1-scss-and-sukanya-samriddhi-at-8-2-govt-keeps-small-savings-rates-unchanged-for-q4-576697-2026-12-31
+  // The official scan (dea.gov.in/files/budget_division_documents/Revision_of_interest_rates_for_Small_Savings_Schemes_for_Q4_2026-27.pdf)
+  // has no text layer and was not read.
   {
     id: "ppf",
     name: "Public Provident Fund",
     ratePct: 7.1,
-    quarter: "October to December 2026",
-    notice: "Ministry of Finance memo of 30 Sep 2026",
-    source: "https://igecorner.com/small-savings-schemes-interest-rates-from-october-2026-to-december-2026/",
-    quote: "Public Provident Fund Scheme 7.1 (rates for 1 October to 31 December 2026 unchanged from the second quarter; Office Memorandum F.No.1/4/2019-NS dated 30.09.2026)",
-    checkedOn: "2026-12-23",
+    quarter: "January to March 2027",
+    notice: "Ministry of Finance memo of 31 Dec 2026",
+    source: "https://www.potoolsblog.in/2027/01/revision-of-interest-rates-for-small.html",
+    quote: "Rates for 1 January to 31 March 2027 remain unchanged from the third quarter (Office Memorandum F.No.1/4/2019-NS dated 31.12.2026)",
+    checkedOn: "2027-01-01",
   },
   {
     id: "sukanya",

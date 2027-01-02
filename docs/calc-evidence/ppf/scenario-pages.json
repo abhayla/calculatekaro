@@ -129,7 +129,7 @@
       "That is after 16 yearly deposits.",
       "₹24,00,000",
       "₹0",
-      "You are using 0%. The government rate as of 23 Dec 2026 is 7.1%."
+      "You are using 0%. The government rate as of 1 Jan 2027 is 7.1%."
     ],
     "expectCompare": [
       "PPF"
@@ -229,7 +229,7 @@
       "That is after 16 yearly deposits.",
       "₹24,00,000",
       "₹22,63,740",
-      "You are using 7.5%. The government rate as of 23 Dec 2026 is 7.1%."
+      "You are using 7.5%. The government rate as of 1 Jan 2027 is 7.1%."
     ],
     "expectCompare": [
       "PPF"
@@ -281,7 +281,7 @@
       "That is after 36 yearly deposits.",
       "₹54,00,000",
       "₹16,73,27,293",
-      "You are using 15%. The government rate as of 23 Dec 2026 is 7.1%.",
+      "You are using 15%. The government rate as of 1 Jan 2027 is 7.1%.",
       "cannot normally be closed before it matures"
     ],
     "expectCompare": [
@@ -338,7 +338,7 @@
       "That is after 243 monthly deposits.",
       "₹12,15,000",
       "₹15,53,350",
-      "You are using 7.5%. The government rate as of 23 Dec 2026 is 7.1%.",
+      "You are using 7.5%. The government rate as of 1 Jan 2027 is 7.1%.",
       "cannot normally be closed before it matures"
     ],
     "expectCompare": [
@@ -469,7 +469,7 @@
       "That is after 183 monthly deposits.",
       "₹22,87,500",
       "₹57,42,216",
-      "You are using 15%. The government rate as of 23 Dec 2026 is 7.1%."
+      "You are using 15%. The government rate as of 1 Jan 2027 is 7.1%."
     ],
     "expectCompare": [
       "PPF"
@@ -564,7 +564,7 @@
       "That is after 183 monthly deposits.",
       "₹22,87,500",
       "₹0",
-      "You are using 0%. The government rate as of 23 Dec 2026 is 7.1%."
+      "You are using 0%. The government rate as of 1 Jan 2027 is 7.1%."
     ],
     "expectCompare": [
       "PPF"
