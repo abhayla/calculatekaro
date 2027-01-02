@@ -38,7 +38,7 @@
       "₹90,000",
       "₹1,73,988",
       "₹1,35,334",
-      "You are using 7.6%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 7.6%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
@@ -124,7 +124,7 @@
       "₹22,50,000",
       "₹0",
       "₹19,50,000",
-      "You are using 0%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 0%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
@@ -140,7 +140,7 @@
       "₹22,50,000",
       "₹52,55,629",
       "₹36,19,343",
-      "You are using 8.5%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 8.5%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
@@ -234,7 +234,7 @@
       "₹22,50,000",
       "₹52,55,629",
       "₹36,19,343",
-      "You are using 8.5%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 8.5%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
@@ -290,7 +290,7 @@
       "₹22,50,000",
       "₹1,56,31,564",
       "₹55,81,192",
-      "You are using 15%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 15%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
@@ -348,7 +348,7 @@
       "₹9,00,000",
       "₹16,17,979",
       "₹17,53,920",
-      "You are using 7.5%. The government rate as of 23 Dec 2026 is 8.2%."
+      "You are using 7.5%. The government rate as of 1 Jan 2027 is 8.2%."
     ],
     "expectCompare": [
       "Sukanya Samriddhi"
